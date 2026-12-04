@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#33251f">
+<title>İlmek · Söküm Atölyesi</title>
+<style>
+:root{--ink:#fff6e8;--muted:#cbb59f;--card:#fbf4e7;--card-ink:#3a2a24;--accent:#d4553f;--sans:"DM Sans","Avenir Next","Helvetica Neue",Arial,sans-serif;--serif:"Baskervville","Iowan Old Style","Palatino Linotype",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#33251f;color:var(--ink);font:15px var(--sans);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,500px);height:58px;display:flex;align-items:center;gap:8px;padding:6px 12px 0;pointer-events:none}
+.hud>*{pointer-events:auto}
+.title{flex:1;min-width:0}
+.title small{display:block;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.title b{display:block;font:600 21px/1.15 var(--serif);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:4px;border-radius:4px;background:#ffffff1c;margin-top:5px;overflow:hidden;max-width:220px}
+.bar i{display:block;height:100%;width:0;background:#f2d6a2;border-radius:inherit;transition:width .25s}
+.icon{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid #ffffff2b;background:#ffffff10;color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.icon:hover{background:#ffffff1e}
+.icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon[aria-pressed=false] .on,.icon[aria-pressed=true] .off{display:none}
+button:focus-visible{outline:3px solid #f2d6a2;outline-offset:2px}
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:#1a100c99;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:20px}
+.card{background:var(--card);color:var(--card-ink);border-radius:18px;padding:24px 24px 20px;width:min(340px,100%);text-align:center;box-shadow:0 22px 60px #000a}
+.card h2{font:600 29px/1.1 var(--serif);margin:0 0 8px;letter-spacing:-.02em}
+.card p{margin:0 0 18px;color:#7a6556;line-height:1.45;font-size:14px}
+.card ol{text-align:left;padding-left:20px;margin:6px 0 18px;line-height:1.45;font-size:14px;color:#5d4a3f}
+.card li{margin:7px 0}
+.card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:30px;background:var(--accent);color:#fff;font:600 15px var(--sans);padding:12px 22px;cursor:pointer}
+.btn:hover{background:#bf4632}
+.btn.ghost{background:transparent;color:#7a6556;border:1px solid #dccbb8}
+.toast{position:fixed;left:50%;transform:translate(-50%,8px);opacity:0;background:#1d1310e6;color:var(--ink);padding:9px 16px;border-radius:20px;font-size:14px;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Kanaviçe tablo, etrafında makara bandı ve altta makara sıraları. Bir makaraya dokunarak banda gönder."></canvas>
+<div class="hud">
+  <div class="title"><small id="levelNo">Tablo 1 / 3</small><b id="levelName">Mantar</b><div class="bar"><i id="fill"></i></div></div>
+  <button class="icon" id="sound" aria-label="Ses" aria-pressed="true" title="Ses"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 8.5q4 3.5 0 7m2.8-10q6.5 6.5 0 13"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button>
+  <button class="icon" id="restart" aria-label="Tabloyu baştan başlat" title="Baştan başlat"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.2 6.5M4 10V4m0 6h6"/></svg></button>
+  <button class="icon" id="help" aria-label="Nasıl oynanır?" title="Nasıl oynanır?"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9c.2-3.2 5.6-3.4 5.4.1-.1 1.8-3 2.1-3 4.4m0 2.9v.1"/></svg></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <h2 id="modalTitle"></h2><div id="modalBody"></div><div class="row" id="modalActions"></div>
+</div></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('game'), ctx = canvas.getContext('2d');
+const query = new URLSearchParams(location.search);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const TIME_SCALE = clamp(+query.get('speed') || 1, .25, 12);
+const BELT_CAPACITY = 5, SLOT_COUNT = 5;
+const FONT = '"DM Sans","Avenir Next","Helvetica Neue",Arial,sans-serif';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ilmek.' + k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } },
+  set(k, v) { try { localStorage.setItem('ilmek.' + k, JSON.stringify(v)); } catch (_) {} }
+};
+
+// ---------------------------------------------------------------- yarn colours
+const YARN = {
+  sky: '#6cb6e2', red: '#d6403a', white: '#f2ede2', cream: '#eccb93', green: '#4b9f4a',
+  navy: '#26386b', black: '#2d292c', orange: '#ef8129', yellow: '#f2c03a', brown: '#8d5b37'
+};
+const shadeCache = new Map();
+function shade(hex, k) {
+  const key = hex + k;
+  let v = shadeCache.get(key);
+  if (!v) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [n >> 16, n >> 8 & 255, n & 255].map(x => Math.round(k < 0 ? x * (1 + k) : x + (255 - x) * k));
+    v = 'rgb(' + c.join(',') + ')';
+    shadeCache.set(key, v);
+  }
+  return v;
+}
+function rng(seed) {
+  return () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+// ---------------------------------------------------------------- pictures
+// Each picture is evaluated at stitch centres, so the motifs stay crisp at any grid size.
+const LEVELS = [
+  { name: 'Mantar', n: 16, lanes: 4, knots: 0, chunk: 12, seed: 11, draw(x, y, c, r) {
+    if (y > 13.2 + .35 * Math.sin(x * 1.3)) return 'green';
+    if (((x - 8) / 7.4) ** 2 + ((y - 8.7) / 7.1) ** 2 <= 1 && y < 8.9) {
+      for (const [dx, dy, rr] of [[4.4, 5.6, 1.55], [9.6, 3.3, 1.65], [12.6, 6.9, 1.25], [7.8, 7.6, .95], [2.6, 8.2, .8]])
+        if ((x - dx) ** 2 + (y - dy) ** 2 <= rr * rr) return 'white';
+      return 'red';
+    }
+    if (x > 5 && x < 11 && y > 8.9 && y < 13.9) return r === 10 && (c === 6 || c === 9) ? 'black' : 'cream';
+    return 'sky';
+  } },
+  { name: 'Kardan adam', n: 20, lanes: 5, knots: 6, chunk: 14, seed: 23, draw(x, y, c, r) {
+    const d = (a, b) => Math.hypot(x - a, y - b);
+    if (r === 4 && c >= 6 && c <= 13) return 'black';
+    if (r >= 1 && r <= 3 && c >= 7 && c <= 12) return r === 3 ? 'red' : 'black';
+    if (r === 6 && (c === 8 || c === 11)) return 'black';
+    if (r === 7 && (c === 10 || c === 11)) return 'orange';
+    if ((r === 9 || r === 10) && c >= 6 && c <= 13) return 'red';
+    if (r >= 11 && r <= 13 && c === 12) return 'red';
+    if ((c === 9 || c === 10) && (r === 13 || r === 16)) return 'black';
+    const arms = [[12, 5], [11, 4], [10, 3], [9, 3], [12, 14], [11, 15], [10, 16], [9, 16]];
+    if (arms.some(([ar, ac]) => ar === r && ac === c)) return 'brown';
+    if (d(10, 7.2) <= 3.2 || d(10, 14.3) <= 4.5) return 'white';
+    if (y > 17.6 + .7 * Math.sin(x * .55)) return 'white';
+    if (d(16.2, 3.4) <= 2 && d(17.2, 2.7) > 1.5) return 'yellow';
+    if ([[2, 2], [5, 5], [3, 13], [17, 8], [14, 1], [1, 8], [18, 14], [6, 16], [3, 17]].some(([fc, fr]) => fc === c && fr === r)) return 'white';
+    return 'navy';
+  } },
+  { name: 'Sıcak hava balonu', n: 22, lanes: 5, knots: 9, chunk: 16, seed: 37, draw(x, y, c, r) {
+    const cx = 11, cy = 8.3;
+    let half = -1;
+    if (y <= cy) { const k = 1 - ((y - cy) / 7.3) ** 2; if (k > 0) half = 6.9 * Math.sqrt(k); }
+    else { const t = (y - cy) / 8.2; if (t < 1) half = 6.9 * (1 - Math.pow(t, 1.7)); }
+    if (half > 0 && Math.abs(x - cx) <= half) {
+      const u = clamp((x - cx) / half, -1, 1);
+      const band = Math.floor(clamp((Math.asin(u) / (Math.PI / 2) + 1) / 2 * 5, 0, 4.999));
+      return band % 2 ? 'yellow' : 'red';
+    }
+    if (r >= 18 && r <= 19 && c >= 9 && c <= 12) return 'brown';
+    if (r >= 16 && r <= 17 && (c === 9 || c === 12)) return 'brown';
+    if (y > 19.4 + 1.4 * Math.sin(x * .42 + .6)) return 'green';
+    for (const [ex, ey, rx, ry] of [[4.2, 4, 2.8, 1.15], [18.2, 12.5, 2.9, 1.2], [3.6, 14.8, 2.3, 1], [17.6, 2.6, 2, .9]])
+      if (((x - ex) / rx) ** 2 + ((y - ey) / ry) ** 2 <= 1) return 'white';
+    return 'sky';
+  } }
+];
+
+// Scanning from one side of the frame: side 0 = left edge looking right, 1 = top looking down,
+// 2 = right looking left, 3 = bottom looking up. Returns the first stitch still on the canvas.
+function firstAlive(alive, n, side, i) {
+  for (let k = 0; k < n; k++) {
+    const id = side === 0 ? i * n + k : side === 1 ? k * n + i : side === 2 ? i * n + n - 1 - k : (n - 1 - k) * n + i;
+    if (alive[id]) return id;
+  }
+  return -1;
+}
+// Onion-peel depth by line of sight: how many layers must go before a stitch can be reached.
+function peelDepth(n) {
+  const alive = new Uint8Array(n * n).fill(1), depth = new Int16Array(n * n);
+  let left = n * n, round = 0;
+  while (left > 0) {
+    const hit = new Set();
+    for (let side = 0; side < 4; side++)
+      for (let i = 0; i < n; i++) { const id = firstAlive(alive, n, side, i); if (id >= 0) hit.add(id); }
+    for (const id of hit) { alive[id] = 0; depth[id] = round; left--; }
+    round++;
+  }
+  return depth;
+}
+
+// ---------------------------------------------------------------- game state
+let game, nextSpoolId = 1;
+function buildLevel(index) {
+  const def = LEVELS[index], n = def.n, rand = rng(def.seed);
+  const cells = [], wobble = rng(def.seed + 99);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+    cells.push({ r, c, color: def.draw(c + .5, r + .5, c, r), knot: 0, state: 'alive', u: 0, dir: 1,
+      jx: (wobble() - .5) * .07, jy: (wobble() - .5) * .07 });
+  const depth = peelDepth(n);
+  // Knots sit a layer or more inside the picture, never touching each other.
+  const maxDepth = Math.max(...depth);
+  const candidates = cells.map((_, i) => i).filter(i => depth[i] >= 1 && depth[i] < maxDepth);
+  for (let i = candidates.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [candidates[i], candidates[j]] = [candidates[j], candidates[i]]; }
+  let placed = 0;
+  for (const id of candidates) {
+    if (placed >= def.knots) break;
+    const { r, c } = cells[id];
+    const near = cells.some(o => o.knot && Math.abs(o.r - r) <= 2 && Math.abs(o.c - c) <= 2);
+    if (near) continue;
+    cells[id].knot = 1; placed++;
+  }
+  // Spools: each colour is split into chunks, ordered roughly by how deep their stitches sit.
+  const byColor = {};
+  cells.forEach((cell, id) => (byColor[cell.color] ||= []).push(depth[id] + (cell.knot ? 1.5 : 0)));
+  const spools = [];
+  for (const [color, list] of Object.entries(byColor)) {
+    list.sort((a, b) => a - b);
+    const chunks = Math.max(1, Math.round(list.length / def.chunk));
+    const weights = Array.from({ length: chunks }, () => .7 + rand() * .6);
+    const sum = weights.reduce((a, b) => a + b, 0);
+    const raw = weights.map(w => w / sum * list.length);
+    const sizes = raw.map(Math.floor);
+    let rest = list.length - sizes.reduce((a, b) => a + b, 0);
+    raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (rest > 0) { sizes[i]++; rest--; } });
+    let at = 0;
+    for (const size of sizes) {
+      if (!size) continue;
+      const part = list.slice(at, at + size); at += size;
+      const key = part.reduce((a, b) => a + b, 0) / part.length + (rand() - .5) * 1.2;
+      spools.push({ id: nextSpoolId++, color, total: size, remaining: size, key, state: 'lane', x: 0, y: 0, spin: 0, rope: null });
+    }
+  }
+  spools.sort((a, b) => a.key - b.key);
+  const lanes = Array.from({ length: def.lanes }, () => []);
+  spools.forEach((sp, i) => { sp.lane = i % def.lanes; lanes[sp.lane].push(sp); });
+  game = {
+    index, def, n, cells, alive: new Uint8Array(n * n).fill(1), lanes, spools,
+    slots: Array(SLOT_COUNT).fill(null), track: [], entering: [], resolving: [], fx: [], leaving: [],
+    removed: 0, total: n * n, status: 'play', launched: false, time: 0, endTimer: 0, dirty: true
+  };
+  $('levelNo').textContent = `Tablo ${index + 1} / ${LEVELS.length}`;
+  $('levelName').textContent = def.name;
+  updateProgress();
+  layout();
+}
+function updateProgress() { $('fill').style.width = (game.removed / game.total * 100).toFixed(1) + '%'; }
+const beltUsed = () => game.track.length + game.entering.length;
+
+// ---------------------------------------------------------------- layout
+let W = 0, H = 0, dpr = 1, Lo = null, bgCache = null, picCache = null, backCache = null;
+function layout() {
+  W = innerWidth; H = innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+  const colW = Math.min(W, 500), n = game.n, lanes = game.lanes.length;
+  const top = 62;
+  const r = clamp(Math.min((colW - 24) / (Math.max(lanes, SLOT_COUNT) * 2.6), H * .034), 16, 29);
+  const infoH = 24, slotH = r * 2 + 12, laneH = r * 2 + r * 1.25 * 2 + 10;
+  const below = infoH + slotH + 12 + laneH + 10;
+  let board = Math.max(220, Math.min(colW - 16, H - top - below - 6));
+  const trackW = clamp(board * .074, 18, 32);
+  const pad = trackW / 2 + 7, rim = pad + trackW / 2 + 6;
+  const cell = Math.max(6, Math.floor((board - 2 * rim) / n));
+  const gw = cell * n;
+  board = gw + 2 * rim;
+  const block = board + below;
+  const by = top + Math.max(0, (H - top - block) * .4), bx = (W - board) / 2;
+  const gx = bx + rim, gy = by + rim;
+  const X0 = gx - pad, Y0 = gy - pad, X1 = gx + gw + pad, Y1 = gy + gw + pad, R = pad * .86;
+  const straight = gw + 2 * pad - 2 * R, arc = Math.PI * R / 2;
+  // Counter-clockwise loop: out of the gate on the lower left, right along the bottom, up the right side.
+  const back = t => t - Math.PI / 2;
+  const segs = [
+    { len: straight, at: u => ({ x: X0 + R + u, y: Y1, a: 0 }) },
+    { len: arc, at: u => { const t = Math.PI / 2 - u / R; return { x: X1 - R + Math.cos(t) * R, y: Y1 - R + Math.sin(t) * R, a: back(t) }; } },
+    { len: straight, at: u => ({ x: X1, y: Y1 - R - u, a: -Math.PI / 2 }) },
+    { len: arc, at: u => { const t = -u / R; return { x: X1 - R + Math.cos(t) * R, y: Y0 + R + Math.sin(t) * R, a: back(t) }; } },
+    { len: straight, at: u => ({ x: X1 - R - u, y: Y0, a: Math.PI }) },
+    { len: arc, at: u => { const t = -Math.PI / 2 - u / R; return { x: X0 + R + Math.cos(t) * R, y: Y0 + R + Math.sin(t) * R, a: back(t) }; } },
+    { len: straight, at: u => ({ x: X0, y: Y0 + R + u, a: Math.PI / 2 }) },
+    { len: arc, at: u => { const t = Math.PI - u / R; return { x: X0 + R + Math.cos(t) * R, y: Y1 - R + Math.sin(t) * R, a: back(t) }; } }
+  ];
+  const P = segs.reduce((a, s) => a + s.len, 0);
+  const infoY = by + board + 6;
+  const slotY = infoY + infoH + r + 2;
+  const slotGap = Math.min((colW - 24) / SLOT_COUNT, r * 2.55);
+  const slots = Array.from({ length: SLOT_COUNT }, (_, i) => ({ x: W / 2 + (i - (SLOT_COUNT - 1) / 2) * slotGap, y: slotY }));
+  const laneY = slotY + r + 12 + r + 4;
+  const laneGap = Math.min((colW - 24) / lanes, r * 2.9);
+  const laneX = Array.from({ length: lanes }, (_, i) => W / 2 + (i - (lanes - 1) / 2) * laneGap);
+  Lo = { colW, bx, by, board, gx, gy, gw, cell, trackW, pad, X0, Y0, X1, Y1, R, segs, P, r, infoY, slots, slotGap, laneY, laneX, laneGap,
+    sl: trackW * 1.62, sd: trackW * 1.08, speed: cell * 9.5 };
+  Lo.gap = Lo.sl + 10;
+  // Anything in flight snaps to where it was going; ropes and particles restart from the new layout.
+  for (const sp of game.spools) { sp.rope = null; if (sp.fly) { sp.fly.t = sp.fly.dur; } }
+  game.fx = [];
+  Lo.pm = cell;
+  backCache = makeBacking();
+  bgCache = makeBackground();
+  picCache = document.createElement('canvas');
+  picCache.width = Math.round((gw + 2 * cell) * dpr); picCache.height = Math.round((gw + 2 * cell) * dpr);
+  game.dirty = true;
+  placeIdle();
+}
+function trackAt(s) {
+  s = ((s % Lo.P) + Lo.P) % Lo.P;
+  for (let i = 0; i < Lo.segs.length; i++) {
+    const seg = Lo.segs[i];
+    if (s <= seg.len || i === Lo.segs.length - 1) { const p = seg.at(Math.min(s, seg.len)); p.seg = i; return p; }
+    s -= seg.len;
+  }
+}
+function gatePoint() { return trackAt(0); }
+function lanePos(lane, depth) { return { x: Lo.laneX[lane], y: Lo.laneY + depth * Lo.r * 1.25 }; }
+function placeIdle() {
+  game.lanes.forEach((list, li) => list.forEach((sp, d) => { const p = lanePos(li, Math.min(d, 2)); sp.x = p.x; sp.y = p.y; }));
+  game.slots.forEach((sp, i) => { if (sp && sp.state === 'slot') { sp.x = Lo.slots[i].x; sp.y = Lo.slots[i].y; } });
+}
+
+// ---------------------------------------------------------------- textures
+function rrect(g, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function layer(w, h) {
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr));
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  return [c, g];
+}
+// Felt backing that shows through between loops and where stitches have been pulled out.
+function makeBacking() {
+  const { gw, cell } = Lo;
+  const [c, g] = layer(gw, gw);
+  g.fillStyle = '#2e211b'; g.fillRect(0, 0, gw, gw);
+  const rand = rng(7);
+  g.strokeStyle = 'rgba(255,225,190,.04)'; g.lineWidth = 1;
+  g.beginPath();
+  for (let i = 0; i < gw * 1.5; i++) { const x = rand() * gw, y = rand() * gw, a = rand() * 6.3, l = 2 + rand() * 5; g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); }
+  g.stroke();
+  g.fillStyle = 'rgba(0,0,0,.2)';
+  for (let r = 0; r < game.n; r++) for (let k = 0; k < game.n; k++) { g.beginPath(); g.ellipse((k + .5) * cell, (r + .5) * cell, cell * .14, cell * .22, 0, 0, 7); g.fill(); }
+  return c;
+}
+
+// ---------------------------------------------------------------- knit structure
+// Stockinette, knitted from the bottom row up. Every stitch is one omega-shaped loop of its row's
+// yarn: sinker (low, between stitches) -> left leg -> head (high) -> right leg -> next sinker.
+// Rows overlap, so each loop's legs pass through the head of the loop below it.
+// Depth follows the knit face: legs in front, heads and sinkers behind, so crossings read correctly.
+const KNIT = { amp: .68, back: .2, steps: 18, width: .44 };
+const RESOLVE_TIME = .24, PULL_STEP = .07;
+const pathBuf = [];
+function present(r, c) {
+  if (r < 0 || c < 0 || r >= game.n || c >= game.n) return false;
+  const cl = game.cells[r * game.n + c];
+  return cl.state === 'alive' || (cl.state === 'resolving' && cl.u < .5);
+}
+function stitchPath(cl, out) {
+  const { cell } = Lo, n = game.n, S = KNIT.steps;
+  const e = cl.state === 'alive' ? 0 : easeInOut(clamp(cl.u, 0, 1));
+  // A head with nothing pulled through it is a live loop and opens up a little.
+  const liveHead = !present(cl.r - 1, cl.c);
+  // While a loop is drawn out, the end still caught by the next stitch of the strand stays put.
+  const nb = cl.c + cl.dir, held = e > 0 && nb >= 0 && nb < n && game.cells[cl.r * n + nb].state === 'alive' && game.cells[cl.r * n + nb].color === cl.color;
+  const yc = (cl.r + .5) * cell;
+  out.length = 0;
+  for (let i = 0; i <= S; i++) {
+    const t = i / S, yp = -Math.cos(2 * Math.PI * t), env = Math.sin(Math.PI * t);
+    const wt = e ? (held ? Math.pow(cl.dir > 0 ? 1 - t : t, .45) : 1) : 0;
+    const k = 1 - e * wt;
+    const lift = yp > 0 && liveHead ? 1.1 : 1;
+    const x = (cl.c + t + KNIT.back * k * Math.sin(4 * Math.PI * t) + cl.jx * env * k) * cell - cl.dir * e * wt * cell * .5;
+    const y = yc - KNIT.amp * lift * k * cell * yp + cl.jy * env * k * cell;
+    out.push(x, y, -Math.cos(4 * Math.PI * t) * k);
+  }
+}
+function makeBackground() {
+  const [c, g] = layer(W, H);
+  g.fillStyle = '#33251f'; g.fillRect(0, 0, W, H);
+  const T = 46;
+  for (let y = -T / 2; y < H; y += T) for (let x = ((y / T | 0) % 2) * -T / 2; x < W; x += T) {
+    rrect(g, x + 2, y + 2, T - 4, T - 4, 7); g.fillStyle = '#3b2b24'; g.fill();
+    g.strokeStyle = 'rgba(255,230,200,.035)'; g.lineWidth = 1; g.stroke();
+  }
+  const v = g.createRadialGradient(W / 2, H * .42, Math.min(W, H) * .2, W / 2, H * .45, Math.max(W, H) * .75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,5,3,.55)');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  const { X0, Y0, X1, Y1, R, trackW, gx, gy, gw } = Lo;
+  // Conveyor rail
+  const loop = () => rrect(g, X0, Y0, X1 - X0, Y1 - Y0, R);
+  g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
+  loop(); g.strokeStyle = '#bba887'; g.lineWidth = trackW; g.stroke(); g.restore();
+  loop(); g.strokeStyle = '#efe4cf'; g.lineWidth = trackW - 5; g.stroke();
+  loop(); g.strokeStyle = '#ddcfb3'; g.lineWidth = trackW * .42; g.stroke();
+  loop(); g.strokeStyle = 'rgba(120,95,65,.35)'; g.lineWidth = 1; g.setLineDash([2, 5]); g.stroke(); g.setLineDash([]);
+  // Picture frame
+  g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 14; g.shadowOffsetY = 4;
+  rrect(g, gx - 6, gy - 6, gw + 12, gw + 12, 6); g.fillStyle = '#6b4632'; g.fill(); g.restore();
+  rrect(g, gx - 6, gy - 6, gw + 12, gw + 12, 6); g.strokeStyle = '#8c5f43'; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = '#2a1b15'; g.fillRect(gx - 1.5, gy - 1.5, gw + 3, gw + 3);
+  // Gate where spools join and leave the belt
+  const gp = trackAt(0), gt = trackW * .62;
+  g.save(); g.translate(gp.x, gp.y); g.rotate(gp.a + Math.PI / 2);
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 6; g.shadowOffsetY = 2;
+  g.fillStyle = '#e8902f';
+  rrect(g, -gt - 5, -4, 7, 14, 3); g.fill(); rrect(g, gt - 2, -4, 7, 14, 3); g.fill();
+  rrect(g, -gt - 5, 7, 2 * gt + 10, 5, 2.5); g.fill();
+  g.restore();
+  // Waiting shelf
+  const r = Lo.r;
+  const s0 = Lo.slots[0], s1 = Lo.slots[SLOT_COUNT - 1];
+  rrect(g, s0.x - r * 1.22, s0.y - r * 1.2, s1.x - s0.x + r * 2.44, r * 2.4, 14);
+  g.fillStyle = 'rgba(12,6,4,.32)'; g.fill();
+  for (const s of Lo.slots) {
+    rrect(g, s.x - r * 1.04, s.y - r * 1.04, r * 2.08, r * 2.08, 11);
+    g.fillStyle = '#241812'; g.fill();
+    g.strokeStyle = 'rgba(255,225,190,.09)'; g.lineWidth = 1.2; g.stroke();
+  }
+  // Spool trays
+  for (let i = 0; i < Lo.laneX.length; i++) {
+    const x = Lo.laneX[i];
+    rrect(g, x - r * 1.12, Lo.laneY - r * 1.15, r * 2.24, r * 2 + r * 1.25 * 2 + r * .3, r);
+    g.fillStyle = 'rgba(255,235,210,.035)'; g.fill();
+  }
+  return c;
+}
+function paintKnot(g, x, y, cell, hex) {
+  const cx = x + cell * .5, cy = y + cell * .5, r = cell * .38;
+  g.lineCap = 'round'; g.strokeStyle = shade(hex, -.45); g.lineWidth = Math.max(1.2, cell * .12);
+  g.beginPath(); g.moveTo(cx + r * .5, cy + r * .6); g.quadraticCurveTo(cx + r * 1.2, cy + r * 1.1, cx + r * 1.4, cy + r * .5); g.stroke();
+  g.beginPath(); g.moveTo(cx - r * .5, cy + r * .6); g.quadraticCurveTo(cx - r * 1.1, cy + r * 1.3, cx - r * 1.5, cy + r * .9); g.stroke();
+  g.fillStyle = 'rgba(20,10,6,.5)'; g.beginPath(); g.arc(cx + cell * .06, cy + cell * .1, r * 1.05, 0, 7); g.fill();
+  const kg = g.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r);
+  kg.addColorStop(0, shade(hex, .45)); kg.addColorStop(.6, shade(hex, .05)); kg.addColorStop(1, shade(hex, -.4));
+  g.fillStyle = kg; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  g.lineCap = 'round';
+  g.strokeStyle = shade(hex, -.48); g.lineWidth = Math.max(.9, cell * .075);
+  for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(cx + (k - 1) * r * .22, cy - (k - 1) * r * .12, r * (.75 - k * .16), k * 1.9, k * 1.9 + 3.6); g.stroke(); }
+  g.strokeStyle = shade(hex, .45); g.lineWidth = Math.max(.7, cell * .05);
+  g.beginPath(); g.arc(cx - r * .2, cy - r * .2, r * .45, 3.4, 4.6); g.stroke();
+  g.strokeStyle = 'rgba(255,248,235,.9)'; g.lineWidth = Math.max(1, cell * .06);
+  g.beginPath(); g.arc(cx, cy, r + cell * .05, 0, 7); g.stroke();
+}
+function redrawPicture() {
+  const g = picCache.getContext('2d'), { cell, gw, pm } = Lo, n = game.n;
+  g.setTransform(dpr, 0, 0, dpr, pm * dpr, pm * dpr);
+  g.clearRect(-pm, -pm, gw + 2 * pm, gw + 2 * pm);
+  g.drawImage(backCache, 0, 0, gw, gw);
+  const layers = [new Map(), new Map(), new Map()];
+  const pathFor = (L, color) => { let p = layers[L].get(color); if (!p) { p = new Path2D(); layers[L].set(color, p); } return p; };
+  for (const cl of game.cells) {
+    if (cl.state === 'gone') continue;
+    stitchPath(cl, pathBuf);
+    let cur = null, curL = -1;
+    for (let i = 0; i < pathBuf.length - 3; i += 3) {
+      const z = (pathBuf[i + 2] + pathBuf[i + 5]) / 2, L = z < -.3 ? 0 : z < .3 ? 1 : 2;
+      if (L !== curL) { curL = L; cur = pathFor(L, cl.color); cur.moveTo(pathBuf[i], pathBuf[i + 1]); }
+      cur.lineTo(pathBuf[i + 3], pathBuf[i + 4]);
+    }
+    if (cl.state !== 'alive') continue;
+    // Where a strand stops (picture edge, colour change, pulled gap) its loose end shows.
+    const row = cl.r * n, yb = (cl.r + .5) * cell + KNIT.amp * cell;
+    const joined = k => k >= 0 && k < n && game.cells[row + k].state !== 'gone' && game.cells[row + k].color === cl.color;
+    for (const side of [-1, 1]) {
+      if (joined(cl.c + side)) continue;
+      const x = (side < 0 ? cl.c : cl.c + 1) * cell, p = pathFor(1, cl.color);
+      p.moveTo(x, yb); p.quadraticCurveTo(x + side * cell * .2, yb + cell * .03, x + side * cell * .2, yb - cell * .17);
+    }
+  }
+  const w = cell * KNIT.width;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  g.save(); g.translate(cell * .07, cell * .12); g.strokeStyle = 'rgba(8,3,1,.5)'; g.lineWidth = w * 1.15;
+  for (const L of layers) for (const path of L.values()) g.stroke(path);
+  g.restore();
+  for (const L of layers) {
+    for (const [color, path] of L) { g.strokeStyle = shade(YARN[color], -.5); g.lineWidth = w; g.stroke(path); }
+    for (const [color, path] of L) { g.strokeStyle = YARN[color]; g.lineWidth = w * .64; g.stroke(path); }
+    g.save(); g.translate(-w * .1, -w * .13); g.setLineDash([w * .5, w * .42]);
+    for (const [color, path] of L) { g.strokeStyle = shade(YARN[color], .4); g.lineWidth = w * .18; g.stroke(path); }
+    g.restore();
+  }
+  for (const cl of game.cells) if (cl.state === 'alive' && cl.knot) paintKnot(g, cl.c * cell, cl.r * cell, cell, YARN[cl.color]);
+  game.dirty = false;
+}
+
+// ---------------------------------------------------------------- sound
+const sound = (() => {
+  let ac, master, noise, on = store.get('sound', true), last = 0;
+  function setup() {
+    const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+    ac = new A(); master = ac.createGain(); master.gain.value = on ? .55 : 0; master.connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noise.getChannelData(0); let low = 0;
+    for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; low = low * .78 + w * .22; d[i] = low + w * .25; }
+  }
+  function unlock() { try { if (!ac) setup(); if (ac && ac.state !== 'running') ac.resume().catch(() => {}); } catch (_) {} }
+  const ready = () => on && ac && ac.state === 'running';
+  function tone(t, f0, f1, level, dur, type = 'sine') {
+    const o = ac.createOscillator(), e = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(level, t + .005); e.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(e).connect(master); o.start(t); o.stop(t + dur + .02);
+  }
+  function scrape(t, f0, f1, level, dur) {
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), e = ac.createGain();
+    s.buffer = noise; f.type = 'bandpass'; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(level, t + .008); e.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(f).connect(e).connect(master); s.start(t, Math.random() * .6, dur + .02);
+  }
+  const pitch = { sky: 0, red: 2, white: 4, cream: 5, green: 7, navy: -3, black: -5, orange: 9, yellow: 11, brown: -2 };
+  return {
+    unlock,
+    get on() { return on; },
+    toggle() { on = !on; store.set('sound', on); unlock(); if (master) master.gain.setTargetAtTime(on ? .55 : 0, ac.currentTime, .02); return on; },
+    pull(color) {
+      if (!ready()) return; const t = ac.currentTime; if (t - last < .03) return; last = t;
+      const f = 620 * Math.pow(2, (pitch[color] || 0) / 12) * (1 + Math.random() * .06);
+      scrape(t, f * 2.4, f * .9, .26, .07); tone(t + .004, f * .5, f * .32, .05, .06);
+    },
+    knot() { if (!ready()) return; const t = ac.currentTime; scrape(t, 420, 2400, .45, .16); tone(t + .12, 330, 140, .1, .1); },
+    launch() { if (!ready()) return; const t = ac.currentTime; tone(t, 240, 120, .14, .09, 'triangle'); scrape(t, 1600, 700, .1, .05); },
+    shelf() { if (!ready()) return; const t = ac.currentTime; tone(t, 200, 160, .12, .12, 'triangle'); },
+    full() { if (!ready()) return; const t = ac.currentTime; tone(t, 660, 640, .09, .14); tone(t + .07, 990, 980, .08, .2); },
+    deny() { if (!ready()) return; const t = ac.currentTime; tone(t, 160, 120, .14, .12, 'square'); },
+    win() { if (!ready()) return; const t = ac.currentTime; [523, 659, 784, 1046].forEach((f, i) => tone(t + i * .11, f, f * .99, .1, .35)); },
+    lose() { if (!ready()) return; const t = ac.currentTime; [392, 330, 262].forEach((f, i) => tone(t + i * .16, f, f * .97, .1, .3, 'triangle')); }
+  };
+})();
+
+// ---------------------------------------------------------------- rules
+function fly(sp, x1, y1, dur, then, arc = 40) { sp.fly = { x0: sp.x, y0: sp.y, x1, y1, t: 0, dur, then, arc }; }
+function launch(sp, fromSlot) {
+  if (game.status !== 'play') return false;
+  if (beltUsed() >= BELT_CAPACITY) { sp.shake = .35; sound.deny(); toast(`Bant dolu · ${BELT_CAPACITY}/${BELT_CAPACITY}`); return false; }
+  if (fromSlot >= 0) game.slots[fromSlot] = null;
+  else { game.lanes[sp.lane].shift(); game.lanes[sp.lane].forEach((o, d) => { const p = lanePos(sp.lane, Math.min(d, 2)); o.slide = { x0: o.x, y0: o.y, x1: p.x, y1: p.y, t: 0 }; }); }
+  sp.state = 'enter'; game.entering.push(sp); game.launched = true;
+  const gp = gatePoint();
+  fly(sp, gp.x, gp.y, .42, 'wait', 70);
+  sound.launch();
+  return true;
+}
+function gateClear() {
+  for (const o of game.track) if (o.s < Lo.gap || o.s > Lo.P - Lo.gap) return false;
+  return true;
+}
+function laneIndex(sp) { return game.lanes[sp.lane] ? game.lanes[sp.lane].indexOf(sp) : -1; }
+function tapAt(x, y) {
+  sound.unlock();
+  if (game.status !== 'play') return;
+  const r = Lo.r;
+  for (let i = 0; i < SLOT_COUNT; i++) {
+    const sp = game.slots[i], s = Lo.slots[i];
+    if (sp && sp.state === 'slot' && Math.hypot(x - s.x, y - s.y) < r * 1.15) { launch(sp, i); return; }
+  }
+  for (let li = 0; li < game.lanes.length; li++) {
+    const sp = game.lanes[li][0];
+    if (!sp) continue;
+    if (Math.abs(x - Lo.laneX[li]) < Lo.laneGap / 2 && y > Lo.laneY - r * 1.3 && y < Lo.laneY + r * 3.6) { launch(sp, -1); return; }
+  }
+}
+function cellCenter(id) { const cl = game.cells[id]; return { x: Lo.gx + (cl.c + .5) * Lo.cell, y: Lo.gy + (cl.r + .5) * Lo.cell }; }
+function loosenKnot(sp, cl) {
+  cl.knot = 0; game.dirty = true;
+  const p = cellCenter(cl.r * game.n + cl.c);
+  attachRope(sp, p.x, p.y, true);
+  game.fx.push({ type: 'knot', x: p.x, y: p.y, color: cl.color, t: 0, dur: .55 });
+  sound.knot();
+}
+// The spool only catches a loose end. Seen from the left or right the first stitch of a row always
+// is one; from the top or bottom the stitch must sit at the end of its strand.
+function fire(sp, side, idx) {
+  if (sp.job || sp.remaining <= 0) return;
+  const n = game.n, id = firstAlive(game.alive, n, side, idx);
+  if (id < 0) return;
+  const cl = game.cells[id];
+  if (cl.color !== sp.color) return;
+  const same = k => k >= 0 && k < n && game.alive[cl.r * n + k] && game.cells[cl.r * n + k].color === cl.color;
+  const leftFree = !same(cl.c - 1), rightFree = !same(cl.c + 1);
+  if (!leftFree && !rightFree) {
+    const p = cellCenter(id);
+    game.fx.push({ type: 'held', x: p.x, y: p.y, color: cl.color, t: 0, dur: .45 });
+    return;
+  }
+  if (cl.knot) { loosenKnot(sp, cl); return; }
+  const dir = side === 2 ? (rightFree ? -1 : 1) : (leftFree ? 1 : -1);
+  sp.job = { r: cl.r, c: cl.c, dir, timer: 0, front: null };
+  stepJob(sp, 0);
+}
+function stepJob(sp, dt) {
+  const j = sp.job, n = game.n;
+  j.timer -= dt;
+  while (sp.job === j && j.timer <= 0) {
+    const id = j.r * n + j.c;
+    if (j.c < 0 || j.c >= n || !game.alive[id] || game.cells[id].color !== sp.color || sp.remaining <= 0) { endJob(sp); break; }
+    const cl = game.cells[id];
+    // A knot stops the strand: the pull only works it loose, the rope stays taut a moment and lets go.
+    if (cl.knot) { loosenKnot(sp, cl); sp.job = null; break; }
+    claim(sp, cl, j.dir);
+    j.front = cl; j.c += j.dir; j.timer += PULL_STEP;
+    if (sp.remaining === 0) { endJob(sp); finishSpool(sp); break; }
+  }
+}
+function endJob(sp) { if (!sp.job) return; sp.job = null; if (sp.rope) sp.rope.attached = false; }
+function claim(sp, cl, dir) {
+  const id = cl.r * game.n + cl.c;
+  game.alive[id] = 0; cl.state = 'resolving'; cl.u = 0; cl.dir = dir; game.resolving.push(cl);
+  game.removed++; sp.remaining--; game.dirty = true; sp.spinV = 1;
+  const p = cellCenter(id);
+  game.fx.push({ type: 'fluff', x: p.x, y: p.y, vx: (Math.random() - .5) * 40, vy: -10 - Math.random() * 30, rot: Math.random() * 6, color: cl.color, t: 0, dur: .45 + Math.random() * .3 });
+  if (!sp.rope || !sp.rope.attached) attachRope(sp, p.x, p.y, false); else sp.rope.idle = 0;
+  sound.pull(cl.color);
+  updateProgress();
+}
+function finishSpool(sp) {
+  game.track.splice(game.track.indexOf(sp), 1);
+  sp.state = 'done'; sp.doneT = 0;
+  game.leaving.push(sp);
+  sound.full();
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+}
+function lapDone(sp) {
+  endJob(sp);
+  game.track.splice(game.track.indexOf(sp), 1);
+  if (sp.rope) sp.rope.attached = false;
+  const free = game.slots.indexOf(null);
+  if (free < 0) {
+    sp.state = 'stuck'; game.leaving.push(sp); sp.doneT = 0;
+    endGame('lose');
+    return;
+  }
+  game.slots[free] = sp; sp.state = 'toSlot';
+  fly(sp, Lo.slots[free].x, Lo.slots[free].y, .45, 'slot', 50);
+  sound.shelf();
+}
+function endGame(kind) {
+  if (game.status !== 'play') return;
+  game.status = kind; game.endTimer = kind === 'win' ? 1.1 : .9;
+  if (kind === 'lose') sound.lose();
+}
+
+// ---------------------------------------------------------------- ropes
+const ROPE_N = 12;
+function attachRope(sp, ax, ay, tug) {
+  const d = Math.hypot(sp.x - ax, sp.y - ay);
+  let rope = sp.rope;
+  if (!rope) {
+    rope = sp.rope = { pts: [], len: d * 1.12, attached: true, ax, ay, idle: 0 };
+    for (let i = 0; i < ROPE_N; i++) { const t = i / (ROPE_N - 1), x = lerp(sp.x, ax, t), y = lerp(sp.y, ay, t); rope.pts.push({ x, y, px: x, py: y }); }
+  } else {
+    rope.len = Math.max(rope.len, d * (rope.attached ? 1.06 : 1.14));
+    rope.attached = true; rope.ax = ax; rope.ay = ay;
+  }
+  rope.idle = tug ? .1 : 0;
+  rope.tug = tug ? .3 : 0;
+}
+function stepRope(sp, dt) {
+  const rope = sp.rope; if (!rope) return;
+  rope.idle += dt;
+  if (rope.tug > 0) rope.tug -= dt;
+  if (rope.attached && rope.idle > .36) rope.attached = false;
+  const d = Math.hypot(sp.x - rope.ax, sp.y - rope.ay);
+  if (rope.attached) rope.len = lerp(rope.len, d * (rope.tug > 0 ? .97 : 1.04), 1 - Math.exp(-dt * 10));
+  else rope.len -= (420 + rope.len * 3) * dt;
+  if (!rope.attached && rope.len <= 3) { sp.rope = null; return; }
+  const pts = rope.pts, seg = Math.max(.4, rope.len / (ROPE_N - 1));
+  for (let i = 1; i < pts.length; i++) {
+    const p = pts[i], vx = (p.x - p.px) * .86, vy = (p.y - p.py) * .86;
+    p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 260 * dt * dt;
+  }
+  for (let it = 0; it < 10; it++) {
+    pts[0].x = sp.x; pts[0].y = sp.y;
+    if (rope.attached) { const e = pts[pts.length - 1]; e.x = rope.ax; e.y = rope.ay; }
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || .001;
+      if (dist <= seg) continue;
+      const k = (dist - seg) / dist * .5;
+      const aPinned = i === 0, bPinned = rope.attached && i + 1 === pts.length - 1;
+      const ka = aPinned ? 0 : bPinned ? 2 * k : k, kb = bPinned ? 0 : aPinned ? 2 * k : k;
+      a.x += dx * ka; a.y += dy * ka; b.x -= dx * kb; b.y -= dy * kb;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- update
+function update(dt) {
+  game.time += dt;
+  const { speed, cell, gx, gy, P } = Lo, n = game.n;
+  // Flights between lanes, belt and shelf.
+  for (const sp of game.spools) {
+    if (sp.slide) { sp.slide.t = Math.min(1, sp.slide.t + dt / .25); const t = easeOut(sp.slide.t); sp.x = lerp(sp.slide.x0, sp.slide.x1, t); sp.y = lerp(sp.slide.y0, sp.slide.y1, t); if (sp.slide.t >= 1) sp.slide = null; }
+    if (sp.shake > 0) sp.shake = Math.max(0, sp.shake - dt);
+    if (!sp.fly) continue;
+    const f = sp.fly; f.t = Math.min(f.dur, f.t + dt);
+    const t = easeInOut(f.t / f.dur);
+    sp.x = lerp(f.x0, f.x1, t); sp.y = lerp(f.y0, f.y1, t) - Math.sin(Math.PI * t) * f.arc;
+    if (f.t >= f.dur) { sp.fly = null; sp.state = f.then; }
+  }
+  // Spools waiting at the gate join the belt once there is room.
+  for (let i = 0; i < game.entering.length; i++) {
+    const sp = game.entering[i];
+    if (sp.state !== 'wait' || !gateClear()) continue;
+    game.entering.splice(i--, 1);
+    sp.state = 'track'; sp.s = 0; sp.key = -1; game.track.push(sp);
+  }
+  // Strands being drawn out keep feeding loops to their spool at a steady pace.
+  for (const sp of game.track.slice()) if (sp.job) stepJob(sp, dt);
+  // Belt motion in small steps so every row and column is scanned exactly once per pass.
+  const steps = Math.max(1, Math.ceil(speed * dt / (cell * .4)));
+  const h = dt / steps;
+  for (let k = 0; k < steps; k++) {
+    for (const sp of game.track.slice()) {
+      sp.s += speed * h;
+      if (sp.s >= P) { const p = trackAt(0); sp.x = p.x; sp.y = p.y; lapDone(sp); continue; }
+      const p = trackAt(sp.s); sp.x = p.x; sp.y = p.y; sp.ang = p.a;
+      if (p.seg % 2) continue;
+      const side = [3, 2, 1, 0][p.seg / 2], along = side === 0 || side === 2 ? p.y - gy : p.x - gx;
+      const idx = Math.floor(along / cell);
+      const key = side * 1000 + idx;
+      if (key !== sp.key) { sp.key = key; if (idx >= 0 && idx < n) fire(sp, side, idx); }
+    }
+  }
+  for (let i = 0; i < game.resolving.length; i++) {
+    const cl = game.resolving[i]; cl.u += dt / RESOLVE_TIME;
+    if (cl.u >= 1) { cl.state = 'gone'; game.resolving.splice(i--, 1); }
+  }
+  if (game.resolving.length) game.dirty = true;
+  for (const sp of game.spools) {
+    if (sp.spinV) { sp.spin += sp.spinV * dt * 30; sp.spinV = Math.max(0, sp.spinV - dt * 2.2); }
+    if (sp.state === 'track' || sp.state === 'wait') sp.bob = (sp.bob || 0) + dt;
+    // The thread leaves the fabric at the free end of the loop currently being drawn out.
+    if (sp.job && sp.job.front && sp.rope && sp.rope.attached) {
+      stitchPath(sp.job.front, pathBuf);
+      const k = sp.job.dir > 0 ? 0 : pathBuf.length - 3;
+      sp.rope.ax = gx + pathBuf[k]; sp.rope.ay = gy + pathBuf[k + 1];
+    }
+    if (sp.rope) stepRope(sp, dt);
+  }
+  for (let i = 0; i < game.leaving.length; i++) {
+    const sp = game.leaving[i]; sp.doneT += dt;
+    if (sp.state === 'done' && sp.doneT > .9 && !sp.rope) { game.leaving.splice(i--, 1); sp.state = 'gone'; }
+  }
+  for (let i = 0; i < game.fx.length; i++) {
+    const f = game.fx[i]; f.t += dt;
+    if (f.type === 'fluff') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= .96; f.vy *= .96; f.rot += dt * 3; }
+    if (f.t >= f.dur) game.fx.splice(i--, 1);
+  }
+  if (game.status === 'play' && game.removed === game.total) endGame('win');
+  if (game.status !== 'play' && game.endTimer > 0) {
+    game.endTimer -= dt;
+    if (game.endTimer <= 0) showEnd();
+  }
+}
+
+// ---------------------------------------------------------------- drawing
+function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+function drawSpoolTop(sp, x, y, r, alpha = 1) {
+  const hex = YARN[sp.color];
+  ctx.save(); ctx.globalAlpha = alpha;
+  if (sp.shake) x += Math.sin(sp.shake * 60) * 4 * sp.shake / .35;
+  circle(x + r * .06, y + r * .14, r * 1.02); ctx.fillStyle = 'rgba(12,6,3,.45)'; ctx.fill();
+  const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+  g.addColorStop(0, shade(hex, .22)); g.addColorStop(.7, hex); g.addColorStop(1, shade(hex, -.42));
+  circle(x, y, r); ctx.fillStyle = g; ctx.fill();
+  ctx.lineCap = 'round'; ctx.strokeStyle = shade(hex, -.3); ctx.lineWidth = Math.max(1, r * .045);
+  for (let k = 0; k < 4; k++) { const a0 = k * 1.7 + sp.id; ctx.beginPath(); ctx.arc(x, y, r * (.56 + k * .1), a0, a0 + 4.2); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = r * .07; ctx.beginPath(); ctx.arc(x, y, r * .9, 3.5, 4.6); ctx.stroke();
+  const wound = 1 - sp.remaining / sp.total;
+  if (wound > 0) { ctx.strokeStyle = '#fff5df'; ctx.lineWidth = r * .09; ctx.beginPath(); ctx.arc(x, y, r * 1.08, -Math.PI / 2, -Math.PI / 2 + wound * Math.PI * 2); ctx.stroke(); }
+  circle(x, y, r * .45); ctx.fillStyle = '#f7eedc'; ctx.fill();
+  ctx.strokeStyle = shade(hex, -.5); ctx.lineWidth = r * .06; ctx.stroke();
+  ctx.fillStyle = '#3a2a24'; ctx.font = `700 ${Math.round(r * .5)}px ${FONT}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(sp.remaining, x, y + r * .03);
+  ctx.restore();
+}
+function drawSpoolSide(sp, x, y, ang, scale = 1, alpha = 1) {
+  const hex = YARN[sp.color], L = Lo.sl * scale, D = Lo.sd * scale, fw = L * .15, bw = L - 2 * fw;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha = alpha;
+  rrect(ctx, -L / 2 + 2, -D / 2 + 3, L, D, 4); ctx.fillStyle = 'rgba(20,10,6,.4)'; ctx.fill();
+  ctx.fillStyle = '#d7b383'; ctx.fillRect(-bw / 2, -D * .2, bw, D * .4);
+  const fill = 1 - sp.remaining / sp.total, h = D * (.6 + .32 * fill);
+  ctx.save();
+  rrect(ctx, -bw / 2, -h / 2, bw, h, h * .25); ctx.clip();
+  const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+  g.addColorStop(0, shade(hex, -.32)); g.addColorStop(.28, shade(hex, .22)); g.addColorStop(.55, hex); g.addColorStop(1, shade(hex, -.42));
+  ctx.fillStyle = g; ctx.fillRect(-bw / 2, -h / 2, bw, h);
+  ctx.strokeStyle = shade(hex, -.34); ctx.lineWidth = .9;
+  const step = Math.max(2.2, L * .07), off = (sp.spin % step);
+  ctx.beginPath();
+  for (let xx = -bw / 2 - step + off; xx < bw / 2 + step; xx += step) { ctx.moveTo(xx, -h / 2); ctx.lineTo(xx + h * .22, h / 2); }
+  ctx.stroke();
+  ctx.restore();
+  for (const sx of [-L / 2, L / 2 - fw]) {
+    rrect(ctx, sx, -D / 2, fw, D, fw * .45); ctx.fillStyle = '#3a2f2b'; ctx.fill();
+    ctx.fillStyle = 'rgba(255,240,220,.18)'; ctx.fillRect(sx + fw * .25, -D / 2 + 2, fw * .28, D - 4);
+  }
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = alpha;
+  const fs = Math.round(D * .5);
+  ctx.font = `800 ${fs}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2.5, fs * .28); ctx.strokeStyle = 'rgba(28,17,12,.92)';
+  ctx.strokeText(sp.remaining, x, y + fs * .06);
+  ctx.fillStyle = '#fff8ea'; ctx.fillText(sp.remaining, x, y + fs * .06);
+  ctx.restore();
+}
+function drawRope(sp) {
+  const rope = sp.rope; if (!rope) return;
+  const pts = rope.pts, hex = YARN[sp.color], w = Math.max(2, Lo.cell * .22);
+  const path = () => {
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2; ctx.quadraticCurveTo(pts[i].x, pts[i].y, mx, my); }
+    const e = pts[pts.length - 1]; ctx.lineTo(e.x, e.y);
+  };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  path(); ctx.strokeStyle = 'rgba(20,10,6,.3)'; ctx.lineWidth = w + 2; ctx.translate(1, 2); ctx.stroke(); ctx.translate(-1, -2);
+  path(); ctx.strokeStyle = shade(hex, -.4); ctx.lineWidth = w; ctx.stroke();
+  path(); ctx.strokeStyle = hex; ctx.lineWidth = w * .6; ctx.stroke();
+  path(); ctx.strokeStyle = shade(hex, .35); ctx.lineWidth = Math.max(.8, w * .2); ctx.setLineDash([w * .7, w * .9]); ctx.lineDashOffset = -sp.spin * 2; ctx.stroke();
+  ctx.restore();
+}
+function drawFx(f) {
+  const t = f.t / f.dur, hex = YARN[f.color];
+  if (f.type === 'fluff') {
+    ctx.save(); ctx.globalAlpha = 1 - t; ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+    ctx.strokeStyle = hex; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, 0, Lo.cell * .18, 0, 3.6); ctx.stroke();
+    ctx.restore();
+  } else if (f.type === 'held') {
+    // The spool saw its colour but only the middle of a strand: no loose end to catch.
+    ctx.save(); ctx.globalAlpha = (1 - t) * .85;
+    circle(f.x, f.y, Lo.cell * (.28 + t * .22)); ctx.strokeStyle = '#fff3dc'; ctx.lineWidth = 1.4; ctx.setLineDash([2, 2.5]); ctx.stroke();
+    ctx.restore();
+  } else if (f.type === 'knot') {
+    const r = Lo.cell * (.35 + t * 1.3);
+    ctx.save(); ctx.globalAlpha = 1 - t;
+    circle(f.x, f.y, r); ctx.strokeStyle = '#fff6e2'; ctx.lineWidth = 2.5 * (1 - t) + .5; ctx.stroke();
+    ctx.strokeStyle = shade(hex, -.2); ctx.lineWidth = Lo.cell * .16; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.ellipse(f.x, f.y - Lo.cell * t * .6, Lo.cell * (.3 + t * .4), Lo.cell * (.22 + t * .2), t * 2, 0, 5.4); ctx.stroke();
+    ctx.restore();
+  }
+}
+function drawInfo() {
+  const { infoY, slots, r } = Lo, used = beltUsed();
+  const left = slots[0].x - r * 1.1, right = slots[SLOT_COUNT - 1].x + r * 1.1;
+  ctx.save();
+  ctx.font = `600 11px ${FONT}`; ctx.textBaseline = 'middle';
+  const y = infoY + 9;
+  ctx.textAlign = 'left'; ctx.fillStyle = '#cbb59f'; ctx.fillText('BANT', left, y);
+  let x = left + 40;
+  for (let i = 0; i < BELT_CAPACITY; i++) { circle(x + i * 12, y, 4); ctx.fillStyle = i < used ? '#f0a54a' : 'rgba(255,235,210,.14)'; ctx.fill(); }
+  ctx.fillStyle = used >= BELT_CAPACITY ? '#f0a54a' : '#fff1dc'; ctx.fillText(`${used}/${BELT_CAPACITY}`, x + BELT_CAPACITY * 12 + 4, y);
+  const onShelf = game.slots.filter(Boolean).length;
+  ctx.textAlign = 'right'; ctx.fillStyle = onShelf >= SLOT_COUNT - 1 ? '#ef7a5f' : '#cbb59f';
+  ctx.fillText(`RAF ${onShelf}/${SLOT_COUNT}`, right, y);
+  ctx.restore();
+}
+function render() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.drawImage(bgCache, 0, 0, W, H);
+  if (game.dirty) redrawPicture();
+  ctx.drawImage(picCache, Lo.gx - Lo.pm, Lo.gy - Lo.pm, Lo.gw + 2 * Lo.pm, Lo.gw + 2 * Lo.pm);
+  drawInfo();
+  // Shelf and lanes
+  for (let li = 0; li < game.lanes.length; li++) {
+    const list = game.lanes[li];
+    for (let d = Math.min(list.length, 3) - 1; d >= 0; d--) {
+      const sp = list[d];
+      drawSpoolTop(sp, sp.x, sp.y, Lo.r * (1 - d * .14), d ? .82 - d * .14 : 1);
+    }
+    if (list.length > 3) {
+      const p = lanePos(li, 2);
+      ctx.fillStyle = '#cbb59f'; ctx.font = `600 11px ${FONT}`; ctx.textAlign = 'center';
+      ctx.fillText('+' + (list.length - 3), p.x, p.y + Lo.r * 1.12);
+    }
+  }
+  if (!game.launched && game.status === 'play' && game.index === 0) {
+    const pulse = .5 + .5 * Math.sin(game.time * 5);
+    ctx.save();
+    for (let li = 0; li < game.lanes.length; li++) {
+      circle(Lo.laneX[li], Lo.laneY, Lo.r * (1.18 + pulse * .1));
+      ctx.strokeStyle = `rgba(255,230,180,${.35 + pulse * .4})`; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.restore();
+  }
+  for (const sp of game.slots) if (sp && sp.state === 'slot') drawSpoolTop(sp, sp.x, sp.y, Lo.r);
+  // Belt
+  for (const sp of game.spools) drawRope(sp);
+  for (const sp of game.track) drawSpoolSide(sp, sp.x, sp.y, sp.ang);
+  for (const sp of game.leaving) {
+    const t = clamp(sp.doneT / .6, 0, 1);
+    if (sp.state === 'done') drawSpoolSide(sp, sp.x, sp.y - easeOut(t) * 26, sp.ang, 1 + .35 * Math.sin(Math.min(1, t * 1.6) * Math.PI) , 1 - t);
+    else drawSpoolSide(sp, sp.x, sp.y, sp.ang || 0, 1, 1);
+  }
+  for (const sp of game.entering) {
+    if (sp.state === 'wait') { const gp = gatePoint(); drawSpoolSide(sp, gp.x, gp.y, gp.a, 1 + Math.sin(sp.bob * 8) * .03); }
+    else drawSpoolTop(sp, sp.x, sp.y, Lo.r * lerp(1, .75, sp.fly ? sp.fly.t / sp.fly.dur : 1));
+  }
+  for (const sp of game.slots) if (sp && sp.state === 'toSlot') drawSpoolTop(sp, sp.x, sp.y, Lo.r * lerp(.75, 1, sp.fly ? sp.fly.t / sp.fly.dur : 1));
+  for (const f of game.fx) drawFx(f);
+  if (!game.launched && game.status === 'play' && game.index === 0) {
+    ctx.save(); ctx.fillStyle = '#fff1dc'; ctx.textAlign = 'center';
+    ctx.font = `600 13px ${FONT}`;
+    const s = Lo.slots[2];
+    ctx.fillText('Bir makaraya dokun', s.x, s.y - 2);
+    ctx.font = `500 11px ${FONT}`; ctx.fillStyle = '#cbb59f';
+    ctx.fillText('banda çıkar, kendi rengini söker', s.x, s.y + 14);
+    ctx.restore();
+  }
+}
+
+// ---------------------------------------------------------------- UI
+let toastTimer = 0;
+function toast(msg) {
+  const el = $('toast'); el.textContent = msg;
+  el.style.top = (Lo.infoY - 34) + 'px';
+  el.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1300);
+}
+function openModal(title, body, actions) {
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = body;
+  const row = $('modalActions'); row.innerHTML = '';
+  for (const [label, fn, ghost] of actions) {
+    const b = document.createElement('button'); b.className = 'btn' + (ghost ? ' ghost' : ''); b.textContent = label;
+    b.addEventListener('click', () => { closeModal(); fn(); }); row.appendChild(b);
+  }
+  $('modal').hidden = false;
+  row.querySelector('button')?.focus();
+}
+function closeModal() { $('modal').hidden = true; }
+function showEnd() {
+  if (game.status === 'win') {
+    sound.win();
+    const last = game.index === LEVELS.length - 1;
+    const spools = game.spools.length;
+    store.set('level', last ? 0 : game.index + 1);
+    openModal('Tablo söküldü', `<p>${game.total} ilmek, ${spools} makaraya sarıldı. Kanaviçe tertemiz.</p>`,
+      last ? [['Baştan başla', () => start(0)], ['Bu tabloyu tekrarla', () => start(game.index), true]]
+           : [['Sonraki tablo', () => start(game.index + 1)], ['Tekrarla', () => start(game.index), true]]);
+  } else {
+    openModal('Raf doldu', `<p>Turunu tamamlayan makaraya bekleme rafında yer kalmadı. ${game.total - game.removed} ilmek kanaviçede kaldı.</p>`,
+      [['Tekrar dene', () => start(game.index)]]);
+  }
+}
+function showHelp() {
+  openModal('Nasıl oynanır?', `<ol>
+    <li>Alttaki bir makaraya dokun. Makara banda çıkar ve tablonun etrafında bir tur atar.</li>
+    <li>Örgüde aynı renkteki her sıra tek parça bir iplik. Makara, geçtiği sıranın ya da sütunun en dıştaki ilmeği kendi rengindeyse ve ipliğin ucu açıktaysa ucu yakalar. Sonra ilmekleri tek tek, birbirinin içinden çözerek kendine sarar.</li>
+    <li>Soldan ya da sağdan geçerken sıranın ucu hep açıktır. Üstten ya da alttan geçerken ilmek ipliğin ortasındaysa makara onu yakalayamaz.</li>
+    <li>Makaradaki sayı, dolmasına kalan ilmektir. Dolan makara banttan ayrılır.</li>
+    <li>Turunu bitirip dolmayan makara bekleme rafına iner. Rafa dokunarak yeniden gönderebilirsin. Raf dolarsa tablo yarım kalır.</li>
+    <li>Düğüm ipliği durdurur. Çekiş düğümü yalnızca gevşetir, sökmek için bir makara daha geçmeli.</li>
+  </ol>`, [['Tezgâha dön', () => {}]]);
+}
+function start(index) {
+  closeModal();
+  buildLevel(clamp(index, 0, LEVELS.length - 1));
+  store.set('level', game.index);
+}
+
+canvas.addEventListener('pointerdown', e => { e.preventDefault(); tapAt(e.clientX, e.clientY); });
+$('sound').addEventListener('click', () => { $('sound').setAttribute('aria-pressed', sound.toggle()); });
+$('sound').setAttribute('aria-pressed', sound.on);
+$('restart').addEventListener('click', () => { sound.unlock(); start(game.index); });
+$('help').addEventListener('click', () => { sound.unlock(); showHelp(); });
+addEventListener('resize', () => layout());
+addEventListener('keydown', e => {
+  if (!$('modal').hidden) { if (e.key === 'Escape' && game.status === 'play') closeModal(); return; }
+  const k = parseInt(e.key, 10);
+  if (k >= 1 && k <= game.lanes.length) { const sp = game.lanes[k - 1][0]; sound.unlock(); if (sp) launch(sp, -1); }
+});
+
+const qLevel = parseInt(query.get('level'), 10);
+start(Number.isFinite(qLevel) ? qLevel - 1 : store.get('level', 0));
+if (!store.get('seenHelp', false) && !query.has('qa')) { store.set('seenHelp', true); showHelp(); }
+
+let lastT = performance.now();
+function frame(now) {
+  let dt = Math.min(.05, (now - lastT) / 1000) * TIME_SCALE; lastT = now;
+  if ($('modal').hidden || game.status !== 'play') {
+    while (dt > 0) { const h = Math.min(dt, 1 / 60); update(h); dt -= h; }
+  }
+  render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// Read-only hooks for automated playtests.
+window.__ilmek = {
+  snapshot() {
+    const exposed = {}, seen = new Set(), n = game.n;
+    for (let side = 0; side < 4; side++) for (let i = 0; i < n; i++) {
+      const id = firstAlive(game.alive, n, side, i);
+      if (id < 0) continue;
+      const cl = game.cells[id], same = k => k >= 0 && k < n && game.alive[cl.r * n + k] && game.cells[cl.r * n + k].color === cl.color;
+      let a = cl.c, b = cl.c;
+      while (same(a - 1)) a--;
+      while (same(b + 1)) b++;
+      if (a < cl.c && b > cl.c) continue;
+      const key = cl.r * n + a;
+      if (seen.has(key)) continue;
+      seen.add(key); exposed[cl.color] = (exposed[cl.color] || 0) + b - a + 1;
+    }
+    const view = sp => sp && { id: sp.id, color: sp.color, remaining: sp.remaining, state: sp.state, x: sp.x, y: sp.y };
+    return { level: game.index, status: game.status, removed: game.removed, total: game.total, belt: beltUsed(), exposed,
+      knots: game.cells.filter(c => c.knot).length, onBelt: game.track.concat(game.entering).map(view), slots: game.slots.map(view), lanes: game.lanes.map(l => view(l[0])),
+      laneCounts: game.lanes.map(l => l.length), modal: !$('modal').hidden, title: $('modalTitle').textContent,
+      lanePoints: Lo.laneX.map(x => ({ x, y: Lo.laneY })), slotPoints: Lo.slots };
+  }
+};
+</script>
+</body>
+</html>

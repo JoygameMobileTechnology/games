@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f5ef">
+<title>İlmek · Söküm Atölyesi</title>
+<style>
+:root{--paper:#f8f5ef;--ink:#302c29;--muted:#716a62;--line:#d8d2c8;--accent:#b94837;--serif:"Baskervville","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:"DM Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px var(--sans)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button svg,.brand svg,.caption svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.shell{max-width:1280px;padding:0 clamp(20px,4.7vw,70px);margin:auto}
+header{height:83px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand,.tools,.subtitle,.caption,.card-title,.datum,.stat-title,.dialog-head{display:flex;align-items:center}.brand{gap:12px}.brand svg{width:40px;height:40px;color:var(--accent);stroke-width:2.1}.wordmark{font:600 32px/1 var(--serif);letter-spacing:-1.8px}.brand-sub{font:10px var(--mono);text-transform:uppercase;letter-spacing:1.4px;border-left:1px solid var(--line);padding-left:17px;margin-left:5px;color:#645e57}.tools{gap:9px}.utility,.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;border:1px solid var(--line);border-radius:30px;padding:10px 15px;font-size:13px}.utility:hover,.action:hover{background:#ece6dc}.utility svg,.action svg,.caption svg{width:17px;height:17px}.tools .round{width:38px;height:38px;padding:0}
+main{padding:clamp(22px,4vh,45px) 0 32px}.eyebrow{font:500 10px var(--mono);letter-spacing:1.55px;text-transform:uppercase}.subtitle{gap:10px;color:var(--accent)}.subtitle:before{content:"";height:1px;width:24px;background:currentColor}h1{font:normal clamp(42px,4.9vw,71px)/1.08 var(--serif);letter-spacing:-.065em;margin:10px 0 20px}.game{display:grid;grid-template-columns:minmax(0,1fr) clamp(230px,22.2vw,291px);gap:clamp(21px,3vw,41px);align-items:start}.board{position:relative;border-radius:14px;overflow:hidden;background:#463239;isolation:isolate}.board canvas{display:block;width:100%;height:auto;aspect-ratio:760/520;touch-action:none;cursor:default}.board canvas:focus-visible{outline-offset:-4px}.board .reset{position:absolute;top:14px;right:14px;border:1px solid #fff4;background:#30252b99;color:#fff4e5;backdrop-filter:blur(5px);width:36px;height:36px;padding:8px;border-radius:50%}.reset svg{width:18px;height:18px}.reset:hover{background:#362a30}.caption{gap:10px;font-size:14px;line-height:1.55;padding:13px 1px 0;min-height:38px}.caption svg{flex:none;color:var(--accent)}
+aside{min-width:0}.card-title{justify-content:space-between;margin:0 0 11px}.card-title h2{margin:0;font:normal 22px var(--serif);letter-spacing:-.65px}.card-title .eyebrow{color:var(--muted);font-size:9px}.pattern{background-color:#eee9df;background-image:radial-gradient(#cfc7b9 .7px, transparent .9px);background-size:8px 8px;border:1px solid var(--line);height:clamp(90px,10vw,143px);border-radius:8px;display:grid;place-items:center;position:relative;overflow:hidden}.pattern svg{width:100%;height:100%}.section{padding:17px 0;border-bottom:1px solid var(--line)}.stat-title,.datum{justify-content:space-between;gap:8px}.stat-title{font-size:13px}.num{font:12px var(--mono)}.num small{font:inherit;color:var(--muted)}.track{height:5px;background:#e1dcd3;border-radius:8px;overflow:hidden;margin-top:10px}.track i{display:block;height:100%;width:0;background:var(--accent);border-radius:inherit}.datum{margin-top:14px;font-size:13px}.loops{display:flex;gap:5px}.loops i{width:13px;height:13px;border:2px solid var(--accent);border-radius:50% 45% 48% 22%;transform:rotate(-28deg)}.loops i.open{border-style:dashed;opacity:.33}.tension{display:flex;gap:3px;margin-top:9px}.tension i{flex:1;height:6px;background:#e1dcd3;border-radius:1px}.tension i.on{background:#ac7553}.tension i.high{background:var(--accent)}.help-card{padding-top:16px}.help-card h3{font:normal 21px var(--serif);margin:0 0 5px;letter-spacing:-.5px}.help-card p{margin:0;color:var(--muted);line-height:1.5;font-size:13px}.success{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);border-radius:12px;padding:20px;background:var(--paper);text-align:center;min-width:210px;box-shadow:0 8px 36px #180b1833}.success h2{font:normal 28px var(--serif);margin:0 0 12px}.action{background:var(--ink);color:white;border-color:var(--ink)}.action:hover{background:#544a43}
+dialog{max-width:min(395px,90vw);border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:24px;box-shadow:0 14px 60px #1c101e40}dialog::backdrop{background:#251b2377}.dialog-head{justify-content:space-between}.dialog-head h2{font:normal 29px var(--serif);margin:0}.dialog-head button{background:none;border:0;font-size:23px}dialog ol{padding-left:20px;line-height:1.5}dialog li{margin:11px 0}dialog p{font-size:13px;color:var(--muted);line-height:1.5}[hidden]{display:none!important}
+@media(min-width:1440px){main{padding-top:40px}h1{margin-bottom:27px}}
+@media(max-width:760px){.shell{padding:0 16px}header{height:61px}.brand svg{width:32px;height:32px}.wordmark{font-size:27px}.brand{gap:7px}.brand-sub{font-size:8px;letter-spacing:.7px;padding-left:9px;margin-left:2px}.utility{padding:8px 11px}.tools{gap:5px}main{padding-top:18px}.game{grid-template-columns:1fr;gap:17px}h1{font-size:43px;margin:6px 0 14px}.board{border-radius:10px}.board .reset{right:9px;top:9px;width:32px;height:32px;padding:6px}.caption{font-size:13px;padding-top:9px}.pattern,.card-title{display:none}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;border-top:1px solid var(--line);padding-top:13px}.section{padding:0;border-bottom:0}.help-card{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--line)}.datum{margin-top:9px}.help-card h3{font-size:19px}.board canvas{aspect-ratio:669/520}.utility .sound-label{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body><div class="shell">
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-25 19 18)"><rect x="4" y="6" width="27" height="23" rx="11.5"/><path d="M8 10q13-1 21 6M5 15q13-2 25 7M5 20q9-1 20 7M16 6q-1 2-1 4m7-4-1 6m6-4-1 6"/></g><path d="M21 29q0 6 8 4t8-1"/></svg><span class="wordmark">İlmek</span><span class="brand-sub">Söküm atölyesi</span></div>
+<div class="tools"><button id="sound" class="utility" aria-label="Sesi kapat" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="waves" d="M16 8q5 4 0 8m3-11q8 7 0 14"/></svg><span class="sound-label">Ses açık</span></button><button class="utility round" id="help" aria-label="Nasıl oynanır?"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9c.2-3.2 5.6-3.4 5.4.1-.1 1.8-3 2.1-3 4.4m0 2.9v.1"/></svg></button></div></header>
+<main><div class="eyebrow subtitle">Tığ işi &nbsp;/&nbsp; Motif 01</div><h1>Mercan çiçeği</h1><div class="game"><div>
+<div class="board"><canvas id="table" width="760" height="520" tabindex="0" aria-label="Mercan çiçeği oyun alanı. İşaretli ipi dışa doğru sürükle. Klavyede ok tuşlarını kullan."></canvas><button class="reset" id="reset" aria-label="Motifi baştan başlat" title="Baştan başlat"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7m-1-7V4m0 6h6"/></svg></button>
+<div class="success" hidden id="success"><h2>Çiçek söküldü.</h2><button class="action" id="again">Yeniden ör</button></div></div>
+<div class="caption" role="status"><svg viewBox="0 0 24 24"><path d="M3 14c2-7 13-7 13-1s-8 4-7-1 10-4 12-7m-4 0h4v4"/></svg><span id="hint"></span></div></div>
+<aside aria-label="Motif bilgileri"><div class="card-title"><h2>Motif şeması</h2></div><div class="pattern"><svg id="chart" viewBox="0 0 230 126" aria-label="Motif üzerinde söküm ucu ve iki düğümün konumları"></svg></div>
+<div class="section"><div class="stat-title"><span>Sökülen ilmek</span><span class="num"><b id="count">0</b> <small id="total"></small></span></div><div class="track"><i id="fill"></i></div><div class="datum"><span>Kalan düğüm</span><div id="knots" class="loops"><i></i><i></i></div></div></div>
+<div class="section"><div class="stat-title"><span>İp gerginliği</span><span class="num" id="stress">Gevşek</span></div><div class="tension" id="meter"></div></div>
+<div class="help-card"><h3 id="phase"></h3><p id="note"></p></div></aside></div></main></div>
+<dialog id="guide"><div class="dialog-head"><h2>Nasıl oynanır?</h2><button id="close" aria-label="Kapat">×</button></div><ol><li>İşaretli ipi tut ve oktaki yönde çek. İlmeklerin dıştan içe açılışını izle.</li><li>Alan daralınca ipi bırak. Sökülen ip masaya düşerken yeniden kavrayabilirsin.</li><li>Düğümde çekmeyi bırak. Halkayı tutup okun gösterdiği yana aç, ardından sökmeye devam et.</li></ol><p>Klavye ile oynamak için oyun alanına odaklan. Sağa yön tuşuyla çek, tuşu bırakarak yeniden kavra. Düğümde işaretli yön tuşunu kullan.</p><button class="action" id="resume">Tezgâha dön</button></dialog>
+<script>
+// The swatch is a single ordered run of yarn. Each stitch starts at the previous tip.
+const crochet = (() => {
+  const cx = 346, cy = 250, tau = Math.PI * 2;
+  const stitches = [];
+  const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const polar = (r, a) => {
+    // A slight hand-worked irregularity keeps adjacent rows fitted together.
+    const irregular = 1 + .009 * Math.sin(3 * a + .7) + .006 * Math.sin(7 * a - 1.4);
+    return { x: cx + Math.cos(a) * r * irregular, y: cy + Math.sin(a) * r * irregular * .969 };
+  };
+  function tone(hex, light) {
+    const rgb = parseInt(hex.slice(1), 16);
+    const adjust = n => Math.round(light < 0 ? n * (1 + light) : n + (255 - n) * light);
+    return 'rgb(' + [rgb >> 16, rgb >> 8 & 255, rgb & 255].map(adjust).join(',') + ')';
+  }
+  const yarn = ['#d65c44','#dc6248','#e07153','#e77d59','#e37154','#da624b','#cf5847','#d25740'];
+  function dyed(index, row) {
+    const phase = Math.floor((Math.sin(index * .051 + row * .7) * .42 + .52) * (yarn.length - 1));
+    return yarn[phase];
+  }
+  function smooth(points) {
+    const out = [points[0]];
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[Math.max(0, i - 1)], b = points[i], c = points[i + 1];
+      const d = points[Math.min(i + 2, points.length - 1)];
+      const steps = Math.max(2, Math.ceil(Math.hypot(c.x - b.x, c.y - b.y) / 2));
+      for (let j = 1; j <= steps; j++) {
+        const t = j / steps, t2 = t*t, t3 = t2*t;
+        const interp = k => .5 * ((2*b[k]) + (-a[k]+c[k])*t +
+          (2*a[k]-5*b[k]+4*c[k]-d[k])*t2 + (-a[k]+3*b[k]-3*c[k]+d[k])*t3);
+        out.push({x: interp('x'), y: interp('y')});
+      }
+    }
+    return out;
+  }
+  function measure(points) {
+    const lengths = [0];
+    for (let i = 1; i < points.length; i++) {
+      lengths.push(lengths[i-1] + Math.hypot(points[i].x-points[i-1].x, points[i].y-points[i-1].y));
+    }
+    return lengths;
+  }
+  function locate(points, lengths, at) {
+    let lo = 0, hi = points.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (lengths[mid] < at) lo = mid;
+      else hi = mid;
+    }
+    const b = points[lo], c = points[hi];
+    const fraction = clamp((at - lengths[lo]) / (lengths[hi] - lengths[lo] || 1), 0, 1);
+    return { x: mix(b.x, c.x, fraction), y: mix(b.y, c.y, fraction), index: lo };
+  }
+  let strandLength = 0;
+  function add(guides, width, row) {
+    const previous = stitches[stitches.length - 1];
+    if (previous) guides.unshift(previous.points[previous.points.length - 1]);
+    guides = guides.filter((p, i) => !i || Math.hypot(p.x-guides[i-1].x, p.y-guides[i-1].y) > .18);
+    const points = smooth(guides), lengths = measure(points);
+    stitches.push({points, lengths, width, offset: strandLength, color: dyed(stitches.length, row)});
+    strandLength += lengths[lengths.length - 1];
+  }
+  // A central coil, a round of puff stitches, open spokes and a scalloped shell edging.
+  for (let k = 0; k < 8; k++) {
+    const points = [];
+    for (let j = 0; j <= 8; j++) {
+      const t = (k + j/8)/8;
+      points.push(polar(1.5 + 19*t, 3*tau*t));
+    }
+    add(points, 6.6, 0);
+  }
+  const petals = 12;
+  const scallop = a => (1 + Math.cos(petals * a)) * .5;
+  function round(count, width, row, top, foot, gather, spread = 1) {
+    const step = tau / count;
+    for (let i = 0; i < count; i++) {
+      const angle = i * step;
+      const footAngle = gather(angle + step * .31);
+      const outside = top(angle), inside = foot(footAngle);
+      const seat = (x, y) => polar(inside + y, footAngle + x * step * spread);
+      const crown = (x, y) => polar(top(angle + x*step) + y, angle + x*step);
+      const middle = (x, y, t) => polar(mix(inside, outside, t) + y,
+        mix(footAngle, angle + x*step, t));
+      const guides = [crown(0,0), crown(-.18,-2.7), middle(-.38, 0, .45),
+        seat(-.22,1.5), seat(.01,-.6), seat(.22,2.5), middle(.66,0,.54),
+        crown(.44,-3.5), crown(.59,.2), crown(.85,1.5), crown(1,0)];
+      // The first loop climbs out of the final stitch in the previous round.
+      add(i === 0 ? guides.slice(3) : guides, width, row);
+    }
+  }
+  const identity = a => a;
+  const fan = (a, weight) => {
+    const sector = tau/petals, axis = Math.round(a/sector) * sector;
+    return mix(a, axis, weight);
+  };
+  round(18, 6.9, 1, () => 38, () => 17, identity);
+  round(36, 7.5, 2, a => 64 + 3.7 * scallop(a), () => 35, a => fan(a,.28));
+  round(24, 7.1, 3, a => 87 + 4 * scallop(a), () => 60, a => fan(a,.55));
+  round(36, 7.4, 4, a => 106 + 5 * scallop(a), () => 84, identity);
+  round(36, 7.0, 5, a => 131 + 3 * scallop(a), a => 101 + 5 * scallop(a), a => fan(a,.50));
+  round(72, 7.5, 6, a => 145 + 25 * Math.pow(scallop(a), .7),
+    a => 127 + 4 * scallop(a), a => fan(a,.67), .74);
+  // Slip stitches follow the shell skyline; their crossings give the edge a braided finish.
+  round(84, 6.0, 7, a => 149 + 24 * Math.pow(scallop(a), .7),
+    a => 142 + 23 * Math.pow(scallop(a), .7), identity, .8);
+
+  function paint(ctx, points, color, width, offset, lengths) {
+    if (points.length < 2) return;
+    const path = new Path2D();
+    path.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length; i++) path.lineTo(points[i].x, points[i].y);
+    ctx.save();
+    ctx.lineJoin = ctx.lineCap = 'round';
+    function stroke(dx,dy,w,ink) {
+      ctx.save(); ctx.translate(dx,dy); ctx.lineWidth=w; ctx.strokeStyle=ink; ctx.stroke(path); ctx.restore();
+    }
+    stroke(.75,2,width+2.0,'rgba(42,20,15,.19)');
+    stroke(.45,1.2,width+.7,'rgba(48,18,15,.32)');
+    stroke(0,0,width,tone(color,-.42));
+    stroke(-.22,-.55,width*.88,color);
+    stroke(-.45,-.85,width*.48,tone(color,.17));
+    // The diagonal ribs are individual twists; their phase carries over from stitch to stitch.
+    const shade = new Path2D(), glint = new Path2D(), flyaways = new Path2D();
+    const length = lengths[lengths.length - 1], pitch = width*.64;
+    for (let s = pitch - (offset % pitch); s < length; s += pitch) {
+      const mid = locate(points,lengths,s);
+      const behind = locate(points,lengths,Math.max(0,s-width*.14));
+      const ahead = locate(points,lengths,Math.min(length,s+width*.14));
+      const dx = ahead.x-behind.x, dy = ahead.y-behind.y, norm = Math.hypot(dx,dy) || 1;
+      const tx=dx/norm, ty=dy/norm, nx=-ty, ny=tx;
+      const end = (along,across) => [mid.x + width*(tx*along+nx*across), mid.y + width*(ty*along+ny*across)];
+      const a=end(-.24,-.38), b=end(-.16,.08), c=end(.31,.38);
+      shade.moveTo(...a); shade.quadraticCurveTo(...b,...c);
+      const h=end(-.10,-.34), k=end(-.01,-.09), l=end(.12,.07);
+      glint.moveTo(...h); glint.quadraticCurveTo(...k,...l);
+      const seed = Math.floor((s+offset)/pitch+.1);
+      if (seed % 4 === 0) {
+        const sign = seed % 3 ? 1 : -1;
+        flyaways.moveTo(...end(-.18,sign*.39));
+        flyaways.quadraticCurveTo(...end(.04,sign*.67),...end(.35,sign*.58));
+      }
+    }
+    ctx.lineWidth=width*.13; ctx.strokeStyle='rgba(75,30,28,.38)'; ctx.stroke(shade);
+    ctx.lineWidth=width*.09; ctx.strokeStyle='rgba(255,224,191,.68)'; ctx.stroke(glint);
+    ctx.lineWidth=.46; ctx.strokeStyle='rgba(253,189,158,.57)'; ctx.stroke(flyaways);
+    ctx.restore();
+  }
+  function strand(ctx,points,color,width=7) {
+    if (points.length > 1) paint(ctx,points,color,width,0,measure(points));
+  }
+
+  // Cache small sequential groups, then composite the prefix only when a stitch is removed.
+  const groupSize = 10, scale = 2, groups = [];
+  function surface(left, top, w, h) {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(w * scale); canvas.height = Math.ceil(h * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(scale,0,0,scale,-left*scale,-top*scale);
+    return {canvas,ctx,left,top,w:canvas.width/scale,h:canvas.height/scale};
+  }
+  function paintFull(ctx,s) { paint(ctx,s.points,s.color,s.width,s.offset,s.lengths); }
+  function cachedGroup(n) {
+    if (groups[n]) return groups[n];
+    const batch = stitches.slice(n*groupSize,(n+1)*groupSize);
+    let x1=Infinity, x2=-Infinity, y1=Infinity, y2=-Infinity;
+    for (const s of batch) for (const p of s.points) {
+      x1=Math.min(x1,p.x); y1=Math.min(y1,p.y); x2=Math.max(x2,p.x); y2=Math.max(y2,p.y);
+    }
+    const tile=surface(Math.floor(x1)-8,Math.floor(y1)-8,Math.ceil(x2-x1)+18,Math.ceil(y2-y1)+18);
+    for (const s of batch) paintFull(tile.ctx,s);
+    groups[n]=tile;
+    return tile;
+  }
+  let prefix, prefixCount = -1;
+  function prefixImage(count) {
+    if (!prefix) prefix=surface(cx-190,cy-190,380,380);
+    if (count !== prefixCount) {
+      prefix.ctx.clearRect(prefix.left,prefix.top,prefix.w,prefix.h);
+      const fullGroups=Math.floor(count/groupSize);
+      for (let n=0; n<fullGroups; n++) {
+        const g=cachedGroup(n);
+        prefix.ctx.drawImage(g.canvas,g.left,g.top,g.w,g.h);
+      }
+      for (let i=fullGroups*groupSize; i<count; i++) paintFull(prefix.ctx,stitches[i]);
+      prefixCount=count;
+    }
+    return prefix;
+  }
+  function current(progress) {
+    const remaining = clamp(stitches.length-progress,0,stitches.length);
+    const index = Math.max(0,Math.ceil(remaining)-1), fraction = remaining-index;
+    const s = stitches[index];
+    const distance = fraction*s.lengths[s.lengths.length-1];
+    return {s,index,fraction,point:locate(s.points,s.lengths,distance)};
+  }
+  function tip(progress) {
+    const {x,y}=current(progress).point;
+    return {x,y};
+  }
+  function draw(ctx,progress,tension, lift) {
+    const {s,index,fraction,point}=current(progress);
+    const count = fraction >= 1 ? index+1 : index;
+    const b=prefixImage(count);
+    ctx.drawImage(b.canvas,b.left,b.top,b.w,b.h);
+    if (fraction > 0 && fraction < 1) {
+      const points=s.points.slice(0,point.index+1).concat(point);
+      // The live loop is drawn independently from its neighbors; the two anchors stay seated.
+      const pull = clamp(tension || 0,0,1)*Math.sin(Math.PI*fraction)*.15;
+      if (pull > .001) {
+        for (let i=1;i<points.length-1;i++) {
+          const t=i/(points.length-1);
+          points[i]={x:mix(points[i].x,mix(points[0].x,point.x,t),pull*t),
+            y:mix(points[i].y,mix(points[0].y,point.y,t),pull*t)};
+        }
+      }
+      if (lift) {
+        for (let i=1; i<points.length; i++) {
+          const weight=(i/(points.length-1))**2;
+          points[i]={x:points[i].x+lift.x*weight,y:points[i].y+lift.y*weight};
+        }
+      }
+      paint(ctx,points,s.color,s.width,s.offset,measure(points));
+    }
+    return {x:point.x,y:point.y};
+  }
+  // Convert released yarn length to fractional stitches. A long post needs a longer pull.
+  function progressAt(released) {
+    if (released >= strandLength) return stitches.length;
+    const remaining = strandLength - Math.max(0, released);
+    let lo = 0, hi = stitches.length;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (stitches[mid].offset < remaining) lo = mid;
+      else hi = mid;
+    }
+    const s = stitches[lo];
+    return stitches.length - lo - (remaining - s.offset) / s.lengths[s.lengths.length - 1];
+  }
+  return {total:stitches.length,strandLength,progressAt,tip,draw,strand,color:progress=>current(progress).s.color};
+
+})();
+// The felt and brass hook are stationary. Paint them once at double resolution.
+function drawTable(ctx) {
+  if (!drawTable.surface) {
+    const width = 760, height = 520, scale = 2;
+    const surface = document.createElement('canvas');
+    surface.width = width * scale;
+    surface.height = height * scale;
+    const brush = surface.getContext('2d');
+    let seed = 782346;
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    // Milled wool shows short broken fibres over a faint woven backing.
+    const image = brush.createImageData(surface.width, surface.height);
+    const clouds = Array.from({length: 22}, () => Float32Array.from({length: 31}, () => random() * 3.8));
+    const warp = new Float32Array(surface.width);
+    const highlights = new Float32Array(surface.width);
+    for (let x = 0; x < surface.width; x++) {
+      const u = x / surface.width;
+      warp[x] = Math.sin(x * 1.22 + 0.75 * Math.sin(x * 0.092)) * 1.1;
+      highlights[x] = (1 - u) * 8 - (u - 0.47) ** 2 * 24;
+    }
+    let offset = 0;
+    for (let y = 0; y < surface.height; y++) {
+      const v = y / surface.height;
+      const iy = Math.floor(y / 52), fy = y / 52 - iy;
+      const weft = Math.sin(y * 1.12 + 0.83 * Math.sin(y * 0.071));
+      const verticalLight = (1 - v) * 5.6 - (v - 0.43) ** 2 * 19;
+      for (let x = 0; x < surface.width; x++) {
+        const ix = Math.floor(x / 52), fx = x / 52 - ix;
+        const top = clouds[iy][ix] * (1 - fx) + clouds[iy][ix + 1] * fx;
+        const bottom = clouds[iy + 1][ix] * (1 - fx) + clouds[iy + 1][ix + 1] * fx;
+        const silk = warp[x] * weft + (random() - 0.5) * 10;
+        const shade = highlights[x] + verticalLight + top * (1 - fy) + bottom * fy + silk;
+        image.data[offset++] = 52 + shade * 1.15;
+        image.data[offset++] = 40 + shade * 0.91;
+        image.data[offset++] = 47 + shade * 0.9;
+        image.data[offset++] = 255;
+      }
+    }
+    brush.putImageData(image, 0, 0);
+    brush.scale(scale, scale);
+    brush.lineCap = 'round';
+    for (let i = 0; i < 11500; i++) {
+      const x = random() * width, y = random() * height;
+      const angle = (random() - 0.5) * 4 + 0.4;
+      const length = 0.55 + random() ** 2 * 4.9;
+      const dx = Math.cos(angle) * length, dy = Math.sin(angle) * length;
+      brush.strokeStyle = i % 3 ? 'rgba(217,188,183,0.085)' : 'rgba(14,7,17,0.17)';
+      brush.lineWidth = 0.2 + random() * 0.42;
+      brush.beginPath();
+      brush.moveTo(x, y);
+      brush.quadraticCurveTo(x + dx * 0.58 - dy * 0.18, y + dy * 0.58 + dx * 0.18, x + dx, y + dy);
+      brush.stroke();
+    }
+
+    // A cropped crochet hook lies outside the area used for pulling the yarn.
+    brush.save();
+    brush.translate(-26, 518);
+    brush.rotate(-0.54);
+    const outline = new Path2D();
+    outline.moveTo(-12, -4.2);
+    outline.bezierCurveTo(38, -4.3, 57, -3.6, 75, -5.3);
+    outline.bezierCurveTo(87, -7.1, 121, -6.4, 132, -4.9);
+    outline.bezierCurveTo(142, -3.7, 146, -3.1, 154, -3.1);
+    outline.bezierCurveTo(182, -3.1, 204, -2.9, 216, -2.5);
+    outline.bezierCurveTo(222, -2.3, 226, -0.4, 225.3, 1.8);
+    outline.bezierCurveTo(224.9, 3.8, 221.6, 5.5, 218.9, 5.1);
+    outline.bezierCurveTo(216.6, 4.9, 217.8, 4.2, 219.8, 2.8);
+    outline.bezierCurveTo(221.3, 1.4, 219.4, 0.3, 216.9, 0.7);
+    outline.bezierCurveTo(211.8, 1.2, 207, 3.1, 202, 3.2);
+    outline.lineTo(153, 3.4);
+    outline.bezierCurveTo(143, 3.4, 141, 4.1, 132, 5.1);
+    outline.bezierCurveTo(114, 7.2, 90, 7.1, 74, 5.1);
+    outline.bezierCurveTo(51, 3.6, 24, 4.3, -12, 4.3);
+    outline.closePath();
+
+    brush.shadowColor = 'rgba(13,5,9,0.7)';
+    brush.shadowBlur = 4.3 * scale;
+    brush.shadowOffsetX = 1.7 * scale;
+    brush.shadowOffsetY = 3 * scale;
+    const metal = brush.createLinearGradient(0, -6, 0, 7);
+    for (const [stop, color] of [[0, '#62503b'], [.14, '#a28a63'], [.26, '#dcc08b'], [.36, '#ece0b6'], [.43, '#cbb181'], [.64, '#a48b61'], [.79, '#8d724e'], [.91, '#61533d'], [1, '#544438']]) {
+      metal.addColorStop(stop, color);
+    }
+    brush.fillStyle = metal;
+    brush.fill(outline);
+    brush.shadowColor = 'transparent';
+    brush.clip(outline);
+
+    // The flattened thumb rest reflects a broad patch of light.
+    const face = brush.createLinearGradient(67, -3, 144, 3);
+    face.addColorStop(0, 'rgba(183,159,116,0)');
+    face.addColorStop(.28, '#beaa81');
+    face.addColorStop(.69, '#cbb58c');
+    face.addColorStop(1, 'rgba(170,145,96,0)');
+    brush.fillStyle = face;
+    brush.beginPath();
+    brush.ellipse(105, 0.3, 38.7, 5.2, 0, 0, Math.PI * 2);
+    brush.fill();
+    brush.lineWidth = 0.42;
+    for (let i = 0; i < 230; i++) {
+      const x = random() * 231, y = random() * 13.2 - 6.6;
+      brush.strokeStyle = i % 2 ? 'rgba(253,243,201,0.17)' : 'rgba(82,61,46,0.14)';
+      brush.beginPath();
+      brush.moveTo(x, y);
+      brush.lineTo(x + random() * 6.3 + .4, y + (random() - .5) * .55);
+      brush.stroke();
+    }
+    brush.lineWidth = .8;
+    brush.strokeStyle = 'rgba(248,229,183,0.78)';
+    brush.beginPath();
+    brush.moveTo(172, -1.7);
+    brush.bezierCurveTo(196, -1.7, 219, -3, 223.1, 0.4);
+    brush.stroke();
+    brush.restore();
+    drawTable.surface = surface;
+  }
+  ctx.drawImage(drawTable.surface, 0, 0, 760, 520);
+}
+// The same bed of fiber noise drives a continuous rub and the short release of each stitch.
+const yarnSound = (() => {
+  let context, master, fiber, rubFilter, rubGain;
+  let enabled = false;
+  let lastStitch = -1;
+  let lastLevel = -1;
+  let lastPitch = -1;
+
+  function setup() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    context = new Audio();
+    master = context.createGain();
+    master.gain.value = 0;
+    master.connect(context.destination);
+
+    const length = context.sampleRate;
+    fiber = context.createBuffer(1, length, context.sampleRate);
+    const samples = fiber.getChannelData(0);
+    let low = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      low = low * 0.78 + white * 0.22;
+      const grain = 0.78 + 0.16 * Math.sin(i * 2 * Math.PI * 17 / length)
+                         + 0.06 * Math.sin(i * 2 * Math.PI * 43 / length);
+      samples[i] = (low + white * 0.23) * grain;
+    }
+    const bed = context.createBufferSource();
+    bed.buffer = fiber;
+    bed.loop = true;
+    rubFilter = context.createBiquadFilter();
+    rubFilter.type = 'bandpass';
+    rubFilter.Q.value = 0.7;
+    rubGain = context.createGain();
+    rubGain.gain.value = 0;
+    bed.connect(rubFilter).connect(rubGain).connect(master);
+    bed.start();
+  }
+
+  function enable(on) {
+    enabled = !!on;
+    try {
+      if (enabled && !context) setup();
+      if (!context || !master) return;
+      if (enabled && context.state !== 'running') {
+        const pending = context.resume();
+        if (pending) pending.catch(() => {});
+      }
+      master.gain.setTargetAtTime(enabled ? 0.58 : 0, context.currentTime, 0.012);
+      if (!enabled && rubGain) {
+        rubGain.gain.setTargetAtTime(0, context.currentTime, 0.012);
+        lastLevel = -1;
+      }
+    } catch (_) {
+      enabled = false;
+    }
+  }
+
+  function ready() {
+    return enabled && master && rubGain && context.state === 'running';
+  }
+
+  function drag(tension, speed) {
+    if (!ready()) return;
+    const t = Math.max(0, Math.min(1, tension || 0));
+    const v = Math.max(0, Math.min(1, speed || 0));
+    const level = Math.round(100 * Math.sqrt(v) * (0.1 + 0.23 * t)) / 100;
+    const pitch = 500 + Math.round(25 * t + 7 * v) * 40;
+    if (level !== lastLevel) {
+      rubGain.gain.setTargetAtTime(level, context.currentTime, level ? 0.03 : 0.018);
+      lastLevel = level;
+    }
+    if (pitch !== lastPitch) {
+      rubFilter.frequency.setTargetAtTime(pitch, context.currentTime, 0.035);
+      lastPitch = pitch;
+    }
+  }
+
+  function pluck(time, pitch, endPitch, level, duration) {
+    const source = context.createOscillator();
+    source.type = 'sine';
+    source.frequency.setValueAtTime(pitch, time);
+    source.frequency.exponentialRampToValueAtTime(endPitch, time + duration);
+    const envelope = context.createGain();
+    envelope.gain.setValueAtTime(0, time);
+    envelope.gain.linearRampToValueAtTime(level, time + 0.004);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+    source.connect(envelope).connect(master);
+    source.start(time);
+    source.stop(time + duration + 0.01);
+    source.onended = () => { source.disconnect(); envelope.disconnect(); };
+  }
+
+  function scrape(time, pitch, endPitch, level, duration) {
+    const source = context.createBufferSource();
+    source.buffer = fiber;
+    const filter = context.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 1.3;
+    filter.frequency.setValueAtTime(pitch, time);
+    filter.frequency.exponentialRampToValueAtTime(endPitch, time + duration);
+    const envelope = context.createGain();
+    envelope.gain.setValueAtTime(0, time);
+    envelope.gain.linearRampToValueAtTime(level, time + 0.009);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+    source.connect(filter).connect(envelope).connect(master);
+    source.start(time, Math.random() * 0.6, duration);
+    source.onended = () => { source.disconnect(); filter.disconnect(); envelope.disconnect(); };
+  }
+
+  function stitch() {
+    if (!ready()) return;
+    const now = context.currentTime;
+    if (now - lastStitch < 0.045) return;
+    lastStitch = now;
+    const pitch = 760 + Math.random() * 440;
+    scrape(now, pitch * 2.1, pitch, 0.29, 0.062);
+    pluck(now + 0.006, pitch * 0.31, pitch * 0.16, 0.044, 0.042);
+  }
+  function knot() {
+    if (!ready()) return;
+    const now = context.currentTime;
+    scrape(now, 460, 2300, 0.52, 0.16);
+    pluck(now + 0.13, 390, 120, 0.1, 0.09);
+  }
+  function finish() {
+    if (!ready()) return;
+    const now = context.currentTime;
+    scrape(now, 1300, 380, 0.34, 0.22);
+    [330, 440, 550].forEach((pitch, i) => {
+      pluck(now + i * 0.095, pitch, pitch * 0.985, 0.1 - i * 0.014, 0.28);
+    });
+  }
+  return { enable, drag, stitch, knot, finish };
+})();
+
+const $ = id => document.getElementById(id);
+const canvas = $('table'), ctx = canvas.getContext('2d');
+const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const mix = (a, b, t) => a + (b - a) * t;
+const point = (x, y) => ({x,y});
+const rest = point(582,335);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gates = [.27, .69].map(fraction => fraction * crochet.strandLength);
+const gain = crochet.strandLength / 1300;
+let released, targetLength, progress, knotsOpen, locked, tension, activity;
+let hand, drag, knotEase, releaseFlash, pooled, tried, complete, finishAge;
+let fabricShift, shiftSpeed, fabricTurn, turnSpeed;
+let soundOn = true, viewport, markers, lastUI = '', time = 0;
+function reset() {
+  released = targetLength = progress = knotsOpen = tension = activity = knotEase = releaseFlash = pooled = 0;
+  locked = tried = complete = false;
+  fabricShift = shiftSpeed = fabricTurn = turnSpeed = finishAge = 0;
+  hand = {...rest}; drag = null;
+  $('success').hidden = true;
+  lastUI = ''; syncUI();
+}
+function bezier(points, a, b, end, steps = 16) {
+  const start = points.at(-1);
+  for (let i=1; i<=steps; i++) {
+    const t=i/steps, u=1-t;
+    points.push(point(u*u*u*start.x+3*u*u*t*a.x+3*u*t*t*b.x+t*t*t*end.x,
+                      u*u*u*start.y+3*u*u*t*a.y+3*u*t*t*b.y+t*t*t*end.y));
+  }
+}
+function sizeBoard() {
+  const rect = canvas.getBoundingClientRect();
+  const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(rect.width*pixelRatio);
+  canvas.height = Math.round(rect.height*pixelRatio);
+  // Crop a little of the empty left margin on small screens, preserving round stitches.
+  const scale = Math.min(canvas.width / (innerWidth<=760 ? 669 : 760), canvas.height/520);
+  viewport = {scale, cssScale:scale*rect.width/canvas.width, x: canvas.width-scale*(innerWidth<=760 ? 752 : 760), y:(canvas.height-520*scale)/2};
+  draw();
+}
+function fromClient(e) {
+  const r = canvas.getBoundingClientRect();
+  return point(( (e.clientX-r.left)*canvas.width/r.width-viewport.x)/viewport.scale,
+               ( (e.clientY-r.top)*canvas.height/r.height-viewport.y)/viewport.scale);
+}
+function gateSize() {
+  if (complete) return 0;
+  const approaching = gates[knotsOpen] === undefined ? 0 :
+    clamp(1 - (gates[knotsOpen] - released)/(crochet.strandLength*.023), 0, 1);
+  return Math.max(approaching, releaseFlash);
+}
+// Lay the slip loop into the same strand as the live stitch. Its bight moves under the finger.
+function fabricPose() {
+  const p=crochet.tip(progress), dx=hand.x-p.x, dy=hand.y-p.y;
+  const dist=Math.hypot(dx,dy)||1, angle=fabricTurn;
+  const c=Math.cos(angle), s=Math.sin(angle);
+  const liftSize=Math.sin(Math.PI*(progress%1))*Math.min(1,tension+activity)*13;
+  const lift=point(dx/dist*liftSize,dy/dist*liftSize);
+  const x=p.x+lift.x-346, y=p.y+lift.y-250;
+  const offset=point(fabricShift*dx/dist,fabricShift*dy/dist);
+  return {tip:point(346+offset.x+c*x-s*y,250+offset.y+s*x+c*y),lift,offset};
+}
+function yarnPath(pose=fabricPose()) {
+  const tip = pose.tip;
+  const size = gateSize();
+  const side = releaseFlash > .01 ? (knotsOpen % 2 ? -1 : 1) : (knotsOpen % 2 ? 1 : -1);
+  const anchor = point(mix(tip.x,hand.x,.65), mix(tip.y,hand.y,.60) + 16*(1-tension));
+  const ring = (26 - 11*tension + 33*knotEase)*size;
+  const loop = point(anchor.x+ring*.35, anchor.y+side*ring*1.5);
+  const points = [tip];
+  bezier(points, point(tip.x+30,tip.y+42*(1-tension)), point(anchor.x-28,anchor.y+7*(1-tension)),anchor);
+  if (size > .015) {
+    bezier(points,point(anchor.x+ring*.6,anchor.y+side*4),point(anchor.x+ring*1.42,loop.y),loop);
+    bezier(points,point(anchor.x-ring*.52,loop.y),point(anchor.x-ring*.38,anchor.y-side*ring*.3),point(anchor.x+ring*.24,anchor.y+side*ring*.08));
+  }
+  bezier(points,point(anchor.x+23,anchor.y+22*(1-tension)),point(hand.x-22,hand.y+14*(1-tension)),hand);
+  return {points,loop,side};
+}
+
+// Released yarn settles into successively overlapping turns below the player's grip.
+const coilStart = point(575,393), turns = 24;
+const coilSurface = document.createElement('canvas');
+coilSurface.width=400; coilSurface.height=200;
+const coilCtx=coilSurface.getContext('2d');
+coilCtx.setTransform(2,0,0,2,-940,-700);
+let cachedTurns = 0;
+function coilPoint(t) {
+  const a=t*Math.PI*2, size=Math.min(1,t*.8);
+  return point(coilStart.x+size*(Math.sin(a)*(55+9*Math.sin(t*.82))+Math.sin(a*.52)*9),
+               coilStart.y+size*((1-Math.cos(a))*(9+3*Math.cos(t*.66))+9*Math.sin(2*a+.32)+8*Math.sin(t*.51)));
+}
+function coilSegment(i,end) {
+  const points=[];
+  for (let n=0; n<=48; n++) points.push(coilPoint(i+(end-i)*n/48));
+  return points;
+}
+function drawCoil(shift) {
+  ctx.save();ctx.translate(shift.x,shift.y);
+  const extent=pooled*turns, full=Math.floor(extent);
+  if (full < cachedTurns) { coilCtx.clearRect(470,350,200,100); cachedTurns=0; }
+  while (cachedTurns<full) {
+    const i=cachedTurns++;
+    crochet.strand(coilCtx,coilSegment(i,i+1),crochet.color(crochet.progressAt(i/turns*crochet.strandLength)),5.9);
+  }
+  ctx.drawImage(coilSurface,470,350,200,100);
+  if (extent>full+.001) crochet.strand(ctx,coilSegment(full,extent),crochet.color(progress),5.9);
+  ctx.restore();
+}
+function marker(p, dx, dy, text) {
+  const pulse = reduceMotion ? 0 : (Math.sin(time*3)+1)*1.1;
+  ctx.save();
+  // Keep the grip legible as the work surface scales down to a phone.
+  ctx.translate(p.x,p.y);
+  const markerScale=clamp(0.9/viewport.cssScale,1,1.9);
+  ctx.scale(markerScale,markerScale);ctx.translate(-p.x,-p.y);
+  ctx.strokeStyle='#fff0ce';ctx.fillStyle='#fff0ce';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.arc(p.x,p.y,12+pulse,0,Math.PI*2);ctx.stroke();
+  const x=p.x+dx*23,y=p.y+dy*23;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx*16,y+dy*16);
+  ctx.lineTo(x+dx*10+dy*5,y+dy*10-dx*5);
+  ctx.moveTo(x+dx*16,y+dy*16);ctx.lineTo(x+dx*10-dy*5,y+dy*10+dx*5);ctx.stroke();
+  ctx.font='500 14px "Helvetica Neue",Arial,sans-serif';ctx.textAlign='center';
+  const labelY = p.y + (dy<0 ? 25 : -25);
+  const w=ctx.measureText(text).width+17;
+  ctx.fillStyle='rgba(39,26,30,.86)';ctx.beginPath();ctx.roundRect(p.x-w/2,labelY-11,w,21,8);ctx.fill();
+  ctx.fillStyle='#fff4db';ctx.fillText(text,p.x,labelY+4);ctx.restore();
+}
+function draw() {
+  if (!viewport) return;
+  ctx.setTransform(viewport.scale,0,0,viewport.scale,viewport.x,viewport.y);
+  drawTable(ctx);
+  const pose=fabricPose();
+  ctx.save();
+  ctx.translate(346+pose.offset.x,250+pose.offset.y);
+  ctx.rotate(fabricTurn);ctx.translate(-346,-250);
+  crochet.draw(ctx,progress,tension,pose.lift);
+  ctx.restore();
+  const end=coilPoint(pooled*turns), g=yarnPath(pose);
+  const slack=clamp(released/(crochet.strandLength*.035),0,1);
+  const join=point(mix(hand.x,end.x,slack),mix(hand.y,end.y,slack));
+  drawCoil(point(join.x-end.x,join.y-end.y));
+  if (progress>.001) {
+    const lift=complete?clamp(finishAge/.72,0,1):0;
+    const back=[point(mix(hand.x,join.x,lift),mix(hand.y,join.y,lift))];
+    bezier(back,point(back[0].x+17*slack*(1-lift),back[0].y+31*slack*(1-lift)),point(join.x+26*slack*(1-lift),join.y+8*slack*(1-lift)),join);
+    if (!complete || finishAge<.72) crochet.strand(ctx,back,crochet.color(progress),6.1);
+  }
+  if (complete && finishAge<.42) {
+    const tail=g.points.slice(Math.floor((g.points.length-1)*finishAge/.42));
+    crochet.strand(ctx,tail,crochet.color(progress),6.6);
+  }
+  if (!complete) {
+    crochet.strand(ctx,g.points,crochet.color(progress),6.6);
+    if (!drag) {
+      if (locked) marker(g.loop,0,g.side,'Halkayı aç');
+      else marker(hand,1,0,tried ? 'Çek' : 'İpi tut');
+    }
+  }
+}
+function syncUI() {
+  const count=Math.floor(progress+.000001);
+  const bars=Math.round(tension*15);
+  const state=complete?'done':locked?(drag?.mode==='pull'?'strained':'knot'):(drag?'pull':tried?'resume':'start');
+  const key=[state,count,bars,knotsOpen].join('/');
+  if (key===lastUI) return;
+  lastUI=key;
+  $('count').textContent=count; $('total').textContent='/ '+crochet.total;
+  $('fill').style.width=progress/crochet.total*100+'%';
+  $('stress').textContent=bars<3?'Gevşek':bars<9?'Esnek':bars<13?'Gergin':'Çok gergin';
+  Array.from($('meter').children).forEach((el,i)=>el.className=i<bars?(i<11?'on':'high'):'');
+  Array.from($('knots').children).forEach((el,i)=>el.className=i<knotsOpen?'open':'');
+  $('knots').setAttribute('aria-label',(2-knotsOpen)+' düğüm');
+  const copy={
+    start:['İşaretli ipi tutup sağa doğru çek.','Dış uçtan başla','Bir tutam ipi kavra. Çektikçe çiçeğin dış sırası sökülür.'],
+    pull:['Yeniden kavramak için ipi bırak.','İlmek ilmek','Elin uzaklaştıkça ip gerilir ve sıradaki ilmek açılır.'],
+    resume:['İşaretli yerden yeniden tut ve çek.','İpi yeniden kavra','Söktüğün ip masaya kıvrılıyor. Kalan örgünün ucundan devam et.'],
+    strained:['İp düğüme takıldı. Halkayı tutabilmek için ipi bırak.','Düğüm sıkıştı','Ucu çekmek halkayı daraltır. Önce ipi serbest bırak.'],
+    knot:['İşaretli halkayı tutup '+(knotsOpen?'aşağı':'yukarı')+' doğru aç.','Düğümü gevşet','Halkanın kıvrımını kavra. Ok yönünde genişletince ip yeniden akacak.'],
+    done:[crochet.total+' ilmek söküldü, iki düğüm açıldı.','Tek parça ip','Mercan çiçeğinin bütün ilmeklerini söktün.']
+  }[state];
+  for (const [i,id] of ['hint','phase','note'].entries()) if ($(id).textContent!==copy[i]) $(id).textContent=copy[i];
+  if (markers) {
+    markers.forEach((node,i)=>node.style.opacity=i<knotsOpen?'.25':'1');
+    const tip=crochet.tip(progress);
+    $('chart-tip').setAttribute('cx',tip.x); $('chart-tip').setAttribute('cy',tip.y);
+    $('chart-tip').style.opacity=complete?'0':'1';
+  }
+}
+function buildChart() {
+  let path='';
+  for(let i=0;i<=crochet.total;i+=.18) {
+    const p=crochet.tip(i);path+=(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1);
+  }
+  const pins=gates.map((gate,i)=>{
+    const p=crochet.tip(crochet.progressAt(gate));
+    const x=i?702:12,y=i?81:407;
+    return '<g class="pin"><path d="M'+p.x+' '+p.y+' L'+(x+(i?-56:56))+' '+y+' H'+x+'" fill="none" stroke="#9e6956" stroke-width="3"/><circle cx="'+p.x+'" cy="'+p.y+'" r="8" fill="#ad4b38"/><text x="'+x+'" y="'+(y-12)+'" text-anchor="'+(i?'end':'start')+'" fill="#80594b" font-size="32" font-family="monospace">0'+(i+1)+'</text></g>';
+  }).join('');
+  $('chart').setAttribute('viewBox','-10 37 732 427');
+  $('chart').innerHTML='<path d="'+path+'" fill="none" stroke="#876e60" stroke-width="2.9" stroke-linejoin="round"/>'+pins+'<circle id="chart-tip" r="10" fill="#ae432e" stroke="#f7eee0" stroke-width="4"/>';
+  markers=Array.from($('chart').querySelectorAll('.pin'));
+}
+function beginDrag(pos, id, keyboard=false) {
+  if (drag || complete || $('guide').open) return false;
+  const g=yarnPath(), hit=Math.max(28,23/viewport.cssScale);
+  const isLoop=locked && (keyboard || Math.hypot(pos.x-g.loop.x,pos.y-g.loop.y)<hit);
+  if (!isLoop && Math.hypot(pos.x-hand.x,pos.y-hand.y)>hit) return false;
+  yarnSound.enable(soundOn);
+  if (!isLoop) tried=true;
+  drag={id, keyboard, mode:isLoop?'loop':'pull', start:pos, initial:{...hand}, travel:0,
+        desired:{...hand}, side:g.side, elapsed:0};
+  canvas.style.cursor='grabbing';syncUI();return true;
+}
+function moveDrag(pos) {
+  if (!drag) return;
+  const dx=pos.x-drag.start.x, dy=pos.y-drag.start.y;
+  if (drag.mode==='loop') {
+    knotEase=clamp(dy*drag.side/48,0,1);
+    if (knotEase>=1) {
+      locked=false;knotsOpen++;releaseFlash=1;endDrag();yarnSound.knot();
+      if (navigator.vibrate && !reduceMotion) navigator.vibrate(18);
+    }
+    return;
+  }
+  const desired=point(clamp(drag.initial.x+dx,36,729),clamp(drag.initial.y+dy,30,487));
+  // Count only the longest extension of a grip; wiggling or pushing yarn adds slack.
+  const extension=Math.max(0,desired.x-drag.initial.x + .20*(desired.y-drag.initial.y));
+  const gained=Math.max(0,extension-Math.max(8,drag.travel));
+  drag.travel=Math.max(drag.travel,extension);
+  activity=Math.min(1,activity+gained*.09);
+  if (!locked) targetLength=Math.min(gates[knotsOpen]??crochet.strandLength,targetLength+gained*gain);
+  drag.desired=desired;
+}
+function endDrag() {
+  drag=null;knotEase=0;canvas.style.cursor='default';syncUI();
+}
+canvas.addEventListener('pointerdown',e=>{
+  if (!e.isPrimary || e.button!==0) return;
+  if(beginDrag(fromClient(e),e.pointerId)){
+    e.preventDefault();canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+  }
+});
+canvas.addEventListener('pointermove',e=>{
+  const p=fromClient(e);
+  if (drag?.id===e.pointerId) moveDrag(p);
+  else if (!drag && !complete) {
+    const g=yarnPath();
+    canvas.style.cursor=Math.hypot(p.x-hand.x,p.y-hand.y)<29 || (locked && Math.hypot(p.x-g.loop.x,p.y-g.loop.y)<29)?'grab':'default';
+  }
+});
+for (const event of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(event,e=>{if(drag?.id===e.pointerId) endDrag()});
+canvas.addEventListener('keydown',e=>{
+  if (!['ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) return;
+  e.preventDefault(); if (e.repeat || drag) return;
+  const expected=locked?(knotsOpen?'ArrowDown':'ArrowUp'):'ArrowRight';
+  if(e.key===expected) beginDrag(locked?yarnPath().loop:{...hand},e.key,true);
+});
+canvas.addEventListener('blur',()=>{if(drag?.keyboard) endDrag()});
+canvas.addEventListener('keyup',e=>{if(drag?.id===e.key) endDrag()});
+window.addEventListener('blur',()=>{if(drag) endDrag();yarnSound.drag(0,0)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){endDrag();yarnSound.drag(0,0)}});
+$('help').onclick=()=>{endDrag();$('guide').showModal()};
+$('close').onclick=$('resume').onclick=()=>$('guide').close();
+$('reset').onclick=$('again').onclick=()=>{reset();canvas.focus({preventScroll:true})};
+$('sound').onclick=()=>{
+  soundOn=!soundOn;yarnSound.enable(soundOn);
+  $('sound').setAttribute('aria-pressed',String(soundOn));$('sound').setAttribute('aria-label',soundOn?'Sesi kapat':'Sesi aç');
+  $('sound').querySelector('span').textContent=soundOn?'Ses açık':'Ses kapalı';
+  $('waves').setAttribute('d',soundOn?'M16 8q5 4 0 8m3-11q8 7 0 14':'M17 9l5 6m0-6-5 6');
+};
+function tick(now) {
+  const dt=clamp(now/1000-time,0,.045);time=now/1000;
+  if (!$('guide').open) {
+    if (drag?.keyboard) {
+      drag.elapsed+=dt;
+      const d=drag.elapsed*(drag.mode==='loop'?95:145);
+      moveDrag(point(drag.start.x+(drag.mode==='pull'?d:0),drag.start.y+(drag.mode==='loop'?d*drag.side:0)));
+    }
+    const next=drag?.mode==='pull'?drag.desired:rest;
+    // When a knot catches, the virtual hand meets resistance even if the pointer keeps moving.
+    const resistance = (locked && drag?.mode==='pull') ? .48 : 1;
+    const settle=1-Math.exp(-dt*(drag?22:10));
+    hand.x=mix(hand.x,mix(rest.x,next.x,resistance),settle);
+    hand.y=mix(hand.y,mix(rest.y,next.y,resistance),settle);
+    const stretch=drag?.mode==='pull'?clamp(Math.hypot(hand.x-rest.x,hand.y-rest.y)/96,0,1):0;
+    const load=drag?.mode==='pull'?clamp(stretch*(locked?1.8:.52)+activity*.46,0,1):0;
+    tension=mix(tension,load,1-Math.exp(-dt*12));
+    const tip=crochet.tip(progress);
+    const direction=Math.atan2(hand.y-tip.y,hand.x-tip.x);
+    const lever=((tip.x-346)*Math.sin(direction)-(tip.y-250)*Math.cos(direction))/170;
+    const stick=1-.38*Math.sin(Math.PI*(progress%1))**2;
+    const step=Math.min(dt,.030);
+    shiftSpeed+=((reduceMotion?0:tension*11*stick)-fabricShift)*step*190;
+    turnSpeed+=((reduceMotion?0:lever*tension*.095)-fabricTurn)*step*145;
+    fabricShift+=(shiftSpeed*=Math.exp(-step*13))*step;
+    fabricTurn+=(turnSpeed*=Math.exp(-step*11))*step;
+    activity*=Math.exp(-dt*7); releaseFlash=Math.max(0,releaseFlash-dt*4);
+    // Pay out in short yielding motions, with higher friction at the start of each stitch.
+    const oldCount=Math.floor(progress);
+    const limit=crochet.strandLength*dt*(.20+.20*Math.sin(Math.PI*(progress%1))**2);
+    released=Math.min(targetLength,released+limit);
+    progress=clamp(crochet.progressAt(released),0,crochet.total);
+    if (Math.floor(progress)>oldCount) yarnSound.stitch();
+    if (knotsOpen<gates.length && released>=gates[knotsOpen]) locked=true;
+    if (!complete && released>=crochet.strandLength) {
+      complete=true;endDrag();yarnSound.finish();
+    }
+    if (complete) {
+      finishAge+=dt;
+      if (finishAge>.75) $('success').hidden=false;
+    }
+    const deposited=Math.max(0,released/crochet.strandLength-(drag?.mode==='pull'?stretch*.05:0));
+    pooled=Math.max(pooled,mix(pooled,deposited,1-Math.exp(-dt*6)));
+    yarnSound.drag(tension,drag?.mode==='pull'?activity:0);
+    syncUI();draw();
+  }
+  requestAnimationFrame(tick);
+}
+for(let i=0;i<15;i++) $('meter').append(document.createElement('i'));
+buildChart();reset();new ResizeObserver(sizeBoard).observe(canvas);sizeBoard();requestAnimationFrame(tick);
+</script></body></html>
