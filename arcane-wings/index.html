@@ -535,9 +535,7 @@ canvas:active {
 #toast {
   transition: opacity 0.13s;
 }
-#game.near #spells {
-  opacity: 0.26;
-}
+
 #game.low #staff,
 #game.low #toast {
   opacity: 0.2;
@@ -2471,6 +2469,315 @@ p {
   display: block;
   background: linear-gradient(#ffb089, #ff4968);
 }
+/* A flight starts with a drag. The gold selector opens the same loadout as the map. */
+#chooseMode {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  margin-left: -63px;
+  width: 126px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 24px;
+  background: linear-gradient(#103955e6, #04152de6);
+  box-shadow:
+    0 3px 9px #01091690,
+    inset 0 0 0 2px #131f39;
+  border: 1.5px solid #ffda85;
+  font: 19px Pilot;
+  color: #ffe2a8;
+}
+#tutorial {
+  bottom: 83px;
+  gap: 4px;
+}
+#gesture {
+  height: 50px;
+}
+#chooseMode span + span {
+  font-size: 25px;
+  line-height: 0.7;
+  color: #a2fdf6;
+}
+#flightPoints {
+  position: absolute;
+  left: 207px;
+  top: 14px;
+  width: 93px;
+  display: flex;
+  align-items: center;
+  flex-direction: column-reverse;
+  line-height: 1.03;
+}
+#points {
+  font-size: 24px;
+  letter-spacing: 0.3px;
+  line-height: 26px;
+  font-variant-numeric: tabular-nums;
+}
+#streak {
+  color: #9cf7ff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#flightPoints.lit {
+  color: #abfff8;
+  text-shadow:
+    0 0 7px #01e7ff,
+    0 1px 4px #092647;
+}
+#coins {
+  gap: 4px;
+  right: 75px;
+  font-size: 20px;
+}
+#coins img {
+  width: 29px;
+  height: 29px;
+}
+#shield .meter {
+  width: 150px;
+}
+.brief {
+  gap: 10px;
+  padding: 30px 24px 28px;
+}
+.briefTitle {
+  min-height: 106px;
+}
+.briefTitle .eyebrow {
+  letter-spacing: 1.3px;
+}
+.brief .well {
+  gap: 8px;
+  padding: 12px 15px;
+}
+.brief .well p {
+  font-size: 17px;
+}
+.brief .well .loot {
+  gap: 13px;
+}
+.brief .well .loot .cost {
+  font-size: 17px;
+}
+.brief .well .eyebrow {
+  font-size: 14px;
+}
+.brief .discover {
+  margin-top: -3px;
+}
+.brief .discover img {
+  width: 32px;
+  height: 32px;
+}
+.brief .choices {
+  width: 100%;
+}
+.brief .tile {
+  padding: 7px 5px;
+}
+.brief .action.main {
+  max-width: none;
+  min-height: 59px;
+}
+.preparation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  width: 100%;
+  border: 1px solid #93b7cd69;
+  border-radius: 15px;
+  background: linear-gradient(107deg, #1b4268a6, #04172bbb);
+  padding: 7px 10px;
+}
+.preparation .chip {
+  padding: 8px 10px;
+  display: flex;
+  gap: 5px;
+  min-height: 43px;
+  font-size: 16px;
+}
+.preparation .lineup {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  color: #ffe8b1;
+  font-size: 18px;
+  flex: 1;
+}
+.lineup > img {
+  height: 47px;
+}
+.lineup small {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: #b4dffa;
+}
+.panel.result {
+  gap: 10px;
+  padding: 22px;
+}
+.flightReport {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.flightReport b {
+  color: var(--aqua);
+  font-size: 19px;
+}
+.flightReport small {
+  color: #b8ddff;
+  font-size: 16px;
+}
+.panel.result .well {
+  gap: 7px;
+  padding: 10px;
+}
+.panel.result .unlockLine {
+  gap: 1px;
+}
+.panel.result .stamp img {
+  height: 27px;
+}
+.panel.result .loot {
+  gap: 13px;
+}
+
+.playing #toast {
+  bottom: 67px;
+  max-width: 327px;
+  padding: 8px 13px;
+  font-size: 15px;
+}
+
+.records {
+  gap: 11px;
+}
+.recordList {
+  width: 100%;
+  display: grid;
+  gap: 4px;
+}
+.recordLine {
+  display: grid;
+  grid-template-columns: 38px 1fr 55px 70px;
+  align-items: center;
+  color: #fff1cb;
+  font-size: 17px;
+  text-align: left;
+  width: 100%;
+  padding: 0 10px;
+  min-height: 45px;
+  border: 1px solid #7097b576;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #254f73b3, #061930bf);
+}
+.recordLine b {
+  color: #a6eeff;
+}
+.recordLine span:nth-child(2) {
+  font-size: 16px;
+}
+.recordLine span:nth-child(n + 3),
+.recordLine strong {
+  text-align: right;
+}
+.recordLine strong {
+  color: var(--gold);
+}
+.recordLine strong img {
+  margin-left: auto;
+}
+.recordLine.sealed {
+  color: #9db7ce;
+  background: #081933b0;
+}
+.recordLine.labels {
+  background: none;
+  min-height: 30px;
+  color: #a2e0ff;
+  border: none;
+}
+.result > .row:last-child {
+  gap: 7px;
+}
+.result > .row:last-child .chip {
+  font-size: 16px;
+  padding: 7px 10px;
+}
+/* A gesture can start over either spell. Keep each rim visible when a
+   projectile or rider passes under the icon, and move its timer off center. */
+#spells .spell {
+  touch-action: none;
+}
+.spell img {
+  transition: opacity 0.16s;
+}
+.spell.active strong {
+  background: #09132d42;
+}
+.spell.charging strong {
+  background: conic-gradient(#061428cc var(--remaining), transparent 0);
+}
+#spells .spell.queued {
+  border-color: #adffff;
+  box-shadow:
+    0 0 0 3px #107c99,
+    0 0 16px #72ffff80;
+}
+#spells .spell.exposed {
+  background: transparent;
+  box-shadow: 0 0 0 1.5px #061a31;
+  border-color: #ffdd92bc;
+}
+.spell.exposed img {
+  opacity: 0.33;
+  transition: none;
+}
+.spell.exposed small,
+.spell.queued small {
+  visibility: hidden;
+}
+#spells .spell.exposed.active {
+  border-color: #afffee;
+  box-shadow:
+    0 0 0 1px #12416a,
+    0 0 0 3px #88ffcc70;
+}
+.spell.exposed.charging:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(#072442 var(--remaining), #8affff 0);
+  mask-image: radial-gradient(transparent 58%, #000 60%);
+}
+#spells .spell.exposed strong:not(:empty),
+#spells .spell.queued strong {
+  inset: auto auto -6px -10px;
+  min-width: 23px;
+  height: 22px;
+  border-radius: 11px;
+  padding: 0 5px;
+  background: #07172c;
+  border: 1px solid var(--gold);
+  font-size: 15px;
+}
+#spells .spell.queued strong {
+  color: #b8fffc;
+  border-color: #8affff;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
 </style>
 </head>
 <body>
@@ -2509,6 +2816,7 @@ p {
         <use href="#star" transform="translate(215 172) scale(.74 1)"/>
       </svg>
       <div id="legend">Gök Akademisi</div>
+      <button id="chooseMode" data-act="openingSetup" aria-label="İlk etap ve zorluk seçimi"><span id="openingMode"></span><span>›</span></button>
       <div id="tutorial">
         <div id="gesture">
           <svg width="158" height="42" viewBox="0 0 158 42"><path d="M9 21H149" stroke="#e5c990" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><path d="M18 11L7 21L18 31M140 11L151 21L140 31" fill="none" stroke="#ffe09b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2524,6 +2832,7 @@ p {
     <div id="hud" class="layer" hidden>
       <div id="shield"><img data-art="shield" alt=""><div class="meter"><i id="ward"></i></div><span id="wtext"></span></div>
       <button id="pause" class="round" data-act="pause" aria-label="Duraklat"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button>
+      <div id="flightPoints"><span id="points"></span><small id="streak"></small></div>
       <div id="coins"><span id="amount"></span><img data-art="gold" alt="altın"></div>
       <div id="goal"><span id="wave"></span><span id="target"></span></div>
       <div id="bossInfo"><span id="bossName"></span><div class="meter"><i id="bossBar"></i></div></div>
@@ -3327,6 +3636,9 @@ const audio = (() => {
       case 'hurt':
         tone(245, 69, 0.37, 0.17, 'triangle');
         tone(740, 170, 0.32, 0.25, 'wind');
+        break;
+      case 'graze':
+        tone(1210, 2100, 0.075, 0.03);
         break;
       case 'coin':
         chime([79, 86], 0.05, 0.19, 0.045, 'bell');
@@ -6077,8 +6389,9 @@ function createBoss(level, token, api) {
     ctx.fill();
     ctx.restore();
   }
-  function drawRays(c) {
-    if (!hp) return;
+  // The active boss draws these in the same foreground pass as wave hazards.
+  function drawRays(c, reduced = false) {
+    if (hp <= 0) return;
     for (const ray of beams) {
       const { p, strike } = ray,
         remaining = strike - clock;
@@ -6095,10 +6408,13 @@ function createBoss(level, token, api) {
       c.stroke();
       if (!on) {
         c.setLineDash([8, 8]);
-        c.lineDashOffset = -120 * clock;
+        c.lineDashOffset = reduced ? 0 : -120 * clock;
       }
+      c.lineWidth = on ? 16 : 5;
+      c.strokeStyle = '#490d35';
+      c.stroke();
       c.lineWidth = on ? 12 : 3;
-      c.strokeStyle = on ? '#ff287c' : '#921546';
+      c.strokeStyle = on ? '#ff287c' : '#ff3a85';
       c.stroke();
       c.lineWidth = on ? 5 : 1.7;
       c.strokeStyle = on ? '#fff7ec' : '#ffdbab';
@@ -6261,7 +6577,7 @@ function createBoss(level, token, api) {
           c.restore();
         }
   }
-  function draw(ctx) {
+  function draw(ctx, reduced = false) {
     if (!bitmaps.length) bakeLayers();
     ctx.save();
     if (anatomy) drawMagic(ctx);
@@ -6281,9 +6597,9 @@ function createBoss(level, token, api) {
         ctx.rotate(node.a);
         ctx.globalAlpha = shadow ? 0.31 : fade;
         ctx.drawImage(frame, ox, oy, width, height);
-        if (!shadow && (p.flash || pulse)) {
+        if (!shadow && hp > 0 && (p.flash || pulse)) {
           ctx.globalCompositeOperation = 'lighter';
-          ctx.globalAlpha = p.flash ? p.flash * 4.8 : 0.15 * (1 + sin(pulse * 29));
+          ctx.globalAlpha = (p.flash ? p.flash * 3.3 : (0.18 * pulse) / 0.55) * (reduced ? 0.24 : 1);
           ctx.drawImage(frame, ox, oy, width, height);
         }
         ctx.restore();
@@ -6295,7 +6611,6 @@ function createBoss(level, token, api) {
     guns.forEach((p, i) => {
       if (!orbiting || !p.broken) drawSeal(ctx, p, i);
     });
-    drawRays(ctx);
     for (const p of guns)
       if (p.broken && !orbiting) {
         for (let i = 0; i < 4; i++) {
@@ -6306,6 +6621,11 @@ function createBoss(level, token, api) {
           ctx.fill();
         }
       }
+    // A collapsing boss keeps its broken seals and smoke, but has no pending attacks.
+    if (hp <= 0) {
+      ctx.restore();
+      return;
+    }
     // Show shot directions at the actual moving socket before release.
     ctx.globalCompositeOperation = 'lighter';
     for (const p of targets) {
@@ -6367,6 +6687,7 @@ function createBoss(level, token, api) {
     hit,
     draw,
     dispel,
+    dangers: drawRays,
     get x() {
       return core.x;
     },
@@ -7072,7 +7393,10 @@ const difficulties = ['Kolay', 'Normal', 'Zor'],
 const listOf = (n, x = 0) => Array(n).fill(x);
 function fresh() {
   return {
-    v: 2,
+    v: 3,
+    preferred: 1,
+    records: {},
+    learnedCharm: false,
     stars: listOf(100),
     gold: 0,
     crystal: 15,
@@ -7168,7 +7492,10 @@ function restore(old) {
         }
       }
   }
+  s.v = 3;
+  if (s.preferred !== 0) s.preferred = 1;
   s.owned[0] = true;
+  if (old.v === 2 && s.stars[3]) s.learnedCharm = true;
   if (!s.owned[s.mount]) s.mount = 0;
   if (!s.spells[s.spell]) s.spell = 0;
   if (!s.familiars[s.petId]) s.petId = 0;
@@ -7276,6 +7603,36 @@ const rewards = (level, hard) => ({
 });
 function give(loot) {
   for (const [key, n] of Object.entries(loot)) if (n > 0) save[key] += n;
+}
+// Normal clears also earn any unclaimed Easy rewards. The star count is
+// the highest completed tier, so old saves and repeated runs stay unambiguous.
+function clearReward(level, hard) {
+  const gift = {};
+  for (let tier = save.stars[level - 1]; tier <= hard; tier++) {
+    for (const [key, amount] of Object.entries(rewards(level, tier))) gift[key] = (gift[key] || 0) + amount;
+  }
+  if (!save.stars[level - 1] && level % 10 === 0) gift.mana = 30;
+  return gift;
+}
+function suggestedTier(n) {
+  const completed = save.stars[n - 1];
+  return completed === 0 ? save.preferred : min(2, completed);
+}
+const recommendedPower = (l, h) => expectedPower(l) * (1 + 0.12 * h);
+function damageAt(l, hard, potion, trial) {
+  let base = power();
+  // Compress extreme power gaps on Hard replays so early bosses still attack.
+  // Element matching and consumables retain their full value.
+  if (!trial && hard === 2) {
+    const threshold = expectedPower(l) * 1.24;
+    const extra = max(0, base - threshold);
+    if (extra) base = threshold + extra / (1 + (extra / threshold) * 3);
+  }
+  return base * (potion === 0 ? 1.25 : 1) * (!trial && attuned(l) ? 1.2 : 1) * (harmony() ? 1.08 : 1);
+}
+function previewPower(l, h, potion) {
+  const e = save.events;
+  return round(100 * damageAt(l, h, potion, false) * (e.staff ? 1.08 : 1) * (e.charges > 0 ? 1.25 : 1));
 }
 const gearTotal = () => total(save.gear) + total(save.outfit) + total(save.cores);
 function equipFamily(family, id) {
@@ -7391,7 +7748,13 @@ function prep(level, hard = 0, potion = -1, trial = '') {
     boss: null,
     bossKills: 0,
     casts: 0,
-    damage: power() * (potion === 0 ? 1.25 : 1),
+    hits: 0,
+    grazes: 0,
+    grazeChain: 0,
+    grazeFlash: 0,
+    grazeBonus: 0,
+    charmUsed: false,
+    damage: damageAt(level, hard, potion, trial),
     wait: 0,
     announcement: '',
     bannerTime: 0,
@@ -7414,9 +7777,10 @@ function prep(level, hard = 0, potion = -1, trial = '') {
   scroll = 0;
 }
 function firstTouch() {
-  prep(1);
+  prep(1, save.preferred);
   state('ready');
   updateSound();
+  $('openingMode').textContent = difficulties[save.preferred];
 }
 function launch() {
   const r = run;
@@ -7426,10 +7790,15 @@ function launch() {
   if (!r.trial) {
     const cost = 5 + r.hard;
     if (save.mana < cost) {
-      showShop();
-      toast('Uçuş için mana doldur.');
+      choice = r.level;
+      briefBack = first ? 'start' : 'map';
+      hardness = r.hard;
+      selected = r.potion;
+      menuOrigin = 'brief';
+      brief();
       return;
     }
+    if (r.hard < 2) save.preferred = r.hard;
     if (r.potion >= 0 && save.potions[r.potion] > 0) save.potions[r.potion]--;
     save.mana -= cost;
   }
@@ -7490,6 +7859,9 @@ function kill(x, y, r = 18, kind) {
 function hurt(n) {
   const g = run;
   if (g.safe > 0 || g.bubble > 0 || enchanted(g, 12) || mode !== 'play' || g.finishing) return;
+  g.hits++;
+  g.grazeChain = 0;
+  g.grazeFlash = 0;
   g.ward = max(
     0,
     g.ward - n * (g.level === 1 ? 0.76 : 1) * (enchanted(g, 14) ? 1.35 : 1) * (1 - 0.15 * mentorBonus(6)),
@@ -7507,16 +7879,17 @@ function hurt(n) {
 }
 function cast(key) {
   const g = run;
-  if (
-    mode !== 'play' ||
-    g.trial === 'cloak' ||
-    g.finishing ||
-    g.wait > 0 ||
-    (key === 'charm' && !hasCharm())
-  )
-    return;
+  if (mode !== 'play' || g.trial === 'cloak' || g.finishing || (key === 'charm' && !hasCharm())) return;
   const s = g[key];
   if (s.on || s.cool) return;
+  if (g.wait > 0) {
+    s.queued = true;
+    return;
+  }
+  if (key === 'charm') {
+    g.charmUsed = true;
+    save.learnedCharm = true;
+  }
   s.on = key === 'breath' ? 8 + 2 * mentorBonus(1) : 10;
   g.casts++;
   if (key === 'charm' && save.spell === 9) g.barrier = 8 + floor(save.spells[9] / 2);
@@ -7616,6 +7989,11 @@ function finishFlight(g, won) {
   audio.play(won ? 'win' : 'lose');
 }
 function nextEncounter(g) {
+  // Boss kills never count toward the wave quota.
+  if (!g.trial && g.kills < g.need) {
+    finishFlight(g, false);
+    return;
+  }
   if (!g.pending.length) {
     finishFlight(g, g.trial ? g.waves.won : g.kills >= g.need);
     return;
@@ -7647,8 +8025,7 @@ function step(dt) {
   skyTime += dt;
   scroll += 34 * dt;
   g.elapsed += dt;
-  for (const key of ['flash', 'safe', 'bubble', 'haste', 'shake', 'bannerTime'])
-    g[key] = max(0, g[key] - dt);
+  for (const key of ['flash', 'safe', 'shake', 'bannerTime', 'grazeFlash']) g[key] = max(0, g[key] - dt);
   tickVfx(g, dt);
   collect(g, dt);
   if (g.collapse > 0) {
@@ -7675,15 +8052,31 @@ function step(dt) {
     g.entry = max(0, g.entry - dt);
     return;
   }
-  for (const key of ['breath', 'charm']) recharge(g, key, dt);
   if (g.wait > 0) {
     g.wait = max(0, g.wait - dt);
     if (!g.wait) {
       g.boss = createBoss(g.level, g.pending.shift(), g.api);
       audio.scene('boss');
-      if (g.level === 1 && save.tutorial) toast('Mühürlere nişan al. Alev nefesini kullan!', 2900);
+      for (const key of ['breath', 'charm'])
+        if (g[key].queued) {
+          g[key].queued = false;
+          cast(key);
+        }
+      if (g.level === 1 && save.tutorial) toast('Pembe mühürlere nişan al. Nefesini kullan!', 2900);
     }
     return;
+  }
+  for (const key of ['breath', 'charm']) recharge(g, key, dt);
+  g.bubble = max(0, g.bubble - dt);
+  g.haste = max(0, g.haste - dt);
+  if (!g.trial && hasCharm() && !save.learnedCharm && !g.charmHint && g.seconds >= 3.2 && !g.charmUsed) {
+    g.charmHint = true;
+    toast(
+      globalThis.matchMedia?.('(pointer:coarse)').matches
+        ? 'Tılsım için soldaki alt simgeye dokun.'
+        : 'Tılsımın hazır. E tuşuyla kullan.',
+      2850,
+    );
   }
   g.fire -= dt;
   g.familiar -= dt;
@@ -7739,7 +8132,6 @@ function tuneFlight(g) {
   g.dealt = 0;
   g.shieldTime = mentorBonus(7) * 6;
   g.spellPower = 1 + max(0, save.spells[save.spell] - 1) * 0.09;
-  g.damage *= (!g.trial && attuned(g.level) ? 1.2 : 1) * (harmony() ? 1.08 : 1);
 }
 function heal(g, n) {
   g.ward = min(g.maxWard, g.ward + n * (1 + mentorBonus(3) * 0.5));
@@ -7901,6 +8293,30 @@ function shoot(g) {
   }
   if (g.charm.on > 0 && g.comet <= 0) spellTick(g, ray);
 }
+// A graze is a close pass, not an approaching bullet. Count each only once,
+// after it leaves the halo, with no credit for protected or absorbed hits.
+function graze(g, b, d) {
+  if (b.grazed || g.trial) return;
+  if (g.bubble || g.safe || enchanted(g, 12)) {
+    b.close = false;
+    return;
+  }
+  if (d < b.r + 15) {
+    b.close = true;
+    return;
+  }
+  if (!b.close) return;
+  b.grazed = true;
+  g.grazes++;
+  g.grazeChain++;
+  g.grazeBonus += 50 * min(5, g.grazeChain);
+  g.grazeFlash = 0.16;
+  g.grazeAngle = Math.atan2(b.y - g.player.y, b.x - g.player.x);
+  audio.play('graze');
+}
+function flightScore(g) {
+  return 100 * g.kills + 2000 * g.bossKills + g.grazeBonus + (g.win && !g.hits && !g.revives ? 1500 : 0);
+}
 function moveShots(g, dt) {
   const field = g.boss || g.waves;
   const seek = enchanted(g, 0) ? (g.boss ? [g.boss] : field.targets) : [];
@@ -7975,7 +8391,12 @@ function moveShots(g, dt) {
         break;
       }
       burst(b.x, b.y, 13, '#64ecff');
-    } else if (dist(b, g.player) < b.r + 5.5) {
+    } else {
+      const distance = dist(b, g.player);
+      if (distance >= b.r + 5.5) {
+        graze(g, b, distance);
+        continue;
+      }
       if (g.bubble > 0) burst(b.x, b.y, 11, '#60f5ff');
       else hurt(b.dmg);
       g.threats.splice(i, 1);
@@ -8038,6 +8459,7 @@ function landscape(c, g) {
   c.restore();
 }
 function playerEffects(c, g, t) {
+  const motion = save.reduce ? 0 : t;
   if (enchanted(g, 9) && g.barrier > 0) {
     c.save();
     c.strokeStyle = '#afffff';
@@ -8048,7 +8470,7 @@ function playerEffects(c, g, t) {
         y = -42 + abs(i) * 2;
       c.beginPath();
       c.moveTo(x - 8, y);
-      c.lineTo(x, y - 14 - sin(i + t * 4) * 4);
+      c.lineTo(x, y - 14 - sin(i + motion * 4) * 4);
       c.lineTo(x + 8, y);
       c.lineTo(x, y + 6);
       c.closePath();
@@ -8070,7 +8492,7 @@ function playerEffects(c, g, t) {
   }
   if (g.charm.on > 0) {
     c.save();
-    c.rotate(t * 1.5);
+    c.rotate(motion * 1.5);
     c.globalAlpha = 0.52;
     for (let i = 0; i < 10; i++) {
       c.rotate(tau / 10);
@@ -8078,7 +8500,7 @@ function playerEffects(c, g, t) {
     }
     c.restore();
   }
-  if (save.skin[save.mount]) {
+  if (!save.reduce && save.skin[save.mount]) {
     const cols = ['', '#6dfbff', '#ffbb41', '#d7acff'];
     c.save();
     for (let i = 0; i < 12; i++) {
@@ -8242,7 +8664,16 @@ function paintEnemy(c, e) {
   c.globalAlpha *= 0.36;
   c.drawImage(inks[e.kind], -w * 0.46, -h * 0.35, w, h);
   c.globalAlpha = alpha;
-  fly(c, e.kind, w, h, t, 0, e.kind === 'faerie' || e.kind === 'needle' ? 34 : 12, e.flash * 10);
+  fly(
+    c,
+    e.kind,
+    w,
+    h,
+    t,
+    0,
+    e.kind === 'faerie' || e.kind === 'needle' ? 34 : 12,
+    e.flash * (save.reduce ? 2 : 6),
+  );
 }
 const vfx = {};
 function prepareArt() {
@@ -8360,6 +8791,7 @@ function sea(c, r, intro) {
     '#0615398c',
   ][l];
   c.fillRect(0, 0, W, H);
+  if (save.reduce) return;
   for (let i = 0; i < 66; i++) {
     const x = (i * 137 + 44 * sin(i)) % 450,
       y = (i * 167 + distance + 8 * cos(i)) % 880;
@@ -8436,24 +8868,45 @@ function drawPlayer(c, g, intro) {
   c.save();
   c.rotate(p.bank * 0.19);
   const span = 108 + entry * 76;
-  if (g.safe > 0 && g.elapsed > 1.5) c.globalAlpha = 0.76 + 0.24 * cos(t * 32);
+  if (g.safe > 0 && g.elapsed > 1.5) c.globalAlpha = save.reduce ? 0.73 : 0.78 + 0.18 * cos(t * 15);
   if (enchanted(g, 12)) c.globalAlpha = 0.5;
-  fly(c, 'mount' + save.mount, span, span * (save.mount < 3 ? 0.56 : 0.48), t, p.bank, 11, hit ? 0.6 : 0);
+  fly(
+    c,
+    'mount' + save.mount,
+    span,
+    span * (save.mount < 3 ? 0.56 : 0.48),
+    t,
+    p.bank,
+    11,
+    hit ? g.flash * (save.reduce ? 0.3 : 1.3) : 0,
+  );
   c.restore();
   if (!intro) {
-    glow(c, 0, -22, 15 + sin(t * 36) * 3, '#ff8e39e0');
+    glow(c, 0, -22, save.reduce ? 14 : 15 + sin(t * 24) * 2, '#ff8e39d0');
     star(c, 0, -22, 5.5, '#ffe995');
-    circle(c, 0, 0, 5.5, '#163655', '#c6ffff', 1);
-    circle(c, 0, 0, 3.4, '#4fffff');
+    if (g.grazeFlash > 0) {
+      const age = 1 - g.grazeFlash / 0.16;
+      c.save();
+      c.rotate(g.grazeAngle ?? 0);
+      c.translate(11, 0);
+      c.globalAlpha = (1 - age) * (save.reduce ? 0.48 : 1);
+      // A short glint along the tangent leaves the hit circle itself unobstructed.
+      c.scale(1, save.reduce ? 1 : 1.15 + age * 1.9);
+      star(c, 0, 0, 3.6, '#4dfbff');
+      star(c, 0, 0, 2.2, '#f3ffff');
+      c.restore();
+    }
   }
   c.restore();
+  return p.y + lift;
 }
 function drawEffects(c, g) {
+  const strength = save.reduce ? 0.22 : 0.6;
   for (const a of g.effects) {
     const q = a.age / a.life;
     if (a.line) {
       c.save();
-      c.globalAlpha = (1 - q) * 0.62;
+      c.globalAlpha = (1 - q) * strength;
       c.fillStyle = '#ffd653';
       c.fillRect(a.x - 8, 0, 16, a.y);
       c.fillStyle = '#ffffed';
@@ -8463,10 +8916,11 @@ function drawEffects(c, g) {
     }
     if (a.arc) {
       c.save();
+      c.globalAlpha = (1 - q) * strength;
       c.lineWidth = 3;
       c.strokeStyle = '#ddffff';
       c.shadowColor = '#45ddff';
-      c.shadowBlur = 16;
+      c.shadowBlur = 10;
       c.beginPath();
       c.moveTo(a.ax, a.ay);
       for (let j = 1; j < 13; j++)
@@ -8477,19 +8931,21 @@ function drawEffects(c, g) {
       continue;
     }
     const r = a.r * (0.24 + min(1, q * 2.65) * 0.86);
-    c.globalAlpha = 1 - q;
-    for (let j = 0; j < 6; j++) {
-      const px = a.x + r * 0.59 * cos(j * 4.22),
-        py = a.y + r * 0.59 * sin(j * 4.22);
-      glow(c, px, py, r * 0.62, q > 0.5 ? '#392740ce' : a.color);
-    }
-    glow(c, a.x, a.y, r * 1.4, a.color);
+    c.globalAlpha = (1 - q) * strength;
+    if (!save.reduce)
+      for (let j = 0; j < 5; j++) {
+        const px = a.x + r * 0.59 * cos(j * 4.22),
+          py = a.y + r * 0.59 * sin(j * 4.22);
+        glow(c, px, py, r * 0.62, q > 0.5 ? '#392740ce' : a.color);
+      }
+    glow(c, a.x, a.y, r * 1.22, a.color);
     circle(c, a.x, a.y, r * 0.89, null, a.color, max(0.1, (1 - q) * 3));
-    glow(c, a.x, a.y, r * (1.2 - q), '#fff6bb');
-    if (q < 0.44) star(c, a.x, a.y, r * (1.3 - 2 * q), '#fffae0');
+    if (!save.reduce) glow(c, a.x, a.y, r * (0.95 - 0.85 * q), '#fff0a3');
+    if (q < 0.44) star(c, a.x, a.y, r * (0.97 - 1.8 * q), '#fffae0');
   }
   for (const a of g.sparks) {
-    c.globalAlpha = 1 - a.age / a.life;
+    if (save.reduce && a.life > 0.1) continue;
+    c.globalAlpha = (1 - a.age / a.life) * (save.reduce ? 0.38 : 0.84);
     star(c, a.x, a.y, a.life > 0.1 ? 2.6 : 4.2, a.color);
   }
   c.globalAlpha = 1;
@@ -8514,14 +8970,14 @@ function draw(c, g) {
     if (g.fallen) {
       c.save();
       c.translate(0, 50 * (0.72 - g.collapse));
-      g.fallen.draw(c);
+      g.fallen.draw(c, save.reduce);
       c.restore();
     }
     for (const b of g.shots) {
       c.save();
       c.translate(b.x, b.y);
       c.rotate(Math.atan2(b.vx, -b.vy));
-      c.globalAlpha = b.kind === 'fan' ? 0.58 : 0.82;
+      c.globalAlpha = b.kind === 'fan' ? 0.47 : 0.6;
       if (b.blade) {
         c.rotate(skyTime * 13);
         c.strokeStyle = '#a0fcff';
@@ -8536,7 +8992,7 @@ function draw(c, g) {
       else c.drawImage(vfx[b.kind], -16, -14.5, 32, 80);
       c.restore();
     }
-    if (g.boss) g.boss.draw(c);
+    if (g.boss) g.boss.draw(c, save.reduce);
     else g.waves.draw(c);
     drawEffects(c, g);
     for (const a of g.drops) {
@@ -8552,21 +9008,27 @@ function draw(c, g) {
       }
     }
   }
-  if (!intro) g.waves.dangers?.(c);
-  drawPlayer(c, g, intro);
-  // Always draw hazards above all trails, flashes, collecting coins and friendly projectiles.
-  for (const b of g.threats) {
-    const d = b.r * 6.5;
-    c.drawImage(vfx.threat, b.x - d / 2, b.y - d / 2, d, d);
-  }
+  const playerY = drawPlayer(c, g, intro);
   if (g.flash > 0) {
     const red = c.createRadialGradient(225, 430, 112, 225, 430, 455);
     red.addColorStop(0, '#ff002100');
     red.addColorStop(1, '#ff001d');
-    c.globalAlpha = min(0.39, g.flash * 1.48);
+    c.globalAlpha = g.flash * (save.reduce ? 0.25 : 0.78);
     c.fillStyle = red;
     c.fillRect(0, 0, 450, 860);
     c.globalAlpha = 1;
+  }
+  // Neither a meteor nor a wing may hide a beam. Only the actual hit circle sits higher.
+  if (!intro) {
+    (g.boss || g.waves).dangers?.(c, save.reduce);
+    for (const b of g.threats) {
+      const d = b.r * 6.5;
+      c.drawImage(vfx.threat, b.x - d / 2, b.y - d / 2, d, d);
+    }
+    const x = g.player.x;
+    circle(c, x, playerY, 5.5, '#122c4a', '#061022', 2.5);
+    circle(c, x, playerY, 5.5, null, '#dcffff', 1.2);
+    circle(c, x, playerY, 3.4, '#45fafa');
   }
   if (g.bannerTime > 0 && !intro && !g.boss) {
     const y = g.finishing || g.wait ? 384 : g.first ? 101 : 326;
@@ -8628,6 +9090,17 @@ const wallet = () =>
   '</div>';
 const header = title => '<div class="page-head"><h2>' + title + '</h2></div>';
 const hero = (key, size = 150) => '<div class="artbox">' + art(key, size) + '</div>';
+function scoreHud(g) {
+  $('flightPoints').hidden = !!g.trial;
+  if (g.trial) return;
+  const points = flightScore(g);
+  if ($('points').dataset.amount !== String(points)) {
+    $('points').textContent = points.toLocaleString('tr-TR');
+    $('points').dataset.amount = points;
+  }
+  $('streak').textContent = g.grazeChain ? 'Sıyrılma ×' + min(5, g.grazeChain) : 'PUAN';
+  $('flightPoints').classList.toggle('lit', g.grazeFlash > 0);
+}
 const badge = n =>
   '<div class="stars">' + [1, 2, 3].map(i => art('star', 19, i > n ? 'muted' : '')).join('') + '</div>';
 const potions = ['Güç', 'Hız', 'Odak', 'Kalkan'],
@@ -8655,7 +9128,9 @@ function panel(body, cls = '') {
 }
 let mapPage = 0,
   menuOrigin = 'academy',
-  talePage = 0;
+  talePage = 0,
+  briefBack = 'map',
+  recordTier = 1;
 const dots = (n, c = '') => (n ? ' dot ' + c : '');
 const bar = (v, m) =>
   `<div class="progress"><i style="width:${clamp((v / max(1, m)) * 100, 0, 100)}%"></i></div>`;
@@ -8921,12 +9396,61 @@ function routeMap(c = mapPage) {
       '<div class="row">' +
       btn('story', 'Bölüm hikâyesi', 'chip') +
       btn('team', 'Takım', 'chip') +
-      btn('academy', 'Akademi', 'chip') +
+      btn('records', 'Rekorlar', 'chip') +
       '</div>',
     'academy',
     'map',
   );
   $('over').style.setProperty('--vista', 'url(' + images[chapterIcon(c)].src + ')');
+}
+function flightBook(c = mapPage, h = recordTier) {
+  mapPage = c;
+  recordTier = h;
+  let points = 0;
+  const list = Array.from({ length: 10 }, (_, i) => {
+    const l = c * 10 + i + 1,
+      id = l + '.' + h,
+      best = save.best[id],
+      record = save.records[id],
+      locked = l > unlocked() || (h === 2 && save.stars[l - 1] < 2);
+    points += record || 0;
+    return btn(
+      'recordPick',
+      '<b>' +
+        l +
+        '</b><span>' +
+        stages[l] +
+        '</span><span>' +
+        (best ? best + ' sn' : '—') +
+        '</span><strong>' +
+        (locked ? art('key', 20) : record ? record.toLocaleString('tr-TR') : '—') +
+        '</strong>',
+      'recordLine' + (locked ? ' sealed' : ''),
+      l,
+    );
+  }).join('');
+  page(
+    'Uçuş rekorları',
+    '<div class="spread">' +
+      btn('recordChapter', '‹', 'chip arrow', c - 1, c ? '' : 'disabled') +
+      '<h3>' +
+      chapters[c] +
+      '</h3>' +
+      btn('recordChapter', '›', 'chip arrow', c + 1, c < 9 ? '' : 'disabled') +
+      '</div>' +
+      chips('recordTier', difficulties, h) +
+      '<div class="recordList"><div class="recordLine labels"><b></b><span>Etap</span><span>Süre</span><span>Puan</span></div>' +
+      list +
+      '</div>' +
+      '<div class="row">' +
+      art('trophy', 34) +
+      '<h3>' +
+      points.toLocaleString('tr-TR') +
+      ' puan</h3></div>' +
+      hint('En iyi süre ve puan ayrı ayrı kaydedilir. Tekrar uçmak için bir etap seç.'),
+    'map',
+    'records',
+  );
 }
 function story(c, idx = 0, auto = false) {
   talePage = idx;
@@ -8943,30 +9467,33 @@ function story(c, idx = 0, auto = false) {
   );
   $('over').style.setProperty('--vista', 'url(' + images[final ? 'academy' : chapterIcon(c)].src + ')');
 }
-function pick(n, difficulty = 2) {
+function pick(n, difficulty = suggestedTier(n), back = 'map') {
   if (n > unlocked()) {
     toast('Önce ' + (n - 1) + '. etabı tamamla.');
     return;
   }
   choice = n;
+  briefBack = back;
   mapPage = chapterOf(n);
-  hardness = min(difficulty, save.stars[n - 1]);
+  hardness = min(difficulty, save.stars[n - 1] < 2 ? 1 : 2);
   selected = -1;
   menuOrigin = 'brief';
   brief();
 }
 function brief() {
   const l = choice,
-    cleared = save.stars[l - 1] > hardness,
-    bonus = rewards(l, hardness),
+    earned = save.stars[l - 1],
+    cleared = earned > hardness,
+    bonus = clearReward(l, hardness),
     weak = affinity(l),
     boss = mainFoe(l);
-  const best = save.best[l + '.' + hardness];
-  const prizes =
-    cleared || hardness
-      ? []
-      : stageGifts[l].filter(([f, i]) => !unitLevel(f, i)).map(([f, i]) => [unitArt(f, i), unitName(f, i)]);
-  if (!cleared && !hardness && l === 2 && !save.mentors[0]) prizes.push([portrait(2), 'Mentor Lâl']);
+  const key = l + '.' + hardness,
+    best = save.best[key],
+    record = save.records[key];
+  const prizes = earned
+    ? []
+    : stageGifts[l].filter(([f, i]) => !unitLevel(f, i)).map(([f, i]) => [unitArt(f, i), unitName(f, i)]);
+  if (!earned && l === 2 && !save.mentors[0]) prizes.push([portrait(2), 'Mentor Lâl']);
   const prizeLine = prizes.length
     ? '<div class="discover">' +
       prizes.map(([k]) => art(k, 35)).join('') +
@@ -8977,15 +9504,65 @@ function brief() {
   const t = attuned(l) ? ' · Hasar +%20' : ' önerilir';
   const image = l <= 10 ? (boss ? 'boss' + l : 'imp') : boss ? bossKey(l, encounters(l).at(-1)) : 'wyrm';
   const portraitKey = image === 'mist' ? 'bossMist' : image === 9 ? 'boss9' : image;
-  page(
-    l + '. Etap',
+  const damage = previewPower(l, hardness, selected),
+    suggested = round(recommendedPower(l, hardness) * 100);
+  const briefing = cleared
+    ? best
+      ? hint(
+          'En iyi süre ' +
+            best +
+            ' sn' +
+            (record ? '  ·  Rekor ' + record.toLocaleString('tr-TR') : '') +
+            '.',
+        )
+      : hint('Yıldız alındı. Rekor için tekrar uçabilirsin.')
+    : nameplate('İlk zafer · ' + (hardness + 1 - earned) + ' yıldız') + loot(bonus, 29) + prizeLine;
+  const m = save.mount,
+    canTrain = save.levels[m] < unitLimit(0);
+  const powerRow =
+    '<div class="preparation">' +
+    btn(
+      'team',
+      art(mountArt(m), 69) +
+        '<span>Güç ' +
+        damage +
+        '　›<small>Önerilen ' +
+        suggested +
+        (hardness === 2 ? ' · Zor' : harmony() ? ' · Uyum +%8' : '') +
+        '</small></span>',
+      'lineup',
+    ) +
+    (canTrain
+      ? btn('trainNow', 'Eğit ' + cost('gold', trainCost(0, m), 21), 'chip')
+      : btn('team', 'Takım ›', 'chip')) +
+    '</div>';
+  const locked = earned < 2;
+  const difficultyTabs =
+    '<div class="choices filters">' +
+    difficulties
+      .map((d, i) =>
+        btn(
+          'difficulty',
+          d + art(i === 2 && locked ? 'key' : 'star', 19, i < earned || (i === 2 && locked) ? '' : 'muted'),
+          'chip' + (i === hardness ? ' chosen' : ''),
+          i,
+          'aria-pressed="' + (i === hardness) + '"',
+        ),
+      )
+      .join('') +
+    '</div>';
+  screen(
     wallet() +
-      `<div class="briefTitle">${art(portraitKey, 95)}<div>${nameplate(chapters[chapterOf(l)])}<h2>${stages[l]}</h2>${stamp(elementIcon(weak), elements[weak] + t)}</div></div>` +
-      chips(
-        'difficulty',
-        difficulties.map((d, i) => d + art('star', 19, i < save.stars[l - 1] ? '' : 'muted')),
-        hardness,
-      ) +
+      '<div class="briefTitle">' +
+      art(portraitKey, 95) +
+      '<div>' +
+      nameplate(chapters[chapterOf(l)] + ' · ' + l + '. Etap') +
+      '<h2>' +
+      stages[l] +
+      '</h2>' +
+      stamp(elementIcon(weak), elements[weak] + t) +
+      '</div></div>' +
+      difficultyTabs +
       well(
         '<h3>Hedef · %' +
           goals[hardness] +
@@ -8993,20 +9570,14 @@ function brief() {
           (boss ? boss + ' ile karşılaşmayı da kazan.' : 'Kalkanın tükenmeden düşmanları temizle.') +
           '</p>' +
           line +
-          (cleared
-            ? hint(
-                'Yıldız alındı.' +
-                  (best ? ' En iyi süre ' + best + ' sn.' : '') +
-                  ' Topladığın altın sende kalır.',
-              )
-            : nameplate('İlk zafer ödülü') + loot(bonus, 31)),
+          briefing,
       ) +
       '<h3>Uçuş iksiri</h3><div class="choices">' +
       potions
         .map((p, i) =>
           btn(
             'potion',
-            art(potionArt[i], 39) + p + '<span class="count">' + save.potions[i] + '</span>',
+            art(potionArt[i], 36) + p + '<span class="count">' + save.potions[i] + '</span>',
             'tile' + (selected === i ? ' chosen' : ''),
             i,
           ),
@@ -9014,15 +9585,12 @@ function brief() {
         .join('') +
       '</div>' +
       hint(selected < 0 ? 'İksir kullanmadan da uçabilirsin.' : potText[selected]) +
-      prizeLine +
       space +
-      primary('fly', 'Uçuşa başla ' + cost('mana', 5 + hardness)) +
-      btn(
-        'team',
-        'Takım · Güç ' + round(power() * 100) + ' / Önerilen ' + round(expectedPower(l) * 100),
-        'textbtn',
-      ),
-    'map',
+      powerRow +
+      (save.mana < 5 + hardness
+        ? primary('refuel', 'Ücretsiz ikmal ' + cost('mana', 20))
+        : primary('fly', 'Uçuşa başla ' + cost('mana', 5 + hardness))),
+    briefBack,
     'brief',
   );
 }
@@ -9123,14 +9691,17 @@ function settle(won) {
   const g = run;
   if (g.paid) return;
   g.paid = true;
+  g.win = won;
   save.tutorial = false;
   const oldRank = rank(),
     l = g.level,
     id = trialIndex(g.trial),
     stats = today();
   const order = g.trial === 'duel' || g.trial === 'order';
-  const tower = g.trial === 'tower',
-    first = won && !g.trial && save.stars[l - 1] === g.hard;
+  const previous = save.stars[l - 1],
+    tower = g.trial === 'tower',
+    first = won && !g.trial && previous <= g.hard;
+  let report = '';
   const gift = {},
     earned = [];
   let extra = '';
@@ -9154,19 +9725,43 @@ function settle(won) {
   };
   if (won && !g.trial) {
     const key = l + '.' + g.hard;
-    save.best[key] = min(save.best[key] || Infinity, Math.ceil(g.seconds));
+    const oldBest = save.best[key],
+      oldScore = save.records[key],
+      points = flightScore(g),
+      elapsed = ceil(g.seconds);
+    save.best[key] = min(oldBest || Infinity, elapsed);
+    save.records[key] = max(oldScore || 0, points);
+    const headline =
+      oldScore && points > oldScore
+        ? 'Yeni puan rekoru'
+        : oldBest && elapsed < oldBest
+          ? 'En hızlı uçuş'
+          : !g.hits && !g.revives
+            ? 'Kusursuz uçuş'
+            : 'Uçuş puanı';
+    report =
+      '<div class="flightReport"><b>' +
+      headline +
+      ' · ' +
+      points.toLocaleString('tr-TR') +
+      '</b><small>' +
+      elapsed +
+      ' sn　' +
+      g.grazes +
+      ' sıyrılma　' +
+      g.hits +
+      ' darbe</small></div>';
   }
   if (first) {
-    save.stars[l - 1]++;
-    Object.assign(gift, rewards(l, g.hard));
-    if (!g.hard) {
+    Object.assign(gift, clearReward(l, g.hard));
+    save.stars[l - 1] = g.hard + 1;
+    if (previous === 0) {
       for (const [f, i] of stageGifts[l]) unlock(f, i);
       if (l === 2 && !save.mentors[0]) {
         save.mentors[0] = 1;
         if (save.mentor === -1) save.mentor = 0;
         extra = hint('Lâl, Akademi mentorları arasına katıldı.');
       }
-      if (l % 10 === 0) gift.mana = 30;
     }
   } else if (order) extra = settleOrder(g, won);
   else if (tower) {
@@ -9185,9 +9780,9 @@ function settle(won) {
       gift.elder = 1;
     }
   }
-  const honor = round(
-    (first ? 8 + g.hard * 2 : won ? 3 : tower ? min(5, g.waves.score) : 0) * (1 + 0.2 * mentorBonus(9)),
-  );
+  let prestige = first ? 0 : won ? 3 : tower ? min(5, g.waves.score) : 0;
+  if (first) for (let i = previous; i <= g.hard; i++) prestige += 8 + i * 2;
+  const honor = round(prestige * (1 + 0.2 * mentorBonus(9)));
   const gold = round(g.coins * (1 + 0.15 * mentorBonus(8)));
   save.honor += honor;
   save.gold += gold;
@@ -9201,13 +9796,17 @@ function settle(won) {
     : g.kills + ' / ' + g.waves.total + ' düşman   ·   %' + floor((g.kills * 100) / g.waves.total);
   const title = tower ? 'Kule sonucu' : won ? 'Zafer' : 'Yenilgi';
   const advice =
-    g.ward <= 0
-      ? 'Kalkan tükendi. Pembe atışların arasından geç.'
-      : g.trial
-        ? 'Sınavı tekrar deneyebilirsin.'
-        : g.kills < g.need
-          ? 'En az ' + g.need + ' düşman yenmelisin.'
-          : 'Uçuş tamamlanmadı.';
+    !g.trial && g.waves.done && g.kills < g.need
+      ? 'Hedefe ' + (g.need - g.kills) + ' düşman kaldı. Yanlardan gelen grupları erken karşıla.'
+      : !g.trial && hasCharm() && !g.charmUsed && g.seconds > 6
+        ? 'Tılsımını kullanmadın. Soldaki ikinci büyü kalabalıkta işine yarar.'
+        : g.ward <= 0
+          ? 'Kalkan tükendi. Pembe atışların arasından geç.'
+          : g.trial
+            ? 'Sınavı tekrar deneyebilirsin.'
+            : g.kills < g.need
+              ? 'En az ' + g.need + ' düşman yenmelisin.'
+              : 'Uçuş tamamlanmadı.';
   const next = order ? 'orderHall' : g.trial ? 'trials' : !won ? 'retry' : l === 100 ? 'ending' : 'next';
   mapPage = chapterOf(l);
   menuOrigin = 'academy';
@@ -9226,6 +9825,7 @@ function settle(won) {
       '<h3>' +
       score +
       '</h3>' +
+      report +
       (!won && !tower && !order ? hint(advice) : '') +
       well(
         '<div class="row">' +
@@ -9252,6 +9852,7 @@ function settle(won) {
                 : 'Sonraki etap',
       ) +
       '<div class="row">' +
+      (won && !g.trial ? btn('retry', 'Tekrar', 'chip') : '') +
       btn('team', 'Takım', 'chip') +
       btn('academy', 'Akademi', 'chip') +
       btn('map', 'Harita', 'chip') +
@@ -9321,6 +9922,22 @@ function action(op, i = 0) {
     case 'start':
       firstTouch();
       break;
+    case 'openingSetup':
+      pick(1, save.preferred, 'start');
+      break;
+    case 'records':
+      flightBook();
+      break;
+    case 'recordChapter':
+      flightBook(i);
+      break;
+    case 'recordTier':
+      flightBook(mapPage, i);
+      break;
+    case 'recordPick':
+      if (recordTier === 2 && save.stars[i - 1] < 2) return toast('Zor mod için önce Normal’de kazan.');
+      pick(i, recordTier, 'records');
+      break;
     case 'quick':
       pick(entry());
       break;
@@ -9328,6 +9945,7 @@ function action(op, i = 0) {
       pick(min(100, g.level + 1), g.hard);
       break;
     case 'retry':
+      briefBack = 'map';
       choice = g.level;
       hardness = g.hard;
       selected = -1;
@@ -9352,9 +9970,23 @@ function action(op, i = 0) {
     case 'goStory':
       startBrief(true);
       break;
+    case 'trainNow': {
+      const m = save.mount;
+      if (save.levels[m] < unitLimit(0))
+        paid('gold', trainCost(0, m), () => save.levels[m]++, brief, mountNames[m] + ' güçlendi.');
+      break;
+    }
+    case 'refuel':
+      refill();
+      if (save.mana < 5 + hardness) {
+        save.mana += 20;
+        commit();
+        audio.play('power');
+      }
+      brief();
+      break;
     case 'difficulty':
-      if (i > save.stars[choice - 1])
-        return toast('Önce ' + difficulties[save.stars[choice - 1]] + ' zorluğunu geç.');
+      if (i === 2 && save.stars[choice - 1] < 2) return toast('Zor mod için önce Normal’de kazan.');
       hardness = i;
       brief();
       break;
@@ -9570,15 +10202,20 @@ function alchemy(p = recipePage) {
   recipePage = p;
   page(
     'Simya masası',
-    hint('İki ebeveyn de sende kalır. Melez, yüksek olan eğitim seviyesini devralır.') +
+    hint('Ebeveynlerin sende kalır. Eğitim ve uyanış seviyelerini sonradan da aktarabilirsin.') +
       recipes
         .slice(3 * p, 3 * p + 3)
         .map(([a, b, result]) => {
           const known = save.owned[result],
             ready = save.owned[a] && save.owned[b];
+          const inherit =
+            ready &&
+            known &&
+            (save.levels[result] < max(save.levels[a], save.levels[b]) ||
+              save.awl[result] < max(save.awl[a], save.awl[b]));
           return `<div class="recipe">
  <div class="spread">${stageParent(a)}<b>+</b>${stageParent(b)}<b>›</b>${stageParent(result)}</div>
- <div class="spread"><span>Kademe ${tier[result]}</span>${known ? btn('parent', 'İncele', 'chip', result) : btn('fuse', ready ? 'Birleştir' : 'Ebeveyni bul', ready ? 'chip chosen' : 'chip', result)}</div></div>`;
+ <div class="spread"><span>Kademe ${tier[result]}</span>${inherit ? btn('fuse', 'Seviyeyi aktar', 'chip chosen', result) : known ? btn('parent', 'İncele', 'chip', result) : btn('fuse', ready ? 'Birleştir' : 'Ebeveyni bul', ready ? 'chip chosen' : 'chip', result)}</div></div>`;
         })
         .join('') +
       space +
@@ -9590,12 +10227,19 @@ function alchemy(p = recipePage) {
 }
 function fuse(i) {
   const recipe = recipes.find(r => r[2] === i);
-  if (!recipe || save.owned[i]) return;
+  if (!recipe) return;
   const [a, b] = recipe;
   if (!save.owned[a] || !save.owned[b]) return visitParent(!save.owned[a] ? a : b);
+  save.levels[i] = max(save.levels[i], save.levels[a], save.levels[b]);
+  save.awl[i] = max(save.awl[i], save.awl[a], save.awl[b]);
+  if (save.owned[i]) {
+    commit();
+    alchemy();
+    audio.play('upgrade');
+    toast(mountNames[i] + ' güçlendi.');
+    return;
+  }
   save.owned[i] = true;
-  save.levels[i] = max(save.levels[a], save.levels[b]);
-  save.awl[i] = max(save.awl[a], save.awl[b]);
   equipFamily(0, i);
   commit();
   award(
@@ -10332,7 +10976,7 @@ function ranks(p = floor(rank() / 8)) {
   page(
     'Akademi unvanları',
     cost('medal', save.honor) +
-      hint('Her unvan saldırı ve kalkanını güçlendirir. İlk zaferde 8 veya daha çok şöhret kazan.') +
+      hint('Her unvan saldırı ve kalkanını güçlendirir. Yeni bir yıldızla en az 8 şöhret kazan.') +
       rankNames
         .slice(p * 8, p * 8 + 8)
         .map((name, j) => {
@@ -10505,13 +11149,15 @@ function help(options) {
   }
   page(
     'Nasıl oynanır?',
-    hero('mount0', 180) +
+    hero('mount0', 133) +
       well(
         '<h3>Sürükleyerek uç</h3><p>Ateş otomatiktir. Mavi noktayı pembe mermilerden koru. Kalkan zamanla tükenir.</p>' +
           line +
           '<p>Yeşil küreleri toplayıp asanı güçlendir. Sol alttaki büyüleri kullan. Liderlerin mühürlerini kır.</p>' +
           line +
-          '<p>İlk zafer bir yıldız verir. Aynı etabı Normal ve Zor modda geçerek üç yıldıza ulaş.</p>',
+          '<p>Kolay’da bir, Normal’de iki yıldız alırsın. Üçüncü yıldız için Zor’da kazan.</p>' +
+          line +
+          '<p>Mermilerden son anda sıyrıl. Puanın her sıyrılışta 5 kata kadar artar. Hasar almadan bitirirsen 1.500 ek puan kazanırsın.</p>',
       ) +
       '<p class="keyboard subtle">WASD ve yön tuşları · Shift ile yavaşla<br>Boşluk · Nefes　 E · Tılsım　 P · Duraklat</p>' +
       space +
@@ -12194,6 +12840,7 @@ function hud() {
   $('ward').style.transform = 'scaleX(' + ward + ')';
   $('wtext').textContent = 'Kalkan  %' + ceil(ward * 100);
   $('amount').textContent = g.coins;
+  scoreHud(g);
   $('goal').hidden = !!g.boss;
   $('wave').textContent = g.trial ? w.waveText : g.level + '. Etap   ·   Dalga ' + w.wave + '/' + w.count;
   $('target').textContent = g.trial ? w.goalText : 'Hedef   ' + g.kills + ' / ' + g.need;
@@ -12207,13 +12854,22 @@ function hud() {
     const s = g[id],
       el = $(id),
       cover = el.querySelector('strong');
+    // Logical centers follow the bottom-anchored spell stack, including a solo breath.
+    const cy = H - 170 - 28 - (id === 'breath' && hasCharm() ? 78 : 0);
+    const overlaps =
+      (abs(g.player.x - 45) < 64 && abs(g.player.y - cy) < 51) ||
+      g.threats.some(
+        b =>
+          b.x < 110 &&
+          (hypot(b.x - 45, b.y - cy) < 43 + b.r ||
+            hypot(b.x + b.vx * 0.08 - 45, b.y + b.vy * 0.08 - cy) < 43 + b.r),
+      );
+    el.classList.toggle('exposed', overlaps);
     el.classList.toggle('active', !!s.on);
-    cover.style.background = s.cool
-      ? 'conic-gradient(#061428cc ' + s.cool / s.total + 'turn,transparent 0)'
-      : s.on
-        ? '#09132d42'
-        : 'none';
-    cover.textContent = s.on || s.cool ? ceil(s.on || s.cool) : '';
+    el.classList.toggle('queued', !!s.queued);
+    el.classList.toggle('charging', !!s.cool);
+    if (s.cool) el.style.setProperty('--remaining', s.cool / s.total + 'turn');
+    cover.textContent = s.queued ? 'Sırada' : s.on || s.cool ? ceil(s.on || s.cool) : '';
   }
   const buffs =
     (g.bubble > 0 ? 'Küre ' + ceil(g.bubble) + ' sn  ' : '') +
@@ -12231,35 +12887,50 @@ function input() {
   window.addEventListener('resize', resize);
   document.addEventListener('contextmenu', e => e.preventDefault());
   document.addEventListener('pointerdown', ensureAudio);
-  document.addEventListener('keydown', e => {
-    if (e.code === 'Escape' && mode === 'ready') academy();
-  });
-  canvas.addEventListener('pointerdown', e => {
-    if (e.button !== 0 || drag) return;
+  // Capture on the field even for a spell tap. noInput() cancels the entire
+  // gesture when changing scenes, including a pending tap that has yet to lift.
+  function beginPointer(e, spell) {
+    if (e.button !== 0) return;
     e.preventDefault();
-    if (mode === 'ready') launch();
+    if (mode === 'ready' && !spell) launch();
     if (mode !== 'play' || run.finishing) return;
+    if (drag) {
+      if (spell && e.pointerId !== drag.id) cast(spell);
+      return;
+    }
     canvas.setPointerCapture(e.pointerId);
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
-  });
-  canvas.addEventListener('pointermove', e => {
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, spell };
+  }
+  function movePointer(e) {
     if (!drag || drag.id !== e.pointerId || mode !== 'play') return;
+    const dx = e.clientX - drag.x,
+      dy = e.clientY - drag.y;
+    if (drag.spell) {
+      if (dx * dx + dy * dy <= 36) return;
+      drag.spell = null;
+    }
     const b = canvas.getBoundingClientRect(),
       p = run.player;
-    p.x = clamp(p.x + ((e.clientX - drag.x) * W) / b.width, 18, W - 18);
-    p.y = clamp(p.y + ((e.clientY - drag.y) * H) / b.height, 115, H - 51);
+    p.x = clamp(p.x + (dx * W) / b.width, 18, W - 18);
+    p.y = clamp(p.y + (dy * H) / b.height, 115, H - 51);
     drag.x = e.clientX;
     drag.y = e.clientY;
-  });
-  canvas.addEventListener('lostpointercapture', e => {
-    if (drag?.id === e.pointerId) drag = null;
-  });
-  for (const key of ['breath', 'charm'])
-    $(key).addEventListener('pointerdown', e => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.button === 0) cast(key);
-    });
+  }
+  function endPointer(e) {
+    if (drag?.id !== e.pointerId) return;
+    if (e.type === 'pointerup' && mode === 'play') {
+      movePointer(e);
+      if (drag.spell) cast(drag.spell);
+    }
+    drag = null;
+  }
+  canvas.addEventListener('pointerdown', e => beginPointer(e, null));
+  for (const key of ['breath', 'charm']) $(key).addEventListener('pointerdown', e => beginPointer(e, key));
+  // WebKit can deliver a quick tap's pointerup to the original button despite
+  // canvas capture. Listen at the common ancestor so it still resolves once.
+  $('game').addEventListener('pointermove', movePointer);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    $('game').addEventListener(type, endPointer);
   document.addEventListener('click', e => {
     const el = e.target.closest('button');
     if (!el || el.disabled) return;
@@ -12280,7 +12951,8 @@ function input() {
     if (k === 'Tab' || ((k === 'Space' || k === 'Enter') && e.target.tagName === 'BUTTON')) return;
     ensureAudio();
     if (['Escape', 'KeyP'].includes(k) && !e.repeat) {
-      if (mode === 'pause') resume();
+      if (mode === 'ready' && k === 'Escape') academy();
+      else if (mode === 'pause') resume();
       else if (mode === 'play') pause();
       else if (mode === 'menu' && $('back')) $('back').click();
       return;
