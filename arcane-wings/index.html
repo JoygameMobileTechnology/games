@@ -44,6 +44,7 @@ button {
   text-shadow: inherit;
   touch-action: manipulation;
   transition:
+    scale 0.13s,
     transform 0.13s,
     filter 0.16s;
   isolation: isolate;
@@ -52,7 +53,7 @@ button:hover {
   filter: brightness(1.13);
 }
 button:active:not(:disabled) {
-  transform: scale(0.945);
+  scale: 0.96;
 }
 button:disabled {
   cursor: default;
@@ -2935,6 +2936,11 @@ body {
   height: 33px;
   top: -3px;
 }
+.resourceItem:before {
+  content: "";
+  position: absolute;
+  inset: -11px 0 -2px;
+}
 .resourceItem img {
   filter: drop-shadow(0 2px 1px #000);
   flex: none;
@@ -2980,6 +2986,11 @@ body {
   flex-direction: column;
   padding: 23px;
   position: relative;
+}
+.deckDialog .loot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 19px;
 }
 .deckDialog h2 {
   font-size: 27px;
@@ -7445,6 +7456,9 @@ body {
 }
 #game.low #hud #staff {
   opacity: 0.15;
+}
+#over:has(> #count) {
+  pointer-events: none;
 }
 #game:has(.flightShade) #over {
   background: none;
@@ -13820,12 +13834,14 @@ function noInput() {
   keys.clear();
 }
 function state(next) {
+  // Keep only the movement that the player armed during this countdown.
+  if (mode !== 'resume' || next !== 'play') noInput();
   mode = next;
-  noInput();
   $('game').classList.remove('near', 'low');
   $('over').replaceChildren();
   $('toast').hidden = true;
   $('ready').hidden = mode !== 'ready';
+  $('spells').inert = mode === 'resume';
   const active = ['play', 'pause', 'resume', 'mend', 'end'].includes(mode);
   $('hud').hidden = !active;
   $('scene').classList.toggle('playing', active);
@@ -15636,6 +15652,9 @@ let choice = 1,
 function screen(content, returnTo = 'map', cls = '') {
   state('menu');
   refill();
+  dialogOrigin = null;
+  if (!cls.includes('bazaar') && !(cls.includes('hangarView') && detailBack === 'poolBack'))
+    supplyVisit = null;
   const el = $('over');
   el.style.setProperty('--deck', 'url(' + images.deck.src + ')');
   el.style.setProperty('--atlasPaper', 'url(' + images.atlasPaper.src + ')');
@@ -15858,6 +15877,13 @@ function pick(n, difficulty = suggestedTier(n), back = 'map') {
   menuOrigin = 'brief';
   brief();
 }
+function prepareRetry(g) {
+  choice = g.level;
+  hardness = g.hard;
+  briefBack = 'map';
+  selected = -1;
+  menuOrigin = 'brief';
+}
 function startBrief(skip = false) {
   const c = chapterOf(choice);
   if (!skip && choice > 1 && choice % 10 === 1 && !save.stories[c]) return story(c, 0, true);
@@ -16053,10 +16079,6 @@ function settle(won) {
   stats.spells += g.casts;
   save.bossWins += g.bossKills;
   stats.bosses += g.bossKills;
-  const unlock = (f, i) => {
-    if (unlockUnit(f, i)) earned.push(stamp(unitArt(f, i), unitName(f, i)));
-    else gift.dust = (gift.dust || 0) + 20;
-  };
   if (won && !g.trial) {
     const key = l + '.' + g.hard;
     const oldBest = save.best[key],
@@ -16087,15 +16109,17 @@ function settle(won) {
       ' darbe</small></div>';
   }
   if (first) {
-    Object.assign(gift, clearReward(l, g.hard));
+    const rewards = levelLoot(l, g.hard);
+    Object.assign(gift, rewards.amounts);
     save.stars[l - 1] = g.hard + 1;
-    if (previous === 0) {
-      for (const [f, i] of stageGifts[l]) unlock(f, i);
-      if (l === 2 && !save.mentors[0]) {
-        save.mentors[0] = 1;
-        if (save.mentor === -1) save.mentor = 0;
-        extra = hint('Lâl, Akademi mentorları arasına katıldı.');
-      }
+    for (const [f, i] of rewards.unlocks) {
+      unlockUnit(f, i);
+      earned.push(stamp(unitArt(f, i), unitName(f, i)));
+    }
+    if (rewards.mentor) {
+      save.mentors[0] = 1;
+      if (save.mentor === -1) save.mentor = 0;
+      extra = hint('Lâl, Akademi mentorları arasına katıldı.');
     }
   } else if (island) extra = settleIsles(g, won);
   else if (order) extra = settleOrder(g, won);
@@ -16183,11 +16207,13 @@ function action(op, i = 0) {
       resourceInfo(i);
       break;
     case 'resourceMarket':
-      if (document.querySelector('.chartPage')) menuOrigin = 'map';
-      if (document.querySelector('.taskDetail')) menuOrigin = 'currentTask';
-      closeDeckDialog();
-      showShop();
-      jumpShelf([2, 0, 1, 0][i]);
+      openSupplies([2, 0, 1, 0][i]);
+      break;
+    case 'scrollMarket':
+      openSupplies(1, i);
+      break;
+    case 'supplyBack':
+      supplyVisit?.restore();
       break;
     case 'dismissDeck':
       closeDeckDialog();
@@ -16267,6 +16293,7 @@ function action(op, i = 0) {
       pick(1, save.preferred, 'start');
       break;
     case 'records':
+      if (document.querySelector('.briefPage')) recordTier = hardness;
       recordsHome = document.querySelector('.standingsFile')
         ? 'standings'
         : document.querySelector('.briefPage') && briefBack !== 'records'
@@ -16292,11 +16319,7 @@ function action(op, i = 0) {
       pick(min(100, g.level + 1), g.hard);
       break;
     case 'retry':
-      briefBack = 'map';
-      choice = g.level;
-      hardness = g.hard;
-      selected = -1;
-      menuOrigin = 'brief';
+      prepareRetry(g);
       brief();
       break;
     case 'pick':
@@ -16481,7 +16504,7 @@ function closeDeckDialog() {
   el.remove();
   const stage = $('over').firstElementChild;
   if (stage) stage.inert = false;
-  dialogOrigin?.focus({ preventScroll: true });
+  if (dialogOrigin?.isConnected) dialogOrigin.focus({ preventScroll: true });
   dialogOrigin = null;
 }
 function openDeckDialog(body) {
@@ -16868,6 +16891,7 @@ function openFilters() {
 // A pilot can edit all four loadouts without leaving the equipment deck.
 // Keep family and page numbers separate from permanent collection IDs.
 function team() {
+  if (document.querySelector('.flightResult') && run && !run.trial && !run.win) prepareRetry(run);
   if (document.querySelector('.chartPage')) menuOrigin = 'map';
   if (document.querySelector('.taskDetail')) menuOrigin = 'currentTask';
   familyScreen(0, unitPage(0, save.mount));
@@ -17376,7 +17400,7 @@ function missingScroll(type) {
       art(currency, 100) +
       cost(currency, required - save[currency]) +
       hint('Eksik parşömenleri seferde kazanabilir veya dükkândan alabilirsin.') +
-      btn('resourceMarket', 'Dükkâna git', 'runeGreen'),
+      btn('scrollMarket', 'Dükkâna git', 'runeGreen', type),
   );
 }
 
@@ -17909,9 +17933,42 @@ const vaultPanel = (title, body, extra = '') =>
   body +
   '</section>';
 const marketImage = (world, shade) => '--backcloth:url(' + images[world].src + ');--prize:' + shade;
+// Keep the originating unit and upgrade while the player browses the shop.
+// A different modal in the summon pool can reuse the global inspection index.
+let supplyVisit = null;
+function openSupplies(section, promotion) {
+  const page = $('over').firstElementChild.classList;
+  if (page.contains('chartPage')) menuOrigin = 'map';
+  if (page.contains('taskDetail')) menuOrigin = 'currentTask';
+  if (page.contains('hangarView') && detailBack !== 'poolBack') {
+    const f = family,
+      m = inspect,
+      back = detailBack;
+    supplyVisit = {
+      label: promotion === 0 ? 'Uyanışa dön' : promotion === 1 ? 'Yükselişe dön' : 'Birime dön',
+      restore() {
+        showUnit(f, m, back);
+        if (promotion != null) promoteUnit(promotion);
+      },
+    };
+  } else if (page.contains('hangar')) {
+    const f = family,
+      p = shelf;
+    supplyVisit = { label: 'Takıma dön', restore: () => familyScreen(f, p) };
+  } else if (page.contains('armory')) {
+    supplyVisit = { label: 'Atölyeye dön', restore: () => equipment() };
+  }
+  closeDeckDialog();
+  showShop();
+  jumpShelf(section);
+}
 function stall(active, body, name, footer = '') {
   const label = { brief: 'Uçuşa dön', map: 'Haritaya dön', currentTask: 'Sınava dön' }[menuOrigin];
-  const back = label ? btn(menuOrigin, glyph('back') + label, 'runeTab merchantReturn') : '';
+  const back = supplyVisit
+    ? btn('supplyBack', glyph('back') + supplyVisit.label, 'runeTab merchantReturn')
+    : label
+      ? btn(menuOrigin, glyph('back') + label, 'runeTab merchantReturn')
+      : '';
   screen(
     resourceBar() +
       back +
@@ -19052,7 +19109,7 @@ function ranks(tab = 0, close = 'academy') {
   }
   dossier(
     'Akademi sicili',
-    tabs + '<div class="rankLedger">' + rows + '</div>' + footer,
+    tabs + '<div class="rankLedger" tabindex="0" aria-label="Sicil listesi">' + rows + '</div>' + footer,
     'rankFile',
     close,
   );
@@ -23795,20 +23852,31 @@ function routeMap(c = mapPage) {
     'runeScreen chartPage',
   );
 }
+// Preview and settlement share the same currency amounts. An already-owned
+// stage unlock becomes rune dust. Inspecting the offer never mutates a save.
 function levelLoot(l, h) {
-  const gold = clearReward(l, h),
-    prizes = [];
+  const amounts = clearReward(l, h),
+    prizes = [],
+    unlocks = [];
+  for (const k of Object.keys(amounts)) if (!amounts[k]) delete amounts[k];
+  const mentor = !save.stars[l - 1] && l === 2 && !save.mentors[0];
   if (!save.stars[l - 1]) {
-    for (const [f, i] of stageGifts[l]) if (!unitLevel(f, i)) prizes.push([unitArt(f, i), unitName(f, i)]);
-    if (l === 2 && !save.mentors[0]) prizes.push([portrait(2), 'Mentor Lâl']);
+    for (const [f, i] of stageGifts[l]) {
+      if (unitLevel(f, i)) amounts.dust = (amounts.dust || 0) + 20;
+      else {
+        unlocks.push([f, i]);
+        prizes.push([unitArt(f, i), unitName(f, i)]);
+      }
+    }
+    if (mentor) prizes.push([portrait(2), 'Mentor Lâl']);
   }
-  return { gold, prizes };
+  return { amounts, prizes, unlocks, mentor };
 }
 function rewardDetails() {
-  const { gold, prizes } = levelLoot(choice, hardness);
+  const { amounts, prizes } = levelLoot(choice, hardness);
   openDeckDialog(
     '<h2>İlk zafer ödülleri</h2>' +
-      loot(gold, 34) +
+      loot(amounts, 34) +
       prizes.map(([k, n]) => stamp(k, n)).join('') +
       hint(choice + '. Etap · ' + difficulties[hardness]) +
       btn('dismissDeck', 'Tamam', 'runeGreen'),
@@ -23820,7 +23888,7 @@ function brief() {
   const l = choice,
     earned = save.stars[l - 1],
     cleared = earned > hardness,
-    { gold, prizes } = levelLoot(l, hardness);
+    { amounts, prizes } = levelLoot(l, hardness);
   const key = l + '.' + hardness,
     best = save.best[key],
     record = save.records[key];
@@ -23845,7 +23913,7 @@ function brief() {
       );
     })
     .join('');
-  const rewards = Object.entries(gold)
+  const rewards = Object.entries(amounts)
     .map(([k, n]) => [k, n.toLocaleString('tr-TR')])
     .concat(prizes.map(([k]) => [k, '+1']));
   const prizeShelf = cleared
@@ -23965,7 +24033,7 @@ function brief() {
       '<div class="hangLabel">Uçuş iksirleri</div><div class="boostRack">' +
       tech +
       '</div>' +
-      hint(selected < 0 ? '' : potText[selected]) +
+      hint(selected < 0 ? 'Uçuş için bir iksir seçebilirsin.' : potText[selected]) +
       info +
       '</section>' +
       commandRail(briefBack, go, end),
@@ -24015,6 +24083,8 @@ function resize() {
   // Keep bilinear filtering at the backing resolution. High-quality downsampling
   // per frame is especially expensive with multiple animated boss layers.
   ctx.imageSmoothingQuality = 'low';
+  // Setting the backing size clears the field. Frozen scenes have no draw loop.
+  if (mode === 'pause' || mode === 'mend') draw(ctx, run);
 }
 function updateSound() {
   const on = save.music || save.fx;
@@ -24100,17 +24170,32 @@ function input() {
     if (e.button !== 0) return;
     e.preventDefault();
     if (mode === 'ready' && !spell) launch();
-    if (mode !== 'play' || run.finishing) return;
+    const counting = mode === 'resume';
+    if ((mode !== 'play' && !counting) || run.finishing) return;
     if (drag) {
       if (spell && e.pointerId !== drag.id) cast(spell);
       return;
     }
     canvas.setPointerCapture(e.pointerId);
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, spell, direct: save.directFlight && !spell };
+    // A countdown touch anchors a relative drag. Never snap to the finger
+    // or trigger a spell when the frozen field starts moving again.
+    drag = {
+      id: e.pointerId,
+      x: e.clientX,
+      y: e.clientY,
+      spell: counting ? null : spell,
+      direct: !counting && save.directFlight && !spell,
+    };
     if (drag.direct) movePointer(e);
   }
   function movePointer(e) {
-    if (!drag || drag.id !== e.pointerId || mode !== 'play') return;
+    if (!drag || drag.id !== e.pointerId) return;
+    if (mode === 'resume') {
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      return;
+    }
+    if (mode !== 'play') return;
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y;
     if (drag.spell) {
@@ -24146,14 +24231,15 @@ function input() {
     const el = e.target.closest('button');
     if (!el || el.disabled) return;
     const op = el.dataset.act;
+    if (!op) return;
+    // Keyboard activation needs the focused trigger for dialog return
+    // and for rebuilding a row of settings after changing an option.
+    if (e.detail) el.blur();
     if (op === 'breath' || op === 'charm') {
       if (e.detail === 0) cast(op);
-      el.blur();
       return;
     }
-    if (!op) return;
     if (el.closest('.deckNav')) menuOrigin = 'academy';
-    el.blur();
     audio.play('tap');
     action(op, Number(el.dataset.id) || 0);
   });
@@ -24163,49 +24249,42 @@ function input() {
     if (e.target.tagName === 'INPUT' && k !== 'Escape' && k !== 'KeyP') return;
     if (k === 'Tab' || ((k === 'Space' || k === 'Enter') && e.target.tagName === 'BUTTON')) return;
     ensureAudio();
-    if (['Escape', 'KeyP'].includes(k) && !e.repeat) {
+    if (k === 'Escape' || (k === 'KeyP' && ['play', 'resume', 'pause'].includes(mode))) {
+      if (e.repeat) return;
       if ($('deckDialog')) {
         closeDeckDialog();
         return;
       }
       if (mode === 'ready' && k === 'Escape') academy();
       else if (mode === 'pause') resume();
-      else if (mode === 'play') pause();
+      else if (mode === 'play' || mode === 'resume') pause();
       else if (mode === 'menu' && $('back')) $('back').click();
       else if (mode === 'menu' && document.querySelector('.merchantReturn'))
         document.querySelector('.merchantReturn').click();
       else if (mode === 'menu' && document.querySelector('.deckNav')) academy();
       return;
     }
-    if (
-      ![
-        'ArrowLeft',
-        'ArrowRight',
-        'ArrowUp',
-        'ArrowDown',
-        'KeyW',
-        'KeyA',
-        'KeyS',
-        'KeyD',
-        'Space',
-        'Enter',
-        'KeyE',
-        'ShiftLeft',
-      ].includes(k)
-    )
-      return;
+    if (!['ready', 'play', 'resume'].includes(mode)) return;
+    const movement = [
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowUp',
+      'ArrowDown',
+      'KeyW',
+      'KeyA',
+      'KeyS',
+      'KeyD',
+      'ShiftLeft',
+    ].includes(k);
+    if (!movement && !['Space', 'Enter', 'KeyE'].includes(k)) return;
     e.preventDefault();
     if (e.repeat) return;
-    if (mode === 'ready') {
-      launch();
-      keys.add(k);
-      return;
-    }
-    if (mode === 'play') {
-      keys.add(k);
+    if (mode === 'ready') launch();
+    else if (mode === 'play') {
       if (k === 'Space') cast('breath');
       if (k === 'KeyE') cast('charm');
     }
+    if (movement && (mode === 'play' || mode === 'resume')) keys.add(k);
   });
   window.addEventListener('keyup', e => keys.delete(e.code));
   function suspend() {
