@@ -136,6 +136,13 @@ const migrated = game.restore({ ...save, v: 4, honor: 27, crystal: 56, activeSlo
 assert.deepEqual([migrated.honor, migrated.openSlots, migrated.crystal, migrated.activeSlot], [49, 2, 56, 1]);
 assert.deepEqual(game.restore(migrated), migrated);
 
+// Pilots saved before the icon choice inherit Moonstone. An explicit
+// Classic choice must survive the same restore path, including false.
+const { moonIcons, ...previousPilot } = migrated;
+assert.equal(moonIcons, true);
+assert.deepEqual(game.restore(previousPilot), migrated);
+assert.deepEqual(game.restore({ ...previousPilot, moonIcons: false }), { ...migrated, moonIcons: false });
+
 // Digests of the three ordered columns in EnemyCounterSheet, the grouped
 // scene waves, and LevelRewardSheet [gold, gem, honor, module] respectively.
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
