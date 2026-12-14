@@ -15,13 +15,95 @@ function section(name, end) {
 const boot = new Function('document', 'location', 'localStorage', [
   '"use strict";',
   section('CATALOG', 'SOUND'),
-  section('ROUTES', 'BOSSES'),
-  section('ENGINE', 'MAGIC'),
+  section('ROUTES', 'TRIALS'),
+  section('ENGINE', 'LANDSCAPE'),
+  'const audio = { play() {} }, paintEnemy = () => {};',
+  'toast = () => {};',
+  'function startFlight() { images.fire = images.charm0 = {}; prep(1); mode = "play"; return run; }',
   'return { save, restore, isComplete, slotCount, unlocked, rank, lockReason, maxDifficulty,',
+  '  startFlight, step, W,',
   '  campaignRoutes, createWaves, campaignHonor, rewards, clearReward, stageGifts, foeNames };',
 ].join('\n'));
-const document = { getElementById: () => ({ getContext: () => ({}) }) };
+const document = {
+  getElementById: () => ({ getContext: () => ({}), setAttribute() {}, querySelector: () => ({}) }),
+};
 const load = hash => boot(document, { hash }, { getItem: key => key.endsWith('.active') ? 'true' : null });
+
+// Fire the first unmodified volley at the actual opening formation on Easy.
+{
+  const flight = load('');
+  const g = flight.startFlight();
+  const dt = 1 / 120;
+  flight.step(dt);
+  assert.equal(g.shots.length, 6);
+  const line = g.player.y - 280;
+  const xs = g.shots.map(b => b.x + (b.vx * (line - b.y)) / b.vy);
+  const spread = (Math.max(...xs) - Math.min(...xs)) / flight.W;
+  assert.ok(Math.abs(spread - 0.14) < 0.01, 'Starter spread ' + spread);
+  const angles = g.shots.map(b => Math.round(Math.atan2(b.vx, -b.vy) * 1800 / Math.PI) || 0);
+  assert.deepEqual(angles.sort((a, b) => a - b), [-40, -12, 0, 0, 12, 40]);
+  const arrow = g.waves.targets.find(e => e.kind === 'arrow');
+  assert.ok(arrow, 'Opening wave should contain an arrow');
+  const shot = g.shots[0];
+  assert.ok(g.shots.every(b => b.d === shot.d));
+  let hits = 0;
+  while (arrow.hp > 0 && hits < 9) {
+    assert.ok(g.waves.hit(arrow.x, arrow.y, shot.r, shot.d));
+    hits++;
+  }
+  assert.equal(hits, 8, 'Starter hits per arrow');
+
+  // Keep the simulation running without enemy fire or further drops.
+  g.waves = { step() {}, hit: () => false };
+  g.drops.length = 0;
+  function volleys(seconds, interval) {
+    let count = 0;
+    let last;
+    const frames = Math.round(seconds / dt);
+    for (let frame = 0; frame < frames; frame++) {
+      g.shots.length = 0;
+      flight.step(dt);
+      if (!g.shots.length) continue;
+      assert.equal(g.shots.length, 6);
+      if (count) {
+        const gap = (frame - last) * dt;
+        assert.ok(Math.abs(gap - interval) <= dt, 'Unexpected volley interval ' + gap);
+      }
+      last = frame;
+      count++;
+    }
+    return count;
+  }
+  const orb = () => g.drops.push({ kind: 'orb', x: g.player.x, y: g.player.y, vx: 0, age: 0 });
+  assert.equal(volleys(3.2, 0.16), 20, '160 ms between starter volleys');
+  orb();
+  assert.equal(volleys(2.4, 0.08), 30, 'Green orb doubles cadence');
+  orb();
+  assert.equal(volleys(6, 0.08), 75, 'A second orb refreshes the six seconds without stacking');
+  assert.equal(g.rapid, 0);
+  assert.equal(volleys(3.2, 0.16), 20, 'Starter cadence returns after expiry');
+}
+
+// Green orbs affect the rider alone, even when all three attacks are active.
+function shotCounts(boosted) {
+  const flight = load('');
+  flight.save.familiars[0] = 1;
+  const g = flight.startFlight();
+  g.waves = { step() {}, hit: () => false };
+  g.breath.on = 8;
+  if (boosted) g.drops.push({ kind: 'orb', x: g.player.x, y: g.player.y, vx: 0, age: 0 });
+  const counts = { gold: 0, fan: 0, owl: 0 };
+  for (let i = 0; i < 120 * 3.2; i++) {
+    flight.step(1 / 120);
+    for (const shot of g.shots) counts[shot.kind]++;
+    g.shots.length = 0;
+  }
+  return counts;
+}
+const regular = shotCounts(false);
+assert.ok(regular.fan > 0 && regular.owl > 0);
+assert.deepEqual(shotCounts(true), { ...regular, gold: regular.gold * 2 });
+
 const game = load('');
 const { save, campaignRoutes, createWaves } = game;
 assert.equal(game.isComplete(), false);
@@ -94,4 +176,4 @@ for (const [i, modes] of campaignRoutes.entries()) {
     }
   }
 }
-console.log('Passed campaign saves, unlocks, 300 reward rows, and 600 wave simulations.');
+console.log('Passed starter fire, campaign saves, unlocks, 300 reward rows, and 600 wave simulations.');

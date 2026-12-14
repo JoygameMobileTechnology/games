@@ -8133,7 +8133,7 @@ body.reduce .outcomeCrest {
         <button id="breath" data-act="breath" aria-label="Alev nefesi" class="spell"><img data-art="fire" alt=""><strong></strong><small class="keyboard">BOŞLUK</small></button>
         <button id="charm" data-act="charm" aria-label="Tılsım" class="spell"><img data-art="comet" alt=""><strong></strong><small class="keyboard">E</small></button>
       </div>
-      <div id="staff"></div>
+      <div id="staff"><span></span></div>
     </div>
     <div id="over" class="cover"></div>
     <div id="toast" hidden role="status"></div>
@@ -8973,9 +8973,9 @@ mentorGifts.push(
   'Nefes gücü +%25',
   'Yakın sıyrılma puanı +%30',
   'Kalkan aşınması −%25',
-  'Küre süresi +2 sn',
+  'Koruma küresi süresi +2 sn',
   'Yoldaş ateşi +%25',
-  'Asa bir kademe güçlü başlar',
+  'İlk 6 saniye iki kat hızlı ateş et',
   'Hasar sonrası koruma +0,4 sn',
   'Her liderden sonra +15 kalkan',
   'Tılsım gücü +%25',
@@ -10023,15 +10023,16 @@ function createWaves(level, api) {
 
   // Sprite scale, hit radius, base health. Wings are deliberately outside the hurtbox.
   const stats = {
-    imp: [0.83, 17, 14],
+    // A fresh L1 griffin needs 7 direct hits for imp/needle, 8 for arrow.
+    imp: [0.83, 17, 23],
     faerie: [1.02, 20, 28],
     ghost: [1.05, 17, 14],
     raven: [1.31, 25, 58],
     gargoyle: [0.82, 16, 19],
     skiff: [1.36, 26, 72],
     bat: [0.76, 15, 11],
-    needle: [0.75, 15, 10],
-    arrow: [0.74, 16, 17],
+    needle: [0.75, 15, 22],
+    arrow: [0.74, 16, 27],
     harpy: [0.77, 16, 20],
     ember: [1.23, 23, 52],
     serpent: [1.32, 22, 41],
@@ -14211,6 +14212,8 @@ function state(next) {
         : 'pause',
   );
 }
+const rapidSeconds = 6;
+const volleyInterval = 0.16;
 function prep(level, hard = 0, potion = -1, trial = '') {
   const player = { x: 225, y: 636, bank: 0, prevX: 225 };
   const maxWard = shieldPower() * (potion === 3 ? 1.25 : 1);
@@ -14240,7 +14243,6 @@ function prep(level, hard = 0, potion = -1, trial = '') {
     maxWard,
     seconds: 0,
     elapsed: 0,
-    stage: 0,
     coins: 0,
     kills: 0,
     nextOrb: 2,
@@ -14251,7 +14253,7 @@ function prep(level, hard = 0, potion = -1, trial = '') {
     safe: 0,
     bubble: 0,
     haste: 0,
-    breath: { on: 0, cool: 0 },
+    breath: { on: 0, cool: 0, fire: 0 },
     charm: { on: 0, cool: 0 },
     revives: 0,
     shots: [],
@@ -14394,8 +14396,8 @@ function kill(x, y, r = 18, kind, remnant) {
   }
   if (mark === g.nextOrb) {
     drop('orb', -16, 9);
-    g.nextOrb += g.stage < 2 ? 5 : 10;
-    if (g.level === 1 && mark === 2 && save.tutorial) toast('Yeşil ışığı topla, asanı güçlendir!', 2400);
+    g.nextOrb += mark < 12 ? 5 : 10;
+    if (g.level === 1 && mark === 2 && save.tutorial) toast('Yeşil küreyi al, iki kat hızlı ateş et!', 2400);
   } else if (mark % 17 === 0) drop('bubble', -16, 8);
   else if (mark % 11 === 0) drop('potion', -15, 9);
 }
@@ -14490,10 +14492,8 @@ function collect(g, dt) {
       } else {
         if (a.kind === 'orb') {
           heal(g, 5);
-          if (g.stage < 2) {
-            g.stage++;
-            toast(g.stage === 1 ? 'Asa II  ·  Çift ışın' : 'Asa III  ·  Rün yelpazesi', 1200);
-          }
+          g.rapid = rapidSeconds;
+          toast('Atış hızı ×2  ·  ' + rapidSeconds + ' sn', 1200);
         }
         if (a.kind === 'potion') {
           g.haste = 7;
@@ -14638,7 +14638,6 @@ function step(dt) {
       2850,
     );
   }
-  g.fire -= dt;
   g.familiar -= dt;
   g.seconds += dt;
   g.ward -=
@@ -14754,8 +14753,10 @@ function focusTarget(g) {
   }
   return target;
 }
-// Keep the starter's cadence and coverage. Other riding styles trade
-// precision down the center for overlap, sweeping arcs or delayed hits.
+// The griffin's three mirrored pairs span 14% of the field at 280 units.
+// Other mounts that share its style keep their own spread and damage.
+const griffinInner = 680 * Math.tan((1.2 * PI) / 180);
+const griffinOuter = 680 * Math.tan((4 * PI) / 180);
 function wingVolley(g, ray) {
   const p = g.player,
     k = g.style,
@@ -14766,11 +14767,16 @@ function wingVolley(g, ray) {
   for (const s of [-1, 1]) {
     const spark = (x, v, d, c = 'gold', vy = 700, y = -12, r = 4.8) =>
       ray(p.x + s * x, p.y + y, s * v, -vy, d, c, r);
-    spark(5, 0, 4.2, 'gold', 720, -27);
+    spark(5, 0, g.starter ? 2 : 4.2, 'gold', 720, -27);
     switch (k) {
       case 0:
-        spark(14, 14, 2.9, 'gold', 680, -9);
-        spark(27, 47, 2.9, 'gold', 680, -8);
+        if (g.starter) {
+          spark(11, griffinInner, 2, 'gold', 680, -9);
+          spark(13, griffinOuter, 2, 'gold', 680, -8);
+        } else {
+          spark(14, 14, 2.9, 'gold', 680, -9);
+          spark(27, 47, 2.9, 'gold', 680, -8);
+        }
         break;
       case 1:
         spark(17, 7, 3.3, 'gold', 816, -20);
@@ -14803,8 +14809,10 @@ function wingVolley(g, ray) {
         spark(46, slot * 48, 3.15, 'gold', 691);
         break;
     }
-    if (g.stage >= 1) spark(19, [86, 64, 77, 97, 80, 73, 94, 113][k], 3.2, 'cyan', 693, -15);
-    if (g.stage >= 2) spark(25, [130, 99, 137, 133, 126, 155, 141, 145][k], 2.9, 'cyan', 667, -17);
+    if (g.trial === 'arena') {
+      spark(19, [86, 64, 77, 97, 80, 73, 94, 113][k], 3.2, 'cyan', 693, -15);
+      spark(25, [130, 99, 137, 133, 126, 155, 141, 145][k], 2.9, 'cyan', 667, -17);
+    }
     if (enchanted(g, 11))
       for (let j = -1; j <= 1; j++)
         ray(p.x + s * 82 + j * 8, p.y + 8, 25 * j, -688, 5 * g.spellPower, 'cyan');
@@ -14859,7 +14867,8 @@ function tuneFlight(g) {
   g.volley = 0;
   g.runes = runeSets[save.spell];
   g.runeTimers = listOf(g.runes.length);
-  g.stage = mentorBonus(17) ? 1 : 0;
+  g.starter = i === 0 && !g.trial;
+  g.rapid = g.trial !== 'cloak' && mentorBonus(17) ? rapidSeconds : 0;
   g.attackSpeed =
     (1 + save.research[3] * 0.02 + save.cores[3] * 0.025 + save.outfit[5] * 0.01 + 0.1 * mentorBonus(4)) *
     (g.potion === 1 ? 1.25 : 1);
@@ -15057,9 +15066,20 @@ function shoot(g, dt) {
     g.shots.push(b);
     return b;
   }
-  const cadence = g.attackSpeed * (g.haste > 0 ? 1.25 : 1) * (enchanted(g, 8) ? 1.55 : 1);
-  if (g.fire <= 0) {
+  // Count down in base attack time so a pickup preserves the fraction of
+  // the current volley already charged. Breath and familiars keep their pace.
+  const base = g.attackSpeed * (enchanted(g, 8) ? 1.55 : 1);
+  const cadence = base * (g.haste > 0 ? 1.25 : 1);
+  g.fire -= dt * (g.rapid > 0 ? base * 2 : cadence);
+  g.rapid = g.rapid > dt + 1e-9 ? g.rapid - dt : 0;
+  if (g.fire < -1e-9) {
     wingVolley(g, ray);
+    g.fire += volleyInterval;
+    audio.play('fire');
+  }
+  g.breath.fire -= dt * cadence;
+  if (g.breath.fire < -1e-9) {
+    g.breath.fire += volleyInterval;
     if (g.breath.on > 0 || enchanted(g, 13)) {
       const echo = enchanted(g, 13);
       for (let j = -5.5; j <= 5.5; j++) {
@@ -15079,8 +15099,6 @@ function shoot(g, dt) {
         );
       }
     }
-    g.fire += 0.16 / cadence;
-    audio.play('fire');
   }
   if (hasOwl() && g.familiar <= 0) familiarVolley(g, ray, cadence);
   if (g.charm.on > 0) {
@@ -17172,7 +17190,6 @@ function arenaRound(g) {
   const power = max(expectedPower(l), g.damage * (1 + (g.attackSpeed - 1) * 0.7));
   const tuning = [1.05, 1.75, 2.65][g.hard] * (l <= 10 ? 1.4 : 1);
   g.boss = createBoss(l, encounters(l).at(-1), { ...g.api, power: power * tuning });
-  g.stage = 2;
   return {
     name: 'Lider arenası',
     total: 1,
@@ -19705,7 +19722,7 @@ function help(options) {
       well(
         '<h3>Sürükleyerek uç</h3><p>Ateş otomatiktir. Mavi noktayı pembe mermilerden koru. Kalkan zamanla tükenir.</p>' +
           line +
-          '<p>Yeşil küreleri toplayıp asanı güçlendir. Alt köşedeki büyüleri kullan. Liderlerin mühürlerini kır.</p>' +
+          '<p>Yeşil küre 6 saniye boyunca atış hızını ikiye katlar. Yeni bir küre süreyi yeniler. Alt köşedeki büyülerle liderlerin mühürlerini kır.</p>' +
           line +
           '<p>Her etap Kolay modda başlar. Kazandığında aynı etabın Normal modu, ardından Zor modu açılır. Her yeni zafer bir yıldız verir.</p>' +
           line +
@@ -24582,14 +24599,12 @@ function hud() {
     if (s.cool) el.style.setProperty('--remaining', s.cool / s.total + 'turn');
     cover.textContent = s.queued ? 'Sırada' : s.on || s.cool ? ceil(s.on || s.cool) : '';
   }
-  const buffs =
-    (g.bubble > 0 ? 'Küre ' + ceil(g.bubble) + ' sn  ' : '') +
-    (g.haste > 0 ? 'Hız ' + ceil(g.haste) + ' sn' : '');
-  const text = buffs + '|' + g.stage;
-  if ($('staff').dataset.text !== text) {
-    $('staff').dataset.text = text;
-    $('staff').innerHTML = '<span>' + buffs + '</span>Asa  ' + ['I', 'II', 'III'][g.stage];
-  }
+  const text = [
+    g.bubble > 0 && 'Kalkan ' + ceil(g.bubble) + ' sn',
+    g.rapid > 0 ? 'Atış ×2 · ' + ceil(g.rapid) + ' sn' : g.haste > 0 && 'Hız ' + ceil(g.haste) + ' sn',
+  ].filter(Boolean).join('  ');
+  const staff = $('staff').firstElementChild;
+  if (staff.textContent !== text) staff.textContent = text;
 }
 function ensureAudio() {
   audio.unlock();

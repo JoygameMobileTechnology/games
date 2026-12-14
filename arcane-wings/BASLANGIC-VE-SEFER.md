@@ -17,6 +17,16 @@ Normal oyun [Sefer](https://joygamemobiletechnology.github.io/games/arcane-wings
 
 **Yenilgi ve tekrar.** Uçuşta toplanan altın kalır. Yenilgi, aynı zorluğu tekrar bitirme veya sonuç ekranına ikinci kez dönme yeni yıldız ve ilk zafer ödülü vermez. Yeterli kristal varsa onarım için 5 saniye tanınır. İlk onarım 10, ikincisi 30 kristal tutar. Reklam akışı yoktur.
 
+### Grifonun ilk atışı
+
+Köz Yeleli Grifon, geliştirmesiz bir seferde her **160 ms**’de bir altı ışın atar. Ortadaki iki ışın düz gider. Diğer iki çift her iki yana 1,2° ve 4° açılır. Bineğin 280 oyun birimi önünde dış ışınların arasındaki mesafe, oyun alanı genişliğinin yaklaşık %14’üdür.
+
+İlk etapta Acemi I ve ateş uyumu ile her ışın 2,424 hasar verir. Yalnızca ana atışla `imp` ve `needle` 7, `arrow` 8 isabette düşer. Burada tek tek isabetler sayılır. Aynı salvodan birkaç ışın hedefe değebilir.
+
+**Yeşil küre** ana atışı 6 saniye boyunca iki kat hızlandırır. Standart grifon bu sürede 80 ms arayla 75 salvo atar. Her salvo yine altı ışındır. İkinci küre süreyi 6 saniyeye yeniler. Duraklatma ve lider geçişi süreyi tüketmez. Kalan süre uçuş sırasında sağ altta görünür.
+
+Küre 5 kalkan puanı da yeniler. Baykuş ve Alev Nefesi kendi hızlarında çalışır. Uçuşta toplanan hız iksiriyle küre aynı anda etkinse ana atışta daha güçlü olan küre geçerlidir. Küre bittiğinde iksirin süresi kaldıysa %25 hız bonusu sürer.
+
 ## Zorluk ve ilerleme
 
 Her yeni etap Kolay açılır. Kazanmak bir sonraki etabı ve aynı etabın bir üst zorluğunu açar. 1. etabı Normal bitirmek, 2. etabın Normal kilidini açmaz. Harita, rekorlar, hızlı oyun ve uçuş öncesi kontrolü aynı kurala bağlıdır.
@@ -57,6 +67,7 @@ Takım yuvaları sırayla açılır. **İkinci yuva** Çırak II ve 50 kristal, 
 
 | Alan | Kaynak ve yorum |
 | --- | --- |
+| İlk atış | 1945’in başlangıç atışı kayıtları ve ilk uçuş görüntüsünden desen, açılar, atış aralığı ve hız bonusu alındı. İlk küçük düşmanlar için 7–8 isabet, 800–1.000 can ve ışın başına 125 hasar varsayımından hesaplanan hedeftir. 1945’te her ışının hasarı ayrı ayrı doğrulanamadı. |
 | Düşman sayısı | `EnemyCounterSheet` ilk 100 satır ve üç zorluk. 300 toplam doğrudan eşleşir. Kolay 17.816, Normal 20.984, Zor 23.501 hedef içerir. |
 | Ana dalga | `scene:Level1` ile `scene:Level100` arasındaki etkin `SequenceWave` grupları kullanıldı. İlk 10 etapta varsayılan C01 seçildi. İç içe gruplar birleştirildi. 86 bağımsız final çıkarıldı. 424 Kolay, 506 Normal, 585 Zor ana dalga kaldı. |
 | Düşman türü | `EnemyMastery_EnemyCount_LevelSheet`, `EnemyMastery_BaseExpSheet`, sahne kayıtları ve tasarım belgesinin `enemies.csv` eşleştirmesi kullanıldı. 39 kimlik doğrudan eşleşiyor. Ortak kimlikler sahneye ve zorluğa göre bölündü. Aynı kimliğe birden çok tür düşebiliyor. 38 ve 96. etaplarda 5 numaralı kimlik için oran kullanıldı. |
