@@ -6,12 +6,12 @@ Normal oyun [Sefer](https://joygamemobiletechnology.github.io/games/arcane-wings
 
 | An | Oyuncunun gördüğü ve aldığı |
 | --- | --- |
-| İlk açılış | Deniz üzerinde 1. seviye Köz Yeleli Grifon. Rütbe Acemi I. 150 mana, 0 altın, 0 kristal, 0 şöhret. Yoldaş, tılsım, mentor, iksir ve teçhizat yok. |
+| İlk açılış | Deniz üzerinde 1. seviye Köz Yeleli Grifon. Rütbe Acemi I. 150 mana, 0 altın, 0 kristal, 0 şöhret. Binicinin mavi takımı henüz bonus vermez. Binek teçhizatı, yoldaş, tılsım, mentor ve iksir yok. |
 | Uçuş | Bineğe dokununca, sürükleyince veya klavyeyle başlayınca 5 mana harcanır. Ekran açılırken mana harcanmaz. Otomatik ateş ve Alev Nefesi kullanılabilir. |
 | 1. etap | 74 düşmandan en az 52’sini yen, ardından Leviathan’ı devir. Kalkanın tükenirse hedef yüzdesine ulaşmış olsan da uçuşu kaybedebilirsin. |
-| İlk zafer | 500 altın, 1 kristal, 1 şöhret, 5 parşömen ve 1 yıldız. Uçuş altını ayrıca sayılır. Kaynak kayıtta 42 altın toplanmıştı. Aynı miktarı toplarsan toplamın 542 altın olur. |
+| İlk zafer | 500 altın, 1 kristal, 1 şöhret, 5 parşömen, 1 yıldız ve 1 binici çarkı hakkı. Uçuş altını ayrıca sayılır. Kaynak kayıtta 42 altın toplanmıştı. Aynı miktarı toplarsan toplamın 542 altın olur. |
 | Akademi | İlk gün hediyesi 1.000 altın. Örnekteki bakiye hediyeyi alınca 1.542’ye çıkar. Mana 145/100 görünür. Başlangıç fazlası korunur, normal yenilenme 100’ün altında işler. |
-| 2. etap | 174 düşmandan en az 122’sini yen. İlk Kolay zafer 520 altın, 1 kristal, 1 şöhret ve 5 parşömen verir. |
+| 2. etap | 174 düşmandan en az 122’sini yen. İlk Kolay zafer 520 altın, 1 kristal, 1 şöhret, 5 parşömen ve Yaprak Pelerini verir. |
 | 3. etap sonrası | İki Rün Baykuşu birlikte uçar. Kuyruklu Yıldız Örtüsü ikinci yetenek düğmesini açar. Bir yoldaş kaydı iki kanadı temsil eder. |
 | 5. yeni yıldız | Beş Kolay zaferle Acemi II olunur. Saldırı ve kalkan bonusu %1’den %3’e yükselir. Sınavlar açılır. |
 
@@ -26,6 +26,71 @@ Köz Yeleli Grifon, geliştirmesiz bir seferde her **160 ms**’de bir altı ı�
 **Yeşil küre** ana atışı 6 saniye boyunca iki kat hızlandırır. Standart grifon bu sürede 80 ms arayla 75 salvo atar. Her salvo yine altı ışındır. İkinci küre süreyi 6 saniyeye yeniler. Duraklatma ve lider geçişi süreyi tüketmez. Kalan süre uçuş sırasında sağ altta görünür.
 
 Küre 5 kalkan puanı da yeniler. Baykuş ve Alev Nefesi kendi hızlarında çalışır. Uçuşta toplanan hız iksiriyle küre aynı anda etkinse ana atışta daha güçlü olan küre geçerlidir. Küre bittiğinde iksirin süresi kaldıysa %25 hız bonusu sürer.
+
+### Binek saldırıları
+
+**Akademi → Takım kartındaki binek → Binek bilgisi → Atışı izle** yoluyla 93 bineğin saldırısını izleyebilirsin. Oklarla kilitli bineklere de bakabilirsin. Önizleme mana harcamaz ve kuşandığın bineği değiştirmez. Gösterilen aralık, hız bonusları uygulanmadan önceki süredir.
+
+Her bineğin atış biçimi ve isabet etkisi farklı bir ikili oluşturur. Element uyumu ve nefes yeteneği ayrıca hesaplanır.
+
+| Binek | Ana saldırı | Nasıl kullanılır? |
+| --- | --- | --- |
+| Kül Yeleli Pegasus | Kül Mızrakları | Üç düşmanı aynı hatta yakalamaya çalış. İkinci ve üçüncü isabette hasar azalır. |
+| Fırtına Atı | Gök Gürültüsü | Sık grupları hedefle. Yıldırım ilk isabetten sonra yakındaki iki düşmana sıçrar. |
+| Kandil Ankası | Anka Koru | Bir küre çevreye hasar verir. Vurulan hedef hayatta kalırsa iki kez daha yanar. |
+| Kırağı Turnası | Buz Saçağı | İğneler seferdeki sıradan düşmanları 0,85 saniye boyunca yarı hızda hareket ettirir. Liderler ve sınav hedefleri bunun yerine %14 ek hasar alır. |
+| Bazalt Koçu | Magmanın Kalbi | Öndeki düşmana kaya fırlat. Kaya üçe ayrılıp arkadaki hedefleri vurabilir. |
+| Gece Yarasası | Gece Sürüsü | Güdümlü yarasalar hedef düşünce başka bir düşman arar. |
+| Bakır Tüylü Kuzgun | Bakır Tüy | Tüyler geri gelirken bineği düşmanın arkasına hizalayarak ikinci kez vur. |
+| Mühür Yeleli Kimera | Üçlü Mühür | Solda kırağı, ortada kor, sağda şimşek aynı anda ilerler. |
+| Kadim Ejder | Ejder Alevi | Alevi hedefin üzerinde tut veya yana süpürerek birden fazla hedefi yak. |
+
+**Asa** ayrı bir mermi üretmez. Şafak, Alev ve Sarmaşık asaları seviye başına %1,2 temel hasar verir. Kalite ve pasifler diğer ekipmanlarla aynı şekilde işler. Alev Asası’nın eski atış hızı ve Sarmaşık Asası’nın eski kalkan bonusu hasara dönüştü. Mevcut parçaların seviyeleri, kaliteleri ve pasifleri korunur.
+
+## Binici ve binek
+
+Akademide alt sıradaki **şapka** Binici ekranını açar. Rütbe şartı yoktur. Takım kartındaki **bineğe** dokununca binek seçimi kaymadan tam ekran açılır. Burada eyer boştur. Çarpı veya geri düğmesiyle Akademiye dönersin.
+
+- **Ekipman** ekranında büyücünün çevresinde altı yuva, altında kaydırılabilir çanta bulunur. Çantayı yuvaya göre filtreleyebilir, yeniliğe, kaliteye, seviyeye veya türe göre sıralayabilirsin. Bir parçaya dokunarak kuşandığın eşyayla karşılaştır. Kuşanınca önceki eşya çantaya döner. Çantadaki parçaları onay vererek altın karşılığında satabilirsin.
+- **Özellikler** ekranında toplam bonuslar, pasiflerin koşulları ve hangi yuvalardan geldikleri görünür. Unvanına dokunarak şöhret ilerlemesini ve ödülleri görebilirsin.
+- **Birleştir** ekranında bir ana parça ve aynı yuvaya ait aynı kalitede üç malzeme seç. Örneğin dört bronz pelerin bir gümüş pelerin eder. Renkleri farklı olabilir. Kuşandığın parçayı ana parça olarak seçebilirsin. Malzemeler çantadan gelir ve onaylayınca kalıcı olarak harcanır. Ana parça seviyesini ve pasiflerini korur, yeni bir rastgele pasif kazanır. Dört gümüş parçayla altın kaliteye ulaşabilirsin.
+
+**Uçuş** önizlemesinde büyücüyü seçili binek ve varsa iki yoldaşıyla görürsün. Şapka, pelerin, asa ve çizmeler uçuşta da değişir. Pelerin hareketi dönüşlere ve rüzgâra bağlıdır. Binek, binici ve yoldaşların hareketleri ayrı hesaplanır.
+
+### Eşyalar nereden gelir?
+
+**Binici → Ekipman → Çark → Nereden eşya kazanırım?** yoluyla oyun içinde kaynaklara bakabilirsin.
+
+| Kaynak | Ödül |
+| --- | --- |
+| Binici çarkı | Her takvim gününde bir ücretsiz çevirme. Önce bu hak kullanılır. Her çevirme altı yuvadan birine bir eşya verir. Bronz, gümüş ve altın olasılıkları sırasıyla 10/15, 4/15 ve 1/15. |
+| Sefer zaferi | Tekrarlar dahil her zaferde bir çark hakkı birikir. Yenilgi ve sınavlar hak vermez. Sonuç ekranındaki çark düğmesiyle doğrudan çevirebilirsin. |
+| İlk etap zaferleri | Aşağıdaki tablodaki altı yeşil parça kendi etabında birer kez bronz olarak verilir. Sonra çarkta ve rastgele ödüllerde de çıkabilir. |
+| Bölüm sandıkları | Her bölgede 10, 20 ve 30 yıldızda sırasıyla bronz, gümüş ve altın eşya. |
+| Düello | Her üç galibiyette bir lig yükselirsin. İlk yükselişte bronz, ikincide gümüş, kalan üçünde altın eşya. |
+| Etkinlikler → Mühür Takası | 4 mühür karşılığında bir gümüş eşya. |
+| Dükkân | Çırak paketi gümüş, Arşimag sandığı altın eşya içerir. Her paket oyun içi kristalle bir kez alınabilir. |
+
+| Yuva | Mavi · başlangıçta kuşanılı | Kızıl · çantada hazır | Yeşil · ilk zaferde açılır |
+| --- | --- | --- | --- |
+| Şapka | Gökyüzü · hasar | Köz · atış hızı | Koru · kalkan · 4. etap |
+| Pelerin | Yıldız · kalkan | Anka · hasar | Yaprak · toplama alanı · 2. etap |
+| Asa | Şafak · hasar | Alev · hasar | Sarmaşık · hasar · 6. etap |
+| Kolye | Pusula · toplama alanı | Yakut · hasar | Zümrüt · atış hızı · 8. etap |
+| Kemer | Ufuk · kalkan | Kor · toplama alanı | Diken · hasar · 10. etap |
+| Çizme | Rüzgâr · atış hızı | Ateş · kalkan | Yosun · toplama alanı · 12. etap |
+
+### Seviye, kalite ve pasifler
+
+Aynı eşyadan birden fazla kazanabilirsin. Her kopyanın seviyesi, kalitesi ve pasifleri ayrı kaydedilir. Mavi başlangıç takımı 0. seviyededir. Çantadaki kızıl parçalar ve yeni kazanılan eşyalar 1. seviyeden başlar. Renk, eşyanın görünümünü ve temel özelliğini belirler. Çerçeve kaliteyi gösterir.
+
+- **Seviye** temel bonusu artırır. 10. seviyeye kadar her adım hedef seviyenin 100 katı altın tutar. 0’dan 10’a toplam 5.500 altın gerekir.
+- **Kalite** pasif sayısını belirler. Bronz bir, gümüş iki, altın üç farklı pasif taşır. 10. seviyedeki altın parçayı sırasıyla 5, 10, 15, 20 ve 25 kristalle Elit I–V kademelerine çıkarabilirsin. Her kademe temel 10. seviye bonusunun %10’unu ekler.
+- **Pasifler** kuşanılan 1. seviye ve üzeri parçalarda birlikte çalışır. Aynı etkiler tüm takımlarda toplanır. Kalkanın en az %90 veya %50’nin altında olmasına bağlı etkiler hasarı, alınan darbeyi ve bekleme süresini değiştirir. Ana atış ve yoldaş atışları için iki veya üç kat hasar şansı her mermide hesaplanır. Uçuş altını bonusu sadece uçuşta toplanan miktara uygulanır.
+
+Eski kayıtlar yüklenirken yüzükler aynı özellikteki asalara dönüşür. Kuşanılan parçalar, seviyeler, elit kademeleri ve seçilmiş pasifler korunur. Önceden tamamlanmış etapların yeşil parçaları aktarılır. Yeni bir `#tam-guc` kaydı 18 parçanın tamamıyla Elit V seviyesinde başlar.
+
+**Referansın sınırları.** Sonar’daki `AccessoryHandler`, `PanelAccesoryMerge` ve ekipman tabloları envanter, birleştirme ve pasiflere kaynak oldu. `SuperWheelRewardSheet` kalite ağırlıklarını, `PvPSeasonRewardSheet` sezon ödüllerini gösteriyor. Referansta normal etaplardan düzenli eşya çıktığı doğrulanmadı. Günlük hak, sefer zaferi başına çevirme, garantili yeşil parçalar, sandıklar, lig eşikleri ve fiyatlar Arcane Wings için belirlendi.
 
 ## Zorluk ve ilerleme
 
