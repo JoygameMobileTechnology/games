@@ -168,9 +168,14 @@ function shopGrid(y0) {
 function service(title) {
   openPanel('info', { title });
 }
+function drawStreet() {
+  const street = art.street;
+  const scale = Math.max(360 / street.width, H / street.height);
+  clip(0, 0, 360, H, () => pic(street, 180, H / 2, street.width * scale, street.height * scale));
+}
 function tabContent(id) {
   if (id === 'home') {
-    pic('street', 180, H / 2, Math.max(360, H * 0.45), Math.max(H, 800));
+    drawStreet();
     let text = stress
       ? 'Çiçekçi Şöleni ğ ş ı İ ö ü ç'
       : profile.won >= 3
@@ -291,7 +296,7 @@ function homePaint() {
   }
 }
 function loading() {
-  pic('splash', 180, H / 2, Math.max(360, H * 0.46), Math.max(783, H));
+  drawStreet();
   glow(180, 170 * ratio, 450, 310, '#ffc963', 0.68);
   pic('sign', 180, 170 * ratio, 276, 138);
   txt(tr('Loading...', 'Yükleniyor...'), 180, 698 * ratio, 25, 240, '#fffffb', '#183876', 4);

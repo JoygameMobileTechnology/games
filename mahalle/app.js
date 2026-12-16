@@ -409,6 +409,8 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 async function boot() {
+  // Show the stage's street background until the opaque canvas has its first frame.
+  canvas.style.visibility = 'hidden';
   fit();
   profile = readProfile();
   const load = async (k) => {
@@ -420,11 +422,12 @@ async function boot() {
   await Promise.all([
     document.fonts.load('20px Bango'),
     document.fonts.load('18px Nunito'),
-    load('splash'),
+    load('street'),
     load('sign'),
     load('loading_2x'),
   ]);
   loading();
+  canvas.style.visibility = 'visible';
   const queue = Object.keys(files).filter(
     (k) => !art[k] && !/ttf|otf|^items\//.test(files[k]) && !k.endsWith('_room'),
   );

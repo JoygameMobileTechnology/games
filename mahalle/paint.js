@@ -670,7 +670,6 @@ function drawFlights() {
           (1 - j / 24) * 0.97,
         );
       }
-    if (t < 0.25) glow(f.x + 6, f.y + size * 0.4, size, size * 0.39, '#4b2114', 0.6 * (1 - t * 4));
     const draw = () => sprite(p, x, y, size, angle, sy);
     if (f.reserve && t > f.dur * 0.61) {
       draw();
