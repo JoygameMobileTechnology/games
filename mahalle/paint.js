@@ -229,7 +229,7 @@ function sprite(p, x, y, long, angle = 0, sy = 1, tint = false) {
   }
   local(x, y, z, z * sy, angle, () => {
     if (p.slope) ctx.transform(1, p.slope, 0, 1, 0, 0);
-    ctx.scale(p.flip ? -1 : 1, p.foreshorten ?? 1);
+    if (p.flip) ctx.scale(-1, 1);
     ctx.drawImage(image, -image.width / 2, -image.height / 2);
   });
 }

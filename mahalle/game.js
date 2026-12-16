@@ -209,7 +209,7 @@ function initGeometry() {
         m = atob(bits);
       p.src = [u, v, w, h];
       p.w = (p.longEdge * w) / Math.max(w, h);
-      p.h = (p.longEdge * h * (p.foreshorten ?? 1)) / Math.max(w, h);
+      p.h = (p.longEdge * h) / Math.max(w, h);
       // Project a fold or flat tool along the supporting edge. Sample from
       // the unprojected cell so thin silhouettes retain their hit density.
       const slope = p.slope ?? 0;
