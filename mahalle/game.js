@@ -30,8 +30,6 @@ function defaults(full = false) {
     avatar: 'AvatarIconJones',
     name: '',
     lang: 'en',
-    agreed: full,
-    notified: full,
     notifications: false,
     music: true,
     sound: true,
@@ -114,10 +112,6 @@ function restore() {
     ensureRoom(game.level);
     if (game.state === 'full') openPanel('trayFull');
     if (game.state === 'lost') openPanel('failed');
-    if (!profile.notified && game.guide === 'tap') openPanel('permission');
-  } else if (!profile.agreed) {
-    page('loading');
-    openPanel('notice');
   } else if (!profile.attempt && !profile.full) start(1, true);
   else page('home');
 }
@@ -215,47 +209,48 @@ function initGeometry() {
         m = atob(bits);
       p.src = [u, v, w, h];
       p.w = (p.longEdge * w) / Math.max(w, h);
-      p.h = (p.longEdge * h) / Math.max(w, h);
+      p.h = (p.longEdge * h * (p.foreshorten ?? 1)) / Math.max(w, h);
+      // Project a fold or flat tool along the supporting edge. Sample from
+      // the unprojected cell so thin silhouettes retain their hit density.
+      const slope = p.slope ?? 0;
+      p.span = p.h + Math.abs(slope) * p.w;
       p.left = p.x - p.w / 2;
       p.top = p.y - p.h / 2;
       p.index = p.peel - 1;
       p.mask = (x, y) => {
         let i = ((x - p.left) * 64) / p.w,
-          j = ((y - p.top) * 64) / p.h;
+          j = ((y - p.top - slope * (x - p.x)) * 64) / p.h;
         if (i < 0 || i >= 64 || j < 0 || j >= 64) return false;
-        let k = (j | 0) * 64 + (i | 0);
+        // The front of the receiving vessel hides the inserted base. Match
+        // the quadratic lip in worldPaint, including for hints and covering.
+        if (p.rim && y > p.rim[0] - p.rim[1] * (i / 32 - 1) ** 2) return false;
+        let k = (j | 0) * 64 + (p.flip ? 63 - (i | 0) : i | 0);
         return !!(m.charCodeAt(k >> 3) & (128 >> (k & 7)));
       };
       p.points = [];
       for (let j = 0; j < 40; j++)
         for (let i = 0; i < 40; i++) {
           let x = p.left + (p.w * (i + 0.5)) / 40,
-            y = p.top + (p.h * (j + 0.5)) / 40;
+            y = p.top + (p.h * (j + 0.5)) / 40 + slope * (x - p.x);
           if (p.mask(x, y)) p.points.push([x, y]);
         }
       p.covers = [];
       for (const q of s.props.slice(0, p.index)) {
-        if (Math.abs(q.x - p.x) > (q.w + p.w) / 2 || Math.abs(q.y - p.y) > (q.h + p.h) / 2) continue;
-        const hits = [];
-        p.points.forEach(([x, y], i) => {
-          if (q.mask(x, y)) hits.push(i);
-        });
-        if (q.points.filter(([x, y]) => p.mask(x, y)).length >= q.points.length * 0.5)
-          p.covers.push({ i: q.index, full: true });
-        else if (hits.length >= p.points.length * 0.01) p.covers.push({ i: q.index, hits });
+        if (
+          Math.abs(q.x - p.x) > (q.w + p.w) / 2 ||
+          Math.abs(q.y - p.y) > (q.span + p.span) / 2
+        ) continue;
+        // Sample both ways. A whisk wire can fall between the sample
+        // points of a large object beneath it, and vice versa.
+        if (
+          p.points.some(([x, y]) => q.mask(x, y)) ||
+          q.points.some(([x, y]) => p.mask(x, y))
+        ) p.covers.push(q.index);
       }
     }
 }
 function exposed(p) {
-  const hit = new Set(),
-    limit = p.points.length * 0.045;
-  for (const c of p.covers)
-    if (game.alive[c.i]) {
-      if (c.full || c.hits.length >= limit) return false;
-      for (const i of c.hits) hit.add(i);
-      if (hit.size >= limit) return false;
-    }
-  return true;
+  return !p.covers.some((i) => game.alive[i]);
 }
 const scale = () => (H / 1560) * game.zoom,
   screen = (x, y) => [180 + (x - game.cx) * scale(), H / 2 + (y - 780 - game.cy) * scale()],
@@ -392,7 +387,7 @@ function target(x, y) {
       (G && p !== G) ||
       !dest(p.type) ||
       Math.abs(p.x - x) > p.w / 2 + 30 ||
-      Math.abs(p.y - y) > p.h / 2 + 30 ||
+      Math.abs(p.y - y) > p.span / 2 + 30 ||
       !exposed(p)
     )
       continue;
@@ -410,7 +405,7 @@ function target(x, y) {
   return nearest;
 }
 function tapRoom(x, y) {
-  if (!active() || (game.guide === 'tap' && (game.time < 0.5 || !profile.notified))) return;
+  if (!active() || (game.guide === 'tap' && game.time < 0.5)) return;
   game.tour = false;
   interruptHint();
   let p = target(...world(x, y));

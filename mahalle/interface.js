@@ -206,7 +206,11 @@ function tabContent(id) {
   let on = profile.notifications;
   txt(on ? tr('On', 'Açık') : tr('Off', 'Kapalı'), on ? 242 : 293, 254 * ratio, 15, 44);
   half('SettingsPanelBackground', on ? 291 : 243, 254 * ratio, 51, 33);
-  hot('notifications', 268, 254 * ratio, 111, 47, () => openPanel('permission'));
+  hot('notifications', 268, 254 * ratio, 111, 47, () => {
+    // Local preference only. This never requests browser notification permission.
+    profile.notifications = !profile.notifications;
+    commit();
+  });
   const save = tr('Save Your Progress', 'İlerlemeyi Kaydet'),
     support = tr('Support', 'Destek');
   btn('save', save, 180, 332 * ratio, 239, 65, () => service(save), 'blue', 18, 'SaveProgressIcon');
@@ -543,59 +547,7 @@ function profileDialog(p) {
 }
 function dialog(p) {
   let id = p.id;
-  if (id === 'notice') {
-    const y = 396 * ratio;
-    rect(24, 328 * ratio, 312, 135 * ratio, '#fff', 1);
-    txt(tr('Notice', 'Bilgilendirme'), 79, y - 45, 17, 93, '#222', '', 0, 'Nunito');
-    dark(
-      tr('By tapping “Agree”, you accept the', 'Kabul ederek kullanım koşullarını ve'),
-      168,
-      y - 17,
-      12,
-      268,
-    );
-    dark(
-      tr('Terms of Service and Privacy Policy.', 'gizlilik politikasını onaylarsın.'),
-      170,
-      y + 1,
-      12,
-      267,
-    );
-    for (let [x, s] of [
-      [111, tr('Terms', 'Koşullar')],
-      [192, tr('Privacy', 'Gizlilik')],
-    ]) {
-      txt(s, x, y + 25, 12, 75, '#207bbb', '', 0, 'Nunito');
-      hot(s, x, y + 25, 77, 35, () => service(s));
-    }
-    txt(tr('AGREE', 'KABUL ET'), 293, 437 * ratio, 13, 72, '#087b72', '', 0, 'Nunito');
-    hot('agree', 292, 437 * ratio, 85, 46, () => {
-      profile.agreed = true;
-      commit();
-      start(1, true);
-    });
-  } else if (id === 'permission') {
-    rect(20, 270 * ratio, 320, 212 * ratio, '#f6f5ff', 25);
-    dark(
-      tr('Allow Mahalle to send you', 'Mahalle bildirim gönderebilsin mi?'),
-      180,
-      316 * ratio,
-      16,
-      292,
-    );
-    dark(tr('notifications?', 'Yalnızca yerel tercih'), 180, 337 * ratio, 16);
-    [tr('Allow', 'İzin ver'), tr('Don’t allow', 'İzin verme')].forEach((s, i) => {
-      let y = (389 + 47 * i) * ratio;
-      rect(39, y - 21, 282, 42, '#dfe6ff', 12);
-      dark(s, 180, y, 15);
-      hot('allow' + i, 180, y, 282, 45, () => {
-        profile.notified = true;
-        profile.notifications = !i;
-        closePanel();
-        commit();
-      });
-    });
-  } else if (id === 'prototype') {
+  if (id === 'prototype') {
     panel(tr('Prototype', 'Prototip'), 192, 542);
     txt(
       tr('Full Power uses a separate save.', 'Tam Güç ayrı bir kayıt kullanır.'),

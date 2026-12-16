@@ -223,10 +223,7 @@ function tick() {
     if (a >= 3.32) pay = null;
   }
   if (topPanel() === 'reserve' && clock - panels.at(-1).t > 5) closePanel();
-  if (route === 'room' && !panels.length) {
-    advance();
-    if (!profile.notified && game.guide === 'tap' && game.time >= 0.66) openPanel('permission');
-  }
+  if (route === 'room' && !panels.length) advance();
 }
 function swapProfile() {
   commit();
@@ -459,7 +456,6 @@ function installQA() {
     storageKey = 'mahalle_replay_v1';
     mode = 'campaign';
     profile = defaults();
-    profile.agreed = profile.notified = true;
     clock = 0;
     page('home');
     commit();
@@ -598,9 +594,8 @@ function installQA() {
       profile.coins = 9999999999;
       profile.name = 'Çığ Şöleni ğ ş ı İ ö ü ç';
     }
-    if (['loading', 'notice'].includes(id)) {
+    if (id === 'loading') {
       page('loading');
-      if (id === 'notice') openPanel('notice');
     } else if (
       [
         'shop',
@@ -670,11 +665,10 @@ function installQA() {
       const level = id === 'ceramics' ? 3 : second ? 2 : 1;
       profile.won = level - 1;
       if (!large) profile.coins += 20 * profile.won;
-      begin(level, ['tapGuide', 'pinchGuide', 'permission', 'hint', 'countdown'].includes(id));
+      begin(level, ['tapGuide', 'pinchGuide', 'hint', 'countdown'].includes(id));
       if (id === 'countdown') game.time = 0.3;
       if (id === 'pinchGuide' || id === 'tapGuide') run(0.65);
       if (id === 'ceramics') run(3.5);
-      if (id === 'permission') openPanel(id);
       if (id === 'zoomed') zoomAt(2, 160, 470);
       if (['pause', 'quit'].includes(id)) openPanel(id);
       if (id === 'waiting' || id === 'sealed') {

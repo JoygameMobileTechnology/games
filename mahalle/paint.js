@@ -227,7 +227,11 @@ function sprite(p, x, y, long, angle = 0, sy = 1, tint = false) {
     }
     image = cache.get(id);
   }
-  local(x, y, z, z * sy, angle, () => ctx.drawImage(image, -image.width / 2, -image.height / 2));
+  local(x, y, z, z * sy, angle, () => {
+    if (p.slope) ctx.transform(1, p.slope, 0, 1, 0, 0);
+    ctx.scale(p.flip ? -1 : 1, p.foreshorten ?? 1);
+    ctx.drawImage(image, -image.width / 2, -image.height / 2);
+  });
 }
 function worldPaint() {
   const g = game,
@@ -243,11 +247,23 @@ function worldPaint() {
       [x, y] = screen(p.x, p.y),
       l = p.longEdge * k,
       w = p.w * k,
-      h = p.h * k;
+      h = p.span * k;
     if (x + w / 2 < 0 || x - w / 2 > 360 || y + h / 2 < 0 || y - h / 2 > H) continue;
     let age = t - g.denied[i],
       deny = age < 0.37 ? Math.sin(age * 31) * (1 - age / 0.37) : 0;
     let hilite = (guide === p && t > 0.45) || hint === i;
+    if (p.rim) {
+      // Clip only while seated. Once lifted, the entire vessel flies out.
+      const lip = y + (p.rim[0] - p.y) * k,
+        drop = p.rim[1] * k;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x - w / 2, y - h);
+      ctx.lineTo(x - w / 2, lip - drop);
+      ctx.quadraticCurveTo(x, lip + drop, x + w / 2, lip - drop);
+      ctx.lineTo(x + w / 2, y - h);
+      ctx.clip();
+    }
     if (hilite) {
       let v = 0.5 + 0.5 * Math.sin(t * 5);
       glow(x, y, l * 1.55, l * 1.5, '#ffea20', 0.88);
@@ -275,6 +291,7 @@ function worldPaint() {
       1 - 0.14 * deny,
       age < 0.21 ? '#67270daf' : false,
     );
+    if (p.rim) ctx.restore();
   }
 }
 function adButton(id, str, x, y, w, h, fn) {
