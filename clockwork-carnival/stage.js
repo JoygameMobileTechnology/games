@@ -281,6 +281,19 @@ function actorPaint(u, t) {
   c.beginPath()
   c.ellipse(0, 0, size * 0.41, 2, 0, 0, Math.PI * 2)
   c.fill()
+  if (u.received < 1 || u.dealt > 1 || u.b.isInvincible || u.castUntil > M?.age) {
+    c.save()
+    c.strokeStyle = u.b.isInvincible ? '#fff4bc' : u.dealt > 1 ? '#ffa646' : '#93faff'
+    c.globalAlpha *= 0.7
+    c.lineWidth = 1.3
+    const phase = t * 3 + u.uid
+    for (let j = 0; j < 3; j++) {
+      c.beginPath()
+      c.ellipse(0, -1, size * 0.62, 4, 0, phase + j * 2.094, phase + j * 2.094 + 1.6)
+      c.stroke()
+    }
+    c.restore()
+  }
   let gun = u.base === 1,
     ranged = u.range > 40
   let impulse = (ranged ? -2.3 : 4.6) * attack - 2 * wind - Math.max(0, u.flash) * 24
@@ -294,6 +307,12 @@ function actorPaint(u, t) {
       enter * 12,
   )
   c.scale(u.face * scale * (1 + enter * 0.5), scale * (1 + walk * 0.036 - wind * 0.13 + attack * 0.09))
+  if (u.a.attackSameUnitCooldown) c.rotate(u.stride * 0.5)
+  if (u.a.unitSwitcherComponent) {
+    c.globalAlpha *= 0.48
+    c.translate(0, 5)
+  }
+  if (u.b.isInvincible) c.filter = 'brightness(1.32) saturate(.8)'
   if (u.flash > 0) c.filter = 'brightness(3) saturate(.35)'
   c.save()
   if (u.type === 14) {

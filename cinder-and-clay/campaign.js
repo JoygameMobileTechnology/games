@@ -29,13 +29,20 @@ for (const [name, data] of Object.entries(catalog)) {
     ].includes(name),
   );
 }
+// Keep the complete battle profile only for the 900 linked trial enemies.
+for (const u of Object.values(inflateTable(trialColumns)))
+  Object.assign(D.Unit[u.id], u);
+const [[slipId, skipSeconds], [gemId, skipCost]] = D.ConfigGlobal.accelerate_goods_effect;
+function freeMalletId() {
+  return Object.values(D.Fashion_mall).find(x => x.free).custom_reward[0];
+}
 let roadPack = 0;
 function loadRoad(stage) {
   const pack = Math.ceil(stage / 100);
   if (roadPack === pack) return;
   const [waves, units] = JSON.parse(roadPacks[pack - 1]);
-  D.Chapter1 = inflateTable(waves);
-  D.MainUnit1 = inflateTable(units);
+  D.Chapter1 = inflateTable([roadKeys[0], ...waves]);
+  D.MainUnit1 = inflateTable([roadKeys[1], ...units]);
   for (const u of Object.values(D.MainUnit1)) {
     if (typeof u.hp === "string") {
       u.exactHP = u.hp;
@@ -295,7 +302,7 @@ function migrate() {
   s.crafts ??= {};
   s.wake ??= {};
   s.trials ??= {};
-  s.job ??= 1001;
+  s.job ??= D.ConfigGlobal.initial_job;
   s.extra ??= [];
   s.pals ??= {};
   s.team ??= [];
@@ -482,7 +489,7 @@ function roadStats(p) {
     }
     if (unit) {
       p.att_range = unit.att_range;
-      p.att_speed += unit.att_speed - 9000;
+      p.att_speed += unit.att_speed - D.ConfigGlobal.initial_attr.att_speed;
       p.double_hit += unit.double_hit;
       p.speed = unit.speed;
       p.att_dam = unit.att_dam;
@@ -603,18 +610,19 @@ function stageData() {
 }
 function attachTrial() {
   if (!b.trial) return;
+  // JSON serialized the old NaN timer as null. Preserve all finite saves.
+  for (const actor of [b.hero, ...b.foes])
+    if (!Number.isFinite(actor.stun)) actor.stun = 0;
   for (const group of b.trial.groups)
     for (const [id] of group.entries) {
       const u = D.Unit[id];
-      D.MainUnit1[id] = {
-        resist: 0,
-        skill_resist: 0,
-        att_resist: 0,
-        partner_resist: 0,
-        ...u,
-        hp: Number(u.hp),
-        att: Number(u.att),
-      };
+      // Share the complete immutable profile. Convert exact decimal strings
+      // only for the simulation, without mutating the catalog.
+      D.MainUnit1[id] = Object.create(u, {
+        hp: {value: Number(u.hp), enumerable: true},
+        att: {value: Number(u.att), enumerable: true},
+        def: {value: Number(u.def), enumerable: true},
+      });
       monsters[u.model] ??=
         b.trial.type === 2 ? "m68" : "m" + (66 + u.model - 32101);
       enemyArt[u.model] = 10;
@@ -678,6 +686,42 @@ function effectsOf(id) {
     visit(k);
   return effects;
 }
+// Skilleffcet.checkBuff groups share a roll. Coefficient slots start at one.
+// Keep unconditional effects off the calibrated opening RNG stream.
+function effectParams(e, values, roll = combatRoll) {
+  const selected = [];
+  for (const [group, rate] of e.buffRate || []) {
+    if (rate < 1 && Math.floor(roll() * 10000) > Math.round(rate * 10000)) continue;
+    for (const [i, [g, key, , seconds]] of (e.buffGroup || []).entries())
+      if (group === g)
+        selected.push([key, seconds, values[(e.skillPar?.[i] ?? 1) - 1] ?? 10000]);
+  }
+  return selected;
+}
+// Persist per-ID stacks. A new mutex-3 stack refreshes all durations and
+// evicts the oldest at add_max, even if its coefficient was different.
+function addTimed(owner, slot, key, buff, value, until) {
+  const book = (owner[slot] ??= {});
+  const entries = (book[key]?.entries || []).filter(x => x.until > b.time);
+  let same = entries.find(x => x.id === buff.id);
+  if (!same) entries.push(same = {id:buff.id, values:[]});
+  same.until = until;
+  if (buff.mutex !== 3) same.values.length = 0;
+  same.values.push(value);
+  if (buff.add_max > 0)
+    same.values.splice(0, Math.max(0, same.values.length - buff.add_max));
+  book[key] = {entries, until: Math.max(...entries.map(x => x.until))};
+}
+function timedAmount(entry) {
+  if (!entry.entries) return entry.amount;
+  let value = 0;
+  for (const row of entry.entries)
+    if (row.until > b.time) for (const v of row.values) value += v;
+  return value;
+}
+function effectEnd(seconds) {
+  return seconds < 0 ? Number.MAX_SAFE_INTEGER : b.time + seconds;
+}
 function extendCast(id, targets) {
   const v = D.Skill[id],
     effects = effectsOf(id),
@@ -698,31 +742,28 @@ function extendCast(id, targets) {
   let summon = false;
   for (const e of effects) {
     const self = [
-      ...(e.buffGroup2 || []),
+      ...(e.buffGroup2 || []).map(([k,t]) => [k,t,values[(e.skillPar?.[0] ?? 1)-1] ?? 10000]),
       ...(e.targetType?.[0] === 1
-        ? e.buffGroup?.map((x) => [x[1], x[3]]) || []
+        ? effectParams(e, values)
         : []),
     ];
-    for (const [k, seconds] of self) {
+    for (const [k, seconds, value] of self) {
       const buff = D.Buff[k];
       if (!buff) continue;
       const h = b.hero,
-        until = b.time + seconds;
+        until = effectEnd(seconds);
       if (buff.action === "attrib") {
         const key = D.Attribute[buff.param1]?.key;
         if (key)
-          (h.boost ??= {})[key] = {
-            amount: values[buff.param2 === 1 ? 2 : 1] || values[1] || 0,
-            until,
-          };
+          addTimed(h, "boost", key, buff, value, until);
       }
       if (buff.action === "not_get_damage") h.immune = until;
       if (buff.action === "shield") {
-        h.shield = pct(h.max, values[1]);
+        h.shield = pct(h.max, value);
         h.shieldEnd = until;
       }
       if (buff.action === "skill_value" && buff.param3 === 1002) {
-        h.heal = pct(h.max, values[1]);
+        h.heal = pct(h.max, value);
         h.healEnd = until + (e.execute?.[1] || 0);
         h.nextHeal = b.time;
       }
@@ -746,16 +787,35 @@ function extendCast(id, targets) {
     };
 }
 const pct = (base, v) => Math.floor((base * (v || 0)) / 10000);
-function hitEffects(id, target) {
+// Resolve each target once so damage and control share the same group roll.
+function resolveHit(id) {
   const values = levelData(id)?.skillCoefficient || [];
+  const hits = [];
+  let damage = null;
   for (const e of effectsOf(id)) {
-    for (const [, k, , seconds] of e.buffGroup || []) {
+    if (e.targetType?.[0] === 1) continue;
+    const params = effectParams(e, values);
+    for (const key of e.trapId || []) {
+      const field = D.Trap[key];
+      const coefficient = values[(e.skillPar?.[0] ?? 1) - 1] ?? 10000;
+      for (const [buff, time] of field?.buffId || [])
+        params.push([buff, time, coefficient]);
+    }
+    for (const [key, seconds, value] of params) {
+      if (key === 10001) damage ??= value;
+      else hits.push([key, seconds, value]);
+    }
+  }
+  return {damage, hits};
+}
+function hitEffects(hits, target) {
+    for (const [k, seconds, value] of hits) {
       if (
         D.MainUnit1[target.id].passiveSkills?.some((id) =>
           D.Skill[id]?.buffGroup?.some(
             (key) =>
               D.Buff[key]?.action === "ignore_buff" &&
-              D.Buff[key].param5.includes(k),
+              D.Buff[key].param5?.includes(k),
           ),
         )
       )
@@ -772,28 +832,22 @@ function hitEffects(id, target) {
             y: target.y,
             until: b.time + field.duration,
           };
-          target.stun = Math.max(target.stun, (values[1] || 0) / 100);
+          target.stun = Math.max(target.stun, value / 100);
         }
       }
       if (
         buff.action === "direct_kill" &&
-        target.hp <= pct(target.max, values[1])
+        target.hp <= pct(target.max, value)
       )
         target.hp = 0;
-      if (buff.action === "attrib" && e.targetType?.[0] === 4) {
+      if (buff.action === "attrib") {
         const key = D.Attribute[buff.param1]?.key;
         if (key)
-          (target.debuff ??= {})[key] = {
-            amount: values[1] || 0,
-            until: b.time + seconds,
-          };
+          addTimed(target, "debuff", key, buff, value, effectEnd(seconds));
       }
     }
-  }
-  if (id === 1006)
-    (target.debuff ??= {}).speed = { amount: values[1], until: b.time + 5 };
 }
 function reduction(u, key) {
   const entry = u.debuff?.[key];
-  return entry && entry.until > b.time ? entry.amount : 0;
+  return entry && entry.until > b.time ? timedAmount(entry) : 0;
 }

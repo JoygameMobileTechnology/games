@@ -3,6 +3,9 @@ const $ = (q) => document.querySelector(q),
   canvas = $("canvas"),
   ctx = canvas.getContext("2d"),
   assets = {};
+// Supersample low-density displays for thin cel edges. Preserve native 3x
+// detail on tall phones and account for the scale of the whole phone frame.
+let density, roadLayers;
 let H = 800,
   F = 350,
   scale = 1,
@@ -16,7 +19,10 @@ function resize() {
   F = H - 450;
   root.style.height = H + "px";
   root.style.transform = "translate(-50%,-50%) scale(" + scale + ")";
-  canvas.height = (H - 334) * 3;
+  density = Math.min(3, Math.max(2, Math.ceil(scale * devicePixelRatio)));
+  canvas.width = 360 * density;
+  canvas.height = (H - 334) * density;
+  roadLayers = null;
   canvas.style.height = H - 334 + "px";
 }
 resize();
@@ -86,34 +92,93 @@ function label(str, x, y, size, color = "#fff9dc", stroke = 3) {
   if (stroke) ctx.strokeText(str, x, y);
   ctx.fillText(str, x, y);
 }
-function scenery() {
-  const a = assets.road;
-  if (!a.naturalWidth) return;
+// Filter each source crop just once per layout. Each strip includes a full
+// spare repeat, so a moving band needs only one viewport-sized blit.
+function bakeRoad(a) {
   const w = (H - 334) * 1.5,
     high = F - 82;
-  // Pan inside the sky plate. Rail finials and post bases scroll together.
-  if (b.practice) paint("p5", 180, (high + 24) / 2, 360, high + 24, false);
-  else {
-    const horizon = (w - 360) * (0.5 + 0.5 * Math.sin(b.walk * 0.00066 - 0.5));
-    ctx.drawImage(a, 0, 0, 1536, 618, -horizon, 0, w, high + 1);
+  function plate(width, height, draw) {
+    const layer = document.createElement("canvas");
+    layer.width = Math.ceil(width * density);
+    layer.height = height * density;
+    const c = layer.getContext("2d");
+    c.scale(density, density);
+    c.imageSmoothingQuality = "high";
+    draw(c);
+    return layer;
   }
-  function repeatBand(x, sy, sw, sh, top, height) {
-    const span = Math.round(((sw * w) / 1536) * 3) / 3;
-    const start = Math.round(((b.walk + 95) % span) * 3) / 3;
-    for (let left = -start; left < 360; left += span)
-      ctx.drawImage(a, x, sy, sw, sh, left, top, span + 0.35, height);
+  function strip(x, y, sw, sh, h) {
+    const pitch = Math.round(((sw * w) / 1536) * density);
+    const width = 360 + pitch / density;
+    const layer = plate(width, h, (c) => {
+      for (let px = 0; px < canvas.width + pitch; px += pitch)
+        c.drawImage(a, x, y, sw, sh, px / density, 0, pitch / density, h);
+    });
+    return (top, walk) => {
+      const start = Math.round((walk + 95) * density) % pitch;
+      ctx.imageSmoothingQuality = "low"; // Pre-filtered at output resolution
+      ctx.drawImage(
+        layer,
+        start,
+        0,
+        canvas.width,
+        layer.height,
+        0,
+        top,
+        360,
+        h,
+      );
+      ctx.imageSmoothingQuality = "medium";
+    };
   }
-
-  ctx.fillStyle = "#31517743";
-  ctx.fillRect(0, 0, 360, high);
-  if (!b.practice) repeatBand(282, 618, 694, 110, high, 48);
-  else repeatBand(282, 618, 694, 110, high + 24, 24);
+  const sky = plate(w, high + 1, (c) => {
+    c.drawImage(a, 0, 0, 1536, 618, 0, 0, w, high + 1);
+    c.fillStyle = "#31517743";
+    c.fillRect(0, 0, w, high);
+  });
+  return {
+    sky,
+    rail: strip(282, 618, 694, 110, 48),
+    shortRail: strip(282, 618, 694, 110, 24),
+    deck: strip(762, 728, 216, 206, 105),
+    lip: strip(480, 934, 512, 90, 46),
+  };
+}
+function scenery(walk = b.walk) {
+  const a = assets.road;
+  if (!a.naturalWidth) return;
+  const high = F - 82;
+  const road = (roadLayers ||= bakeRoad(a));
+  if (b.practice) {
+    paint("p5", 180, (high + 24) / 2, 360, high + 24, false);
+    ctx.fillStyle = "#31517743";
+    ctx.fillRect(0, 0, 360, high);
+    road.shortRail(high + 24, walk);
+  } else {
+    const horizon =
+      (road.sky.width - canvas.width) *
+      (0.5 + 0.5 * Math.sin(walk * 0.00066 - 0.5));
+    ctx.imageSmoothingQuality = "low";
+    ctx.drawImage(
+      road.sky,
+      horizon,
+      0,
+      canvas.width,
+      road.sky.height,
+      0,
+      0,
+      360,
+      high + 1,
+    );
+    road.rail(high, walk);
+  }
   // Painted festival props travel with the rail, behind the landing.
   for (let i = 0; i < 3; i++) {
     const x =
-      ((((i * 298 + 137 * b.stage + 70 - b.walk) % 894) + 894) % 894) - 55;
+      ((((i * 298 + 137 * b.stage + 70 - walk) % 894) + 894) % 894) - 55;
     const key = ["a15", "i27", "i30", "a14", "i13", "i33"][(b.stage + i) % 6];
     const h = i === 1 ? 47 : 39;
+    if (x < -h / 2 || x > 360 + h / 2) continue;
     ctx.save();
     ctx.globalAlpha = 0.74;
     shadow(x, high + 26, h * 0.44, 2.7);
@@ -121,13 +186,13 @@ function scenery() {
     ctx.restore();
   }
   // Cut only through open wood between perspective lines. The lip repeats separately.
-  repeatBand(762, 728, 216, 206, high + 47.7, 105);
-  repeatBand(480, 934, 512, 90, high + 152, 46);
+  road.deck(high + 48, walk);
+  road.lip(high + 152, walk);
   if (!s.options[6] && (b.phase === "run" || b.phase === "victory"))
     for (let i = 0; i < 8; i++) {
       ctx.fillStyle = "#fffacd9c";
       ctx.fillRect(
-        400 - ((b.walk * 3 + 93 * i) % 500),
+        400 - ((walk * 3 + 93 * i) % 500),
         F - 75 + i * 19,
         62 + i * 6,
         1,
@@ -228,7 +293,7 @@ function renderPortrait() {
 }
 window.addEventListener("load", renderPortrait);
 
-function drawActor(u) {
+function drawActor(u, subtick = 0) {
   let hero = !u.id,
     model = hero ? 1001 : D.MainUnit1[u.id].model,
     index = hero ? 0 : b.practice ? 14 : enemyArt[model],
@@ -237,7 +302,7 @@ function drawActor(u) {
   let running = hero
     ? u.moving || ["run", "victory"].includes(b.phase)
     : u.moving;
-  let t = b.time,
+  let t = b.time + subtick,
     gait = t * (running ? (hero ? 18 : 12) : 5) + u.uid,
     step = Math.sin(gait),
     swing =
@@ -544,7 +609,62 @@ function hitNumbers(units, speechBox) {
     ctx.restore();
   }
 }
-// Fracture the struck cel itself so the pipes, wings and glaze keep their colors.
+// Cut a cel once, with a transparent gutter around each irregular shard.
+// Render-time rotation and gravity stay independent for every fragment.
+const fractures = new Map();
+function fracture(img, w, h, cols, rows) {
+  const cached = fractures.get(img);
+  if (cached?.width === w && cached.density === density) return cached;
+  const cw = w / cols,
+    ch = h / rows;
+  const pw = Math.ceil(1.5 * cw * density) + 4;
+  const ph = Math.ceil(1.5 * ch * density) + 4;
+  const atlas = document.createElement("canvas");
+  atlas.width = cols * pw;
+  atlas.height = rows * ph;
+  const c = atlas.getContext("2d");
+  c.imageSmoothingQuality = "high";
+  const pieces = [];
+  const corner = (x, y) => [
+    x * cw + (x > 0 && x < cols ? Math.cos(8 * x + 5 * y) * cw * 0.2 : 0),
+    y * ch + (y > 0 && y < rows ? Math.sin(5 * x + 3 * y) * ch * 0.22 : 0),
+  ];
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const k = j * cols + i,
+        ax = (i + 0.5) / cols - 0.5,
+        ay = (j + 0.5) / rows - 0.5;
+      const sx = i * pw,
+        sy = j * ph;
+      c.save();
+      c.translate(sx + pw / 2, sy + ph / 2);
+      c.scale(density, density);
+      c.translate(-(i + 0.5) * cw, -(j + 0.5) * ch);
+      c.beginPath();
+      c.moveTo(...corner(i, j));
+      c.lineTo(...corner(i + 1, j));
+      c.lineTo(...corner(i + 1, j + 1));
+      c.lineTo(...corner(i, j + 1));
+      c.closePath();
+      c.clip();
+      c.drawImage(img, 0, 0, w, h);
+      c.restore();
+      pieces.push({
+        sx,
+        sy,
+        x: ax * w,
+        y: ay * h,
+        vx: ax * w * 1.7 + Math.sin(k * 7) * 24,
+        vy: 45 * ay - 65 - Math.cos(k * 5) * 23,
+        spin: Math.sin(k * 8 + 2) * 4 + ax * 3,
+      });
+    }
+  }
+  const result = { width: w, density, atlas, pieces, pw, ph };
+  if (fractures.size >= 12) fractures.delete(fractures.keys().next().value);
+  fractures.set(img, result);
+  return result;
+}
 function shatter(id, r) {
   const idx = id ? enemyArt[D.MainUnit1[id].model] : 0,
     boss = idx === 10;
@@ -552,54 +672,45 @@ function shatter(id, r) {
   if (!img?.naturalWidth) return;
   const w = boss ? 131 : idx >= 8 ? 63 : idx === 0 ? 50 : 46,
     h = Math.min(w, (w * img.height) / img.width);
-  const cols = boss ? 5 : 3,
-    rows = boss ? 4 : 2,
-    progress = clamp((r - 0.065) * 1.13);
+  const progress = clamp((r - 0.065) * 1.13);
   ctx.save();
   ctx.translate(0, 25 - h / 2 - (idx === 7 ? 10 : 0));
   ctx.globalAlpha *= clamp((1 - r) * 2.5);
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < cols; i++) {
-      const k = j * cols + i,
-        ax = (i + 0.5) / cols - 0.5,
-        ay = (j + 0.5) / rows - 0.5;
-      const dx =
-        ax * w * (1 + progress * 1.7) + Math.sin(k * 7) * progress * 24;
-      const dy =
-        ay * h -
-        progress * (65 - 45 * ay + Math.cos(k * 5) * 23) +
-        progress * progress * (boss ? 183 : 133);
-      const rot = progress * (Math.sin(k * 8 + 2) * 4 + ax * 3);
-      const cw = w / cols,
-        ch = h / rows;
+  if (!progress) {
+    ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  } else {
+    const { atlas, pieces, pw, ph } = fracture(
+      img,
+      w,
+      h,
+      boss ? 5 : 3,
+      boss ? 4 : 2,
+    );
+    const scale = (1 - 0.48 * progress) / density;
+    const fall = progress * progress * (boss ? 183 : 133);
+    ctx.imageSmoothingQuality = "low";
+    for (const p of pieces) {
       ctx.save();
-      ctx.translate(dx, dy);
-      ctx.rotate(rot);
-      ctx.scale(1 - 0.48 * progress, 1 - 0.48 * progress);
-      ctx.beginPath();
-      const corner = (a, b) => [
-        a * cw -
-          w / 2 -
-          ax * w +
-          (a > 0 && a < cols ? Math.cos(8 * a + 5 * b) * cw * 0.2 : 0),
-        b * ch -
-          h / 2 -
-          ay * h +
-          (b > 0 && b < rows ? Math.sin(5 * a + 3 * b) * ch * 0.22 : 0),
-      ];
-      ctx.moveTo(...corner(i, j));
-      ctx.lineTo(...corner(i + 1, j));
-      ctx.lineTo(...corner(i + 1, j + 1));
-      ctx.lineTo(...corner(i, j + 1));
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(img, -w / 2 - ax * w, -h / 2 - ay * h, w, h);
+      ctx.translate(p.x + p.vx * progress, p.y + p.vy * progress + fall);
+      ctx.rotate(progress * p.spin);
+      ctx.drawImage(
+        atlas,
+        p.sx,
+        p.sy,
+        pw,
+        ph,
+        (-pw * scale) / 2,
+        (-ph * scale) / 2,
+        pw * scale,
+        ph * scale,
+      );
       ctx.restore();
     }
+  }
   ctx.restore();
 }
-function effect(v) {
-  let r = v.t / v.life,
+function effect(v, subtick = 0) {
+  let r = clamp((v.t + subtick) / v.life),
     { kind, x, value } = v,
     y = F + v.y - 25;
   ctx.save();
@@ -629,27 +740,30 @@ function effect(v) {
           : 54;
     ctx.translate(x, y);
     if (large) {
-      ctx.save();
-      ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha *= clamp(1.5 - r * 4);
-      const radius = 80 + 92 * r;
-      const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
-      halo.addColorStop(0, "#ffffbc");
-      halo.addColorStop(0.38, "#ffd145bf");
-      halo.addColorStop(1, "#feaf2600");
-      ctx.fillStyle = halo;
-      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
-      paint("f8", 0, 0, 132 + 132 * r);
-      for (let n = 0; n < 9; n++) {
-        ctx.rotate(0.698);
-        ctx.fillStyle = n % 2 ? "#ffe85e" : "#fff8e5";
-        ctx.beginPath();
-        ctx.moveTo(-8, -4);
-        ctx.lineTo(0, -74 - 94 * r - 12 * Math.cos(n * 3));
-        ctx.lineTo(8, -4);
-        ctx.fill();
+      // Skip the additive pass once the halo is fully transparent.
+      if (r < 0.375) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha *= clamp(1.5 - r * 4);
+        const radius = 80 + 92 * r;
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+        halo.addColorStop(0, "#ffffbc");
+        halo.addColorStop(0.38, "#ffd145bf");
+        halo.addColorStop(1, "#feaf2600");
+        ctx.fillStyle = halo;
+        ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+        paint("f8", 0, 0, 132 + 132 * r);
+        for (let n = 0; n < 9; n++) {
+          ctx.rotate(0.698);
+          ctx.fillStyle = n % 2 ? "#ffe85e" : "#fff8e5";
+          ctx.beginPath();
+          ctx.moveTo(-8, -4);
+          ctx.lineTo(0, -74 - 94 * r - 12 * Math.cos(n * 3));
+          ctx.lineTo(8, -4);
+          ctx.fill();
+        }
+        ctx.restore();
       }
-      ctx.restore();
       if (r > 0.23)
         for (let j = 0; j < 7; j++) {
           ctx.save();
@@ -739,15 +853,18 @@ function drawDrops() {
     }
   }
 }
-function render() {
-  ctx.setTransform(3, 0, 0, 3, 0, 0);
-  ctx.imageSmoothingQuality = "high";
+function render(subtick = 0) {
+  ctx.setTransform(density, 0, 0, density, 0, 0);
+  ctx.imageSmoothingQuality = "medium";
   ctx.save();
-  if (shake > 0 && s.options[4] && !s.options[6]) {
+  if (shake > 0.01 && s.options[4] && !s.options[6]) {
     ctx.translate(-shake, shake * 0.65);
     shake *= 0.68;
   }
-  scenery();
+  // Use the unconsumed fraction of a tick only for visual motion.
+  // Never advance past the final step of a scrolling phase.
+  const scrolling = (b.phase === "run" || b.phase === "victory") && b.left > dt;
+  scenery(b.walk + (scrolling ? subtick * 190 : 0));
   const units = [b.hero, ...b.foes].sort((a, c) => a.y - c.y);
   s.team.forEach((id, i) => {
     const x = b.hero.x - 29 - (i % 3) * 23,
@@ -772,10 +889,10 @@ function render() {
       );
   if (b.hero.shieldEnd > b.time && b.hero.shield > 0)
     paint("f11", b.hero.x, F - 20, 66);
-  units.forEach(drawActor);
+  for (const u of units) drawActor(u, subtick);
   b.shots.forEach(projectile);
   b.fx.forEach((v) => {
-    if (v.kind !== "number") effect(v);
+    if (v.kind !== "number") effect(v, subtick);
   });
   drawDrops();
   units.forEach(health);

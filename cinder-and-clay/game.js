@@ -313,8 +313,11 @@ function live() {
       clock(sec % 3600);
   }
   if ($("#timer")) $("#timer").textContent = clock(Math.max(b.timer, 0));
-  if ($("#time"))
-    $("#time").textContent = new Date().toLocaleTimeString("en-GB");
+  const time = $("#time");
+  if (time) {
+    const stamp = new Date().toLocaleTimeString("en-GB");
+    if (time.textContent !== stamp) time.textContent = stamp;
+  }
   if ($("#heat")) $("#heat").textContent = clock(Math.ceil(s.heat));
   if ($("#adTime"))
     $("#adTime").textContent = "Preview ends in " + Math.ceil(adLeft);
@@ -327,6 +330,7 @@ function live() {
       counter[k] +=
         Math.sign(n - counter[k]) * Math.ceil(Math.abs(n - counter[k]) * 0.18);
     let full = num(counter[k]);
+    if (el.title === full && el.textContent === full) continue;
     el.title = full;
     el.textContent = full;
     el.style.fontSize = full.length > 10 ? "8px" : "11px";
@@ -891,11 +895,11 @@ function press(input) {
     }
     case "speed":
     case "speedGem": {
-      let id = a === "speed" ? 1002 : 2,
-        c = id === 2 ? 10 : 1;
+      const id = a === "speed" ? slipId : gemId,
+        c = id === gemId ? skipCost : 1;
       if (s.heat > 0 && s.wallet[id] >= c) {
         grant(id, -c);
-        s.heat = Math.max(0.001, s.heat - 300);
+        s.heat = Math.max(0.001, s.heat - skipSeconds);
       } else locked();
       break;
     }
@@ -1277,7 +1281,7 @@ function frame(now) {
       toast("Test complete • No purchase");
       save();
     }
-    render();
+    render(acc);
     if (delta > 0.2 || ++liveTick % 3 === 0) live();
     if (window.sonarQA) window.sonarQA.frames++;
   }

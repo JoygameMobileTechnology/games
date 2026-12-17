@@ -523,8 +523,8 @@ function kilnControls() {
     return flow(
       '<b id="heat"></b>' +
         row(
-          button("speed", "Skip 300s " + money(1002, 1)),
-          button("speedGem", "Skip 300s " + money(2, 10)),
+          button("speed", "Skip " + skipSeconds + "s " + money(slipId, 1)),
+          button("speedGem", "Skip " + skipSeconds + "s " + money(gemId, skipCost)),
         ),
     );
   return flow(
@@ -1120,13 +1120,14 @@ function seasonView() {
             ),
           ) +
           (hull === 1
-            ? "In use • Combo +0.1%<br>Cannon damage +0.5%" +
-              button("go:star", "Star up　0/200", "btn gold")
+            ? "In use • Combo +" + D.Season_ship_skin["1-1"].attr[0][1]/100 +
+              "%<br>Cannon damage +" + D.Season_ship_skin["1-1"].use_attr[0][1]/100 + "%" +
+              button("go:star", "Star up　0/" + D.Season_ship_skin["1-1"].expend[0][1], "btn gold")
             : hull === 6
               ? "Global HP +1% • Auxiliary +1<br>Auxiliary damage +6% • Main +25%" +
                 row(
                   button("go:shipSkill", "Skill"),
-                  button("locked", "Activate 0/10", "btn off"),
+                  button("locked", "Activate 0/" + D.Season_ship_skin["6-0"].expend[0][1], "btn off"),
                 )
               : "Locked • Preview") +
           '</div><div class="strip">' +
@@ -1676,9 +1677,9 @@ function popView() {
       return sheet(
         "Next star",
         flow(
-          card("Passive • Combo 0.1% → 0.2%") +
-            card("Active • Cannon 0.5% → 1%") +
-            button("locked", "Fragments 0 / 200", "btn off"),
+          card("Passive • Combo " + [1,2].map(n => D.Season_ship_skin["1-"+n].attr[0][1]/100+"%").join(" → ")) +
+            card("Active • Cannon " + [1,2].map(n => D.Season_ship_skin["1-"+n].use_attr[0][1]/100+"%").join(" → ")) +
+            button("locked", "Fragments 0 / " + D.Season_ship_skin["1-1"].expend[0][1], "btn off"),
         ),
       );
     case "shipSkill":

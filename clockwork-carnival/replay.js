@@ -1,9 +1,15 @@
 function strategy(m) {
   let a = m.hand.map((c) => {
     let n = m.count[0][c.parent] || 0
+    if (m.decks[0].includes(10)) {
+      const weight = { 10: 63, 1: 69, 4: 48, 3: 36 }[c.base] || 0
+      if (c.cardEffect === 2) return weight * Math.max(1, n / (c.base === 1 || c.base === 4 ? 3 : 1)) + 15
+      if (c.cardEffect === 1) return c.base === 10 ? 53 : 10
+      return weight + (m.count[0][c.base] ? 0 : 8)
+    }
     return (
       (c.cardEffect === 2 ? 100 + n : c.cardEffect === 1 ? 12 : 0) +
-      ({ 10: 65, 3: 45, 1: 38, 4: 30, 0: 18 }[c.base] || 0)
+      ({ 10: 65, 3: 38, 1: 55, 4: 30, 0: 18 }[c.base] || 0)
     )
   })
   return a.indexOf(Math.max(...a))
@@ -25,7 +31,7 @@ function traverse() {
     startedClean = P.played === 0 && P.best === 0
   clock = () => time
   try {
-    while (P.best < 6420 && P.played < 1200) {
+    while (P.best < 6420 && P.played < 1500) {
       let r = runBout()
       if (r.win) cleared.add(M.arena + 1)
       optional()
@@ -153,7 +159,7 @@ function installQA() {
           mode = 'power'
           restore(true)
           let allUnlocked = [...T, ...C].every((t) => owned(t.type)) && slots() === 3 && venue() === 16
-          if (!equip(10, 2) || !upgrade(10)) throw Error('Equip or level failed')
+          if (!equip(10, 0) || !upgrade(10)) throw Error('Equip or level failed')
           mode = 'campaign'
           restore()
           return { allUnlocked, campaignUnchanged: prior === localStorage.getItem(key()) }

@@ -1,10 +1,10 @@
 'use strict'
-const hz = 32,
+const hz = D.clocks[0],
   dt = 1 / hz,
   dist = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2
-const types = by([...D.bodyBottom, ...D.bodyTop, ...D.components.bee], '_src'),
+const types = by([...D.bodyBottom, ...D.bodyTop, ...D.components.bee, ...local.extraBodies], '_src'),
   sideBodies = [bodies, by(D.bodyTop, 'unitType')],
-  behavior = by([...D.actsBottom, ...D.actsTop, ...D.components.melee], '_src'),
+  behavior = by([...D.actsBottom, ...D.actsTop, ...D.components.melee, ...local.extraActions], '_src'),
   hooks = by(D.components.captain, '_src'),
   aiCounts = by(D.ai.slice(0, 20), 'column0'),
   tendency = by(D.ai.slice(20, 46), 'Name'),
@@ -28,8 +28,14 @@ function stats(form, lv, mp = 0, b = {}) {
     earned = t.track.filter((x) => mp >= x.gate)
   let bonus = (k) => 1 + sum(earned.filter((x) => x.kind === k).map((x) => x.value))
   return {
-    hp: f.hp1 * (t.type === 89 ? 1.118 : 1.1) ** (lv - 1) * bonus('UnitHealth') * (1 + (b.HealthBonus || 0)),
-    dmg: f.damage1 * 1.1 ** (lv - 1) * bonus('UnitDamage') * (1 + (b.DamageBonus || 0)),
+    hp:
+      Number((curve(t.curve.Health, lv) * bodies[form].healthMultiplierToBaseClass).toPrecision(15)) *
+      bonus('UnitHealth') *
+      (1 + (b.HealthBonus || 0)),
+    dmg:
+      Number((curve(t.curve['Base Damage'], lv) * bodies[form].damageMultiplierToBaseClass).toPrecision(15)) *
+      bonus('UnitDamage') *
+      (1 + (b.DamageBonus || 0)),
     display: curve(t.curve['Display Damage'], lv) * bonus('UnitDamage') * (1 + (b.DamageBonus || 0)),
     period:
       f.base === 13 ? D.clocks[127] / hz : f.behaviorSeconds || ticks[form]?.seconds || f.displaySeconds,
@@ -47,13 +53,13 @@ function hand(m, s) {
   let a = []
   for (let id of m.decks[s]) {
     let track = U[id].track,
-      mp = s ? m.enemyMP : P.mp[id],
+      mp = s ? m.masteries[id] : P.mp[id],
       locked = track.filter((x) => x.kind === 'Card' && x.gate > mp)
     for (let c of pools[id + m.phase])
       if (eligible(c, m.count[s]) && !locked.some((x) => x.value === c.label)) a.push(c)
   }
   let h = []
-  while (h.length < 3 && a.length) {
+  while (h.length < flow.numberOfCardsToChooseFrom && a.length) {
     let c = weighted(a, (c) => Math.max(1, c.w + (m.offsets[s][c.cardEffect] || 0)))
     a.splice(a.indexOf(c), 1)
     h.push(c)
@@ -78,28 +84,42 @@ function rivalPick(m) {
   const scores = list.map((c) => {
     let t = U[c.base],
       cnt = m.count[1][c.parent ?? c.base] || 0,
-      mod = sum(m.decks[0].map((id) => tendency[t.g.Name]?.[U[id].g.Name] || 0))
+      row = tendency[c.ai.AiTendencyModifierId],
+      mod =
+        sum(m.decks[0].map((id) => row?.[U[id].g.Name] || 0)) +
+        sum(c.ai.FriendlyUnitAiTendencyModifiers.map((x) => x.Amount * (m.count[1][x.UnitType] || 0)))
     return (
-      ((aiCounts[c.AiUnitCountId]?.[Math.min(24, cnt)] || 0) + mod * 0.1 + m.levels[c.base]) *
-      [1, 1.1, 1.2, 1.3][t.g.Rarity]
+      ((aiCounts[c.ai.AiUnitCountId]?.[Math.min(24, cnt)] || 0) * cardAI.UnitCountWeight +
+        mod * cardAI.TendencyWeight +
+        m.levels[c.base] * cardAI.LevelWeight) *
+      cardAI[rarities[t.g.Rarity] + 'Multiplier']
     )
   })
   let max = Math.max(...scores)
   if (m.smart < 0 && policy.neutralNegative) return pick(list)
-  return weighted(list, (c) => Math.exp(((scores[list.indexOf(c)] - max) * Math.log(m.smart + 1.01)) / 100))
+  if (!D.constants[8])
+    return weighted(list, (c) => Math.max(1, D.constants[1] + scores[list.indexOf(c)] * m.smart))
+  return weighted(list, (c) =>
+    Math.exp(((scores[list.indexOf(c)] - max) * Math.log(m.smart + D.constants[2])) / D.constants[1]),
+  )
 }
 function opponent(b, rank) {
   let deck = [],
-    pool = T.filter((t) => t.starter || (t.tickets <= P.best && t.availability === 1))
-  while (deck.length < 4) {
+    pool = T.filter(
+      (t) =>
+        t.starter ||
+        (t.tickets + provider['extraTrophyRequirementFor' + rarities[t.g.Rarity]] <= P.best &&
+          t.availability === 1),
+    )
+  while (deck.length < D.constants[0]) {
     let t = weighted(pool, (t) => {
       let n = t.g.Name,
         q = sum(deck.map((id) => synergy[n]?.[U[id].g.Name] || 0)),
         bias = sum(P.deck.map((id) => tendency[n]?.[U[id].g.Name] || 0))
       return (
         b[rarities[t.g.Rarity] + 'Multiplier'] *
-        [1, 1.1, 1.2, 1.3][t.g.Rarity] *
-        Math.max(1, 100 + bias + 3 * q)
+        deckAI[rarities[t.g.Rarity] + 'Multiplier'] *
+        Math.max(1, 100 + deckAI.TendencyWeight * bias + deckAI.SynergyWeight * q)
       )
     })
     pool.splice(pool.indexOf(t), 1)
@@ -114,7 +134,10 @@ function opponentWindow(b, rank) {
       : { x: a['Trophy Difference Range Min'], y: a['Trophy Difference Range Max'] }
   const rating = rank ? P.elo : P.tickets
   const diff = policy.opponentDifference
-    ? roll(Math.max(-rating, range.x), Math.min((rank ? 1499 : 99999) - rating, range.y))
+    ? roll(
+        Math.max(-rating, range.x),
+        Math.min((rank ? D.profiles[8].maxElo : resource.ResourceXp.m_Limit) - rating, range.y),
+      )
     : 0
   const power = roll(b.CollectionPowerMin, b.CollectionPowerMax),
     bits = roll(b.BitMin, b.BitMax)
@@ -145,9 +168,11 @@ function start(rank = false, team = P.deck, rival = null) {
     profile,
     diff: profile.diff,
     offsets: [{}, {}],
-    smart: roll(b.AISmartnessExpoMin, b.AISmartnessExpoMax),
+    smart: D.constants[8]
+      ? roll(b.AISmartnessExpoMin, b.AISmartnessExpoMax)
+      : roll(b.AISmartnessMin, b.AISmartnessMax),
     levels: {},
-    enemyMP: Math.min(profile.bits, profile.power * policy.masteryPerPower),
+    masteries: {},
     decks: [[...team], enemy],
     count: [{}, {}],
     hp: [flow.maxLives, flow.maxLives],
@@ -169,6 +194,13 @@ function start(rank = false, team = P.deck, rival = null) {
     let lv = roll(b[prefix + 'Min'], max)
     while (lv > t.price.start && sum(t.price.bits.slice(0, lv - t.price.start)) > profile.bits) lv--
     m.levels[id] = Math.max(t.price.start, lv)
+    const limit = provider['levelForMaxMastery' + rarities[t.g.Rarity]]
+    const cap = Math.min(provider.maximumUnitMastery, t.track.length)
+    const gate = t.track[Math.max(0, cap - 1)].gate
+    m.masteries[id] =
+      lv >= limit.y ? gate : Math.min(gate, profile.bits, profile.power * policy.masteryPerPower)
+    if (lv >= limit.x && lv < limit.y)
+      m.masteries[id] = Math.max(m.masteries[id], Math.round((gate * (lv - limit.x)) / (limit.y - limit.x)))
   }
   m.enemyCharges = {}
   if (policy.enemyCues) for (let id of P.cues) if (id) m.enemyCharges[id] = U[id].raw.Charge
@@ -232,14 +264,14 @@ function actor(m, s, type, x, y, base = forms[type]?.base ?? type, from = null, 
     summon = { 98: 1, 99: 0, 103: 2, 105: 3, 107: 4 }[type],
     q = D.summons[summon]
   let z = f
-    ? stats(type, lv, s ? m.enemyMP : P.mp[base], s ? {} : m.buff)
+    ? stats(type, lv, s ? m.masteries[base] : P.mp[base], s ? {} : m.buff)
     : {
         hp: q ? curve(q.Health, lv) : b.health * 1.1 ** (lv - 1),
         dmg: q ? curve(q['Base Damage'], lv) : b.damage * 1.1 ** (lv - 1),
         period: ticks[type]?.seconds || 0.8,
       }
   if (!f && !q && forms[base]) {
-    const parent = stats(base, lv, s ? m.enemyMP : P.mp[base], s ? {} : m.buff)
+    const parent = stats(base, lv, s ? m.masteries[base] : P.mp[base], s ? {} : m.buff)
     z.hp = parent.hp * b.healthMultiplierToBaseClass
     z.dmg = parent.dmg * b.damageMultiplierToBaseClass
   }
@@ -248,6 +280,19 @@ function actor(m, s, type, x, y, base = forms[type]?.base ?? type, from = null, 
       { 14: b.damageMultiplierToBaseClass > 1 ? 119 : 118, 98: 14, 99: 1, 103: 26, 105: 5, 107: 6 }[type] ??
       formArt(t, tier)
   let u = {
+    initialDmg: z.dmg,
+    dealt: 1,
+    received: 1,
+    transforms: timersFor(b._src),
+    emitter: local.UnitSpawnerComponent[b._src]?.[0],
+    onDamage: local.SpawnUnitOnDamage[b._src]?.[0],
+    aura: local.AreaOfEffectComponent[b._src]?.[0],
+    auraIn: 0,
+    covered: [],
+    trail: local.PeriodicPuddleSpawnerComponent[b._src]?.[0],
+    trailTime: 0,
+    lifetime: Infinity,
+    emitIn: Infinity,
     hp: z.hp,
     dmg: z.dmg,
     period: z.period,
@@ -304,6 +349,10 @@ function actor(m, s, type, x, y, base = forms[type]?.base ?? type, from = null, 
         : Infinity,
     mitigate: 1,
   }
+  const killer = local.DelayedUnitKillerComponent[b._src]?.[0]
+  if (killer) u.lifetime = between(killer.killDelayMinMax)
+  if (u.emitter) u.emitIn = between(u.emitter.spawnDelay)
+  u.initialSpeed = u.speed
   return u
 }
 function formRanks(m) {
@@ -319,7 +368,8 @@ function formRanks(m) {
       if (!n[id]) continue
       let left = n[id]
       while (left > 0) {
-        let k = Math.min(left, 13 - (r % 2))
+        const rowsConfig = D.config[24].rows
+        let k = Math.min(left, rowsConfig[r % rowsConfig.length])
         rows.push(Array(k).fill(id))
         left -= k
         r++
@@ -353,9 +403,16 @@ function flash(u) {
   u.flash = 0.105
   effect('spark', u)
 }
-function hurt(m, u, d, a) {
+function hurt(m, u, d, a, forced = false) {
   if (!u || u.hp <= 0 || m.noFire) return
-  d *= u.mitigate
+  if (!forced && u.b.isInvincible) return
+  if (!forced) d *= u.mitigate * u.received
+  if (d <= 0) return
+  if (!forced) m.lastDamage = m.frame
+  if (u.onDamage && !forced) {
+    summonComponent(m, u, u.onDamage.unitToSpawn)
+    u.onDamage = null
+  }
   u.hp -= d
   const angle = a ? Math.atan2(u.y - a.y, u.x - a.x) : u.uid * 2.4
   const force = clamp((d / u.top) * 16, 2, 10)
@@ -467,8 +524,8 @@ function cast(m, side = 0) {
   else if (idx === 6)
     for (let j = 0; j < Math.round(b); j++)
       m.zones.push({
-        x: roll(48, 312),
-        y: 390 + (j % 2 ? 1 : -1) * roll(17, 22),
+        x: roll(38 + c.margin * 11, 322 - c.margin * 11),
+        y: 390 + (j % 2 ? 1 : -1) * 11 * between(c.distanceFromMiddle),
         mine: true,
         damage: a,
         side,
@@ -507,6 +564,8 @@ function fight(m) {
   m.state = 'fight'
   m.age = 0
   m.frame = 0
+  m.lastDamage = 0
+  m.nextWatch = Math.ceil(hz * local.UnitManager.watchdogDelay)
   m.casts = []
   m.zones = []
   m.missiles = []
@@ -529,13 +588,28 @@ function attack(m, u, v) {
   let a = u.a,
     b = u.b,
     base = u.base,
-    d = u.dmg * (b.criticalDamageChance && rand() < b.criticalDamageChance ? b.criticalDamageMultiplier : 1)
+    d =
+      u.dmg *
+      u.dealt *
+      (b.criticalDamageChance && rand() < b.criticalDamageChance ? b.criticalDamageMultiplier : 1)
   u.swipe = 0.18
   tone(u.range > 40 ? 'shoot' : 'hit')
-  if ([3, 19].includes(base)) {
-    hurt(m, u, u.hp + 1)
+  if (a.spawnOnAttack && explosion(m, u, d, a.spawnOnAttack.name)) return
+  if (b.unitBehaviour?.selfDestruct) {
+    hurt(m, u, u.hp, null, true)
     if (base === 19) m.zones.push({ x: u.x, y: u.y, side: u.side, age: 0, damage: d / 3 })
-    else blast(m, u, d, 47)
+    const kind = {
+      3: 'TNT',
+      8: 'TNT',
+      27: 'TNT',
+      9: 'TNT Baby',
+      104: 'Nuke',
+      19: 'ToxicBarrel',
+      37: 'ToxicBarrel Small',
+      41: 'ToxicBarrel3',
+    }[u.type]
+    const event = 'VFX Explosion Unit ' + kind
+    if (!explosion(m, u, d, event + (u.side ? ' Opponent' : ''))) explosion(m, u, d, event)
     return
   }
   if (base === 71 || base === 80) {
@@ -545,7 +619,7 @@ function attack(m, u, v) {
       v.target = null
       v.sub = true
       effect('spark', v)
-      if (base === 71) hurt(m, u, u.hp + 1)
+      if (base === 71) hurt(m, u, u.hp, null, true)
       return
     }
   }
@@ -562,6 +636,7 @@ function attack(m, u, v) {
       u,
       v,
       d: d * (bullet?.damageMultiplier ?? 1),
+      bullet,
       burn: effects[bullet?.damageOverTimeSetup?.id],
       arc: (bullet?.shootElevation ?? 1) * 3,
     })
@@ -640,19 +715,24 @@ function move(m, u, targets) {
   u.stun -= dt
   u.moving = false
   if (u.stun > 0 || u.hp <= 0) return
-  if (u.type === 96) {
-    let d = effects[u.side ? 'sharedassets0.assets:64948' : 'sharedassets0.assets:69421']
-    if (u.age >= (d.switchDelay.x + d.switchDelay.y) / 2) {
-      Object.assign(u, actor(m, u.side, types[d.switchedUnitPrefab.id].unitType, u.x, u.y, 93, u))
-      effect('spark', u)
-    }
-    return
-  }
+  if (!m.noFire && stepComponents(m, u, targets)) return
   if ((u.spawn -= dt) <= 0) {
     u.spawn = u.a.spawnDelay + (rand() * 2 - 1) * (u.a.spawnDelayRandom || 0)
-    let t = types[u.a.minionUnitPrefab.id].unitType
-    m.troops.push(actor(m, u.side, t, u.x + roll(-7, 7), u.y, u.base, u))
+    const timing = u.base === 89 ? 122 : 124
+    const hit = D.clocks[timing] / D.clocks[119]
+    u.drawTime = hit
+    u.castUntil = m.age + D.clocks[timing + 1] / D.clocks[119]
+    m.casts.push({
+      at: m.age + hit,
+      apply() {
+        if (u.hp <= 0) return
+        const child = summonComponent(m, u, u.a.minionUnitPrefab)
+        child.x += roll(-7, 7)
+        u.swipe = 0.18
+      },
+    })
   }
+  if (u.castUntil > m.age) return
   let v = u.target
   if (!v || v.hp <= 0 || v.side === u.side || (u.refresh -= dt) <= 0) {
     let best = Infinity
@@ -673,7 +753,11 @@ function move(m, u, targets) {
     u.target = v
     u.refresh = u.a.forceRefreshTargetDelay ?? 0.4
   }
-  if (!v) return
+  if (!v) {
+    const check = local.KillIgnoredUnit[u.b._src]?.[0]
+    if (check && u.age >= check.checkDelay) hurt(m, u, u.hp, null, true)
+    return
+  }
   if ((u.warp -= dt) <= 0) {
     u.warp = Infinity
     let z =
@@ -693,7 +777,7 @@ function move(m, u, targets) {
     if (u.swipe <= 0) {
       if (dx * u.face < -Math.max(8, d * 0.32) && u.age >= u.turnAt) {
         u.face = -u.face
-        u.turnAt = u.age + 0.42
+        u.turnAt = u.age + u.b.flipAnimationCooldownInSeconds
       }
       u.aimX = dx / d
       u.aimY = dy / d
@@ -722,7 +806,7 @@ function move(m, u, targets) {
     u.vel = 0
     if (u.a.unitToSpawn) {
       const phase = u.hiveTick++ % D.clocks[127]
-      if (policy.hiveOffsets.includes(phase)) {
+      if (!m.noFire && policy.hiveOffsets.includes(phase)) {
         const child = actor(m, u.side, 14, u.x, u.y, 13, u, types[u.a.unitToSpawn.id])
         child.owner = u
         m.troops.push(child)
@@ -733,9 +817,10 @@ function move(m, u, targets) {
       return
     }
     if (u.cool <= 0 && !m.noFire) {
-      u.wind = Math.max(dt, (ticks[u.type]?.hitTicks || 0) / 32 || Math.min(0.18, u.period * 0.32))
+      u.wind = Math.max(dt, (ticks[u.type]?.hitTicks || 0) / hz || Math.min(0.18, u.period * 0.32))
       u.drawTime = u.wind
-      u.cool = u.period * (1 + u.b.attackSpeedRandomMultiplier * (2 * rand() - 1))
+      u.cool =
+        u.a.attackSameUnitCooldown || u.period * (1 + u.b.attackSpeedRandomMultiplier * (2 * rand() - 1))
       for (let offset of policy.hitOffsets[u.type] || [])
         m.casts.push({ repeat: true, u, target: v, at: m.age + offset / hz })
       if (u.shots == null) u.shots = 0
@@ -800,6 +885,8 @@ function settleFeet(m) {
 function tickFight(m) {
   m.age += dt
   m.frame++
+  watchStall(m)
+  auraStep(m)
   if (m.casts.length) {
     for (let v of m.casts)
       if (m.age >= v.at) {
@@ -832,8 +919,8 @@ function tickFight(m) {
       if (p.u.base === 1)
         effect('shaft', { x: p.v.x, y: p.v.y, side: p.u.side }, Math.atan2(p.v.y - p.y, p.v.x - p.x))
       let { u, v, d } = p
-      if ([10, 83, 100].includes(u.base))
-        blast(m, { x: v.x, y: v.y, side: u.side }, d, u.base === 10 ? 50 : 28)
+      if (p.bullet?.hasDirectDamage === 0)
+        explosion(m, { x: v.x, y: v.y, side: u.side }, d, p.bullet.impactHitFxPrefab?.name)
       else if (v.hp > 0) {
         hurt(m, v, d, u)
         if (p.burn) {
@@ -845,14 +932,15 @@ function tickFight(m) {
   m.missiles = m.missiles.filter((p) => p.age < p.duration)
   for (let z of m.zones) {
     z.age += dt
-    if (z.age < 0) continue
+    if (z.age < 0 || z.age < z.next) continue
+    if (z.interval) z.next += z.interval
     for (let v of teams[1 - z.side])
       if (dist(z, v) < (z.mine ? 225 : 1450)) {
         if (z.mine) {
           blast(m, z, z.damage, 39)
           z.age = 100
           break
-        } else hurt(m, v, z.damage * dt)
+        } else hurt(m, v, z.damage * (z.interval || dt))
       }
   }
   m.zones = m.zones.filter((z) => z.age < (z.mine ? 99 : 3))
@@ -887,11 +975,11 @@ function tick(m) {
     case 'pick':
       m.age += dt
       if (m.age >= 1.62) put(m)
-      if (m.step === 3 && m.age >= 3.74) {
+      if (m.step === flow.maxDraftRounds && m.age >= 3.74) {
         m.state = 'countdown'
         m.age = 0
         tone('roll')
-      } else if (m.step < 3 && m.age >= 4.04) {
+      } else if (m.step < flow.maxDraftRounds && m.age >= 4.04) {
         m.state = 'draft'
         m.timer = D.config[6].waitForSeconds
         m.hand = hand(m, 0)
@@ -923,4 +1011,140 @@ function tick(m) {
       }
       break
   }
+}
+
+// Serialized 745 fields drive the clocks. The missing method bodies leave
+// trigger semantics and simultaneous ordering as hypotheses (assumptions.json).
+function watchStall(m) {
+  if (m.noFire || m.frame < m.nextWatch) return
+  const cfg = local.UnitManager
+  m.nextWatch += Math.ceil(cfg.watchdogDelay * hz)
+  const elapsed = (m.frame - m.lastDamage) / hz - cfg.stallingDetectionDelay
+  if (elapsed < 0) return
+  const amount = cfg.instaKillAtStall ? 0 : sample(cfg.stallingDamage, elapsed)
+  for (const u of m.troops.slice()) {
+    if (u.hp <= 0 || u.wait > 0) continue
+    hurt(m, u, cfg.instaKillAtStall ? u.hp : amount * between(cfg.stallingDamageRandomMultiplier), null, true)
+  }
+}
+function summonComponent(m, u, ref) {
+  const body = types[ref.id]
+  const child = actor(m, u.side, body.unitType, u.x, u.y, u.base, u, body)
+  m.troops.push(child)
+  effect('spark', child)
+  tone('spawn')
+  return child
+}
+function convert(m, u, c) {
+  const b = types[c.switchedUnitPrefab.id]
+  const next = actor(m, u.side, b.unitType, u.x, u.y, u.base, u, b)
+  next.sub = u.sub
+  next.uid = u.uid
+  next.tier = u.tier
+  next.art = u.art
+  next.stride = u.stride
+  next.face = u.face
+  next.age = 0.16
+  if (c.copyHealth) {
+    next.top = u.top
+    next.hp = u.hp
+  }
+  if (c.copyVelocity) next.vel = u.vel
+  if (c.copyModifiers) {
+    for (let key of ['mitigate', 'dot', 'burn', 'last', 'pool', 'revive']) next[key] = u[key]
+    next.dmg *= u.dmg / (u.initialDmg || 1)
+    if (u.initialSpeed) next.speed *= u.speed / u.initialSpeed
+  }
+  const switched = u.switched || new Set()
+  switched.add(u.b._src)
+  next.switched = switched
+  if (switched.has(b._src)) {
+    for (const timer of next.transforms) timer.left = between(timer.rule.cooldown || timer.rule.switchDelay)
+  }
+  if (c.switchUnitToRecoveryState) next.stun = local.UnitRecoveringComponent[b._src]?.[0].time ?? 0
+  Object.assign(u, next)
+  effect('spark', u)
+  tone('upgrade')
+}
+function timersFor(id) {
+  return [
+    ...(local.DelayedUnitSwitcherComponent[id] || []),
+    ...(local.UnitSwitcherOnTargetRange[id] || []),
+  ].map((rule) => {
+    const first = rule.firstSwitchDelay || rule.firstCooldown
+    return { rule, left: between(first.y || rule.targetDistance ? first : rule.switchDelay) }
+  })
+}
+function stepComponents(m, u, targets) {
+  if ((u.lifetime -= dt) <= 0) {
+    hurt(m, u, u.hp, null, true)
+    return true
+  }
+  if ((u.emitIn -= dt) <= 0) {
+    summonComponent(m, u, u.emitter.unitToSpawn)
+    u.emitIn = u.emitter.isLooping ? between(u.emitter.spawnDelay) : Infinity
+  }
+  if (u.trail && (u.trailTime -= dt) <= 0 && (u.vel / 11.4) ** 2 >= u.trail.requiredSpeedSqr) {
+    u.trailTime = u.trail.spawnCooldown
+    const p = local.puddles[u.trail.puddlePrefab.id]
+    m.zones.push({
+      x: u.x,
+      y: u.y,
+      side: u.side,
+      age: 0,
+      interval: p.tickDelay,
+      next: p.tickDelay,
+      damage: u.dmg * p.healthPerTickMultiplier,
+    })
+  }
+  for (const timer of u.transforms) {
+    if ((timer.left -= dt) > 0) continue
+    const c = timer.rule
+    if (c.targetDistance) {
+      const d =
+        Math.sqrt(
+          targets.reduce((v, t) => (t.hp > 0 && t.wait <= 0 ? Math.min(v, dist(u, t)) : v), Infinity),
+        ) / 11
+      if (d < c.targetDistance.x || d > c.targetDistance.y) continue
+    } else if (c.chance < 1 && rand() >= c.chance) {
+      timer.left = between(c.switchDelay)
+      continue
+    }
+    convert(m, u, c)
+    return true
+  }
+  return u.type === 96
+}
+function auraStep(m) {
+  for (const u of m.troops) {
+    u.dealt = 1
+    u.received = 1
+  }
+  for (const u of m.troops) {
+    const a = u.aura
+    if (!a || u.wait > 0 || u.hp <= 0) continue
+    if ((u.auraIn -= dt) <= 0) {
+      u.auraIn = a.updateDelay
+      u.covered = m.troops
+        .filter(
+          (t) =>
+            t.hp > 0 &&
+            t.wait <= 0 &&
+            t.side === 1 - a.affectedTeam &&
+            !a.ignoredUnitTypes.includes(t.type) &&
+            dist(u, t) <= (a.radius * 11) ** 2,
+        )
+        .sort((v, w) => dist(u, v) - dist(u, w))
+        .slice(0, a.maxAffectedUnits)
+    }
+    for (const t of u.covered) {
+      if (a.aoeType === 0) t.dealt = Math.max(t.dealt, a.aoeAmount)
+      if (a.aoeType === 1) t.received = Math.min(t.received, a.aoeAmount)
+    }
+  }
+}
+function explosion(m, u, damage, name) {
+  const cfg = local.blast[name]
+  if (cfg) blast(m, u, damage * cfg.factor, cfg.radius * 11)
+  return !!cfg
 }

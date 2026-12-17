@@ -157,10 +157,10 @@ function sockets(spell = false, replace = false) {
       let id = (spell ? P.cues : P.deck)[i],
         lock = spell && i >= slots()
       return id != null
-        ? tile(id, replace ? 'slot' + i : 'unit', true)
+        ? tile(id, replace ? 'slot' + i : spell ? 'unit' : 'equipped', true)
         : B(
             lock ? 'lock ' + i : replace ? 'slot' + i : 'pop empty',
-            lock ? '◆ Lv ' + [10, 20, 35][i] : '＋',
+            lock ? '◆ Lv ' + socketLevels[i] : '＋',
             'slot',
           )
     }),
@@ -186,7 +186,7 @@ function detail(which) {
         ? pop(sp ? 'spellEquip' : 'equip', 'Equip', 'green')
         : ''
   let z = sp ? null : performerStats(sel, l),
-    up = lv < 15 && lv ? B('upgrade', img(32, 23) + fmt(p.coins) + ' • Upgrade', 'green') : ''
+    up = lv < 15 && lv ? B('upgrade', img(32, 23) + fmt(p.coins) + tr(' • Upgrade', ' • Geliştir'), 'green') : ''
   let lock = sp
     ? t.road
       ? t.road + ' tickets'
@@ -211,47 +211,55 @@ function detail(which) {
         ? bar(P.bits[sel], p.bits || 1, p.bits ? 'Fragments ' + P.bits[sel] + '/' + p.bits : 'MAX') + up
         : '')
     )
+  if (which === 'ability') {
+    return (
+      section(tr('Skill', 'Yetenek') + ' • ' + name(sel)) +
+      small(acts[t.art]) +
+      '<b>' + tr('Level 1 base stats', '1. seviye temel değerler') + '</b>' +
+      grid(html(t.forms, (f, i) =>
+        `<div>${img(formArt(t, i), 64)}${small(tr('Form ', 'Biçim ') + (i + 1))}
+        <span>♥ ${Math.trunc(forms[f].hp1)}</span><span>⚔ ${forms[f].damage1}</span></div>`
+      ), 3) +
+      B('actBack', tr('Back to stats', 'Değerlere dön'), 'gold')
+    )
+  }
   let tabs = row(
-    pop('detail', 'Stats', which === 'detail' ? 'gold' : ''),
-    pop('mastery', 'Mastery', which === 'mastery' ? 'gold' : ''),
-    pop('ability', 'Skill', which === 'ability' ? 'gold' : ''),
+    B('sheet detail', tr('Stats', 'Değerler'), which === 'detail' ? 'gold' : ''),
+    B('sheet mastery', tr('Mastery', 'Ustalık'), which === 'mastery' ? 'gold' : ''),
   )
-  if (which === 'mastery')
+  if (which === 'mastery') {
+    const next = t.track.find((x) => x.gate > mp)
     return (
       top +
       tabs +
-      bar(mp, t.track.find((x) => x.gate > mp)?.gate || 10000) +
-      `<div class="tape scroll">${html(t.track, (x, i) => B('gate ' + i, `${img(t.art, 32)} ${x.gate} • ${masterLabel(x)} ${mp >= x.gate ? '✓' : ''}`, mp >= x.gate ? 'green' : ''))}</div>` +
-      B('boost', img(35, 25) + '1 • +10 mastery', 'gold')
+      `<div class="tape">
+        ${B('advance -1', '‹')}
+        <div class="scroll">${html(t.track, (x, i) =>
+          B('gate ' + i, img(x.kind === 'Coin' ? 32 : t.art, 44) +
+            `<span>${fmt(x.gate)} ${mp >= x.gate ? '✓' : ''}<small>${masterLabel(x)}</small></span>`,
+            mp >= x.gate ? 'green' : x === next ? 'gold' : '')
+        )}</div>
+        ${B('advance 1', '›')}
+      </div>` +
+      bar(mp, next?.gate || t.track.at(-1).gate) +
+      (next
+        ? B('boost', img(35, 25) + '1 • +' + masteryPoints[9] + tr(' mastery', ' ustalık'), 'gold')
+        : '<b class="mastered">' + tr('Mastery complete', 'Ustalık tamamlandı') + '</b>')
     )
-  if (which === 'ability')
-    return (
-      top +
-      tabs +
-      section('Stage act') +
-      `<p>${acts[t.art]}</p>` +
-      html(t.forms, (f, i) =>
-        row(
-          img(formArt(t, i), 40),
-          'Form ' + (i + 1),
-          '♥ ' + Math.trunc(forms[f].hp1),
-          '⚔ ' + forms[f].damage1,
-        ),
-      )
-    )
+  }
   return (
     top +
     tabs +
     strip([
-      ['Health', Math.floor(z.hp)],
-      ['Damage', Math.floor(z.display)],
-      ['Range', forms[sel].range],
-      ['Speed', forms[sel].speed],
-      ['Hit speed', forms[sel].displaySeconds + 's'],
-      ['Level', l],
+      [tr('Health', 'Can'), Math.floor(z.hp)],
+      [tr('Damage', 'Hasar'), Math.floor(z.display)],
+      [tr('Range', 'Menzil'), forms[sel].range],
+      [tr('Speed', 'Hız'), forms[sel].speed],
+      [tr('Hit speed', 'Vuruş süresi'), forms[sel].displaySeconds + 's'],
+      [tr('Level', 'Seviye'), l],
     ]) +
-    small(acts[t.art]) +
-    (lv ? bar(P.bits[sel], p.bits || 1, p.bits ? 'Fragments ' + P.bits[sel] + '/' + p.bits : 'MAX') + up : '')
+    `<div class="skillLink">${small(acts[t.art])}${pop('ability', tr('Skill', 'Yetenek') + ' ›')}</div>` +
+    (lv ? bar(P.bits[sel], p.bits || 1, p.bits ? tr('Fragments ', 'Parçalar ') + P.bits[sel] + '/' + p.bits : 'MAX') + up : '')
   )
 }
 const acts = [
@@ -366,15 +374,14 @@ function shop(v) {
       section('Prize tins') +
       grid(
         html([1, 2, 3], (i) =>
-          B(
-            'infoTin ' + i,
-            img(40 + i, 85) + tiers[i] + small(img(33, 19) + [0, 100, 200, 500][i]),
-            'product',
-          ),
+          B('infoTin ' + i, img(40 + i, 85) + tiers[i] + small(img(33, 19) + tinCost(i)), 'product'),
         ),
         3,
       ) +
-      B('gift StoreBitPack', img(40, 46) + 'Bronze • ' + (2 - (P.daily.StoreBitPack || 0)) + ' left')
+      B(
+        'gift StoreBitPack',
+        img(40, 46) + 'Bronze • ' + (dailyLimit('StoreBitPack') - (P.daily.StoreBitPack || 0)) + ' left',
+      )
   if (['shop', 'deals'].includes(v))
     list +=
       section('Free today') +
@@ -392,7 +399,10 @@ function shop(v) {
         ),
         3,
       ) +
-      pop('refresh', P.daily.refresh ? 'Refreshed' : 'Refresh • 1 per day')
+      pop(
+        'refresh',
+        P.daily.refresh ? 'Refreshed' : 'Refresh • ' + shopRules.m_DailyDealResetLimit + ' per day',
+      )
   if (['shop', 'shopMoney'].includes(v))
     list +=
       section('Exchange') +
@@ -412,12 +422,15 @@ function shop(v) {
         ),
         3,
       )
+  if (v === 'offers' && P.result)
+    return `<div class="offerReturn">${section(tr('Special offers', 'Özel teklifler'))}${cross()}</div>
+      <div class="shop scroll previewList">${list}</div>${B('back', tr('Back to victory', 'Zafere dön'), 'gold previewBack')}`
   return shortcut + '<div class="shop scroll">' + list + '</div>'
 }
 function rankPage() {
   let l = ladder(),
     j = D.profiles.indexOf(l),
-    open = level() >= 30
+    open = level() >= rankedLevel
   return `<div class="podium">${big('Ranked')}${img(47, 166)}${section(rankName(P.elo))}${open ? bar(P.elo, l.maxElo) + small(P.shield + ' protections • ' + (l.canDemoteFromHere ? 'Demotion possible' : 'Tier floor')) + B('rank', img(32, 26) + l.matchCost + ' • Enter', 'green huge') : bar(P.xp, 5900) + small('Opens at commander level 30')}${row(pop('rules', 'Rules'), go('rankTrack', 'Prizes'), pop('rankCycle', 'Cycle'))}</div>`
 }
 function volumeControl(key, label) {
@@ -425,8 +438,7 @@ function volumeControl(key, label) {
     <input type="range" data-key="${key}" min="0" max="1" step=".01" value="${P[key]}"></label>`
 }
 function makerTabs(current) {
-  const tab = (id, icon, label) =>
-    B('maker ' + id, icon + label, current === id ? 'gold' : '')
+  const tab = (id, icon, label) => B('maker ' + id, icon + label, current === id ? 'gold' : '')
   return `<div class="makerTabs">${tab('profile', img(P.avatar, 30), tr('Maker', 'Usta'))}${tab('settings', control(9, 27), tr('Settings', 'Ayarlar'))}</div>`
 }
 function league() {
@@ -449,14 +461,27 @@ function outcome(v) {
     a = r.extra
   if (v === 'masteryResults') return masteryPage(r)
   if (r.rank) return rankOutcome(r)
-  return `<div class="result ${r.win ? 'victory' : 'lost'}">${big(r.win ? tr('Victory!', 'Zafer!') : tr('Defeat', 'Yenilgi'))}${row(img(r.rank ? 47 : 36, 80), `<strong>${r.delta >= 0 ? '+' : ''}${r.delta} ${r.rank ? 'Elo' : ''}</strong>`)}${strip(
-    [
-      ['Reward', r.base],
-      ['Bonus', r.bonus],
-      ['Total', img(32, 24) + (r.base + r.bonus)],
-    ],
-  )}
- <div class="bonus">${section(r.win ? 'Winner’s tin' : 'Repair prize')}${a ? row(`<div>${img(U[a.id].art, 79)}<h2>+${a.bits}</h2>Fragments</div>`, `<div>${img(currency(a.k), 79)}<h2>+${a.amount}</h2>${a.k}</div>`) + B('bonus', r.claimed ? 'Claimed ✓' : 'Claim • Optional', r.claimed ? '' : 'green') : 'Daily prizes collected'}</div>${B('continue', 'Continue', 'gold')}</div>`
+  const emblem = r.win
+    ? img(36, 80)
+    : '<img class="spring" src="art/brokenSpring.png" alt="Broken spring">'
+  const prize = a
+    ? B('previewBonus', `<span>${img(U[a.id].art, 88)}<h2>+${a.bits}</h2>${resourceLabel('UnitBit')}</span>
+        <span>${img(currency(a.k), 82)}<h2>+${fmt(a.amount)}</h2>${resourceLabel(a.k)}</span>`, 'previewPrize') +
+      B('bonus', r.claimed ? tr('Claimed ✓', 'Alındı ✓') : tr('Claim • Optional', 'Al • İsteğe bağlı'), r.claimed ? '' : 'green')
+    : img(40, 100) + small(tr('Daily prizes collected', 'Günlük ödüller alındı'))
+  return `<div class="result standard ${r.win ? 'victory' : 'lost'}">
+    ${big(r.win ? tr('Victory!', 'Zafer!') : tr('Defeat', 'Yenilgi'))}
+    ${row(emblem, `<strong>${r.delta > 0 ? '+' : ''}${r.delta}</strong>`)}
+    ${strip([
+      [tr('Reward', 'Ödül'), fmt(r.base)],
+      [tr('Bonus', 'Bonus'), fmt(r.bonus)],
+      [tr('Total', 'Toplam'), img(32, 24) + fmt(r.base + r.bonus)],
+    ])}
+    <div class="bonus">${section(r.win ? tr('Winner’s tin', 'Zafer kutusu') : tr('Repair prize', 'Onarım ödülü'))}${prize}</div>
+    <div class="resultActions">
+      ${r.win ? go('offers', img(44, 28) + tr('Offers', 'Teklifler')) : ''}
+      ${B('continue', tr('Continue', 'Devam') + ' ›', 'gold')}
+    </div></div>`
 }
 
 let infoIndex = 0,
@@ -549,9 +574,11 @@ function popup(v) {
           ),
         'wide equipment' + (P.guide === sel ? ' guided' : ''),
       )
-    case 'detail':
     case 'ability':
+      return `<article class="actPanel">${B('actBack', '×', 'x')}${detail(v)}</article>`
+    case 'detail':
     case 'mastery':
+      return `<article class="wide dossier ${v}">${B('closeSheet', '×', 'x')}${detail(v)}</article>`
     case 'spellInfo':
       return cap('', detail(v), 'wide')
     case 'upgrade':
@@ -575,12 +602,24 @@ function popup(v) {
           small('Advance price field ' + g.quote + ' • Currency unconfirmed'),
       )
     }
+    case 'washerLesson':
+      return cap(
+        'Mastery washers',
+        img(35, 102) +
+          section('+' + tutorial.chipAmount + ' washers') +
+          small(
+            'Spend one washer on a performer to add ' +
+              masteryPoints[9] +
+              ' mastery points. Choose a performer in your collection.',
+          ) +
+          B('lessonDone', 'Got it', 'green'),
+      )
     case 'boost':
       return cap(
         'Mastery washers',
         img(35, 90) +
           small('Use one washer for 10 mastery points on a performer’s mastery page.') +
-          B('gift ChipPackPopup', 'Daily • 8 washers'),
+          B('gift ChipPackPopup', 'Daily • ' + giftValue('ChipPackPopup')[1] + ' washers'),
       )
     case 'pack':
       return sealedTin(a)
@@ -593,7 +632,7 @@ function popup(v) {
       return cap(
         tr('Inside the tin', 'Kutu içeriği'),
         `<div class="odds scroll">${tinInfo()}</div>` +
-          (tin ? B('buyTin', img(33, 26) + [0, 100, 200, 500][tin], 'green') : ''),
+          (tin ? B('buyTin', img(33, 26) + tinCost(tin), 'green') : ''),
         'tinInfo',
       )
     case 'confirm':
@@ -601,10 +640,13 @@ function popup(v) {
     case 'dailyBonus':
       return cap(
         v === 'confirm' ? 'Confirm' : 'Optional reward',
-        img(v === 'confirm' ? 32 : 36, 91) +
+        (v === 'adPreview' && P.result?.extra
+          ? row(img(U[P.result.extra.id].art, 78), img(currency(P.result.extra.k), 78))
+          : img(v === 'confirm' ? 32 : 36, 91)) +
           `<p>${confirmText || 'Confirm this local reward?'}</p>` +
           (v !== 'confirm' ? small('Offline preview • No ads or charges') : '') +
           row(B('back', 'Cancel'), B('yes', 'Confirm', 'green')),
+        v === 'adPreview' ? 'optionalPreview' : '',
       )
     case 'shortage':
       return cap('More needed', img(32, 80) + small(shortage || 'Earn prizes in bouts and on the midway.'))
@@ -660,7 +702,7 @@ function popup(v) {
     case 'passEnd':
       if (P.season?.Rows?.length) {
         let s = P.season,
-          rows = s.Rows.slice(0, s.MaxRow ?? s.Rows.length),
+          rows = seasonRows(s),
           end = Date.parse(s.EndUtcOverride) || Date.parse(s.StartUtc) + s.DurationDays * 86400000
         return cap(
           clock() >= end ? 'Season ended' : seasonActive(s) ? 'Carnival pass' : 'Upcoming season',
@@ -668,8 +710,8 @@ function popup(v) {
             html(rows, (r) =>
               row(
                 r.Hearts + ' ♥',
-                r.Free ? 'Free' : '–',
-                r.Paid ? 'Premium' : '–',
+                r.Free && r.Free.length !== 0 ? 'Free' : '–',
+                r.Paid && r.Paid.length !== 0 ? 'Premium' : '–',
                 r.Hearts > P.passHearts ? '◆' : '✓',
               ),
             ) +

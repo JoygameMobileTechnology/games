@@ -107,6 +107,8 @@ function spawn() {
     (160 - point[2]) * 0.56,
     b.practice ? 1e8 : m.hp,
   );
+  const ability = b.trial && D.Skill[m.skills?.[0]];
+  if (ability?.action === "thief_normal2") u.cd = firstCharge(ability, 10000);
   u.point = lane;
   u.group = b.group || 0;
   b.foes.push(u);
@@ -161,7 +163,7 @@ function reward(u) {
 function wind(u, target, spell = 0, delay = 0) {
   let model = u.id ? D.MainUnit1[u.id].model : D.Jobs[s.job].model,
     profile = D.UnitModel[model] || D.UnitModel[1001],
-    skin = D.Appearance[s.cosmetic || b.practice ? 2982 : s.wear[1]?.id];
+    skin = D.Appearance[s.cosmetic || b.practice ? freeMalletId() : s.wear[1]?.id];
   let [frames, mark] = (profile[!u.id && skin ? skin.ani : "skill1"] ||
     profile.skill1 ||
     D.UnitModel[1001].skill1)[0];
@@ -197,12 +199,23 @@ function wind(u, target, spell = 0, delay = 0) {
     u.wind = wait;
   }
 }
+function firstCharge(skill, recovery) {
+  const gap = Math.max(0, skill.maxPower - skill.initialPower);
+  return gap ? gap / skill.powerRecovery / Math.max(0.1, recovery / 10000) : 0;
+}
+function prepareCharge(id, recovery) {
+  if (id && b.charge[id] == null && D.Skill[id])
+    b.charge[id] = firstCharge(D.Skill[id], recovery);
+}
 function cast(id) {
+  if (id && b.charge[id] == null && deck().includes(id))
+    prepareCharge(id, stats().power_recovery);
   if (
     b.phase !== "fight" ||
     !id ||
     !deck().includes(id) ||
     b.charge[id] > 0 ||
+    b.hero.stun > 0 ||
     !b.foes.length ||
     b.hero.x < 80
   )
@@ -254,14 +267,19 @@ function impact(u, target, shot, p) {
   const hero = !u.id,
     a = hero ? p : D.MainUnit1[u.id],
     d = hero ? D.MainUnit1[target.id] : p;
+  const spellHit = shot.spell && hero ? resolveHit(shot.spell) : null;
   const coef = shot.pal
     ? petData(shot.pal).partner_dam * (a.partner_dam_extra / 10000)
     : shot.spell
-      ? (levelData(shot.spell)?.skillCoefficient?.[0] ?? 10000)
+      ? (spellHit?.damage ?? levelData(shot.spell)?.skillCoefficient?.[0] ?? 10000)
       : a.att_dam;
   if (d.miss > a.hit && combatRoll() * 10000 < d.miss - a.hit) {
     fx("number", target, "Miss");
     return;
+  }
+  if (spellHit && spellHit.damage == null && b.summon?.id !== shot.spell) {
+    hitEffects(spellHit.hits, target);
+    if (target.hp > 0) return;
   }
   let loss = Math.max(
     1,
@@ -303,7 +321,7 @@ function impact(u, target, shot, p) {
       1,
       Math.floor(
         loss *
-          (1 + (a.total_dam_add - d.total_dam_def || 0) / 10000) *
+          (1 + ((a.total_dam_add || 0) - (d.total_dam_def || 0)) / 10000) *
           (1 - (resist + (d.resist || 0)) / 10000),
       ),
     );
@@ -330,13 +348,11 @@ function impact(u, target, shot, p) {
       a.vertigo &&
       combatRoll() * 10000 < a.vertigo - (d.vertigo_def || 0)
     ) {
-      target.stun = Math.max(
-        target.stun,
-        a.vertigo_times * (1 - (d.vertigo_res || 0) / 10000),
-      );
+      const seconds = a.vertigo_times * (1 - d.vertigo_res / 10000);
+      if (Number.isFinite(seconds) && seconds > 0)
+        target.stun = Math.max(target.stun, seconds);
     }
-    if (shot.spell && hero && ![1041, 1001, 1002, 1003].includes(shot.spell))
-      hitEffects(shot.spell, target);
+    if (spellHit?.damage != null) hitEffects(spellHit.hits, target);
     if (u.debuff) loss = Math.max(1, loss - pct(loss, reduction(u, "att")));
     if (target.debuff)
       loss += pct(
@@ -493,8 +509,8 @@ function tick() {
       p[key] =
         (p[key] || 0) +
         (["att", "att_speed"].includes(key)
-          ? pct(p[key], buff.amount)
-          : buff.amount);
+          ? pct(p[key], timedAmount(buff))
+          : timedAmount(buff));
     }
   for (let u of [h, ...b.foes]) {
     u.hit = Math.max(0, u.hit - dt);
@@ -510,6 +526,9 @@ function tick() {
   }
   h.max = p.hp;
   h.hp = Math.min(h.hp, p.hp);
+  prepareCharge(innate(), p.power_recovery);
+  prepareCharge(s.active, p.power_recovery);
+  for (const id of s.extra) prepareCharge(id, p.power_recovery);
   for (let k in b.charge) b.charge[k] = Math.max(0, b.charge[k] - dt);
   if (b.phase !== "fight") {
     if (

@@ -3,6 +3,21 @@ const by = (a, k) => Object.fromEntries(a.map((x) => [x[k], x])),
   clamp = (x, l, h) => Math.max(l, Math.min(h, x)),
   sum = (a) => a.reduce((x, y) => x + y, 0),
   seq = (n) => Array.from({ length: n }, (_, i) => i)
+const local = D.local745,
+  shopRules = D.config[5],
+  awardsConfig = D.rules[19],
+  masteryPoints = D.mastery[0],
+  deckAI = D.config[2],
+  cardAI = D.rules[15],
+  provider = local.OpponentProvider,
+  tutorial = local.MasteryBoostTutorial,
+  resource = by(D.rules.slice(0, 12), 'resource')
+function rarityValue(table, index) {
+  return table.valueData[table.keyData.indexOf(index)]
+}
+function between(pair) {
+  return pair.x === pair.y ? pair.x : pair.x + rand() * (pair.y - pair.x)
+}
 const T = D.theme.slice(16),
   C = D.theme.slice(0, 16),
   U = {},
@@ -46,6 +61,7 @@ for (let s of C) U[s.type] = s
 for (let a of D.pools)
   pools[a.type + a.phase] = a.entries.map(([id, w], i) => ({
     ...cards[id],
+    ai: D.cardai[D.cards.indexOf(cards[id])],
     w,
     label: a.labels[i],
     base: a.type,
@@ -83,7 +99,11 @@ const pick = (a) => a[roll(0, a.length - 1)],
   day = () => Math.floor(clock() / 86400000),
   venue = (x = P.best) => D.venues.findLastIndex((v) => x >= v.start),
   level = () => D.command.filter((x) => x.Points <= P.xp).length,
-  slots = () => [10, 20, 35].filter((x) => level() >= x).length,
+  socketLevels = D.command.flatMap((x, i) => (x['Reward Type'] === 'SpellCardSlot' ? [i + 1] : [])),
+  rankedLevel = 1 + D.command.findIndex((x) => x['Reward Type'] === 'RankedModeUnlock'),
+  leagueConfig = local.ranking,
+  tinCost = (tier) => D.rules.slice(16, 19).find((x) => x.bitPackType === tier)?.m_Cost,
+  slots = () => socketLevels.filter((x) => level() >= x).length,
   ladder = (e = P.elo) => D.profiles.slice(0, 9).find((x) => x.maxElo >= e) || D.profiles[8]
 function fresh(full = false, seed = 317) {
   let p = {
@@ -99,22 +119,22 @@ function fresh(full = false, seed = 317) {
     name: 'Pip',
     avatar: 0,
     color: 0,
-    tickets: 0,
+    tickets: resource.ResourceXp.m_InitialValue,
     best: 0,
     arena: 0,
     xp: 0,
-    elo: 0,
+    elo: resource.ResourceElo.m_InitialValue,
     high: 0,
-    shield: 3,
+    shield: D.config[4].demotionProtectionCount,
     league: 0,
     week: day(),
     scores: D.rivals.map(() => 0),
     weekScore: 0,
     wins: 0,
     played: 0,
-    Coin: 10,
-    Gem: 0,
-    Chip: 0,
+    Coin: resource.ResourceCoin.m_InitialValue,
+    Gem: resource.ResourceGem.m_InitialValue,
+    Chip: resource.ResourceChip.m_InitialValue,
     Dice: 0,
     tins: [],
     queue: [],
@@ -179,7 +199,7 @@ function daily() {
     P.daily = { coins: 0, bonus: 0, opened: 0 }
     P.deals = null
   }
-  P.daily.home ??= seq(4).map((index) => ({ index, ready: false, claimed: false }))
+  P.daily.home ??= seq(D.clocks[131]).map((index) => ({ index, ready: false, claimed: false }))
   syncSeason(P.season)
 }
 function save() {
@@ -191,7 +211,7 @@ function save() {
   }
 }
 function restore(clean = false) {
-  P = (!clean && JSON.parse(localStorage.getItem(key()) || 'null')) || fresh(mode === 'power', 19)
+  P = (!clean && JSON.parse(localStorage.getItem(key()) || 'null')) || fresh(mode === 'power', 11)
   daily()
   if (P.receipts.UnlockSnail && !P.lv[10] && P.best >= 50) {
     P.roadReady = true
@@ -213,7 +233,7 @@ function grant(k, n) {
 }
 function own(id, road = false) {
   if (!P.lv[id]) {
-    P.lv[id] = U[id].price.start
+    P.lv[id] = U[id].g?.StartingLevelOverride || U[id].price.start
     P.xp += cmd.unlockBonus[U[id].g?.Rarity || 0]
     if (id < 120) P.xp += cmd.unitLevel[0]
     if (!road) P.queue.push({ title: 'New arrival', id, text: U[id].name })
@@ -295,7 +315,7 @@ function buffs() {
 function master(id, add) {
   let t = U[id],
     p = P.mp[id]
-  P.mp[id] = Math.min(10000, p + add)
+  P.mp[id] = Math.min(t.track.at(-1).gate, p + add)
   t.track.forEach(({ gate, kind, value }, i) => {
     if (gate <= p || gate > P.mp[id]) return
     P.xp += cmd.unitMastery[i]
@@ -319,11 +339,19 @@ function masterLabel(x) {
         : x.kind + ' +' + v
 }
 function price(id) {
-  let a = U[id].price,
-    i = P.lv[id] - a.start
-  return { coins: a.coins[i], bits: a.bits[i] }
+  const t = U[id],
+    lv = P.lv[id],
+    table = t.curve || t.raw
+  if (lv < t.price.start || lv >= table['Max Level']) return {}
+  const override = t.g?.OverrideRankUpCosts[lv - (t.g.StartingLevelOverride || 1)]
+  return {
+    coins:
+      override?.Coins ?? Math.round(table['First Upgrade Cost'] * table['Multiplier Per Level'] ** (lv - 1)),
+    bits: override?.Bits ?? D.rules[13].bitsRequired[lv - 1],
+  }
 }
 function upgrade(id) {
+  if (!P.lv[id]) return false
   let { coins, bits } = price(id)
   if (!coins || P.Coin < coins || P.bits[id] < bits) return false
   P.Coin -= coins
@@ -434,7 +462,7 @@ function payout(i, win, count, d = 0) {
 function optional() {
   const r = P.result
   daily()
-  if (P.daily.bonus >= 5 || !r || r.claimed || !r.extra) return false
+  if (P.daily.bonus >= awardsConfig.RewardDailyLimit || !r || r.claimed || !r.extra) return false
   r.claimed = true
   P.daily.bonus++
   P.bits[r.extra.id] += r.extra.bits
@@ -456,7 +484,12 @@ function settle(m, win, count) {
         a = payout(i, win, count, m.diff),
         old = P.Coin
       P.played++
-      if (P.played === 3 && !P.full) P.passPrompt = true
+      if (P.played === tutorial.needsPlayedMatches && !P.full)
+        once('washerLesson', () => {
+          grant('Chip', tutorial.chipAmount)
+          P.washerLesson = true
+        })
+      if (D.constants[10] && P.played === 3 && !P.full) P.passPrompt = true
       P.wins += +win
       if (win && !rank) issueSocket()
       P.weekScore += +win
@@ -476,10 +509,10 @@ function settle(m, win, count) {
           next = D.profiles[j - 1].maxElo + 1
           if (l.canDemoteFromHere) P.shield--
         }
-        P.elo = clamp(next, 0, 1499)
+        P.elo = clamp(next, 0, D.profiles[8].maxElo)
         P.high = Math.max(P.high, P.elo)
         a.delta = P.elo - wasElo
-        if (ladder() !== l && win) P.shield = 3
+        if (ladder() !== l && win) P.shield = D.config[4].demotionProtectionCount
         for (let x of D.profiles.slice(0, 9))
           if (P.elo >= x.maxElo && x.rewardForCompletion.length)
             once('badge' + x.maxElo, () => {
@@ -487,30 +520,36 @@ function settle(m, win, count) {
               P.queue.push({ title: 'Rank crest', text: x.rewardForCompletion[0].name.slice(8) })
             })
       } else {
-        P.tickets = clamp(was + a.delta, 0, 99999)
+        P.tickets = clamp(
+          was + a.delta,
+          0,
+          resource.ResourceXp.m_HasLimit ? resource.ResourceXp.m_Limit : Infinity,
+        )
         a.delta = P.tickets - was
         P.best = Math.max(P.best, P.tickets)
         if (venue() > venue(was) && venue() > i) P.arena = venue()
       }
-      if (win && P.daily.coins < 5) {
+      if (win && P.daily.coins < awardsConfig.CoinRewardDailyLimit) {
         P.daily.coins++
         P.Coin += a.base + a.bonus
       } else a.base = a.bonus = 0
-      let mp = i < priorVenue ? +win : win ? 10 : 1
+      let mp = masteryPoints[(i < priorVenue ? 4 : 0) + (win ? 1 : 3)]
       const gains = m.decks[0].map((id) => {
         let start = P.mp[id]
         if (P.lv[id]) master(id, mp)
         return P.mp[id] - start
       })
       let prize = pick(D.profiles[14 + i].ConsolationPrize),
-        rare = rand() < 0.8 ? 0 : 1
+        outcome = win ? 'Victory' : 'Defeat',
+        weights = awardsConfig[outcome + 'UnitBitProbability'],
+        rare = weighted(weights.keyData, (k) => rarityValue(weights, k))
       let candidates = T.filter((t) => P.lv[t.type] && t.g.Rarity === rare)
       let extra =
-        P.daily.bonus >= 5
+        P.daily.bonus >= awardsConfig.RewardDailyLimit
           ? null
           : {
               id: candidates.length ? pick(candidates).type : pick(P.deck),
-              bits: Math.round(4 * (win ? 1 : 0.8)),
+              bits: Math.round(4 * awardsConfig[outcome + 'UnitBitRewardMultiplier']),
               k: win ? 'Coin' : prize.Resource.name.slice(8),
               amount: win ? D.arenas[i]['Coin Reward For Win'] : prize.Amount,
             }
@@ -541,11 +580,22 @@ function buildDeals() {
   daily()
   if (P.deals) return P.deals
   let pool = [...T, ...C].filter((t) => P.lv[t.type])
-  P.deals = seq(level() >= 10 ? 6 : 3).map(() => {
-    let t = weighted(pool, (x) => [60, 25, 10, 5][x.g?.Rarity || 0]),
-      r = t.g?.Rarity || 0
-    let n = Math.max(1, Math.round((P.arena + 1) * 4 * [1, 0.45, 0.2, 0.05][r]))
-    return { id: t.type, n, cost: Math.max(100, Math.round(n * [0.3, 0.8, 2, 10][r]) * 100) }
+  P.deals = seq(level() >= shopRules.m_MinimumCommanderLevelForSixDailyDeals ? 6 : 3).map(() => {
+    let t = weighted(pool, (x) => rarityValue(shopRules.m_UnitBitProbability, x.g?.Rarity ?? x.cast.rarity)),
+      r = t.g?.Rarity ?? t.cast.rarity
+    let n = Math.max(
+      1,
+      Math.round((P.arena + 1) * 4 * between(rarityValue(shopRules.m_UnitBitRewardMultiplier, r))),
+    )
+    const step = shopRules.m_UnitBitRewardCoinCostRoundingFactor
+    return {
+      id: t.type,
+      n,
+      cost: Math.max(
+        step,
+        Math.round(n * between(rarityValue(shopRules.m_UnitBitCoinCostMultiplier, r))) * step,
+      ),
+    }
   })
   save()
   return P.deals
@@ -602,12 +652,12 @@ function leagueDay() {
   const savedSeed = P.seed
   for (let d = (P.leagueSim ?? P.week - 1) + 1; d <= today; d++) {
     let l = D.profiles[9 + P.league]
-    if (d >= P.week + 7) {
+    if (d >= P.week + leagueConfig.m_DurationDays) {
       const place = leagueRows().findIndex((x) => x.me) + 1,
         r = leaguePrizeAt(place)
       once('league' + P.week, () => {
         if (r) grant(r.RewardType.name, r.Amount)
-        let tag = place <= 20 && l.playerTagAvatarRewardId
+        let tag = place <= leagueConfig.m_PromotedPlayerCount && l.playerTagAvatarRewardId
         if (tag && !P.tags.includes(tag)) P.tags.push(tag)
         P.queue.push({
           title: 'League results',
@@ -618,8 +668,17 @@ function leagueDay() {
             (tag ? ' • ' + tag : ''),
         })
       })
-      P.league = clamp(P.league + (place <= 20 ? 1 : place >= 81 ? -1 : 0), 0, 4)
-      P.week += 7
+      P.league = clamp(
+        P.league +
+          (place <= leagueConfig.m_PromotedPlayerCount
+            ? 1
+            : place > l.leaderboardSize - leagueConfig.m_DemotedPlayerCount
+              ? -1
+              : 0),
+        0,
+        4,
+      )
+      P.week += leagueConfig.m_DurationDays
       P.weekScore = 0
       P.scores.fill(0)
       l = D.profiles[9 + P.league]
@@ -643,7 +702,7 @@ function cycle() {
   return Math.max(0, 1 + Math.floor((clock() - start) / (c.cycleInDays * 86400000)))
 }
 function seasonId(s) {
-  return s?.Rows?.length ? String(s.ID ?? '') + '@' + Date.parse(s.StartUtc) : null
+  return s?.Rows?.length ? String(s.SeasonId ?? s.ID ?? '') + '@' + Date.parse(s.StartUtc) : null
 }
 function seasonActive(s) {
   if (!seasonId(s) || !(s.DurationDays > 0)) return false
@@ -660,15 +719,25 @@ function syncSeason(s) {
   P.passHearts = P.seasons[next] || 0
   P.premium = false
 }
+function seasonRows(s) {
+  return s.Rows.slice(0, s.MaxRow ?? s.Rows.length).map((r, i) => ({
+    index: r.RowIndex ?? i,
+    Hearts: r.HeartThreshold ?? r.Hearts,
+    Free: r.FreeRewards ?? r.Free,
+    Paid: r.PremiumRewards ?? r.Paid,
+    focal: r.IsFocal,
+  }))
+}
 function passClaims(season, paid = false) {
   if (!seasonActive(season) || seasonId(season) !== seasonId(P.season)) return []
   syncSeason(season)
   const start = seasonId(season)
   let a = [],
-    rows = season.Rows.slice(0, season.MaxRow ?? season.Rows.length)
-  for (let [index, r] of rows.entries())
+    rows = seasonRows(season)
+  for (let r of rows)
     if (P.passHearts >= r.Hearts)
-      for (let k of paid ? ['Free', 'Paid'] : ['Free']) if (r[k]) a.push([start + k + index, r[k]])
+      for (let k of paid ? ['Free', 'Paid'] : ['Free'])
+        if (r[k] && (!Array.isArray(r[k]) || r[k].length)) a.push([start + k + r.index, r[k]])
   let step = season.EndlessRewardEveryHearts
   if (rows.length && step > 0 && season.EndlessReward)
     for (let i = 1; i * step <= P.passHearts - rows.at(-1).Hearts; i++)
@@ -684,14 +753,23 @@ function giftValue(k) {
     StoreCoin: ['Coin', policy.applyStoreDayFactor ? adValue(base) : base],
     StoreChip: ['Chip', D.config[11].m_Reward],
     ChipPackPopup: ['Chip', D.config[10].m_Reward],
-    DailyDeal: ['Gem', 25],
+    DailyDeal: [
+      'Gem',
+      Math.round(shopRules.m_DailyDealGemReward.x / shopRules.m_DailyDealGemRewardRoundingFactor) *
+        shopRules.m_DailyDealGemRewardRoundingFactor,
+    ],
     StoreBitPack: ['BitPackBronze', 1],
   }[k]
+}
+function dailyLimit(k) {
+  if (k === D.config[13].m_AdTag) return D.config[13].m_DailyAdsUseLimit
+  const item = D.config.slice(10, 13).find((x) => x.m_AdTag === k)
+  return item ? (item.m_HasDailyLimit ? item.m_DailyLimit : Infinity) : 1
 }
 function dailyGift(k) {
   daily()
   let x = giftValue(k)
-  if (!x || (P.daily[k] || 0) >= (k === 'StoreBitPack' ? 2 : 1)) return false
+  if (!x || (P.daily[k] || 0) >= dailyLimit(k)) return false
   P.daily[k] = (P.daily[k] || 0) + 1
   grant(...x)
   save()
@@ -707,15 +785,23 @@ function buyDeal(i) {
   return true
 }
 function wind(id, amount = 1) {
-  if (!P.lv[id] || P.mp[id] >= 10000 || P.Chip < amount) return false
+  if (
+    !Number.isInteger(amount) ||
+    amount < 1 ||
+    !U[id]?.track ||
+    !P.lv[id] ||
+    P.mp[id] >= U[id].track.at(-1).gate ||
+    P.Chip < amount
+  )
+    return false
   P.Chip -= amount
-  master(id, 10 * amount)
+  master(id, masteryPoints[9] * amount)
   progress()
   save()
   return true
 }
 function buyTin(tier) {
-  let cost = D.rules.slice(16, 19).find((x) => x.bitPackType === tier)?.m_Cost
+  let cost = tinCost(tier)
   if (!cost || P.Gem < cost) return false
   P.Gem -= cost
   P.tins.push(tier)
@@ -727,19 +813,11 @@ function claimTracks(season) {
   syncSeason(P.season)
   let count = 0
   for (let [id, entry] of passClaims(season, !!P.premium)) {
-    let rewards = Array.isArray(entry) ? entry : [entry]
-    if (
-      !rewards.every(
-        (x) =>
-          x &&
-          /^(Resource)?(Coin|Chip|Gem|Dice|BitPack(Bronze|Silver|Gold|Diamond))$/.test(x.Resource) &&
-          Number.isInteger(x.Amount) &&
-          x.Amount > 0,
-      )
-    )
-      continue
+    const rewards = (Array.isArray(entry) ? entry : [entry]).map(passAction)
+    if (!rewards.length || rewards.some((fn) => !fn)) continue
     once('pass' + id, () => {
-      for (let x of rewards) grant(x.Resource, x.Amount)
+      for (const apply of rewards) apply()
+      progress()
       count++
     })
   }
@@ -755,11 +833,42 @@ function adValue(base) {
 function rankDraftAI(chosen, ours) {
   let pool = T.filter((t) => t.tickets <= P.best && !chosen.includes(t.type) && t.availability === 1),
     a = []
-  while (a.length < 3 && pool.length) a.push(pool.splice(roll(0, pool.length - 1), 1)[0])
+  while (a.length < D.clocks[130] && pool.length) a.push(pool.splice(roll(0, pool.length - 1), 1)[0])
   return weighted(a, (t) => {
     let g = t.g.Name,
       s = sum(chosen.map((id) => synergy[g][U[id].g.Name])),
       pair = sum(ours.map((id) => tendency[g][U[id].g.Name]))
-    return [1, 1.1, 1.2, 1.3][t.g.Rarity] * Math.max(1, 100 + (P.lv[t.type] || 1) + pair + 3 * s)
+    return (
+      deckAI[rarities[t.g.Rarity] + 'Multiplier'] *
+      Math.max(
+        1,
+        100 +
+          deckAI.LevelWeight * (P.lv[t.type] || 1) +
+          pair * deckAI.TendencyWeight +
+          deckAI.SynergyWeight * s,
+      )
+    )
   }).type
+}
+
+// Accept only resolved amounts. A base amount without the scaling rule is insufficient.
+function passAction(x) {
+  if (!x) return
+  const amount = x.Amount ?? x._amount
+  if (Number.isInteger(x.Unit) && U[x.Unit]?.g) {
+    if (x.Kind === 0) return () => own(x.Unit)
+    if (x.Kind === 1 && Number.isSafeInteger(amount) && amount > 0)
+      return () => {
+        P.bits[x.Unit] += amount
+      }
+    return
+  }
+  const k = x.Resource?.name ?? x.Resource
+  if (
+    typeof k === 'string' &&
+    /^(Resource)?(Coin|Chip|Gem|Dice|BitPack(Bronze|Silver|Gold|Diamond))$/.test(k) &&
+    Number.isSafeInteger(amount) &&
+    amount > 0
+  )
+    return () => grant(k, amount)
 }
