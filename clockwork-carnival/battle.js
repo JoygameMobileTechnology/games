@@ -391,7 +391,8 @@ function formRanks(m) {
           u.age = -i * 0.025 - (s && m.state === 'pick' ? 0.49 : 0)
           if (m.state === 'pick') {
             u.arrival = true
-            u.ox = (180 - x) * 0.16
+            u.ox = s ? (180 - x) * 0.16 : 65 + 115 * m.chosen - x
+            u.oy = s ? -23 : 453 - y
           }
         }
         m.troops.push(u)
@@ -418,7 +419,11 @@ function hurt(m, u, d, a, forced = false) {
   const force = clamp((d / u.top) * 16, 2, 10)
   u.pushX = Math.cos(angle) * force
   u.pushY = Math.sin(angle) * force
-  flash(u)
+  u.flash = 0.092
+  if (!instant && (!u.sparkAt || m.frame >= u.sparkAt)) {
+    effect('impact', u, angle, force)
+    u.sparkAt = m.frame + 3
+  }
   tone('hit')
   if (d > u.top * 0.48) effect('number', u, Math.round(d))
   if (a?.base === 68 && a.hp > 0) a.hp = Math.min(a.top, a.hp + d * a.a.lifeStealPercentOfDamage)
@@ -554,7 +559,8 @@ function cast(m, side = 0) {
           if (idx === 13) u.revive = a
           if (idx === 14) u.pool = a
           if (idx === 15) u.last = a
-          effect('spark', u)
+          effect('buff', u, s.art, u)
+          tone('charge')
         },
       })
     }
@@ -627,7 +633,7 @@ function attack(m, u, v) {
     let bullet = effects[a.bulletPrefab?.id],
       duration = Math.max(0.09, Math.sqrt(dist(u, v)) / (850 * (bullet?.speed || 0.55)))
     const muzzle = instant ? u : releasePoint(u)
-    if (!instant) effect('muzzle', muzzle)
+    if (!instant) effect('muzzle', muzzle, Math.atan2(u.aimY, u.aimX))
     m.missiles.push({
       x: muzzle.x,
       y: muzzle.y,
@@ -974,6 +980,7 @@ function tick(m) {
       break
     case 'pick':
       m.age += dt
+      if (m.age >= 1.18 && m.age < 1.18 + dt) tone('wind')
       if (m.age >= 1.62) put(m)
       if (m.step === flow.maxDraftRounds && m.age >= 3.74) {
         m.state = 'countdown'

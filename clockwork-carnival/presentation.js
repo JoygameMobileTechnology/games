@@ -7,11 +7,11 @@ function resourceLabel(k) {
     Chip: ['Washers', 'Pullar'],
     Gem: ['Gems', 'Elmas'],
     Dice: ['Dice', 'Zar'],
-    BitPackBronze: ['Bronze tin', 'Bronz kutu'],
-    BitPackSilver: ['Silver tin', 'Gümüş kutu'],
-    BitPackGold: ['Gold tin', 'Altın kutu'],
-    BitPackDiamond: ['Diamond tin', 'Elmas kutu'],
-    UnitBit: ['Fragments', 'Parçalar'],
+    BitPackBronze: ['Bronze chest', 'Bronz kutu'],
+    BitPackSilver: ['Silver chest', 'Gümüş kutu'],
+    BitPackGold: ['Gold chest', 'Altın kutu'],
+    BitPackDiamond: ['Diamond chest', 'Elmas kutu'],
+    UnitBit: ['Cards', 'Kartlar'],
     UnitUnlock: ['Performer', 'Oyuncu'],
     SpellUnlock: ['Cue', 'Büyü'],
     MasteryLevel: ['Mastery level', 'Ustalık düzeyi'],
@@ -46,13 +46,13 @@ function rankOutcome(r) {
    ${row(img(0, 38), P.shield + ' / 3 shields', small(P.shield < r.wasShield ? 'Protected!' : ladder().canDemoteFromHere ? 'Demotion possible' : 'Tier floor'))}
    ${crest ? pop('crestReward', img(47, 24) + current + ' crest', 'gold') : small(crossed.length ? crossed.map(rewardText).join(' • ') : 'Best rating • ' + fmt(P.high))}
    ${columns(tr('Coins', 'Altın'), r.base + ' + ' + r.bonus, img(32, 22) + fmt(r.base + r.bonus))}
-   ${r.extra ? B('bonus', r.claimed ? 'Claimed ✓' : '+' + r.extra.bits + ' fragments • +' + r.extra.amount + ' ' + resourceLabel(r.extra.k), 'green') : ''}
+   ${r.extra ? B('bonus', r.claimed ? 'Claimed ✓' : '+' + r.extra.bits + ' cards • +' + r.extra.amount + ' ' + resourceLabel(r.extra.k), 'green') : ''}
    </section>
    ${go('rankTrack', tr('Ranked prizes', 'Lig ödülleri'), 'rankPrizes')}
    ${B('continue', tr('Continue', 'Devam'), 'gold')}
    </div>`
 }
-function awardPage(v, r) {
+function awardPage(v, r, compact = false) {
   const id = r?.id ?? sel,
     t = U[id]
   if (!r) {
@@ -71,7 +71,7 @@ function awardPage(v, r) {
   const pct = (x) => Number((x * 100).toFixed(1)) + '%'
   let caption = name(id),
     effect = r.text,
-    detail = owned(id) ? 'Owned • Level ' + P.lv[id] : 'Eligible in tins',
+    detail = owned(id) ? tr('Owned • Level ', 'Seviye ') + P.lv[id] : 'Eligible in chests',
     art = t.art
   if (r.kind === 'Card') {
     let c = pools[id + 'Early'].find((c) => c.label === r.value),
@@ -85,12 +85,22 @@ function awardPage(v, r) {
         effect = '×' + c.Multiplier + ' performers'
         next = parent
       } else if (src && dest) {
-        effect = 'HP ' + pct(dest.hp1 / src.hp1) + '　Damage ' + pct(dest.damage1 / src.damage1)
+        effect =
+          tr('HP ', 'Can ') +
+          pct(dest.hp1 / src.hp1) +
+          tr('　Damage ', '　Hasar ') +
+          pct(dest.damage1 / src.damage1)
         if (c.cardEffect === 3) effect = 'Merge ' + c.Multiplier + ' to 1 • ' + effect
       }
       art = formArt(t, next)
-      caption += ' • Form ' + (parent + 1) + (next === parent ? '' : ' → ' + (next + 1))
-      detail += ' • Requires ' + q.MinAmount + '–' + q.MaxAmount + ' in Form ' + (parent + 1)
+      caption += tr(' • Form ', ' • Biçim ') + (parent + 1) + (next === parent ? '' : ' → ' + (next + 1))
+      detail +=
+        tr(' • Requires ', ' • Gereken ') +
+        q.MinAmount +
+        '–' +
+        q.MaxAmount +
+        tr(' in Form ', ' adet • Biçim ') +
+        (parent + 1)
     }
   } else if (['DamageBonus', 'HealthBonus'].includes(r.kind)) {
     art = 39
@@ -98,30 +108,41 @@ function awardPage(v, r) {
     effect = (r.kind === 'DamageBonus' ? 'Damage' : 'Health') + ' +' + pct(+r.value)
     detail = 'Permanent • All forms • ' + pct(1 + Number(r.value)) + ' of base'
   } else if (r.kind === 'Unit') {
-    effect = t.availability === 2 ? 'Season pass performer' : 'Available in prize tins'
+    effect = t.availability === 2 ? 'Season pass performer' : 'Available in prize chests'
     detail = owned(id)
-      ? 'Owned • Level ' + P.lv[id]
+      ? tr('Owned • Level ', 'Seviye ') + P.lv[id]
       : t.availability === 2
         ? 'Pass required'
         : 'Eligible • Collect to unlock'
-  } else if (r.kind === 'UnitBit') effect = '+' + r.value + ' fragments'
+  } else if (r.kind === 'UnitBit') effect = '+' + r.value + ' cards'
   else if (r.kind === 'PlayerTag') effect = 'New maker title'
-  return `<article class="earnedPage">${section(r.title)}${img(art, 163)}<div><h2>${caption}</h2><b>${effect}</b>${small(detail)}</div>${B('next', 'Continue', 'green')}</article>`
+  if (compact) return { art, label: caption + ' · ' + (effect || r.title), detail }
+  const reward = r.kind === 'UnitBit' || r.kind === 'Unit'
+    ? cardFace(id, { reward: true, amount: r.kind === 'UnitBit' ? r.value : 0 })
+    : img(art, 163)
+  return `<article class="earnedPage">${section(r.title)}${reward}<div><h2>${caption}</h2><b>${effect}</b>${small(detail)}</div>${B('next', 'Continue', 'green')}</article>`
 }
-function performerStats(id, lv) {
-  return stats(id, lv, P.mp[id], buffs())
+function performerStats(id, lv, xpAward = 0) {
+  const bonus = buffs()
+  // A level-up can cross a commander threshold in the same transaction.
+  if (xpAward)
+    for (const reward of D.command.slice(level())) {
+      if (reward.Points > P.xp + xpAward) break
+      if (reward['Reward Type'] in bonus) bonus[reward['Reward Type']] = +reward['Reward Value']
+    }
+  return stats(id, lv, P.mp[id], bonus)
 }
-function upgradeValues(id, l) {
+function upgradeValues(id, l, xpAward = 0) {
   let t = U[id]
   if (t.raw)
     return ['Effect1', 'Effect2']
       .map((k, i) => ['Effect ' + (i + 1), +curve(t.raw[k], l).toFixed(2)])
       .concat([['Charges', t.raw.Charge]])
-  let z = performerStats(id, l)
+  let z = performerStats(id, l, xpAward)
   return [
     ['Health', Math.floor(z.hp)],
     ['Damage', Math.floor(z.display)],
-    ['Commander', P.xp],
+    ['Commander', P.xp + xpAward],
   ]
 }
 let priorUpgrade
@@ -132,19 +153,22 @@ function upgradePage(t) {
       priorUpgrade?.id === sel && priorUpgrade.level === level - 1
         ? priorUpgrade.values
         : upgradeValues(sel, level - 1)
-  if (!t.raw) prev[2][1] = Math.max(0, P.xp - cmd.unitLevel[level - 1])
+  const art = t.raw ? t.art : formArt(t, level >= 10 ? 2 : level >= 5 ? 1 : 0)
+  const reward = t.raw
+    ? tr('Charges ', 'Kullanım ') + now[2][1]
+    : tr('Reward ', 'Ödül ') + img(34, 28) + ' +' + fmt(cmd.unitLevel[level - 1])
   return `<article class="won">
-    ${wallet()}
-    ${img(t.raw ? t.art : formArt(t, level >= 10 ? 2 : level >= 5 ? 1 : 0), 153)}
-    <h2 class="levelToken">Lv ${level}</h2>
-    ${section(name(sel) + ' • ' + tr('Upgraded!', 'Gelişti!'))}
-    <div class="deltas">${html(now, ([label, value], i) => {
-      let from = prev[i][1],
-        diff = +(value - from).toFixed(2)
-      return `<div class="delta"><span>${label}</span><b data-from="${from}" data-end="${value}">${value}</b><em>${diff > 0 ? '+' : ''}${diff}</em></div>`
+    ${wallet()}${img(art, 169)}
+    <h2 class="levelToken">${level}</h2>
+    ${section(name(sel) + tr(' Level Up!', ' Seviye Atladı!'))}
+    <div class="deltas">${html(now.slice(0, 2), ([label, value], i) => {
+      const caption = tr(label, (t.raw ? ['Etki 1', 'Etki 2'] : ['Can', 'Hasar'])[i])
+      return `<div class="delta">${statIcon(t.raw ? 'skill' : i ? 'damage' : 'hp')}
+        <span>${caption}</span><b data-from="${prev[i][1]}" data-end="${value}">${fmt(value)}</b></div>`
     })}</div>
+    <div class="xpPrize">${reward}</div>
     ${B('finishUpgrade', tr('Continue', 'Devam'), 'green')}
-    </article>`
+  </article>`
 }
 function timeline(host, duration, draw) {
   let zero = performance.now()
@@ -179,21 +203,23 @@ function animateUpgrade() {
           { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(160deg)', offset: 0.65 },
           { transform: 'translate(' + dx + 'px,' + (dy + 46) + 'px) scale(0)' },
         ],
-        { duration: 1150, delay: 1500 + i * 59, fill: 'both' },
+        { duration: 1150, delay: 300 + i * 32, fill: 'both' },
       ).onfinish = () => glint.remove()
     }
   }
-  timeline(host, 7600, (ms) => {
+  timeline(host, 1700, (ms) => {
     const value = host.querySelectorAll('header .value')[2]
     if (priorUpgrade?.id === sel && value && !stress) {
       const spent = U[sel].price.coins[lv - 1 - U[sel].price.start]
-      value.textContent = fmt(P.Coin + Math.round(spent * clamp((7300 - ms) / 700, 0, 1)))
+      value.textContent = fmt(P.Coin + Math.round(spent * clamp((1550 - ms) / 500, 0, 1)))
     }
-    badge.textContent = 'Lv ' + (ms < 2690 ? lv - 1 : lv)
+    badge.textContent = ms < 380 ? lv - 1 : lv
+    if (xp && sel < 120 && !stress)
+      xp.textContent = fmt(P.xp - Math.round(cmd.unitLevel[lv - 1] * clamp((1500 - ms) / 430, 0, 1))) + '/' + target
     rows.forEach((row, i) => {
       let e = row.querySelector('b'),
-        start = [3180, 5260, 6500][i],
-        k = clamp((ms - start - 280) / [1660, 840, 710][i], 0, 1)
+        start = 480 + 280 * i,
+        k = clamp((ms - start) / 390, 0, 1)
       let from = +e.dataset.from,
         to = +e.dataset.end
       let value = from + (to - from) * k
@@ -202,12 +228,10 @@ function animateUpgrade() {
       )
       row.style.visibility = ms < start ? 'hidden' : 'visible'
       row.style.transform = 'translateY(' + Math.max(0, 1 - (ms - start) / 260) * 16 + 'px)'
-      row.querySelector('em').style.opacity = 1 - 0.15 * k
       if (ms >= start && last < i) {
         last = i
         if (!frozen) sound('score')
       }
-      if (i === 2 && sel < 120 && xp && !stress) xp.textContent = e.textContent + '/' + target
     })
   })
 }
@@ -216,7 +240,7 @@ function masteryPage(r) {
   return `<div class="prize">${big(tr('Mastery', 'Ustalık'))}
     ${grid(html(r.deck, (id, i) => B('masterBoost ' + id, `${img(U[id].art, 60)}<span>${name(id)}</span><b>${!gains[i] && P.mp[id] === 10000 ? 'MAX' : '+' + gains[i]}</b>${bar(P.mp[id], U[id].track.find((g) => g.gate > P.mp[id])?.gate || 10000, P.mp[id] + ' pts')}`, 'receipt')))}
     <div class="pool">${img(34, 54)}<h2>+${sum(gains)}</h2></div>
-    ${B('toResult', tr('Continue', 'Devam'), 'green')}</div>`
+    ${B('toResult', tr('Back to summary', 'Özete dön'), 'green')}</div>`
 }
 function animateMastery() {
   let host = $('.prize'),
@@ -274,24 +298,27 @@ function animateMastery() {
 }
 
 let prizeIndex = 0,
-  tearing = false,
   holdSlot = null,
   eatClick = 0
+function chestStage(tier) {
+  return `<canvas class="chestArt" width="720" height="880" data-tier="${tier}" aria-hidden="true"></canvas>`
+}
 function sealedTin(a) {
-  return `<article class="tinStage sealed">${cross()}${section(tiers[a.tier] + ' tin')}
-    <div id="lid"><div class="tinBase">${img(40 + a.tier, 212)}</div><div class="tinTop">${img(40 + a.tier, 212)}</div><span class="tabPull">➜</span></div>
-    ${B('flip', tr('Slide to open or tap', 'Kaydır veya dokun'), 'green')}</article>`
+  return `<article class="tinStage sealed">${cross()}${section(tiers[a.tier] + tr(' Chest', ' Sandık'))}
+    ${chestStage(a.tier)}
+    <button class="chestHit" data-a="flip" aria-label="${tr('Open chest','Sandığı aç')}"></button>
+    ${B('flip', tr('Open chest', 'Sandığı aç'), 'green')}</article>`
 }
 function prizeCard(d) {
-  let id = d.id,
-    next = id != null ? price(id).bits : 0
-  return `<div class="receipt">${img(d.k ? currency(d.k) : U[id].art, 82)}<span>${d.k ? resourceLabel(d.k) : name(id)}</span>
-    <h2>+${d.amount}</h2>${id != null ? bar(P.bits[id], next || 1, next ? P.bits[id] + '/' + next : 'MAX') : ''}</div>`
+  const face = d.id != null
+    ? cardFace(d.id, { reward: true })
+    : `<div class="currencyPrize">${img(currency(d.k), 64)}${resourceLabel(d.k)}</div>`
+  return `<div class="receipt dropCard">${face}<h2>+${fmt(d.amount)}</h2></div>`
 }
 function singlePrize(a) {
   let ix = Math.min(prizeIndex, a.drops.length - 1)
   return `<article class="tinStage firstPrize">${section(tiers[a.tier] + ' • ' + (ix + 1) + ' / ' + a.drops.length)}
-    <div class="foil">${img(40 + a.tier, 186)}</div>
+    ${chestStage(a.tier)}
     <div class="centerPrize" data-next>${prizeCard(a.drops[ix])}</div>
     ${B('skipTin', tr('Show all', 'Tümünü göster'), 'gold')}</article>`
 }
@@ -299,7 +326,7 @@ function prizeFan(a) {
   let total = a.drops.length
   return `<article class="tinStage fan ${!a.tier && !a.doubled ? 'bronzeTin' : ''} ${total > 3 ? 'many' : ''}">${section(tr('Your prizes', 'Ödüllerin'))}
     <div class="fanGrid">${html(a.drops, prizeCard)}</div>
-    ${!a.doubled ? B('double', tr('Double fragments', 'Parçaları katla'), 'gold') : ''}
+    ${!a.doubled ? B('double', tr('Double cards', 'Kartları katla'), 'gold') : ''}
     ${B('finishTin', tr('Continue', 'Devam'), 'green')}</article>`
 }
 function replaceTin(v) {
@@ -310,29 +337,25 @@ function replaceTin(v) {
     animateTin(v)
   }
 }
-function tearTin() {
-  if (tearing || stack.at(-1) !== 'pack') return
-  let lid = $('#lid')
-  if (!lid) return
-  tearing = true
-  sound('rip')
-  let top = lid.querySelector('.tinTop')
-  top.animate(
-    [
-      { transform: getComputedStyle(top).transform },
-      { transform: 'translate(95px,-35px) rotate(18deg)' },
-      { transform: 'translate(240px,-140px) rotate(65deg)' },
-    ],
-    { duration: 420, fill: 'both' },
-  )
-  lid.classList.add('tearing')
+function liftLid() {
+  const canvas = modal.querySelector('.sealed .chestArt')
+  if (!canvas || stack.at(-1) !== 'pack') return
+  const stage = canvas.parentElement
+  if (stage.classList.contains('opening')) return replaceTin('packReveal')
+  stage.classList.add('opening')
+  stage.querySelector('button.green').textContent = tr('Show all', 'Tümünü göster')
   prizeIndex = 0
-  setTimeout(() => {
-    tearing = false
-    if (!lid.isConnected) return
-    replaceTin('packFlip')
-    sound('open')
-  }, 420)
+  sound('latch')
+  let chimed = false
+  // The ledger has already delivered the drops. Only advance the mounted chest.
+  timeline(canvas, chest.duration, ms => {
+    chest.paint(canvas, ms)
+    if (!chimed && ms >= 345) {
+      chimed = true
+      sound('open')
+    }
+    if (ms >= chest.duration) replaceTin('packFlip')
+  })
 }
 function nextPrize() {
   if (stack.at(-1) !== 'packFlip') return
@@ -343,11 +366,18 @@ function nextPrize() {
 }
 function animateTin(v) {
   const host = $('.tinStage')
-  if (!host || v === 'pack') return
+  if (!host) return
+  const canvas = host.querySelector('.chestArt')
+  if (canvas) chest.paint(canvas, v === 'pack' ? 0 : chest.duration)
+  if (v === 'pack') return
   const one = v === 'packFlip',
     cards = [...host.querySelectorAll('.receipt')]
   const drops = P.reveal?.drops
   if (one) {
+    if (!prizeIndex && !frozen)
+      canvas.animate([{ transform: 'translate(-50%,-50%)' },
+        { transform: 'translate(-50%,-50%) translateY(132px) scale(.6)' }],
+        { duration: 400, easing: 'cubic-bezier(.2,.75,.3,1)' })
     for (let i = 0; i < 21; i++) {
       let part = document.createElement('i')
       part.className = 'paper'
@@ -379,7 +409,8 @@ function animateTin(v) {
       el.animate(
         [
           {
-            transform: `translate(${one ? 0 : dx}px,25px) perspective(360px) rotateY(-100deg) scale(.76)`,
+            transform: one ? 'translateY(70px) perspective(420px) rotateY(-92deg) scale(.5)' :
+              `translate(${dx}px,25px) perspective(360px) rotateY(-100deg) scale(.76)`,
             opacity: 0,
           },
           {
@@ -400,12 +431,12 @@ function animateTin(v) {
     timeline(el, wait + 930, (ms) => {
       let k = clamp((ms - wait - 230) / 680, 0, 1),
         n = Math.round(d.amount * k)
-      amount.textContent = '+' + n
+      amount.textContent = '+' + fmt(n)
       if (req) {
         let count = P.bits[id] - d.amount + n
-        el.querySelector('.bar b').textContent = count + '/' + req
-        el.querySelector('.bar span').style.width = clamp((count / req) * 100, 0, 100) + '%'
-        el.classList.toggle('can', count >= req)
+        const face = el.querySelector('.collectible')
+        face.querySelector('.cardMeter').style.setProperty('--progress', clamp(count / req, 0, 1) * 100 + '%')
+        face.classList.toggle('can', count >= req)
       }
       if (!ding && k === 1 && !frozen) {
         ding = true
@@ -425,11 +456,6 @@ function grab(e) {
       sound('slide')
     }, 440)
   }
-  let lid = e.target.closest('#lid')
-  if (lid && !tearing) {
-    pendingStage = { lid, id: e.pointerId, x: e.clientX, y: e.clientY }
-    lid.setPointerCapture(e.pointerId)
-  }
 }
 function unhold(e) {
   if (!holdSlot || holdSlot.id !== e.pointerId) return
@@ -442,23 +468,7 @@ function unhold(e) {
 }
 window.addEventListener('pointermove', (e) => {
   if (holdSlot && Math.hypot(e.clientX - holdSlot.x, e.clientY - holdSlot.y) > 16 * scl) unhold(e)
-  let p = pendingStage
-  if (!p || p.id !== e.pointerId) return
-  let pull = clamp(Math.max(e.clientX - p.x, p.y - e.clientY) / scl / 148, 0, 1)
-  p.lid.style.setProperty('--pull', pull)
 })
-function drop(e) {
-  unhold(e)
-  const p = pendingStage
-  if (!p || p.id !== e.pointerId) return
-  pendingStage = null
-  let dx = (e.clientX - p.x) / scl,
-    dy = (e.clientY - p.y) / scl
-  if (e.type === 'pointerup' && (dx > 55 || dy < -24 || Math.hypot(dx, dy) < 12)) {
-    eatClick = performance.now() + 350
-    tearTin()
-  } else p.lid.style.removeProperty('--pull')
-}
 
 // Unlock credit is already durable. The sequence can be interrupted at any point.
 async function releaseMortar() {
@@ -470,13 +480,16 @@ async function releaseMortar() {
   sound('open')
   const origin = node.getBoundingClientRect()
   const stage = root.getBoundingClientRect()
-  confetti(36, (origin.x + origin.width / 2 - stage.x) / scl, (origin.y + origin.height / 2 - stage.y) / scl, 108, H - 44)
-  await delay(1410)
+  confetti(
+    36,
+    (origin.x + origin.width / 2 - stage.x) / scl,
+    (origin.y + origin.height / 2 - stage.y) / scl,
+    108,
+    H - 44,
+  )
+  await delay(390)
   if (!node.isConnected) return
-  route('home', false)
-  const token = routeToken
-  await delay(370)
-  if (token !== routeToken) return
+
   route('collection', false, -1)
   const tile = $('.inventory [data-a="unit 10"]'),
     xp = $('header .value')
@@ -484,14 +497,14 @@ async function releaseMortar() {
   grid.scrollTop = Math.max(0, tile.offsetTop - 115)
   setTimeout(() => {
     if (grid.isConnected) grid.scrollBy({ top: 58, behavior: 'smooth' })
-  }, 2500)
+  }, 820)
   tile.classList.add('released')
   const chain = document.createElement('div')
   chain.className = 'chain'
   chain.innerHTML = img(60, 40) + html(seq(8), (i) => img(35, 16))
   tile.append(chain)
   xp.textContent = old + '/' + cap
-  await delay(935)
+  await delay(440)
   if (!tile.isConnected) return
   sound('break')
   ;[...chain.children].forEach((el, i) => {
@@ -501,10 +514,10 @@ async function releaseMortar() {
         { transform: 'translateY(-52px) rotate(70deg)', offset: 0.28 },
         { transform: 'translate(' + (i - 4) * 42 + 'px,475px) rotate(350deg)' },
       ],
-      { duration: 1750, fill: 'forwards' },
+      { duration: 680, fill: 'forwards' },
     )
   })
-  await delay(2600)
+  await delay(720)
   if (!tile.isConnected) return
   chain.remove()
   sound('upgrade')
@@ -512,15 +525,80 @@ async function releaseMortar() {
   const rect = tile.getBoundingClientRect(),
     bounds = root.getBoundingClientRect()
   confetti(34, (rect.x - bounds.x) / scl + 30, (rect.y - bounds.y) / scl + 25, 29, 28)
-  timeline(tile, 2100, (t) => {
-    xp.textContent = Math.round(old + (25 * t) / 2100) + '/' + (D.command[level()]?.Points || '★')
+  timeline(tile, 560, (t) => {
+    xp.textContent = Math.round(old + (25 * t) / 560) + '/' + (D.command[level()]?.Points || '★')
   })
-  await delay(1650)
-  if (tile.isConnected)
-    tile.insertAdjacentHTML('beforeend', '<div class="guidePoint">' + control(0, 44) + '</div>')
-  await delay(580)
+  await delay(560)
   if (tile.isConnected && P.guide && !stack.length) {
-    sel = 10
-    openPanel('equip')
+    tile.querySelector('.credit')?.remove()
+    tile.dataset.a = 'guideEquip'
+    tile.classList.remove('released')
+    tile.classList.add('guideTile')
+    tile.insertAdjacentHTML('beforeend', '<strong class="equipTag">' + tr('Equip', 'Kuşan') + ' ›</strong>')
+    awards()
+  }
+}
+
+// Read the earned amounts from the transaction. No new rolls at presentation time.
+function receiptRows() {
+  const rows = []
+  if (P.washerLesson)
+    rows.push({
+      art: 35,
+      label: '+' + tutorial.chipAmount + tr(' washers · 1 washer = 10 mastery', ' pul · 1 pul = 10 ustalık'),
+    })
+  if (P.passPrompt)
+    rows.push({
+      art: 37,
+      label: tr('Carnival pass · See the heart on the midway', 'Panayır bileti · Ana ekrandaki kalbe dokun'),
+    })
+  for (const q of P.queue) {
+    if (q.gate != null || ['DamageBonus', 'HealthBonus'].includes(q.kind)) rows.push(awardPage('', q, true))
+    else rows.push({ art: U[q.id]?.art ?? 36, label: q.title + ' · ' + (q.text || q.value || '') })
+  }
+  if (P.result) {
+    const slot = P.tinKeys?.find((s) => s?.serial === P.played)
+    if (slot)
+      rows.push({
+        art: 40 + slot.tier,
+        label: resourceLabel('BitPack' + tiers[slot.tier]) + tr(' · Ready to open', ' · Açılmaya hazır'),
+      })
+    if (P.roadReady)
+      rows.push({
+        art: U[10].art,
+        label: tr('Claim Bell Mortar on the midway', 'Ana ekrandan Bell Mortar’ı al'),
+      })
+    if (!rows.length) rows.push({ art: 36, label: tr('Tickets', 'Bilet') + ' · ' + P.tickets })
+  }
+  return rows
+}
+function receiptHTML(rows) {
+  return html(
+    rows,
+    (x) =>
+      `<div>${img(x.art, 24)}<span>${safe(x.label)}${x.detail ? small(safe(x.detail)) : ''}</span></div>`,
+  )
+}
+function victoryShow() {
+  const host = $('.result')
+  for (let j = 0; j < 34; j++) {
+    const part = document.createElement('i')
+    const dir = j % 2 ? 1 : -1,
+      x = dir > 0 ? 0 : 360
+    part.className = 'streamer'
+    part.innerHTML = j % 6 === 0 ? img(36, 21) : ''
+    part.style.color = ['#ffdc6b', '#f06e50', '#26e6db', '#fff6db'][j % 4]
+    host.append(part)
+    part.animate(
+      [
+        { transform: `translate(${x}px,${H * 0.45}px)` },
+        {
+          transform: `translate(${x + dir * (30 + j * 4)}px,${H * (0.02 + 0.035 * (j % 6))}px) rotate(280deg)`,
+          offset: 0.38,
+        },
+        { transform: `translate(${x + dir * (48 + j * 6)}px,${H * 0.61}px) rotate(675deg)`, opacity: 0 },
+      ],
+      { duration: 1100 + (j % 5) * 120, delay: 60 + j * 10, fill: 'both' },
+    ).onfinish = () => part.remove()
   }
 }

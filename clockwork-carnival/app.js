@@ -8,7 +8,6 @@ let routeToken = 0,
   acc = 0,
   emote = '',
   stageTime = 0,
-  pendingStage,
   fromShop = false
 const mainScreens =
   'loading home collection spells shop shopMoney shopPacks deals offers road command league ranked rankLobby rankTrack deckDraft pairing rankPair results defeat rankResults masteryResults battle'.split(
@@ -23,7 +22,7 @@ function toast(s) {
   toastTimer = setTimeout(() => e.classList.remove('on'), 2100)
 }
 function confetti(i = 32, x = 163, y = 433, to = 205, ty = 32) {
-  for (let j = 0; j < 13; j++) {
+  for (let j = 0; j < 7; j++) {
     let e = document.createElement('i')
     e.innerHTML = img(i, 23)
     $('#flights').append(e)
@@ -35,13 +34,13 @@ function confetti(i = 32, x = 163, y = 433, to = 205, ty = 32) {
         },
         { transform: `translate(${to}px,${ty}px) rotate(360deg) scale(.7)` },
       ],
-      { duration: 760, delay: j * 45, easing: 'ease-in-out' },
+      { duration: 430, delay: j * 24, easing: 'ease-in-out' },
     )
     a.onfinish = () => e.remove()
   }
 }
 function deckView() {
-  return `<div class="deckDraft">${small('Rival • ' + opp.length + ' / 4')}${row(...opp.map((i) => img(U[i].art, 49)))}${big('Team draft')}${small('Pick ' + (team.length + 1) + ' of 4')}${grid(
+  return `<div class="deckDraft">${small('Rival • ' + opp.length + ' / 4')}${row(...opp.map((i) => img(U[i].art, 49, true)))}${big('Team draft')}${small('Pick ' + (team.length + 1) + ' of 4')}${grid(
     html(teamOpts, (i) => tile(i, 'recruit')),
     3,
   )}${row(...team.map((i) => img(U[i].art, 49)))}${small('Your troupe • ' + team.length + ' / 4')}</div>`
@@ -59,6 +58,8 @@ function route(v, push = true, dir = 0) {
     token = ++routeToken
   paused = false
   if (push && old && old !== v) returnPath.push([old, $('.scroll')?.scrollTop || 0])
+  if (v === 'home' && !frozen && !P.result && !P.reveal && (P.queue.length || P.washerLesson || P.passPrompt))
+    awards()
   if (v === 'home') returnPath = []
   else if (dir) returnPath = [['home', 0]]
   if (dir) {
@@ -78,6 +79,7 @@ function route(v, push = true, dir = 0) {
   modal.innerHTML = ''
   playing = v === 'battle'
   board.style.display = playing ? 'block' : 'none'
+  root.dataset.tint = P.color || 0
   root.style.setProperty('--sea', ['#25475a', '#692f50', '#23534b'][P.color])
   let shopTab = ['shop', 'deals', 'offers', 'shopMoney', 'shopPacks'].includes(v)
   tab = shopTab ? 0 : ['collection', 'spells'].includes(v) ? 1 : ['ranked', 'rankLobby'].includes(v) ? 4 : 2
@@ -89,7 +91,7 @@ function route(v, push = true, dir = 0) {
     )
   const preview = v === 'offers' && !!P.result
   rails.innerHTML = (top ? wallet() : '') + (navOn && !preview ? nav() : '')
-  if (preview) rails.querySelector('header').inert = true
+  if (preview || (top && P.result)) rails.querySelector('header').inert = true
   page.className = playing ? 'battle' : shopTab ? 'shopPage' : ''
   if (playing) {
     board.style.backgroundImage = 'url(art/floor' + (M.arena + 1) + '.webp)'
@@ -148,17 +150,91 @@ function route(v, push = true, dir = 0) {
 
   if (v === 'masteryResults') {
     animateMastery()
-    if (!frozen)
-      setTimeout(() => {
-        if (token === routeToken && !stack.length) action('toResult')
-      }, 4870)
     sound('upgrade')
   }
+
   if (v === 'results' || v === 'rankResults' || v === 'defeat') {
-    if (old !== 'offers') sound(P.result?.win ? 'win' : 'loss')
-    if (P.result && !stress && !P.result.presented)
-      document.querySelectorAll('.value')[2].textContent = fmt(P.result.old)
+    if (!['offers', 'masteryResults', 'rankTrack', v].includes(old)) {
+      sound(P.result?.win ? 'win' : 'loss')
+      if (P.result?.win && !frozen) victoryShow()
+    }
+    if (P.result && !stress && !P.result.presented && !P.result.counted && !P.result.rank) {
+      const r = P.result,
+        value = rails.querySelectorAll('.value')[2]
+      r.counted = true
+      save()
+      if (!frozen && r.base + r.bonus) {
+        confetti(32, 265, H * 0.37, 220, H * 0.04)
+        sound('score')
+      }
+      timeline(value, 590, (ms) => {
+        if (!r.presented)
+          value.textContent = fmt(Math.round(r.old + (P.Coin - r.old) * clamp((ms - 125) / 425, 0, 1)))
+      })
+    }
   }
+}
+function positionTrack() {
+  const tape = modal.querySelector('.tape .scroll')
+  const target = tape.querySelector('.nextStop') || tape.lastElementChild
+  tape.scrollLeft = target.offsetLeft - (tape.clientWidth - target.offsetWidth) / 2
+  function limits() {
+    tape.previousElementSibling.disabled = tape.scrollLeft < 1
+    tape.nextElementSibling.disabled = tape.scrollLeft + tape.clientWidth >= tape.scrollWidth - 1
+  }
+  tape.onscroll = limits
+  limits()
+}
+function showSkill(on) {
+  const tip = modal.querySelector('.skillTip')
+  if (!tip) return
+  tip.hidden = !on
+  modal.querySelector('[data-a="pop ability"]').setAttribute('aria-expanded', String(on))
+}
+function selectStrip(strip, action) {
+  for (const btn of strip.querySelectorAll('button')) {
+    const selected = btn.dataset.a === action
+    btn.classList.toggle('gold', selected)
+    btn.setAttribute('aria-pressed', String(selected))
+  }
+}
+// Peer tabs own a single frame. Do not replay the panel entrance, or replace
+// the button under a pointer or the portrait's running idle animation.
+function changeSheet(action, target) {
+  if (stack.at(-1) === target) return
+  const panel = modal.querySelector('article')
+  const sheet = action === 'sheet'
+  const pinned = sheet ? '.x,.portrait,.row' : '.x,.makerTabs'
+  const next = document.createElement('template')
+  next.innerHTML = popup(target)
+  stack[stack.length - 1] = target
+  modal.dataset.screen = target
+  panel.className = next.content.firstElementChild.className
+  selectStrip(panel.querySelector(sheet ? '.row' : '.makerTabs'), action + ' ' + target)
+  for (const node of [...panel.children]) if (!node.matches(pinned)) node.remove()
+  for (const node of [...next.content.firstElementChild.children]) if (!node.matches(pinned)) panel.append(node)
+  panel.scrollTop = 0
+  if (target === 'mastery') positionTrack()
+  sound('slide')
+}
+function switchShelf(target) {
+  const store = ['shop','offers','shopMoney','deals','shopPacks']
+  const collectionTabs = ['collection','spells']
+  const isShop = store.includes(view) && store.includes(target)
+  if (stack.length || P.result || (!isShop && !(collectionTabs.includes(view) && collectionTabs.includes(target)))) return false
+  if (view === target || (view === 'shop' && target === 'offers')) return true
+  const next = document.createElement('template')
+  next.innerHTML = isShop ? shop(target) : collection(target === 'spells')
+  const strip = page.querySelector(isShop ? ':scope > .row' : '.shelf > .row')
+  selectStrip(strip, 'go ' + target)
+  if (isShop) page.querySelector('.shop').replaceWith(next.content.querySelector('.shop'))
+  else {
+    for (const key of ['.shelf > .grid','.collectionTitle','.inventory'])
+      page.querySelector(key).replaceWith(next.content.querySelector(key))
+  }
+  view = target
+  sound('slide')
+  return true
 }
 function showModal() {
   let v = stack.at(-1)
@@ -179,21 +255,15 @@ function showModal() {
     return
   }
   modal.innerHTML = v ? `<div class="shade">${popup(v)}</div>` : ''
-  if (v === 'mastery') {
-    const tape = modal.querySelector('.tape .scroll')
-    const gate = tape.querySelector('.gold') || tape.lastElementChild
-    tape.scrollLeft = gate.offsetLeft
-    function limits() {
-      tape.previousElementSibling.disabled = tape.scrollLeft < 1
-      tape.nextElementSibling.disabled = tape.scrollLeft + tape.clientWidth >= tape.scrollWidth - 1
-    }
-    tape.onscroll = limits
-    limits()
-  }
+  if (v === 'mastery') positionTrack()
   if (['upgrade', 'spellUpgrade'].includes(v)) animateUpgrade()
-  if (['packFlip', 'packReveal', 'bronze'].includes(v)) animateTin(v)
+  if (['pack', 'packFlip', 'packReveal', 'bronze'].includes(v)) animateTin(v)
 }
 function openPanel(v) {
+  if (v === 'ability') {
+    if (stack.at(-1) !== 'detail') openPanel('detail')
+    return showSkill(true)
+  }
   if (v === 'pause' && !stack.includes('pause')) pauseAt = performance.now()
   if (v === 'reconnect') pauseAt = performance.now()
   if (v !== stack.at(-1)) stack.push(v)
@@ -204,6 +274,7 @@ function closeAll() {
   showModal()
 }
 function back() {
+  if (modal.querySelector('.skillTip:not([hidden])')) return showSkill(false)
   if (stack.length) {
     if (stack.at(-1) === 'packFlip') return replaceTin('packReveal')
     if (['upgrade', 'spellUpgrade'].includes(stack.at(-1))) return action('finishUpgrade')
@@ -227,41 +298,41 @@ function back() {
     }
     const closed = stack.pop()
     showModal()
+    if (closed === 'equip' || closed === 'spellEquip') pending = null
     if (closed === 'washerLesson') {
       delete P.washerLesson
       save()
     }
-    if (closed === 'pass' && !stack.length && view === 'home') awards()
   } else if (playing) openPanel('pause')
-  else if (P.result && view === 'offers') route('results', false)
+  else if (P.result && view === 'offers') action('toResult')
   else if (P.result && view === 'rankTrack') route('rankResults', false)
   else if (P.result && view === 'masteryResults') action('toResult')
+  else if (P.result && $('.result')) action('continue')
   else if (!P.result) {
     let [dest, y] = returnPath.pop() || ['home', 0]
     route(dest, false)
     if ($('.scroll')) $('.scroll').scrollTop = y
   }
 }
+// Acknowledging the summary never executes a grant.
+function fileAwards() {
+  const rows = receiptRows()
+  if (rows.length) P.lastReceipt = rows
+  P.queue = []
+  if (P.passPrompt) P.passSeen = true
+  delete P.passPrompt
+  delete P.washerLesson
+  return rows
+}
 function awards() {
-  if (P.guide && !P.queue.length && view === 'home') {
-    route('collection', false, -1)
-    sel = P.guide
-    return openPanel('equip')
-  }
-  if (P.queue.length) openPanel('awardQueue')
-  else if (P.passPrompt && !P.passSeen) {
-    P.passPrompt = false
-    P.passSeen = true
-    save()
-    openPanel('pass')
-  } else if (P.washerLesson) openPanel('washerLesson')
+  if (P.result || P.reveal) return
+  const rows = fileAwards()
+  save()
+  if (rows.length) toast(rows[0].label + (rows.length > 1 ? '  +' + (rows.length - 1) : ''))
 }
 function nextAward() {
-  if (!P.queue.length) return closeAll()
-  P.queue.shift()
-  save()
-  if (view === 'masteryResults') return action('toResult')
   closeAll()
+  if (view === 'masteryResults') return action('toResult')
   awards()
 }
 function refresh() {
@@ -299,92 +370,58 @@ function switchMode() {
   route(P.result ? (P.result.rank ? 'rankResults' : P.result.win ? 'results' : 'defeat') : 'home', false)
 }
 function payFlight(extra = false) {
-  let r = P.result
-  if (!r || r.presented || r.rank || frozen) return endResult()
+  const r = P.result
+  if (!r || $('.paying')) return
+  if (r.rank || frozen || r.presented) return endResult()
   r.presented = true
   save()
-  const token = routeToken,
-    host = $('.result'),
+  const host = $('.result'),
     value = document.querySelectorAll('.value')[2]
   host.classList.add('paying')
+  host.inert = true
   const total = P.Coin,
-    ms = extra ? 5090 : 2860
-  let launched = false,
-    launchedExtra = false
-  timeline(host, ms, (t) => {
-    if (!launched && t >= ms - 2080) {
-      launched = true
-      sound('score')
-      if (r.base + r.bonus) confetti(32, 278, H * 275 / 740)
-    }
-    if (extra && !launchedExtra && t >= 1600) {
-      launchedExtra = true
-      sound('open')
-      confetti(currency(r.extra.k), 241, H * 443 / 740)
-      const el = host.querySelector('.bonus h2')
-      if (el) el.textContent = P.bits[r.extra.id] + ' / ' + (price(r.extra.id).bits || '★')
-    }
-    value.textContent = fmt(
-      Math.round(r.old + (total - r.old) * clamp((t - (extra ? 2130 : 1050)) / (extra ? 2960 : 1810), 0, 1)),
+    from = Number(value.textContent.replaceAll(',', '')) || 0
+  if (extra)
+    confetti(
+      currency(r.extra.k),
+      220,
+      H * 0.73,
+      r.extra.k === 'Coin' ? 220 : r.extra.k === 'Gem' ? 132 : 296,
+      H * 0.04,
     )
-    if (t === ms && token === routeToken) {
-      sound('score')
-      if (r.delta) confetti(36, 166, H * 0.26, 170, H * 0.58)
-      host.animate([{ transform: 'none' }, { transform: 'translateY(65%) scale(.54)', opacity: 0 }], {
-        duration: 580,
-        fill: 'forwards',
-      })
-      setTimeout(() => {
-        if (token === routeToken) endResult()
-      }, 535)
-    }
+  sound('score')
+  timeline(host, 620, (ms) => {
+    value.textContent = fmt(Math.round(from + (total - from) * clamp((ms - 130) / 420, 0, 1)))
+    if (ms === 620 && P.result?.presented && r.serial === P.result.serial) endResult()
   })
 }
 function endResult() {
-  let r = P.result
-  if (!r) return route('home')
+  const r = P.result
+  if (!r) return
+  fileAwards()
   P.result = null
   save()
   if (r.rank) {
     returnPath = [['home', 0]]
-    route('rankLobby', false)
-    if (P.elo >= 1499) openPanel('rankCap')
-    else awards()
-    return
+    return route('rankLobby', false)
   }
   route('home')
-  const meter = $('.midway .bar span'),
-    badge = $('.scoreCount'),
+  const score = $('.scoreCount'),
+    meter = $('.midway .bar'),
     pass = $('.passCount')
-  pass.textContent = P.played > 3 ? 'Pass' : Math.min(3, P.played) + '/3'
-  if (r.win) $('.ready')?.animate([{ scale: 0.6 }, { scale: 1.17 }, { scale: 1 }], { duration: 610 })
-  setTimeout(() => {
-    if (pass.isConnected) confetti(37, 176, H * 0.46, 194, 85)
-  }, 320)
-  setTimeout(() => {
-    if (pass.isConnected) {
-      pass.textContent = P.played >= 3 ? 'Pass' : Math.min(3, P.played + 1) + '/3'
-      sound('score')
-    }
-  }, 2010)
-  let el = $('.midway b'),
-    start = performance.now(),
-    target = P.tickets,
-    limit = D.venues[P.arena + 1]?.start || 6420
-  function count(now) {
-    if (!el?.isConnected) return
-    let k = clamp((now - start) / 1520, 0, 1)
-    el.textContent = fmt(Math.round(r.was + (target - r.was) * k ** 1.75)) + ' / ' + fmt(limit)
-    badge.textContent = fmt(Math.round(r.was + (target - r.was) * Math.min(1, k * 1.45)))
-    let fill = clamp((now - start - 420) / 3000, 0, 1)
-    meter.style.width = clamp(((r.was + (target - r.was) * fill) / limit) * 100, 0, 100) + '%'
-    if (fill < 1) requestAnimationFrame(count)
+  const limit = D.venues[P.arena + 1]?.start || 6420
+  if (r.delta) confetti(36, 175, H * 0.33, 74, H * 0.58)
+  if (P.played <= 3) {
+    confetti(37, 160, H * 0.25, 176, H * 0.13)
+    pass.animate([{ scale: 1 }, { scale: 1.3 }, { scale: 1 }], { duration: 440 })
   }
-  requestAnimationFrame(count)
-  let token = routeToken
-  setTimeout(() => {
-    if (token === routeToken && !stack.length) awards()
-  }, 2330)
+  if (r.win) $('.ready')?.animate([{ scale: 0.6 }, { scale: 1.16 }, { scale: 1 }], { duration: 480 })
+  timeline(meter, 540, (ms) => {
+    const n = Math.round(r.was + (P.tickets - r.was) * (1 - (1 - ms / 540) ** 2))
+    score.textContent = fmt(n)
+    meter.lastElementChild.textContent = fmt(n) + ' / ' + fmt(limit)
+    meter.firstElementChild.style.width = clamp((n / limit) * 100, 0, 100) + '%'
+  })
 }
 function rankEntry() {
   if (level() < rankedLevel) return toast('Commander level 30 required')
@@ -405,6 +442,7 @@ function spend(k, c, fn) {
 }
 function action(cmd) {
   if (!cmd) return
+  if (cmd.startsWith('look ')) return castStyle.select(cmd.slice(5))
   daily()
   let [a, b] = cmd.split(' '),
     n = +b,
@@ -412,7 +450,15 @@ function action(cmd) {
     t = U[id]
   if (/^slot[0-3]$/.test(a)) {
     let j = +a.at(-1)
-    return ask('Equip ' + t.name + ' in slot ' + (j + 1) + '?', () => {
+    const panel = $('.equipment')
+    if (!panel || !stack.length) return
+    const slot = panel.querySelectorAll('.tile,.slot')[j]
+    panel.querySelector('.proposed')?.classList.remove('proposed')
+    slot.classList.add('proposed')
+    const confirm = panel.querySelector('[data-a=yes]')
+    confirm.hidden = false
+    confirm.textContent = tr('Equip in slot ', 'Kuşan • Yuva ') + (j + 1)
+    pending = () => {
       const guided = P.guide === id
       if (equip(id, j)) {
         sound('upgrade')
@@ -434,19 +480,23 @@ function action(cmd) {
             { duration: 280 },
           )
       } else toast('Already equipped')
-    })
+    }
+    return
   }
   switch (a) {
+    case 'guideEquip':
+      if (!P.guide) return
+      sel = P.guide
+      return openPanel('equip')
+    case 'guideUpgrade':
+      sel = 1
+      return openPanel('detail')
     case 'slotInfo':
-      return toast('Win bouts to fill four tins each day')
+      return toast(tr('Win bouts to fill four chests each day', 'Günde dört kutu için maç kazan'))
     case 'claimRoad':
       if (claimRoad()) return releaseMortar()
       return
     case 'cancelEquip':
-      if (P.guide) {
-        delete P.guide
-        save()
-      }
       return closeAll()
     case 'lessonDone':
       delete P.washerLesson
@@ -470,14 +520,13 @@ function action(cmd) {
         }
       })
     case 'go':
+      if (switchShelf(b)) return
+      if (P.result && b === 'masteryResults') return route(b, false)
       return route(b, !(P.result && b === 'offers'))
     case 'nav':
       return mainScreens.includes(b) ? route(b) : openPanel(b)
     case 'maker':
-      if (stack.at(-1) === b) return
-      stack[stack.length - 1] = b
-      sound('slide')
-      return showModal()
+      return changeSheet(a, b)
     case 'tab':
       if (b === 'clan') return toast('Club • Coming soon')
       clearTimeout(toastTimer)
@@ -485,6 +534,11 @@ function action(cmd) {
       sound('slide')
       return route(b, false, Math.sign(tabs.indexOf(b) - tab))
     case 'pop':
+      if (b === 'passTrack' && P.passSeen) {
+        P.passVisited = true
+        save()
+        $('.passCount')?.parentElement.classList.remove('alert')
+      }
       return openPanel(b)
     case 'close':
       refresh()
@@ -498,17 +552,16 @@ function action(cmd) {
     case 'quit':
       if (P.result) {
         closeAll()
-        return route('masteryResults', false)
+        return action('toResult')
       }
       closeAll()
       settle(M, false, 0)
       M.state = 'done'
-      return route('masteryResults', false)
+      return action('toResult')
     case 'sound':
       P.audio = P.audio ? 0 : 0.55
       wake()
       save()
-      if ($('.sound')) $('.sound').textContent = P.audio ? '♫' : '×'
       return showModal()
     case 'switch':
       return switchMode()
@@ -551,7 +604,8 @@ function action(cmd) {
       if (playing) return closeAll()
       return boot()
     case 'start':
-      if (P.passPrompt || P.washerLesson) return awards()
+      if (P.result) return action('toResult')
+      awards()
       M = null
       return route('pairing', false)
     case 'arena':
@@ -593,13 +647,9 @@ function action(cmd) {
       sel = n
       return openPanel('detail')
     case 'sheet':
-      if (stack.at(-1) === b) return
-      stack[stack.length - 1] = b
-      sound('slide')
-      return showModal()
+      return changeSheet(a, b)
     case 'actBack':
-      stack.pop()
-      return openPanel('detail')
+      return showSkill(false)
     case 'closeSheet':
       return closeAll()
     case 'unit':
@@ -610,24 +660,26 @@ function action(cmd) {
     case 'advance': {
       const tape = modal.querySelector('.tape .scroll')
       sound('slide')
-      return tape.scrollBy({left: n * tape.clientWidth, behavior: 'smooth'})
+      return tape.scrollBy({ left: n * tape.firstElementChild.offsetWidth, behavior: 'smooth' })
     }
     case 'gate':
       infoIndex = n
       return openPanel('milestone')
     case 'finishUpgrade':
       closeAll()
-      if (P.queue.length) return awards()
-      return openPanel(t.raw ? 'spellInfo' : 'detail')
+      refresh()
+      return awards()
     case 'upgrade': {
       let p = price(id)
       priorUpgrade = { id, level: P.lv[id], values: upgradeValues(id, P.lv[id]) }
       if (!upgrade(id))
         return lack(
           P.bits[id] < p.bits
-            ? 'Collect ' + (p.bits - P.bits[id]) + ' more fragments from tins and deals.'
+            ? 'Collect ' + (p.bits - P.bits[id]) + ' more cards from chests and deals.'
             : 'Earn ' + (p.coins - P.Coin) + ' more coins.',
         )
+      if (id === 1) delete P.upgradeGuide
+      save()
       sound('upgrade')
       refresh()
       return openPanel(t.raw ? 'spellUpgrade' : 'upgrade')
@@ -644,15 +696,22 @@ function action(cmd) {
         if (P.queue.length) awards()
       })
     case 'toResult':
-      if (P.queue[0]?.gate != null) return openPanel('masteryUnlock')
+      if (!P.result) return
       return route(P.result?.rank ? 'rankResults' : P.result?.win ? 'results' : 'defeat', false)
     case 'previewBonus':
     case 'bonus':
-      if (P.result?.claimed) return toast('Already claimed')
+      if (!P.result || P.result.presented) return
+      if (P.result.claimed) return toast('Already claimed')
       return ask(
         P.result?.extra
-          ? '+' + P.result.extra.bits + ' ' + name(P.result.extra.id) + tr(' fragments and ', ' parçası ve ') +
-            fmt(P.result.extra.amount) + ' ' + resourceLabel(P.result.extra.k)
+          ? '+' +
+              P.result.extra.bits +
+              ' ' +
+              name(P.result.extra.id) +
+              tr(' cards and ', ' kartı ve ') +
+              fmt(P.result.extra.amount) +
+              ' ' +
+              resourceLabel(P.result.extra.k)
           : tr('Collect these extra prizes?', 'Ek ödülleri al?'),
         () => {
           if (optional()) {
@@ -673,17 +732,11 @@ function action(cmd) {
       openTin(n)
       return openPanel('pack')
     case 'flip':
-      return tearTin()
+      return liftLid()
     case 'skipTin':
       return replaceTin('packReveal')
     case 'finishTin':
-      if (P.reveal?.opening && P.lv[1] === 1 && P.bits[1] >= 5) {
-        P.reveal = null
-        save()
-        sel = 1
-        route('collection', false, -1)
-        return openPanel('detail')
-      }
+      if (P.reveal?.opening && P.lv[1] === 1 && P.bits[1] >= 5) P.upgradeGuide = true
       P.reveal = null
       save()
       closeAll()
@@ -691,7 +744,7 @@ function action(cmd) {
       return awards()
     case 'double':
       return ask(
-        'Double the fragments once?',
+        'Double the cards once?',
         () => {
           doubleTin()
           sound('open')
@@ -739,7 +792,7 @@ function action(cmd) {
         d.n +
           ' ' +
           name(d.id) +
-          ' fragments for ' +
+          ' cards for ' +
           d.cost +
           ' coins • ' +
           Math.max(0, P.Coin - d.cost) +
@@ -824,14 +877,18 @@ root.addEventListener('pointerdown', (e) => {
 function release(e) {
   inspect = false
   page.classList.remove('inspect')
-  drop(e)
+  unhold(e)
 }
 onpointerup = onpointercancel = release
 root.addEventListener('contextmenu', (e) => {
-  if (e.target.closest('.equipment,#lid')) e.preventDefault()
+  if (e.target.closest('.equipment,.chestHit')) e.preventDefault()
 })
 root.addEventListener('click', (e) => {
   if (performance.now() < eatClick) return
+  if (modal.querySelector('.skillTip:not([hidden])') && !e.target.closest('.skillTip')) {
+    showSkill(false)
+    if (!e.target.closest('[data-a^="sheet "], [data-a="closeSheet"]')) return
+  }
   if (e.target.closest('[data-next]')) return nextPrize()
   let a = e.target.closest('button')?.dataset.a
   if (!a && e.target.classList.contains('shade')) return back()
@@ -846,7 +903,7 @@ root.oninput = (e) => {
     e.target.closest('label').querySelector('b').textContent = Math.round(100 * P[k]) + '%'
     if (k === 'audio') {
       const toggle = modal.querySelector('[data-a="sound"]')
-      if (toggle) toggle.textContent = P.audio ? 'Mute' : 'Unmute'
+      if (toggle) toggle.textContent = P.audio ? tr('Mute', 'Sessiz') : tr('Unmute', 'Sesi aç')
     }
     wake()
     save()
@@ -854,12 +911,13 @@ root.oninput = (e) => {
 }
 onkeydown = (e) => {
   if (e.target.tagName === 'INPUT') return
+  if (!e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) castStyle.shortcut(e.key)
   if (e.key === 'Escape') back()
   if (playing && !stack.length && ['1', '2', '3'].includes(e.key)) action('pick ' + (+e.key - 1))
 }
 function renderPhase() {
   if (M.state === 'done') {
-    return route('masteryResults', false)
+    return action('toResult')
   }
   page.classList.remove('firstDeal')
   page.innerHTML = hud()
@@ -870,6 +928,7 @@ function renderPhase() {
 }
 function loop(now) {
   requestAnimationFrame(loop)
+  castStyle.animate(now)
   frameCount++
   let delta = Math.min((now - last) / 1000, 0.1)
   last = now
@@ -893,7 +952,7 @@ function loop(now) {
           ]
         page.insertAdjacentHTML(
           'beforeend',
-          `<div class="rivalTag">${img(formArt(t, t.forms.indexOf(c.cardEffect === 2 ? c.parent : c.UnitType)), 31)}${txt}</div>`,
+          `<div class="rivalTag">${img(formArt(t, t.forms.indexOf(c.cardEffect === 2 ? c.parent : c.UnitType)), 31, true)}${txt}</div>`,
         )
       }
       acc -= dt
@@ -937,10 +996,9 @@ async function boot() {
   await Promise.all([
     document.fonts.ready,
     atlas.decode(),
-    rivalAtlas.decode(),
-    friendAtlas.decode(),
-    ...finale.map((x) => x.decode()),
-    railArt.decode(),
+    bursts.decode(),
+    performers.ready,
+    classicCast.ready,
     Promise.race([
       delay(newGame ? 6500 : 1450),
       new Promise((resolve) => $('.curtain').addEventListener('pointerdown', resolve, { once: true })),
@@ -951,7 +1009,8 @@ async function boot() {
     start()
     route('battle', false)
     page.classList.add('firstDeal')
-  } else if (P.result) route(P.result.rank ? 'rankResults' : P.result.win ? 'results' : 'defeat', false)
+  } else if (P.result?.presented) endResult()
+  else if (P.result) route(P.result.rank ? 'rankResults' : P.result.win ? 'results' : 'defeat', false)
   else {
     route('home')
     if (P.reveal) openPanel('packReveal')

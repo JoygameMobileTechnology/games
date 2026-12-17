@@ -17,10 +17,12 @@ let view = '',
 const html = (a, fn) => a.map(fn).join(''),
   fmt = (n) => Number(n).toLocaleString('en-US'),
   safe = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
-const img = (i, w = 32) =>
-  i >= 96
-    ? `<i class="art finale" style="--size:${w}px;background-position:${((i - 96) % 5) * 25}% ${Math.floor((i - 96) / 5) * 25}%"></i>`
-    : `<i class="art ${i >= 64 ? 'elite' : ''}" style="--size:${w}px;background-position:${((i % 8) * 100) / 7}% ${(Math.floor((i % 64) / 8) * 100) / (i >= 64 ? 3 : 7)}%"></i>`
+const img = (i, w = 32, rival = false) =>
+  performers.has(i)
+    ? castStyle.icon(i, w, rival)
+    : performers.hasIcon(i)
+      ? performers.icon(i, w, rival)
+      : `<i class="art" style="--size:${w}px;background-position:${((i % 8) * 100) / 7}% ${(Math.floor(i / 8) * 100) / 7}%"></i>`
 const B = (action, label, cls = '') => `<button class="${cls}" data-a="${action}">${label}</button>`,
   go = (v, l, c = '') => B('go ' + v, l, c),
   pop = (v, l, c = '') => B('pop ' + v, l, c),
@@ -42,7 +44,11 @@ function wallet() {
     [
       ['command', 34, P.xp + '/' + (D.command[level()]?.Points || '★')],
       ['shopMoney', 33, fmt(P.Gem)],
-      ['shopMoney', 32, fmt(P.result && !P.result.presented && !P.result.rank ? P.result.old : P.Coin)],
+      [
+        'shopMoney',
+        32,
+        fmt(P.result && !P.result.counted && !P.result.presented && !P.result.rank ? P.result.old : P.Coin),
+      ],
       ['boost', 35, fmt(P.Chip)],
     ],
     ([route, id, value]) =>
@@ -56,7 +62,7 @@ function wallet() {
 }
 let tabs = ['shop', 'collection', 'home', 'clan', 'ranked']
 function nav() {
-  return `<nav>${html(tabs, (v, i) => B('tab ' + v, img([44, 45, 46, 56, 47][i], tab === i ? 47 : 37) + `<b>${[tr('Shop', 'Dükkan'), tr('Troupe', 'Takım'), tr('Battle', 'Savaş'), tr('Club', 'Kulüp'), tr('Ranked', 'Lig')][i]}</b>`, (tab === i ? 'active' : '') + ((i === 0 && (!P.daily?.StoreGem || !P.daily?.FreeCoin)) || (i === 1 && T.some((t) => owned(t.type) && P.bits[t.type] >= price(t.type).bits)) ? ' alert' : '')))}</nav>`
+  return `<nav>${html(tabs, (v, i) => B('tab ' + v, img([44, 45, 46, 'club', 47][i], tab === i ? 47 : 37) + `<b>${[tr('Shop', 'Dükkan'), tr('Troupe', 'Takım'), tr('Battle', 'Savaş'), tr('Club', 'Kulüp'), tr('Ranked', 'Lig')][i]}</b>`, (tab === i ? 'active' : '') + ((i === 0 && (!P.daily?.StoreGem || !P.daily?.FreeCoin)) || (i === 1 && T.some((t) => owned(t.type) && P.bits[t.type] >= price(t.type).bits)) ? ' alert' : '')))}</nav>`
 }
 function socketButtons() {
   const indexes = seq(P.tins.length)
@@ -67,22 +73,32 @@ function socketButtons() {
   })
   return html(slots, ({ slot, i }) => {
     if (i < 0 && indexes.length) i = indexes.shift()
-    if (i >= 0) return B('tin ' + i, img(40 + P.tins[i], 43) + '✓', 'ready')
-    return B('slotInfo', img(40, 27) + small(slot.claimed ? '✓' : slot.index + 1 + ' W'), 'vacant')
+    if (i >= 0) return B('tin ' + i, img(40 + P.tins[i], 42) + small('✓'), 'ready')
+    const done = slot.claimed
+    return B('slotInfo', done ? '✓' : img(40, 34) + small(slot.index + 1), done ? 'collected' : 'vacant')
   })
+}
+function guideButton() {
+  if (P.guide) return B('guideEquip', img(U[P.guide].art, 36) + tr('Equip', 'Kuşan') + ' ›', 'marker')
+  if (P.upgradeGuide && P.lv[1] === 1)
+    return B('guideUpgrade', img(U[1].art, 36) + tr('Upgrade', 'Geliştir') + ' ›', 'marker')
+  return ''
 }
 function home() {
   let i = P.arena,
     v = D.venues[i],
-    amt = D.venues[i + 1]?.start || 6420,
-    ready = P.tins.length
+    amt = D.venues[i + 1]?.start || 6420
   return `<div class="home">
- <div class="makers">${pop('profile', img(P.avatar, 42) + `<span>${safe(P.name)}<small>${tr('Maker', 'Usta')} ${level()} · <b class=scoreCount>${P.tickets}</b></small></span>`, 'badge')}${pop('passTrack', img(37, 23) + '<b class=passCount>' + (P.played >= 3 ? 'Pass' : Math.min(3, P.played + 1) + '/3') + '</b>')}${go('league', img(47, 32))}${pop('settings', control(9, 30))}</div>
- <div class="mini">${B('arena -1', '‹', 'prev')}${B('arena 1', '›', 'next')}${go('road', scenery(i) + `<div class="cast">${html(P.deck, (id, j) => `<span style="--j:${j}">${img(formArt(U[id], P.lv[id] >= 10 ? 2 : P.lv[id] >= 5 ? 1 : 0), j === 1 ? 88 : 65)}</span>`)}</div>`, 'theatre')}
- ${P.roadReady ? B('claimRoad', img(4, 44) + tr('Claim', 'Al') + control(0, 26), 'marker') : ''}
- ${go('road', img(36, 38) + bar(P.tickets, amt) + `<strong>${i + 1} · ${v.name}</strong>`, 'midway')}</div>
+ <div class="makers">${pop('profile', img(P.avatar, 42) + `<span>${safe(P.name)}<small>${tr('Maker', 'Usta')} ${level()} · <b class=scoreCount>${P.tickets}</b></small></span>`, 'badge')}${pop('passTrack', img(37, 23) + '<b class=passCount>' + (P.played >= 3 ? tr('Pass', 'Bilet') : Math.min(3, P.played + 1) + '/3') + '</b>', P.passSeen && !P.passVisited ? 'alert' : '')}${go('league', img(47, 32))}${pop('settings', img('settings', 30))}</div>
+ ${castStyle.picker()}
+ <div class="mini">${go('road', scenery(i) + `<div class="cast">${html(P.deck, (id, j) => `<span style="--j:${j}">${img(formArt(U[id], P.lv[id] >= 10 ? 2 : P.lv[id] >= 5 ? 1 : 0), j === 1 ? 82 : 57)}</span>`)}</div>`, 'theatre')}
+ ${P.roadReady ? B('claimRoad', img(U[10].art, 44) + tr('Claim • 50', 'Al • 50') + control(0, 26), 'marker') : guideButton()}
+ <div class="district">
+   ${go('road', img(36, 33) + bar(P.tickets, amt), 'midway')}
+   <div class="venueName">${B('arena -1', '‹', 'prev')}${go('road', `${i + 1} · ${v.name}`, 'venueTitle')}${B('arena 1', '›', 'next')}</div>
+ </div></div>
  <div class="sockets">${socketButtons()}</div>
- <div class="lever">${B(P.roadReady ? 'go road' : ready ? 'tin 0' : 'start', P.roadReady ? 'Claim • 50' : ready ? tr('Open tin', 'Kutuyu aç') : tr('Battle', 'Savaşa başla'), 'green huge')}${pop('settings', mode === 'power' ? 'Full Power' : 'Campaign', 'mode')}</div>
+ <div class="lever">${B('start', tr('Battle', 'Savaşa başla'), 'green huge')}${P.lastReceipt?.length ? pop('receiptLog', img(36, 29), 'logKey') : ''}${pop('settings', mode === 'power' ? tr('Full Power', 'Tam Güç') : tr('Campaign', 'Kampanya'), 'mode')}</div>
  </div>`
 }
 function hearts(side, final = false) {
@@ -94,24 +110,22 @@ function hearts(side, final = false) {
 }
 function tray(c, i) {
   let t = U[c.base],
-    art = formArt(t, t.forms.indexOf(c.cardEffect === 2 ? c.parent : c.UnitType)),
-    n = c.cardEffect === 0 ? c.MinAmount : 1
+    art = formArt(t, t.forms.indexOf(c.cardEffect === 2 ? c.parent : c.UnitType))
   let label = ['+' + c.MinAmount, tr('Upgrade', 'Geliştir'), '×' + c.Multiplier, tr('Merge', 'Birleştir')][
     c.cardEffect
   ]
   return B(
     'pick ' + i,
-    `<div class="shine"></div><b class="pickLevel">L${P.lv[c.base]}</b><div class="stars">${'✦'.repeat(1 + t.g.Rarity)}</div><div class="cluster n${Math.min(n, 3)}">${html(seq(Math.min(n, 3)), () => img(art, Math.min(n === 1 ? 89 : 63, 88)))}</div><div class="label"><strong>${label}</strong><span>${name(c.base)}</span></div>`,
+    `<div class="shine"></div><b class="pickLevel">L${P.lv[c.base]}</b><div class="stars">${'✦'.repeat(1 + t.g.Rarity)}</div><div class="cluster">${img(art, 77)}</div><div class="label"><strong>${label}</strong><span>${name(c.base)}</span></div>`,
     'choice eff' + c.cardEffect + ' pos' + i,
   )
 }
 function hud() {
   let m = M
   if (m.state === 'versus') return finalHeart(m)
-  return `<div class="score">${pop('profile', img(P.avatar, 29) + safe(P.name) + ' · ' + (M.ranked ? P.elo : P.tickets), 'me')}${pop('opponent', m.profile.rating + ' · ' + m.rival + img(U[m.decks[1][0]].art, 28), 'them')}${B('pause', 'Ⅱ', 'stopKey')}<div class="hearts">${hearts(0)}</div><div class="hearts red">${hearts(1)}</div></div>
- <div class="pitbar">${B('sound', P.audio ? '♫' : '×', 'sound')}</div>
+  return `<div class="score">${pop('profile', img(P.avatar, 29) + safe(P.name) + ' · ' + (M.ranked ? P.elo : P.tickets), 'me')}${pop('opponent', m.profile.rating + ' · ' + m.rival + img(U[m.decks[1][0]].art, 28, true), 'them')}${B('pause', 'Ⅱ', 'stopKey')}<div class="hearts">${hearts(0)}</div><div class="hearts red">${hearts(1)}</div></div>
  <div id="action">${phase()}</div>
- <div class="footer">${pop('emotes', '•••', 'chat')}${P.cues.some(Boolean) ? pop('cast', img(60, 30), 'cue') : ''}<div class="clock"><b>${m.state === 'draft' ? (m.step ? m.step + ' / 3' : 'Repair') : 'Round ' + m.round}</b>${bar(m.state === 'draft' ? D.config[6].waitForSeconds - m.timer : 30, 30, ' ')}</div>${B('eye', control(3, 35), 'eye')}</div>`
+ <div class="footer">${pop('emotes', '•••', 'chat')}${P.cues.some(Boolean) ? pop('cast', img(60, 30), 'cue') : ''}<div class="clock"><b>${m.state === 'draft' ? (m.step ? m.step + ' / 3' : 'Repair') : tr('Round ', 'Tur ') + m.round}</b>${bar(m.state === 'draft' ? D.config[6].waitForSeconds - m.timer : 30, 30, ' ')}</div>${B('eye', img('eye', 35), 'eye')}</div>`
 }
 function control(i, w) {
   return `<i class="art control" style="--size:${w}px;background-position:${((i % 4) * 100) / 3}% ${(Math.floor(i / 4) * 100) / 3}%"></i>`
@@ -119,37 +133,65 @@ function control(i, w) {
 function phase() {
   let m = M
   if (m.state === 'draft' || m.state === 'pick')
-    return `<div class="dealing">${m.round === 1 && m.step === 1 && P.played === 0 ? '<div class="finger">' + control(0, 41) + '</div>' : ''}<div class="prompt">${!m.step ? tr('Repair pick!', 'Onarım seçimi') : m.round === 1 && m.step === 1 ? tr('Choose a performer!', 'Bir oyuncu seç!') : tr('Wind up your troupe!', 'Takımını kur!')}</div><div class="hand">${html(m.hand, tray)}</div></div>`
-  if (m.state === 'countdown') return big('Round ' + m.round)
+    return `<div class="dealing">${m.round === 1 && m.step === 1 && P.played === 0 ? '<div class="finger">' + control(0, 41) + '</div>' : ''}<div class="prompt">${!m.step ? tr('Repair pick', 'Onarım seçimi') : m.round === 1 && m.step === 1 ? tr('Choose a performer', 'Bir oyuncu seç') : tr('Wind up your troupe', 'Takımını kur')}</div><div class="hand">${html(m.hand, tray)}</div></div>`
+  if (m.state === 'countdown') return big(tr('Round ', 'Tur ') + m.round)
   if (m.state === 'fight') return big(tr('Fight!', 'Başla!'))
-  return big(m.loser === 0 ? 'Heart lost' : m.loser === 1 ? 'Round won!' : 'Draw')
+  return big(
+    m.loser === 0
+      ? tr('Heart lost', 'Kalp kaybı')
+      : m.loser === 1
+        ? tr('Round won!', 'Tur senin!')
+        : tr('Draw', 'Berabere'),
+  )
 }
 function finalHeart(m) {
   return `<div class="finalHeart">${wallet()}
-  <div class="versusTop">${img(U[m.decks[1][0]].art, 90)}<h2>${m.rival}</h2><section>${hearts(1, true)}</section></div>
+  <div class="versusTop">${img(U[m.decks[1][0]].art, 90, true)}<h2>${m.rival}</h2><section>${hearts(1, true)}</section></div>
   <div class="versusBottom"><section>${hearts(0, true)}</section><h2>${safe(P.name)}</h2>${img(P.avatar, 90)}</div>
-  <div class="heartMeter">${img(37, 37)}${bar(Math.min(3, P.played), 3, 'Carnival pass')}</div>
+  <div class="heartMeter">${img(37, 37)}${bar(Math.min(3, P.played), 3, tr('Carnival pass', 'Panayır bileti'))}</div>
   ${html(seq(7), (i) => `<span class="heartRain" style="--i:${i};--dx:${(i - 3) * 32}px">${img(37, 24)}</span>`)}
   ${B('pause', 'Ⅱ', 'endPause')}</div>`
 }
 function pairing() {
   return `<div class="duel"><div class="roulette"><div class="roll">${html(T.slice(0, 9), (t) => img(t.art, 76))}</div>
-    <h2>Finding a rival •••</h2></div>
-    <div class="arrive">${img(M ? U[M.decks[1][0]].art : 9, 88)}<h2>${M?.rival || 'Rival'}</h2>${small('★ ' + (M?.profile.rating ?? P.elo))}</div>
+    <h2>${tr('Finding a rival •••', 'Rakip aranıyor •••')}</h2></div>
+    <div class="arrive">${img(M ? U[M.decks[1][0]].art : 9, 88, true)}<h2>${M?.rival || 'Rival'}</h2>${small('★ ' + (M?.profile.rating ?? P.elo))}</div>
     ${big('VS')}${row(img(P.avatar, 95))}<h2>${safe(P.name)}</h2>${small('★ ' + (view === 'rankPair' ? P.elo : P.tickets))}</div>`
 }
+// Shared face for the collection, equipment, victory and tin reveals.
+function cardFace(id, { equipped = false, amount = 0, reward = false } = {}) {
+  const t = U[id], lv = P.lv[id] || 0, count = P.bits[id] || 0
+  const needed = price(id).bits
+  const locked = !lv && !reward
+  const full = lv && !needed
+  const can = needed && count >= needed
+  const progress = full ? 100 : needed ? clamp(count / needed, 0, 1) * 100 : 0
+  const gate = t.tickets || t.road
+  const caption = t.availability === 2 ? tr('Pass', 'Bilet') :
+    gate && gate > P.best ? (venue(gate) ? 'Arena ' + (venue(gate) + 1) : fmt(gate) + tr(' tickets', ' bilet')) :
+    t.raw && !gate ? tr('Lv 10', 'Sv 10') : ''
+  const status = locked ? tr('Locked', 'Kilitli') : full ? 'MAX' :
+    [tr('Level ', 'Seviye ') + lv, needed ? count + ' / ' + needed : ''].join(' · ')
+  const seal = locked
+    ? `<svg class="cardLock" viewBox="0 0 84 34" aria-hidden="true">
+        <path d="M-2 30L35 8H49L86 30" stroke="#3e303a" stroke-width="6" fill="none"/>
+        <path d="M-2 30L35 8H49L86 30" stroke="#c7ad98" stroke-dasharray="5 2" stroke-width="3.8" fill="none"/>
+        <path d="M36 12V8a6 6 0 0 1 12 0v4" stroke="#e4d0b4" stroke-width="3" fill="none"/>
+        <rect x="32" y="9" width="20" height="16" rx="5" fill="#debfa1" stroke="#442f3d" stroke-width="1.5"/>
+        <path d="M40 21l1-4a3 3 0 1 1 2 0l1 4Z" fill="#442f3d"/>
+      </svg>` : equipped ? '<b class="wornMark">✓</b>' : ''
+  const foot = locked ? (caption ? `<small class="lockLabel">${caption}</small>` : '') :
+    `<span class="cardMeter" style="--progress:${progress}%">
+       <i></i><b>${lv || '★'}</b>${full ? '<em class="maxLevel">MAX</em>' : '<em>↑</em>'}
+     </span>`
+  return `<span class="collectible rarity${t.g?.Rarity || 0} ${locked ? 'sealedCard' : ''} ${can ? 'can' : ''}" aria-label="${safe(name(id))} · ${status}">
+    ${img(t.art, 60)}${seal}<strong>${name(id)}</strong>${foot}
+    ${amount ? `<b class="cardGain">+${fmt(amount)}</b>` : ''}
+  </span>`
+}
 function tile(id, act = 'unit', compact = false) {
-  let t = U[id],
-    lv = P.lv[id],
-    p = price(id),
-    ok = lv && P.bits[id] >= p.bits
-  let lock = t.tickets ?? t.road ?? 'Lv 10',
-    equipped = [...P.deck, ...P.cues].includes(id)
-  return B(
-    act + ' ' + id,
-    `<b class="corner">${lv ? 'L' + lv : '◆'}</b>${equipped && !compact ? '<b class="check">✓</b>' : ''}${img(t.art, compact ? 49 : 58)}<span>${name(id)}</span>${lv ? bar(P.bits[id], p.bits || 1, p.bits ? P.bits[id] + '/' + p.bits : 'MAX') : small(t.availability === 2 ? 'Pass' : typeof lock === 'string' ? lock : lock + ' tickets')}`,
-    `tile rarity${t.g?.Rarity || 0} ${lv ? '' : 'locked'} ${ok ? 'can' : ''}`,
-  )
+  const equipped = !compact && [...P.deck, ...P.cues].includes(id)
+  return B(act + ' ' + id, cardFace(id, { equipped }), 'tile')
 }
 function sockets(spell = false, replace = false) {
   return grid(
@@ -169,10 +211,28 @@ function sockets(spell = false, replace = false) {
 }
 function collection(sp) {
   let a = sp ? C : flow.collectableUnitTypes.map((id) => U[id])
-  return `<div class="shelf">${row(go('collection', tr('Performers', 'Oyuncular'), !sp ? 'gold' : ''), go('spells', tr('Cues', 'Büyüler'), sp ? 'gold' : ''))}${sockets(sp)}${section((sp ? 'Cue tray' : 'Toy collection') + '　' + a.filter((t) => owned(t.type)).length + ' / ' + a.length)}</div><div class="inventory scroll">${grid(html(a, (t) => tile(t.type)))}</div>`
+  const label = sp ? tr('Cue Collection', 'Büyü Koleksiyonu') : tr('Toy Collection', 'Oyuncak Koleksiyonu')
+  const ownedCount = a.filter(t => owned(t.type)).length
+  return `<div class="shelf">
+    ${row(go('collection', tr('Performers', 'Oyuncular'), !sp ? 'gold' : ''), go('spells', tr('Cues', 'Büyüler'), sp ? 'gold' : ''))}
+    ${sockets(sp)}
+    <div class="collectionTitle"><h3>${label}</h3><b>${ownedCount}/${a.length}</b></div>
+  </div><div class="inventory scroll">${grid(html(a, t => tile(t.type)))}</div>`
 }
 function strip(a) {
   return `<div class="strip">${html(a, ([k, v]) => `<div>${small(k)}${v}</div>`)}</div>`
+}
+// Painted symbols, shared between the stat preview and the upgrade receipt.
+function statIcon(kind) {
+  const symbols = {
+    hp: '<path fill="#f56464" d="M16 28C11 24 2 18 2 10a7.5 7.5 0 0 1 14-3 7.5 7.5 0 0 1 14 3c0 8-9 14-14 18Z"/><path stroke="white" d="M6 11q0-3 3-3"/>',
+    damage: '<path fill="#a8efff" d="m10 18 12-13 8-3-2 8-13 13Z"/><path stroke="white" d="M15 17 25 7"/><path fill="#ffc747" d="m4 16 4-3 11 11-3 4-4-5-6 7-4-4 7-6Z"/>',
+    range: '<circle cx="16" cy="16" r="13" fill="#ff8360"/><circle cx="16" cy="16" r="8" fill="#fff4ce"/><circle cx="16" cy="16" r="3" fill="#f76550"/>',
+    speed: '<path fill="#ffd142" d="M16 2h11l-8 11h8L10 30l3-11H5Z"/>',
+    time: '<path fill="#ffd480" d="M12 2h8v6h-8z"/><circle fill="#76d6fc" cx="16" cy="18" r="12"/><path d="M16 10v8l5 3" fill="none"/>',
+    skill: '<path fill="#ffcb45" d="m16 2 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z"/><path stroke="white" d="m11 15 4-1 1-3"/>',
+  }
+  return `<svg class="statIcon" viewBox="0 0 32 32" stroke="#543346" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${symbols[kind]}</svg>`
 }
 function detail(which) {
   let t = U[sel],
@@ -183,23 +243,24 @@ function detail(which) {
     mp = P.mp[sel],
     action =
       owned(sel) && !(sp ? P.cues : P.deck).includes(sel)
-        ? pop(sp ? 'spellEquip' : 'equip', 'Equip', 'green')
+        ? pop(sp ? 'spellEquip' : 'equip', tr('Equip', 'Kuşan'), 'green')
         : ''
-  let z = sp ? null : performerStats(sel, l),
-    up = lv < 15 && lv ? B('upgrade', img(32, 23) + fmt(p.coins) + tr(' • Upgrade', ' • Geliştir'), 'green') : ''
+  const canLevel = !!(lv && p.coins)
+  const up = canLevel
+    ? B('upgrade', tr('Upgrade', 'Geliştir') + img(32, 23) + fmt(p.coins), 'green')
+    : ''
   let lock = sp
     ? t.road
-      ? t.road + ' tickets'
-      : 'Commander 10'
+      ? t.road + tr(' tickets', ' bilet')
+      : tr('Commander 10', 'Komutan 10')
     : t.availability === 2
-      ? 'Season pass'
+      ? tr('Season pass', 'Sezon bileti')
       : t.tickets <= P.best
-        ? 'Available in tins'
-        : t.tickets + ' tickets'
-  let top = `<div class="portrait"><div><h2>${name(sel)}</h2>${small(lv ? 'Level ' + lv : 'Locked • ' + lock)}${small(sp ? 'Cue • ' + t.raw.Charge + ' charges' : rarities[t.g.Rarity])}${action}</div>${img(t.raw ? t.art : formArt(t, lv >= 10 ? 2 : lv >= 5 ? 1 : 0), 139)}</div>`
+        ? tr('Available in chests', 'Kutularda bulunur')
+        : t.tickets + tr(' tickets', ' bilet')
   if (sp)
     return (
-      top +
+      `<div class="portrait"><div><h2>${name(sel)}</h2>${small(lv ? tr('Level ', 'Seviye ') + lv : tr('Locked • ', 'Kilitli • ') + lock)}${small('Cue • ' + t.raw.Charge + ' charges')}${action}</div>${img(t.art, 139)}</div>` +
       section('Effects') +
       `<p>${cueInfo[sel - 120]}</p>` +
       strip([
@@ -208,60 +269,103 @@ function detail(which) {
         ['Charges', t.raw.Charge],
       ]) +
       (lv
-        ? bar(P.bits[sel], p.bits || 1, p.bits ? 'Fragments ' + P.bits[sel] + '/' + p.bits : 'MAX') + up
+        ? bar(P.bits[sel], p.bits || 1, p.bits ? 'Cards ' + P.bits[sel] + '/' + p.bits : 'MAX') + up
         : '')
     )
-  if (which === 'ability') {
-    return (
-      section(tr('Skill', 'Yetenek') + ' • ' + name(sel)) +
-      small(acts[t.art]) +
-      '<b>' + tr('Level 1 base stats', '1. seviye temel değerler') + '</b>' +
-      grid(html(t.forms, (f, i) =>
-        `<div>${img(formArt(t, i), 64)}${small(tr('Form ', 'Biçim ') + (i + 1))}
-        <span>♥ ${Math.trunc(forms[f].hp1)}</span><span>⚔ ${forms[f].damage1}</span></div>`
-      ), 3) +
-      B('actBack', tr('Back to stats', 'Değerlere dön'), 'gold')
-    )
-  }
+  const rarity = tr(rarities[t.g.Rarity], ['Sıradan', 'Nadir', 'Destansı', 'Efsanevi'][t.g.Rarity])
+  const top = `<div class="portrait">
+    <div><h2>${name(sel)}</h2><strong>${rarity}</strong>${small(tr(acts[t.art], actsTR[t.art]))}${action}</div>
+    ${img(formArt(t, lv >= 10 ? 2 : lv >= 5 ? 1 : 0), 181)}
+  </div>`
   let tabs = row(
     B('sheet detail', tr('Stats', 'Değerler'), which === 'detail' ? 'gold' : ''),
     B('sheet mastery', tr('Mastery', 'Ustalık'), which === 'mastery' ? 'gold' : ''),
   )
   if (which === 'mastery') {
-    const next = t.track.find((x) => x.gate > mp)
-    return (
-      top +
-      tabs +
-      `<div class="tape">
-        ${B('advance -1', '‹')}
-        <div class="scroll">${html(t.track, (x, i) =>
-          B('gate ' + i, img(x.kind === 'Coin' ? 32 : t.art, 44) +
-            `<span>${fmt(x.gate)} ${mp >= x.gate ? '✓' : ''}<small>${masterLabel(x)}</small></span>`,
-            mp >= x.gate ? 'green' : x === next ? 'gold' : '')
-        )}</div>
-        ${B('advance 1', '›')}
-      </div>` +
-      bar(mp, next?.gate || t.track.at(-1).gate) +
-      (next
-        ? B('boost', img(35, 25) + '1 • +' + masteryPoints[9] + tr(' mastery', ' ustalık'), 'gold')
-        : '<b class="mastered">' + tr('Mastery complete', 'Ustalık tamamlandı') + '</b>')
-    )
+    return top + tabs + masteryTrack(t, mp || 0)
   }
-  return (
-    top +
-    tabs +
-    strip([
-      [tr('Health', 'Can'), Math.floor(z.hp)],
-      [tr('Damage', 'Hasar'), Math.floor(z.display)],
-      [tr('Range', 'Menzil'), forms[sel].range],
-      [tr('Speed', 'Hız'), forms[sel].speed],
-      [tr('Hit speed', 'Vuruş süresi'), forms[sel].displaySeconds + 's'],
-      [tr('Level', 'Seviye'), l],
-    ]) +
-    `<div class="skillLink">${small(acts[t.art])}${pop('ability', tr('Skill', 'Yetenek') + ' ›')}</div>` +
-    (lv ? bar(P.bits[sel], p.bits || 1, p.bits ? tr('Fragments ', 'Parçalar ') + P.bits[sel] + '/' + p.bits : 'MAX') + up : '')
-  )
+  const current = upgradeValues(sel, l)
+  const next = canLevel && upgradeValues(sel, l + 1, cmd.unitLevel[l])
+  const stat = (icon, label, value, i) => {
+    const diff = next && i != null ? next[i][1] - value : 0
+    const change = diff ? `<em>${diff > 0 ? '+' : ''}${diff}</em>` : ''
+    return `<div>${statIcon(icon)}<span>${small(label)}${value}${change}</span></div>`
+  }
+  const statsPanel = `<div class="statGrid">
+    ${stat('hp', tr('Health', 'Can'), current[0][1], 0)}
+    ${stat('damage', tr('Damage', 'Hasar'), current[1][1], 1)}
+    ${stat('range', tr('Range', 'Menzil'), forms[sel].range)}
+    ${stat('speed', tr('Speed', 'Hız'), forms[sel].speed)}
+    ${stat('time', tr('Hit speed', 'Vuruş süresi'), forms[sel].displaySeconds + 's')}
+    ${pop('ability', statIcon('skill') + tr('Skill', 'Yetenek') + ' ›')}
+  </div>`
+  const progress = lv
+    ? `<div class="levelLine"><strong>${tr('Level ', 'Seviye ')}${lv}</strong>${canLevel ? bar(P.bits[sel], p.bits) : '<b>MAX</b>'}</div>` + up
+    : `<b class="mastered">${tr('Locked • ', 'Kilitli • ') + lock}</b>`
+  return top + tabs + statsPanel + progress + skillTip(t)
 }
+function skillTip(t) {
+  return `<aside class="skillTip" hidden>
+    ${B('actBack', '×', 'tipClose')}<b>${tr('Base stats · Level 1', 'Temel değerler · Sv 1')}</b>
+    <div>${html(t.forms, (f, i) =>
+      `<div>${img(formArt(t, i), 40)}${small(tr('Form ', 'Biçim ') + (i + 1))}
+       <span>♥ ${Math.trunc(forms[f].hp1)}</span> <span>⚔ ${forms[f].damage1}</span></div>`
+    )}</div></aside>`
+}
+function masteryTrack(t, mp) {
+  const next = t.track.find(x => x.gate > mp)
+  const stop = (x, i) => {
+    const reached = mp >= x.gate, following = t.track[i + 1]
+    // Each cell owns half the path on either side of its marker.
+    const progress = (a, b) => (mp - a.gate) / (b.gate - a.gate)
+    const left = i ? clamp(progress(t.track[i - 1], x) * 200 - 100, 0, 100) : 100
+    const right = following ? clamp(progress(x, following) * 200, 0, 100) : 0
+    const card = x.kind === 'Card', form = card ? Number(x.value.slice(-1)) || 1 : 1
+    const symbol = {Coin:32, UnitBit:45, UnitHealth:37, UnitDamage:46, PlayerTag:36}[x.kind]
+    const label = card ? masterName(x).split(' • ')[0] : x.kind === 'Avatar' ? tr('Portrait','Portre')
+      : x.kind === 'PlayerTag' ? tr('Title','Unvan') : x.kind === 'UnitBit' ? '+' + fmt(x.value) : masterName(x)
+    return B('gate ' + i,
+      `<span class="milestoneGift ${card ? 'formGift' : ''}">
+        ${img(symbol ?? formArt(t, form - 1), 47)}${small(label)}<b>${reached ? '✓' : '?'}</b>
+       </span><span class="trackStep" style="--start:${left}%;--end:${right}%"><b>${i + 1}</b></span>
+       <strong>${fmt(x.gate)}</strong>`,
+      'stop ' + (reached ? 'earnedStop' : x === next ? 'nextStop' : ''))
+  }
+  return `<div class="tape">
+    ${B('advance -1','‹')}<div class="scroll">${html(t.track,stop)}</div>${B('advance 1','›')}
+  </div>
+  <div class="masterTotal">${img(34,20)}${fmt(mp)}${next ? ' / ' + fmt(next.gate) : ' ✓'}</div>
+  ${next ? B('boost', img(35,25) + '1 • +' + masteryPoints[9] + tr(' mastery',' ustalık'),'gold')
+    : '<b class="mastered">' + tr('Mastery complete','Ustalık tamamlandı') + '</b>'}`
+}
+const actsTR = [
+  'Yakın dövüşte kalkanıyla korunur.',
+  'Arka sıradan konfeti fırlatır.',
+  'Öne sıçrar ve art arda vurur.',
+  'Temasta patlar, yakındaki rakiplere hasar verir.',
+  'Sahayı aşan ağır bir gülle atar.',
+  'Rakibin arkasına sızar.',
+  'Önce üç, sonra iki oyuncak birleşir.',
+  'İri bir yakın dövüşçü.',
+  'Temasta mürekkep saçar.',
+  'Kurmalı arı sürüsü çıkarır.',
+  'Rakip safa delerek girer.',
+  'Uzaktan tek atış yapar.',
+  'Kalın zırhıyla darbeleri karşılar.',
+  'Orta menzilde kıvılcım atar.',
+  'Mızrağıyla ön sıranın ötesine uzanır.',
+  'Zayıflamış oyuncağı ele geçirir.',
+  'Altı el ateş eder.',
+  'Verdiği hasarın dörtte biriyle kendini onarır.',
+  'Rakip takımın arkasına atlar.',
+  'Zayıflamış rakibi kendi safına çeker.',
+  'Mermileri zamanla ek hasar verir.',
+  'Patlayıcı kapsül fırlatır.',
+  'Küçük mekanik yardımcılar kurar.',
+  'Kurmalı örümcekler çıkarır.',
+  'Kısa alev püskürterek çevreyi yakar.',
+  'Rakibi yakına çeker. Üst biçimlerde sersemletir.',
+]
 const acts = [
   'Braces behind a shield in close combat.',
   'Fires arcing confetti from the back line.',
@@ -288,7 +392,7 @@ const acts = [
   'Builds small mechanical helpers.',
   'Spins out clockwork spiderlings.',
   'Short bursts of fire splash nearby rivals.',
-  'Pulls a rival close and stuns it.',
+  'Pulls a rival close. Higher forms stun on landing.',
 ]
 const cueInfo = [
   'Add five marching toys.',
@@ -318,11 +422,11 @@ function tinInfo() {
   let p = packData(tin)
   return (
     img(40 + tin, 119) +
-    section(tiers[tin] + ' tin') +
+    section(tiers[tin] + ' chest') +
     small('Fairground ' + (P.arena + 1)) +
     strip([
       ['Distinct', p['Min Unique Units'] + '–' + p['Max Unique Units']],
-      ['Fragments', p['Min Total Bits'] + '–' + p['Max Total Bits']],
+      ['Cards', p['Min Total Bits'] + '–' + p['Max Total Bits']],
       ['Gems', 100 * p['Gem Chance'] + '%'],
     ]) +
     html(rarities, (r) =>
@@ -349,79 +453,94 @@ function kiosk(k) {
 function shop(v) {
   let shortcut = row(
     ...['offers', 'shopPacks', 'shopMoney', 'deals'].map((a, i) =>
-      go(a, ['Special', 'Tins', 'Money', 'Daily'][i], v === a ? 'gold' : ''),
+      go(
+        a,
+        img([39, 42, 32, 45][i], 23) + tr(['Offers', 'Chests', 'Money', 'Daily'][i], ['Özel', 'Kutular', 'Para', 'Günlük'][i]),
+        v === a || (v === 'shop' && i === 0) ? 'gold' : '',
+      ),
     ),
   )
   let list = ''
   if (['shop', 'offers'].includes(v)) {
     let a = D.offers.filter(triggers).sort((a, b) => a.Priority - b.Priority)
     for (let x of a) P.timers[x.ID] ??= clock() + x.Timer * 36e5
+    const active = a.filter((x) => P.timers[x.ID] > clock()).slice(0, v === 'shop' ? 1 : 53)
+    const season = pop('bundleInfo',
+      img(39, 74) +
+        `<span>${tr('No ads', 'Reklamsız')}${small(tr('Season bundles', 'Sezon paketleri'))}</span>` +
+        `<b>${tr('Offline preview', 'Çevrimdışı önizle')} ›</b>`,
+      'special spotlight',
+    )
     list +=
-      B('pop bundleInfo', img(39, 55) + 'No ads' + small('Offline preview'), 'special spotlight') +
-      section('Spotlight') +
-      html(a.filter((x) => P.timers[x.ID] > clock()).slice(0, v === 'shop' ? 1 : 53), (x) =>
-        B(
+      section(tr('Spotlight', 'Vitrin')) +
+      `<div class="posters">${season}${html(active, (x) => {
+        const title = x.OfferType === 'StarterChain'
+          ? tr('Starter Chain', 'Başlangıç paketi')
+          : x.OfferType.replace(/([a-z])([A-Z])/g, '$1 $2')
+        return B(
           'offer ' + D.offers.indexOf(x),
-          img(43, 70) +
-            `<span>${x.OfferType.replace(/([a-z])([A-Z])/g, '$1 $2')}<small>${Math.ceil((P.timers[x.ID] - clock()) / 36e5)}h • Preview</small></span>`,
+          img(43, 77) +
+            `<span>${title}${small(Math.ceil((P.timers[x.ID] - clock()) / 36e5) + tr('h left', ' sa kaldı'))}</span>` +
+            `<b>${tr('Preview', 'Önizle')} ›</b>`,
           'special',
-        ),
-      ) +
-      pop('bundleInfo', 'Season bundles')
+        )
+      })}</div>`
   }
   if (['shop', 'shopPacks'].includes(v))
     list +=
-      section('Prize tins') +
+      section(tr('Prize chests', 'Ödül kutuları')) +
       grid(
         html([1, 2, 3], (i) =>
-          B('infoTin ' + i, img(40 + i, 85) + tiers[i] + small(img(33, 19) + tinCost(i)), 'product'),
+          B('infoTin ' + i, img(40 + i, 85) + tr(tiers[i], ['', 'Gümüş', 'Altın', 'Elmas'][i]) + small(img(33, 19) + tinCost(i)), 'product tinProduct'),
         ),
         3,
       ) +
       B(
         'gift StoreBitPack',
-        img(40, 46) + 'Bronze • ' + (dailyLimit('StoreBitPack') - (P.daily.StoreBitPack || 0)) + ' left',
+        img(40, 42) + tr('Bronze • ', 'Bronz • ') + (dailyLimit('StoreBitPack') - (P.daily.StoreBitPack || 0)) + tr(' left', ' kaldı'),
+        'bronze',
       )
   if (['shop', 'deals'].includes(v))
     list +=
-      section('Free today') +
+      section(tr('Free today', 'Bugün ücretsiz')) +
       row(kiosk('FreeCoin'), kiosk('StoreGem')) +
-      section('Optional prizes') +
+      section(tr('Optional prizes', 'Ek ödüller')) +
       row(kiosk('StoreCoin'), kiosk('StoreChip'), kiosk('DailyDeal')) +
-      section('Daily kiosk') +
+      section(tr('Daily kiosk', 'Günlük fırsatlar')) +
       grid(
         html(buildDeals(), (x, i) =>
           B(
             'deal ' + i,
-            img(U[x.id].art, 60) + '+' + x.n + small(x.used ? 'Sold' : img(32, 16) + x.cost),
-            'product',
+            cardFace(x.id, { reward: true, amount: x.n }) + small(x.used ? tr('Sold', 'Satıldı') : img(32, 16) + x.cost),
+            'product cardOffer',
           ),
         ),
         3,
       ) +
       pop(
         'refresh',
-        P.daily.refresh ? 'Refreshed' : 'Refresh • ' + shopRules.m_DailyDealResetLimit + ' per day',
+        P.daily.refresh
+          ? tr('Refreshed', 'Yenilendi')
+          : tr('Refresh • ', 'Yenile • ') + shopRules.m_DailyDealResetLimit + tr(' per day', ' / gün'),
       )
-  if (['shop', 'shopMoney'].includes(v))
-    list +=
-      section('Exchange') +
-      grid(
-        html(D.rules.slice(20, 31), (x, i) =>
-          B(
-            'money ' + i,
-            img([32, 33, 35][x.Category] || 32, 62) +
-              fmt(
-                x.IsArenaBasedReward
-                  ? x.RewardMultiplier * D.arenas[P.arena]['Coin Reward For Win']
-                  : x.Reward,
-              ) +
-              small(x.GemCost ? img(33, 16) + x.GemCost : 'Offline'),
-            'product',
-          ),
+  if (['shop', 'shopMoney'].includes(v)) {
+    const packs = D.rules.slice(20, 31).map((offer, index) => ({ offer, index }))
+    // Group the presentation only. Purchases still use the original rule index.
+    list += html(['coin', 'gem', 'cog'], (key, category) => {
+      const group = packs.filter(({ offer }) => offer.Category === category)
+      const label = tr(['Coin packs', 'Gem packs', 'Mastery washers'][category],
+        ['Altın paketleri', 'Elmas paketleri', 'Ustalık pulları'][category])
+      return section(label) + `<div class="bundles">` + html(group, ({ offer: x, index }, rank) =>
+        B(
+          'money ' + index,
+          img(key + rank, 76) +
+            fmt(x.IsArenaBasedReward ? x.RewardMultiplier * D.arenas[P.arena]['Coin Reward For Win'] : x.Reward) +
+            small(x.GemCost ? img(33, 18) + fmt(x.GemCost) : tr('Offline', 'Çevrimdışı')),
+          'product exchange' + category,
         ),
-        3,
-      )
+      ) + '</div>'
+    })
+  }
   if (v === 'offers' && P.result)
     return `<div class="offerReturn">${section(tr('Special offers', 'Özel teklifler'))}${cross()}</div>
       <div class="shop scroll previewList">${list}</div>${B('back', tr('Back to victory', 'Zafere dön'), 'gold previewBack')}`
@@ -431,7 +550,7 @@ function rankPage() {
   let l = ladder(),
     j = D.profiles.indexOf(l),
     open = level() >= rankedLevel
-  return `<div class="podium">${big('Ranked')}${img(47, 166)}${section(rankName(P.elo))}${open ? bar(P.elo, l.maxElo) + small(P.shield + ' protections • ' + (l.canDemoteFromHere ? 'Demotion possible' : 'Tier floor')) + B('rank', img(32, 26) + l.matchCost + ' • Enter', 'green huge') : bar(P.xp, 5900) + small('Opens at commander level 30')}${row(pop('rules', 'Rules'), go('rankTrack', 'Prizes'), pop('rankCycle', 'Cycle'))}</div>`
+  return `<div class="podium">${big('Ranked')}${img(47, 166)}${section(rankName(P.elo))}${open ? bar(P.elo, l.maxElo) + small(P.shield + ' protections • ' + (l.canDemoteFromHere ? 'Demotion possible' : 'Tier floor')) + B('rank', img(32, 26) + l.matchCost + ' • Enter', 'green huge') : bar(P.xp, 5900) + small('Opens at commander level 30')}${row(pop('rules', 'Rules'), go('rankTrack', 'Prizes'), pop(P.elo >= 1499 ? 'rankCap' : 'rankCycle', P.elo >= 1499 ? tr('Top tier', 'Zirve') : 'Cycle'))}</div>`
 }
 function volumeControl(key, label) {
   return `<label><span>${label} · <b>${Math.round(100 * P[key])}%</b></span>
@@ -439,7 +558,7 @@ function volumeControl(key, label) {
 }
 function makerTabs(current) {
   const tab = (id, icon, label) => B('maker ' + id, icon + label, current === id ? 'gold' : '')
-  return `<div class="makerTabs">${tab('profile', img(P.avatar, 30), tr('Maker', 'Usta'))}${tab('settings', control(9, 27), tr('Settings', 'Ayarlar'))}</div>`
+  return `<div class="makerTabs">${tab('profile', img(P.avatar, 30), tr('Maker', 'Usta'))}${tab('settings', img('settings', 27), tr('Settings', 'Ayarlar'))}</div>`
 }
 function league() {
   let a = leagueRows(),
@@ -461,14 +580,23 @@ function outcome(v) {
     a = r.extra
   if (v === 'masteryResults') return masteryPage(r)
   if (r.rank) return rankOutcome(r)
-  const emblem = r.win
-    ? img(36, 80)
-    : '<img class="spring" src="art/brokenSpring.png" alt="Broken spring">'
+  const emblem = r.win ? img(36, 80) : '<img class="spring" src="art/brokenSpring.png" alt="Broken spring">'
+  const rows = receiptRows()
+  const gains = r.gains || r.deck.map(() => r.mp)
   const prize = a
-    ? B('previewBonus', `<span>${img(U[a.id].art, 88)}<h2>+${a.bits}</h2>${resourceLabel('UnitBit')}</span>
-        <span>${img(currency(a.k), 82)}<h2>+${fmt(a.amount)}</h2>${resourceLabel(a.k)}</span>`, 'previewPrize') +
-      B('bonus', r.claimed ? tr('Claimed ✓', 'Alındı ✓') : tr('Claim • Optional', 'Al • İsteğe bağlı'), r.claimed ? '' : 'green')
-    : img(40, 100) + small(tr('Daily prizes collected', 'Günlük ödüller alındı'))
+    ? B(
+        'previewBonus',
+        cardFace(a.id, { reward: true, amount: a.bits }) +
+          `<div class="moneyPrize">${img(a.k === 'Coin' ? 'coin0' : currency(a.k), 59)}
+            <b>+${fmt(a.amount)}</b>${resourceLabel(a.k)}</div>`,
+        'previewPrize',
+      ) +
+      B(
+        'bonus',
+        r.claimed ? tr('Claimed ✓', 'Alındı ✓') : tr('Claim • Optional', 'Al • İsteğe bağlı'),
+        r.claimed ? '' : 'green',
+      )
+    : img(40, 50) + small(tr('Daily prizes collected', 'Günlük ödüller alındı'))
   return `<div class="result standard ${r.win ? 'victory' : 'lost'}">
     ${big(r.win ? tr('Victory!', 'Zafer!') : tr('Defeat', 'Yenilgi'))}
     ${row(emblem, `<strong>${r.delta > 0 ? '+' : ''}${r.delta}</strong>`)}
@@ -477,7 +605,12 @@ function outcome(v) {
       [tr('Bonus', 'Bonus'), fmt(r.bonus)],
       [tr('Total', 'Toplam'), img(32, 24) + fmt(r.base + r.bonus)],
     ])}
-    <div class="bonus">${section(r.win ? tr('Winner’s tin', 'Zafer kutusu') : tr('Repair prize', 'Onarım ödülü'))}${prize}</div>
+    <div class="settled">
+      ${go('masteryResults', img(34, 28) + tr('Mastery', 'Ustalık') + ' +' + sum(gains) + ' ›', 'masterLink')}
+      ${rows.length === 1 ? '<div class="splitGains">' + html(r.deck, (id, i) => img(U[id].art, 32) + '+' + gains[i]) + '</div>' : ''}
+      <div class="ledger scroll">${receiptHTML(rows)}</div>
+    </div>
+    <div class="bonus">${prize}</div>
     <div class="resultActions">
       ${r.win ? go('offers', img(44, 28) + tr('Offers', 'Teklifler')) : ''}
       ${B('continue', tr('Continue', 'Devam') + ' ›', 'gold')}
@@ -509,7 +642,9 @@ function popup(v) {
       return cap(
         tr('Intermission', 'Duraklatıldı'),
         `<small id="paused">Round ${M.round}</small>` +
+          castStyle.picker() +
           B('resume', tr('Resume', 'Devam'), 'green') +
+          B('sound', P.audio ? tr('Mute sound', 'Sesi kapat') : tr('Unmute sound', 'Sesi aç')) +
           pop('settings', tr('Settings', 'Ayarlar')) +
           (P.result ? B('quit', 'Show result') : pop('surrender', tr('Surrender', 'Pes et'), 'danger')),
         'intermission',
@@ -542,7 +677,7 @@ function popup(v) {
           row(
             pop(t.raw ? 'spellInfo' : 'detail', 'Info'),
             owned(sel) && ![...P.deck, ...P.cues].includes(sel)
-              ? pop(t.raw ? 'spellEquip' : 'equip', 'Equip', 'green')
+              ? pop(t.raw ? 'spellEquip' : 'equip', tr('Equip', 'Kuşan'), 'green')
               : '',
           ) +
           (!owned(sel)
@@ -553,7 +688,7 @@ function popup(v) {
                     ? 'Midway • ' + (t.tickets || t.road) + ' tickets'
                     : t.commander
                       ? 'Commander level 10'
-                      : 'Available in prize tins',
+                      : 'Available in prize chests',
               )
             : ''),
       )
@@ -562,20 +697,21 @@ function popup(v) {
     case 'equip':
     case 'spellEquip':
       return cap(
-        'Choose a slot',
+        tr('Choose a slot', 'Yuva seç'),
         sockets(v === 'spellEquip', true) +
-          B('cancelEquip', tr('Cancel', 'İptal')) +
+          row(
+            B('cancelEquip', tr('Cancel', 'İptal')),
+            '<button data-a="yes" class="green" hidden></button>',
+          ) +
           img(t.art, 123) +
           small(name(sel)) +
           small(
             P.guide === sel
-              ? 'Try replacing Spring Ace in slot 3'
+              ? tr('Try replacing Spring Ace in slot 3', '3. yuvadaki Spring Ace yerine dene')
               : tr('Hold a slot to preview removing its toy', 'Boş yuva için basılı tut'),
           ),
         'wide equipment' + (P.guide === sel ? ' guided' : ''),
       )
-    case 'ability':
-      return `<article class="actPanel">${B('actBack', '×', 'x')}${detail(v)}</article>`
     case 'detail':
     case 'mastery':
       return `<article class="wide dossier ${v}">${B('closeSheet', '×', 'x')}${detail(v)}</article>`
@@ -591,20 +727,24 @@ function popup(v) {
       return cap(
         'Mastery ' + (infoIndex + 1),
         img(t.art, 115) +
-          section(masterLabel(g)) +
+          section(masterName(g)) +
           small(
             g.gate +
               ' points' +
               (u
                 ? ' • Form ' + (t.forms.indexOf(u.UnitType) + 1) + ' × ' + u.MinAmount + '–' + u.MaxAmount
                 : ''),
-          ) +
-          small('Advance price field ' + g.quote + ' • Currency unconfirmed'),
+          ),
       )
     }
+    case 'receiptLog':
+      return cap(
+        tr('Last rewards', 'Son ödüller'),
+        '<div class="ledger scroll">' + receiptHTML(P.lastReceipt || []) + '</div>',
+      )
     case 'washerLesson':
       return cap(
-        'Mastery washers',
+        tr('Mastery washers', 'Ustalık pulları'),
         img(35, 102) +
           section('+' + tutorial.chipAmount + ' washers') +
           small(
@@ -616,9 +756,14 @@ function popup(v) {
       )
     case 'boost':
       return cap(
-        'Mastery washers',
+        tr('Mastery washers', 'Ustalık pulları'),
         img(35, 90) +
-          small('Use one washer for 10 mastery points on a performer’s mastery page.') +
+          small(
+            tr(
+              'Use one washer for 10 mastery points on a performer’s mastery page.',
+              'Takımda bir oyuncunun ustalık sayfasında 1 pul ile 10 ustalık puanı kazan.',
+            ),
+          ) +
           B('gift ChipPackPopup', 'Daily • ' + giftValue('ChipPackPopup')[1] + ' washers'),
       )
     case 'pack':
@@ -630,7 +775,7 @@ function popup(v) {
       return prizeFan(a)
     case 'packInfo':
       return cap(
-        tr('Inside the tin', 'Kutu içeriği'),
+        tr('Inside the chest', 'Kutu içeriği'),
         `<div class="odds scroll">${tinInfo()}</div>` +
           (tin ? B('buyTin', img(33, 26) + tinCost(tin), 'green') : ''),
         'tinInfo',
@@ -639,13 +784,15 @@ function popup(v) {
     case 'adPreview':
     case 'dailyBonus':
       return cap(
-        v === 'confirm' ? 'Confirm' : 'Optional reward',
+        v === 'confirm' ? tr('Confirm', 'Onayla') : tr('Optional reward', 'Ek ödül'),
         (v === 'adPreview' && P.result?.extra
-          ? row(img(U[P.result.extra.id].art, 78), img(currency(P.result.extra.k), 78))
+          ? row(cardFace(P.result.extra.id, { reward:true, amount:P.result.extra.bits }), img(currency(P.result.extra.k), 72))
           : img(v === 'confirm' ? 32 : 36, 91)) +
           `<p>${confirmText || 'Confirm this local reward?'}</p>` +
-          (v !== 'confirm' ? small('Offline preview • No ads or charges') : '') +
-          row(B('back', 'Cancel'), B('yes', 'Confirm', 'green')),
+          (v !== 'confirm'
+            ? small(tr('Offline preview • No ads or charges', 'Çevrimdışı • Reklam ve ücret yok'))
+            : '') +
+          row(B('back', tr('Cancel', 'İptal')), B('yes', tr('Confirm', 'Onayla'), 'green')),
         v === 'adPreview' ? 'optionalPreview' : '',
       )
     case 'shortage':
@@ -664,7 +811,7 @@ function popup(v) {
       )
     case 'bundleInfo':
       return cap(
-        'Season bundles',
+        tr('Season bundles', 'Sezon paketleri'),
         img(36, 100) +
           html(D.config[5].m_PassDatas.valueData, (x, i) =>
             columns(
@@ -676,13 +823,13 @@ function popup(v) {
       )
     case 'pass':
       return cap(
-        'Carnival pass',
+        tr('Carnival pass', 'Panayır bileti'),
         img(25, 135) +
           grid(
             html(
               [
-                ['New toy', 25],
-                ['85 bits', 34],
+                [tr('New toy', 'Yeni figür'), 25],
+                [tr('85 bits', '85 parça'), 34],
                 ['9', 40],
                 ['12', 41],
                 ['18', 42],
@@ -695,8 +842,9 @@ function popup(v) {
             ),
             3,
           ) +
-          small('Preview • TRY 344.99 • Purchases offline') +
-          pop('passTrack', 'See tracks'),
+          small(tr('Preview • TRY 344.99 • Purchases offline', 'Önizleme • 344,99 TL • Satış kapalı')) +
+          pop('passTrack', tr('See tracks', 'Ödül yolu'), 'gold'),
+          'carnivalPass',
       )
     case 'passTrack':
     case 'passEnd':
@@ -705,7 +853,11 @@ function popup(v) {
           rows = seasonRows(s),
           end = Date.parse(s.EndUtcOverride) || Date.parse(s.StartUtc) + s.DurationDays * 86400000
         return cap(
-          clock() >= end ? 'Season ended' : seasonActive(s) ? 'Carnival pass' : 'Upcoming season',
+          clock() >= end
+            ? 'Season ended'
+            : seasonActive(s)
+              ? tr('Carnival pass', 'Panayır bileti')
+              : 'Upcoming season',
           small(P.passHearts + ' hearts • ' + new Date(end).toLocaleDateString()) +
             html(rows, (r) =>
               row(
@@ -720,12 +872,12 @@ function popup(v) {
         )
       }
       return cap(
-        v === 'passEnd' ? 'Season ended' : 'Carnival pass',
+        v === 'passEnd' ? 'Season ended' : tr('Carnival pass', 'Panayır bileti'),
         img(36, 106) +
-          small('No local season schedule') +
+          small(tr('No local season schedule', 'Yerel sezon takvimi yok')) +
           grid('<div class="slot">Free<br>◆</div><div class="slot">Premium<br>◆</div>', 2) +
-          small('Endless prizes • Locked') +
-          pop('pass', 'Preview'),
+          small(tr('Endless prizes • Locked', 'Sonsuz ödüller • Kilitli')) +
+          pop('pass', tr('Preview', 'Önizleme')),
       )
     case 'profile':
     case 'opponent': {
@@ -760,11 +912,30 @@ function popup(v) {
         makerTabs(v) +
           volumeControl('audio', tr('Effects', 'Efektler')) +
           volumeControl('music', tr('Music', 'Müzik')) +
-          row(B('vibe', 'Haptics ' + (P.vibe ? '✓' : '×')), B('sound', P.audio ? 'Mute' : 'Unmute')) +
-          row(pop('language', 'Language'), pop('privacy', 'Data'), pop('info', 'Help')) +
-          small(dirty ? 'Save failed' : 'Saved locally • ' + (P.full ? 'Full Power' : 'Campaign')) +
-          B('switch', P.full ? 'Back to campaign' : 'Full Power • Tam Güç', 'gold') +
-          B('late', 'Draft pool • ' + (P.late ? 'Late' : 'Early')) +
+          row(
+            B('vibe', tr('Haptics ', 'Titreşim ') + (P.vibe ? '✓' : '×')),
+            B('sound', P.audio ? tr('Mute', 'Sessiz') : tr('Unmute', 'Sesi aç')),
+          ) +
+          row(
+            pop('language', tr('Language', 'Dil')),
+            pop('privacy', tr('Data', 'Veri')),
+            pop('info', tr('Help', 'Yardım')),
+          ) +
+          small(
+            dirty
+              ? tr('Save failed', 'Kayıt başarısız')
+              : tr('Saved locally • ', 'Yerel kayıt • ') +
+                  (P.full ? tr('Full Power', 'Tam Güç') : tr('Campaign', 'Kampanya')),
+          ) +
+          B(
+            'switch',
+            P.full ? tr('Back to campaign', 'Kampanyaya dön') : tr('Full Power • Tam Güç', 'Tam Güç'),
+            'gold',
+          ) +
+          B(
+            'late',
+            tr('Draft pool • ', 'Kart havuzu • ') + (P.late ? tr('Late', 'Geç') : tr('Early', 'Erken')),
+          ) +
           B('back', tr('Close', 'Kapat'), 'danger'),
         'makerPanel settingsPanel',
       )
@@ -903,4 +1074,11 @@ function popup(v) {
       )
     }
   }
+}
+
+function masterName(x) {
+  const label = masterLabel(x)
+  return tr(label.replace('UnitBit','Cards'), label.replace('Double troupe','Takımı katla').replace('Merge','Birleştir')
+    .replace('Upgrade','Geliştir').replace('Form','Biçim').replace('Damage','Hasar')
+    .replace('Health','Can').replace('Coin','Altın').replace('UnitBit','Kart'))
 }

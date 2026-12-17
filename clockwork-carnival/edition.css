@@ -1,0 +1,27 @@
+/* Keep the comparison control outside both games' page and dialog trees. */
+#edition {
+  position: absolute;
+  right: 12px;
+  top: 27%;
+  display: none;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 57px;
+  height: 33px;
+  color: #fff9e8;
+  font-size: 14px;
+  text-decoration: none;
+  background: #403768;
+  border: 1.5px solid #ffffff82;
+  border-radius: 11px;
+  box-shadow: 0 2px 0 #261d444d;
+}
+#edition span { font: 700 17px/1 system-ui, sans-serif }
+#edition[href*="index.html"] { top: calc(11% + 56px); background: #304e5f }
+.inkEdition #edition { background: #24242a }
+#app:has(.home):not(:has(.shade)) #edition,
+#app:has(.intermission) #edition { display: flex }
+#app:has(.intermission) #edition { top: calc(50% - 250px) }
+#edition:active { scale: .96 }

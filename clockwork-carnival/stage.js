@@ -5,12 +5,8 @@ const $ = (s) => document.querySelector(s),
   rails = $('#rails'),
   board = $('#board'),
   ctx = $('canvas').getContext('2d'),
-  atlas = new Image(),
-  rivalAtlas = new Image(),
-  friendAtlas = new Image()
+  atlas = new Image()
 atlas.src = 'art/toys.webp'
-rivalAtlas.src = 'art/rivals.webp'
-friendAtlas.src = 'art/friends.webp'
 let H = 740,
   scl = 1
 function resize() {
@@ -104,8 +100,19 @@ function sound(k) {
   let now = audio.currentTime
   if (now - (lastSound[k] ?? -1) < 0.055) return
   lastSound[k] = now
-  if (k === 'rip') {
-    for (let i = 0; i < 9; i++) rustle(2100 + Math.random() * 2400, 0.113, 0.16, i * 0.04)
+  if (k === 'wind') {
+    for (let i = 0; i < 5; i++) {
+      rustle(2350 + i * 180, 0.048, 0.12, i * 0.066)
+      note(620 + i * 110, 280, 0.047, 0.062, 'triangle', i * 0.066)
+    }
+    return
+  }
+  if (k === 'charge') return [880, 1320, 1760].forEach((hz, i) => note(hz, hz, 0.22, 0.06, 'sine', i * 0.058))
+  if (k === 'break') rustle(1450, 0.16, 0.1, 0.05)
+  if (k === 'latch') {
+    note(340, 95, .09, .22, 'triangle', .1)
+    note(1046, 810, .12, .09, 'sine', .18)
+    rustle(540, .17, .075, .26)
     return
   }
   if (k === 'slide') return rustle(1700, 0.29, 0.14)
@@ -138,148 +145,68 @@ function sound(k) {
   }[k] || [659, 880, 0.14, 0.11]
   note(f * (0.93 + 0.14 * Math.random()), e, d, v, 'triangle')
 }
-const railArt = new Image(),
-  finale = [new Image(), new Image()]
-railArt.src = 'art/rails.webp'
-finale[0].src = 'art/finale.webp'
-finale[1].src = 'art/finaleR.webp'
-function perimeter(m, t) {
-  const a = m.arena - 1
-  for (let side of [-1, 1]) {
-    for (let i = 0; i < 4; i++) {
-      let y = 193 + i * 121 + (side === 1 ? 32 : 0),
-        x = 180 + side * 166
-      let bob = Math.sin(t * 3.1 + i * 5 + side)
-      ctx.save()
-      ctx.translate(x, y + bob * 1.7)
-      ctx.rotate(0.08 * bob)
-      if (a >= 0 && railArt.naturalWidth) {
-        let l = railArt.width / 4
-        ctx.drawImage(railArt, (a % 4) * l, (a >> 2) * l, l, l, -15, -18, 30, 30)
-      } else sprite([0, 7, 2, 4][i], 0, 0, 24, 24, +(side === 1))
-      ctx.restore()
-      ctx.globalAlpha = 0.3 + 0.3 * bob
-      sprite(63, x - side * 4, y - 15, 7)
-      ctx.globalAlpha = 1
-    }
-  }
+const bursts = new Image()
+bursts.src = 'art/smoke.webp'
+function burstCell(cell, x, y, size) {
+  if (bursts.naturalWidth && size > 0)
+    ctx.drawImage(bursts, cell * 512, 0, 512, 512, x - size / 2, y - size / 2, size, size)
 }
 ctx.scale(2, 2)
 function sprite(i, x, y, w, h = w, s = -1) {
-  if (i >= 96) {
-    const sheet = finale[+(s === 1)],
-      j = i - 96
-    if (sheet.naturalWidth)
-      ctx.drawImage(sheet, (j % 5) * 200, Math.floor(j / 5) * 200, 200, 200, x - w / 2, y - h / 2, w, h)
-    return
-  }
-  let img = s < 0 ? atlas : s ? rivalAtlas : friendAtlas,
-    l = s < 0 ? 256 : 64
-  if (i >= 64) i -= 32
-  if (img.naturalWidth) ctx.drawImage(img, (i % 8) * l, (i >> 3) * l, l, l, x - w / 2, y - h / 2, w, h)
+  if (performers.has(i)) return castStyle.active.still(ctx, i, x, y, w, h, s)
+  if (atlas.naturalWidth)
+    ctx.drawImage(atlas, (i % 8) * 256, (i >> 3) * 256, 256, 256, x - w / 2, y - h / 2, w, h)
 }
-// Rig the painted atlas in native 64px cell coordinates. The axle and trunnion
-// stay on the chassis while the barrel tracks targets independently of facing.
-function toyLayer(u, x, y, w, h, dx = x, dy = y) {
-  let i = u.art >= 64 ? u.art - 32 : u.art
-  if (u.art >= 96) {
-    const i = u.art - 96,
-      k = 200 / 64
-    ctx.drawImage(
-      finale[u.side],
-      (i % 5) * 200 + x * k,
-      ((i / 5) | 0) * 200 + y * k,
-      w * k,
-      h * k,
-      dx,
-      dy,
-      w,
-      h,
-    )
-    return
-  }
-  ctx.drawImage(u.side ? rivalAtlas : friendAtlas, (i % 8) * 64 + x, (i >> 3) * 64 + y, w, h, dx, dy, w, h)
-}
-function cannon(u, walk, wind, attack) {
-  const c = ctx
-  if (u.aimY > 0) {
-    toyLayer(u, 0, 30, 48, 34)
-    toyLayer(u, 0, 12, 19, 20)
-  }
-  c.save()
-  c.translate(32, 25)
-  c.rotate(Math.atan2(u.aimY, u.aimX * u.face) + 0.47 - wind * 0.08)
-  c.translate(-23 - attack * 12 + wind * 3, -28)
-  toyLayer(u, 21, 0, 43, 31)
-  c.restore()
-  if (u.aimY <= 0) {
-    toyLayer(u, 0, 30, 48, 34)
-    toyLayer(u, 0, 12, 19, 20)
-  }
-  c.save()
-  c.translate(15, 49)
-  c.rotate(u.stride * 0.66)
-  c.beginPath()
-  c.arc(0, 0, 12, 0, Math.PI * 2)
-  c.clip()
-  toyLayer(u, 3, 37, 24, 24, -12, -12)
-  c.restore()
-}
-function stridePose(u, walk, wind, attack) {
-  let c = ctx,
-    step = u.moving || u.drift > 0 ? walk : 0
-  // Offset each foot while keeping the boots attached below the coat.
-  for (let leg of [-1, 1]) {
-    c.save()
-    c.translate(32 + leg * 15, 44)
-    c.rotate(0.36 * step * leg)
-    c.translate(-32 - leg * 15, -44 - Math.max(0, step * leg) * 5)
-    toyLayer(u, leg === 1 ? 32 : 0, 43, 32, 21)
-    c.restore()
-  }
-  c.save()
-  c.translate(30, 45)
-  c.rotate(-0.36 * wind + attack * 0.54 + step * 0.085)
-  c.translate(-30, -45)
-  toyLayer(u, 0, 0, 64, 48)
-  if (u.base === 0) {
-    c.translate(46 + attack * 9 - 4 * wind, 44)
-    c.rotate(attack * 0.4 - wind * 0.32)
-    c.beginPath()
-    c.ellipse(0, 0, 15, 18, 0.3, 0, Math.PI * 2)
-    c.clip()
-    toyLayer(u, 30, 25, 34, 39, -16, -19)
-  }
-  c.restore()
-}
-function actorPaint(u, t) {
+function actorPaint(u, t, artScale) {
   let c = ctx,
     age = Math.max(0, u.age),
-    scale = Math.min(1, age * 4.6),
+    land = clamp(age / 0.32, 0, 1),
+    airborne = u.arrival ? 1 - land : 0,
+    scale =
+      u.arrival && u.age >= 0 ? 0.5 + 0.5 * land + 0.22 * Math.sin(land * 3.14) : Math.min(1, age * 4.6),
     enter = 1 - scale,
-    x = u.x + (u.ox || 0) * (u.arrival ? Math.max(0, 1 - age * 3) : Math.max(0, 3 - age * 2)),
-    y = u.y + (u.oy || 0) * (u.arrival ? Math.max(0, 1 - age * 3) : Math.max(0, 3 - age * 2)),
+    x = u.x + (u.ox || 0) * (u.arrival ? airborne ** 2 : Math.max(0, 3 - age * 2)),
+    y = u.y + (u.oy || 0) * (u.arrival ? airborne ** 2 : Math.max(0, 3 - age * 2)),
+    lift = 38 * Math.sin(airborne * Math.PI),
     walk = Math.sin((u.moving || u.drift > 0 ? u.stride : t * 5) + u.uid * 7),
     wind = u.wind > 0 ? 1 - (0.68 * u.wind) / u.drawTime : 0,
     attack = Math.max(0, u.swipe / 0.18)
   if (!scale) return
-  let size = actorSize(u)
+  let size = actorSize(u) * artScale
   c.save()
   c.translate(x, y + 7)
-  if (age < 0.32) {
+  if (airborne) {
+    c.save()
+    c.strokeStyle = u.side ? '#ff7656' : '#c6ffff'
+    c.lineWidth = 2.5 * land
+    c.beginPath()
+    c.moveTo(0, -lift - 12)
+    c.lineTo(u.ox * airborne * 0.21, u.oy * airborne * 0.21 - lift - 18)
+    c.stroke()
+    c.restore()
+  }
+  if (u.arrival && age >= 0.29 && age < 0.58) {
+    const f = (age - 0.29) / 0.29
+    c.globalAlpha = 1 - f
+    c.strokeStyle = u.side ? '#ff8663' : '#acfcff'
+    c.lineWidth = 2
+    c.beginPath()
+    c.ellipse(0, 0, 6 + f * 10, 3 + f * 4, 0, 0, 7)
+    c.stroke()
+    sprite(63, 10 * f, -10 - f * 12, 11 - f * 7)
+    c.globalAlpha = 1
+  }
+  if (!u.arrival && age < 0.32) {
     c.strokeStyle = 'rgba(255,248,215,' + (1 - age * 3) + ')'
     c.lineWidth = 1.8
     c.beginPath()
     c.ellipse(0, 0, 4 + 43 * age, 2 + 14 * age, 0, 0, 7)
     c.stroke()
   }
-  c.fillStyle = '#3d291966'
+  // A small contact tint stays readable even on a 15px monochrome unit.
+  c.fillStyle = castStyle.ink ? (u.side ? '#ac393884' : '#117f9984') : '#39203190'
   c.beginPath()
-  c.ellipse(1, 1, size * 0.47, 3.1, 0, 0, Math.PI * 2)
-  c.fill()
-  c.fillStyle = u.side ? '#f44635' : '#0be4ff'
-  c.beginPath()
-  c.ellipse(0, 0, size * 0.41, 2, 0, 0, Math.PI * 2)
+  c.ellipse(1, 1, size * 0.47, 3.6, 0, 0, Math.PI * 2)
   c.fill()
   if (u.received < 1 || u.dealt > 1 || u.b.isInvincible || u.castUntil > M?.age) {
     c.save()
@@ -292,6 +219,7 @@ function actorPaint(u, t) {
       c.ellipse(0, -1, size * 0.62, 4, 0, phase + j * 2.094, phase + j * 2.094 + 1.6)
       c.stroke()
     }
+    sprite(63, Math.cos(phase) * size * 0.62, Math.sin(phase) * 4, 5)
     c.restore()
   }
   let gun = u.base === 1,
@@ -304,8 +232,13 @@ function actorPaint(u, t) {
       (u.type === 14 ? -6 + 2 * Math.sin(t * 24 + u.uid) : 0) +
       u.aimY * impulse -
       (u.moving || u.drift > 0 ? Math.abs(walk) * (gun ? 0.75 : 2.5) : walk * 0.52) -
-      enter * 12,
+      enter * 12 -
+      lift,
   )
+  if (u.arrival && age > 0.28 && age < 0.49) {
+    const squash = Math.sin((age - 0.28) * 15)
+    c.scale(1 + 0.19 * squash, 1 - 0.2 * squash)
+  }
   c.scale(u.face * scale * (1 + enter * 0.5), scale * (1 + walk * 0.036 - wind * 0.13 + attack * 0.09))
   if (u.a.attackSameUnitCooldown) c.rotate(u.stride * 0.5)
   if (u.a.unitSwitcherComponent) {
@@ -315,32 +248,11 @@ function actorPaint(u, t) {
   if (u.b.isInvincible) c.filter = 'brightness(1.32) saturate(.8)'
   if (u.flash > 0) c.filter = 'brightness(3) saturate(.35)'
   c.save()
-  if (u.type === 14) {
-    c.rotate(0.23 * Math.sin(t * 28 + u.uid))
-    sprite(u.art, 0, 0, size + 1, size + 3 * Math.sin(t * 39 + u.uid), u.side)
-  } else if (gun || (!ranged && u.base !== 3 && u.base !== 19)) {
-    c.scale(size / 64, size / 64)
-    c.translate(-32, -32)
-    if (gun) cannon(u, walk, wind, attack)
-    else stridePose(u, walk, wind, attack)
-  } else {
-    c.rotate(
-      (ranged ? u.aimY * 0.58 : 0) +
-        walk * (u.moving || u.drift > 0 ? 0.17 : 0.048) -
-        wind * 0.24 +
-        attack * 0.33,
-    )
-    c.scale(size / 64, size / 64)
-    c.translate(-32, -32)
-    toyLayer(u, 0, 33, 64, 31)
-    c.translate(25, 35)
-    c.rotate(-wind * 0.21 + attack * 0.23 + walk * 0.05)
-    c.translate(-25 - attack * 5, -35)
-    toyLayer(u, 0, 0, 64, 40)
-  }
+  c.scale(size / 64, size / 64)
+  c.translate(-32, -32)
+  castStyle.active.draw(c, u, walk, wind, attack, t)
   c.restore()
   c.filter = 'none'
-  if (u.tier > 0) sprite(u.tier === 2 ? 39 : 60, -6, -10, 9)
   if (u.base === 3 && u.moving) sprite(63, 4, -11, 6 + walk * 2)
   c.restore()
   if (wind && ranged) {
@@ -373,7 +285,30 @@ function paint(m, t, delta) {
   let c = ctx
   c.clearRect(0, 0, 360, 740)
   if (!m) return
-  perimeter(m, t)
+  if (m.state === 'pick' && m.age >= 1.06 && m.age < 1.79) {
+    const k = (m.age - 1.06) / 0.73
+    c.save()
+    c.translate(65 + 115 * m.chosen, 386 + k * 71)
+    c.rotate(k * 7)
+    c.globalAlpha = Math.sin(k * Math.PI)
+    sprite(60, 0, 0, 48 - k * 27)
+    for (let i = 0; i < 4; i++) {
+      c.rotate(1.571)
+      sprite(63, 22 + 6 * k, 0, 8)
+    }
+    c.restore()
+  }
+  if (m.state === 'countdown') {
+    for (const side of [0, 1]) {
+      const k = clamp((m.age - side * 0.14) / 1.23, 0, 1)
+      c.save()
+      c.translate(180, side ? 137 : 643)
+      c.rotate(k * 12)
+      c.globalAlpha = Math.sin(k * Math.PI)
+      sprite(60, 0, 0, 35)
+      c.restore()
+    }
+  }
   for (let e of fx)
     if (e.kind === 'shaft') {
       c.save()
@@ -404,9 +339,11 @@ function paint(m, t, delta) {
   let fade =
     m.state === 'versus' ? 1 : m.state === 'round' && m.hp.includes(0) ? clamp((m.age - 0.55) * 3, 0, 1) : 0
   c.globalAlpha = 1 - fade
+  // Keep the opening cast legible without changing combat positions or projectile timing.
+  const artScale = 1.06 + 0.24 * clamp((65 - m.troops.length) / 45, 0, 1)
   for (let u of m.troops.slice().sort((a, b) => a.y - b.y)) {
     c.globalAlpha = fade ? 1 - clamp((m.age - 0.45 - (u.uid % 10) * 0.058) * 3, 0, 1) : 1
-    actorPaint(u, t)
+    actorPaint(u, t, artScale)
   }
   c.globalAlpha = 1
   if (m.state === 'fight')
@@ -417,10 +354,21 @@ function paint(m, t, delta) {
       c.save()
       c.translate(x, y)
       c.rotate(Math.atan2(p.v.y - p.y - 4 * p.arc * (1 - 2 * k), p.v.x - p.x))
+      const length = Math.min(33, Math.hypot(x - p.x, y - p.y))
+      const tint = p.u.side ? '#ff6746' : '#19eaff'
+      c.globalAlpha = 0.52
+      c.beginPath()
+      c.moveTo(-length, 0)
+      c.lineTo(0, -3.1)
+      c.lineTo(0, 3.1)
+      c.closePath()
+      c.fillStyle = tint
+      c.fill()
+      c.globalAlpha = 1
       c.strokeStyle = p.u.side ? '#c63424' : '#087ca4'
       c.lineWidth = 4
       c.beginPath()
-      c.moveTo(-9, 0)
+      c.moveTo(-Math.min(length, 14), 0)
       c.lineTo(2, 0)
       c.stroke()
       c.strokeStyle = '#fff6dc'
@@ -432,25 +380,72 @@ function paint(m, t, delta) {
       if ([10, 100, 83].includes(p.u.base)) sprite(p.u.base === 100 ? 52 : 63, 0, 0, 14)
       c.restore()
     }
+  const labels = []
   for (let e of fx) {
     let age = (e.age += delta),
       k =
         age /
-        ({ shaft: 6, smoke: 0.82, boom: 0.9, fall: 0.64, coin: 2.5, number: 0.6, hook: 0.4 }[e.kind] || 0.24)
+        ({
+          impact: 0.19,
+          buff: 0.72,
+          shaft: 6,
+          smoke: 0.82,
+          boom: 0.9,
+          fall: 0.64,
+          coin: 2.5,
+          number: 0.6,
+          hook: 0.4,
+        }[e.kind] || 0.24)
     e.ended = k >= 1
     if (e.ended || e.kind === 'shaft') continue
+    // Only short-lived floating labels compete for space. Keep each impact visible.
+    if (e.kind === 'number') {
+      if (labels.some((a) => Math.abs(a.x - e.x) < 28 && Math.abs(a.y - e.y) < 20)) continue
+      labels.push(e)
+    }
     c.save()
     c.translate(e.x, e.y)
     c.globalAlpha = 1 - k * k
     if (e.kind === 'coin') {
       if (age > 0.45 + Math.abs(e.x % 10) * 0.058) sprite(32, 0, -k * 85, 16 * Math.abs(Math.cos(k * 18)), 16)
+    } else if (e.kind === 'buff') {
+      c.translate(e.b.x - e.x, e.b.y - e.y)
+      c.strokeStyle = '#ffe06e'
+      c.lineWidth = 2 * (1 - k)
+      for (let j = 0; j < 2; j++) {
+        c.beginPath()
+        c.ellipse(0, 3 - k * 25 + j * 6, 11 + k * 4, 4, 0, 0, 7)
+        c.stroke()
+        sprite(63, Math.cos(k * 8 + j * Math.PI) * 12, -k * 26, 7)
+      }
+      sprite(e.n, 0, -14 - 17 * k, 14)
+    } else if (e.kind === 'impact') {
+      c.rotate(e.n)
+      c.translate(-5, 0)
+      sprite(63, 0, 0, (12 + e.b) * (1 - k))
+      for (let j = -1; j <= 1; j++) {
+        c.save()
+        c.rotate(j * 0.52)
+        c.fillStyle = j === 0 ? '#fffddf' : e.side ? '#ff7352' : '#52efff'
+        c.fillRect(4 + (10 + e.b) * k, -1, 8 * (1 - k), 1.8)
+        c.restore()
+      }
     } else if (e.kind === 'fall') {
+      for (let j of [-1, 1]) {
+        c.save()
+        c.translate(Math.cos(e.n + j) * k * 32, Math.sin(e.n + j) * k * 21 - 19 * Math.sin(k * Math.PI))
+        c.rotate(j * k * 9)
+        sprite(j === 1 ? 35 : 34, 0, 0, 7 * (1 - k * 0.42))
+        c.restore()
+      }
       c.translate(Math.cos(e.n) * k * 27, Math.sin(e.n) * k * 27 - 13 * Math.sin(k * Math.PI))
       c.rotate(k * 4)
       sprite(e.art, 0, -Math.sin(k * Math.PI) * 12, 19 * (1 - k), 19 * (1 - k), e.side)
     } else if (e.kind === 'smoke') {
       const f = clamp((k - 0.13) * 1.4, 0, 1)
-      for (let j = 0; j < 5; j++) {
+      c.globalAlpha *= 0.65
+      burstCell(0, 5 * Math.cos(e.n), -12 * f, 21 * Math.sin(f * Math.PI))
+      for (let j = 0; j < 3; j++) {
         const a = e.n + j * 2.4
         c.fillStyle = j === 0 ? '#fff4d8bb' : e.side ? '#e8584988' : '#24c8d888'
         c.beginPath()
@@ -459,9 +454,9 @@ function paint(m, t, delta) {
       }
       c.translate(27 * k * Math.cos(e.n + 1), -32 * Math.sin(k * 3.14))
       c.rotate(10 * k)
-      sprite(60, 0, 0, 10)
+      sprite(60, 0, 0, 8)
     } else if (e.kind === 'number') {
-      c.font = '12px Carnival'
+      c.font = '900 11px Carnival'
       c.fillStyle = '#fff5d2'
       c.strokeStyle = '#622'
       c.lineWidth = 2
@@ -487,7 +482,10 @@ function paint(m, t, delta) {
       c.lineTo((e.b.x - e.x) * (1 - k), (e.b.y - e.y) * (1 - k))
       c.stroke()
     } else if (e.kind === 'muzzle') {
-      sprite(63, 0, 0, 17 * (1 - k))
+      c.rotate(e.n)
+      burstCell(2, 3, 0, 17 * (1 - k))
+      c.fillStyle = '#fff7b8'
+      c.fillRect(0, -1, 10 * (1 - k), 2)
     } else if (e.kind === 'slash') {
       c.rotate(e.n + Math.PI - 2.65 + k * 3)
       c.strokeStyle = 'white'
@@ -498,19 +496,27 @@ function paint(m, t, delta) {
     } else {
       let boom = e.kind === 'boom'
       if (boom) {
-        for (let i = 0; i < 5; i++) {
-          c.fillStyle = i % 2 ? '#574745a8' : '#85655280'
-          c.beginPath()
-          c.arc(
-            Math.cos(i * 2.4) * k * 37,
-            -26 * k + Math.sin(i * 2.4) * 12,
-            16 * Math.sin(Math.PI * k),
-            0,
-            7,
-          )
-          c.fill()
+        const radius = Math.min(47, e.n)
+        const wave = Math.min(1, k * 2.8)
+        c.strokeStyle = 'rgba(255,234,164,' + (1 - wave) + ')'
+        c.lineWidth = 4 - 3 * wave
+        c.beginPath()
+        c.ellipse(0, 0, radius * wave, radius * wave * 0.73, 0, 0, 7)
+        c.stroke()
+        if (k < 0.38) burstCell(1, 0, -5, 1.48 * radius * Math.sin(Math.sqrt(k / 0.38) * Math.PI))
+        if (k > 0.14) {
+          const q = (k - 0.14) / 0.86
+          c.globalAlpha *= 0.62
+          for (let j = -1; j <= 1; j++)
+            burstCell(
+              0,
+              j * radius * 0.49 * q,
+              -q * 30 + Math.abs(j) * 7,
+              40 * Math.sin(Math.sqrt(q) * Math.PI),
+            )
+          c.globalAlpha = 1 - k * k
+          burstCell(3, 0, -q * 23, 32 + radius * q)
         }
-        sprite(63, 0, -k * 12, e.n * 1.6 * Math.sin(Math.sqrt(k) * 3))
       }
       for (let j = 0; j < (boom ? 13 : 6); j++) {
         c.rotate(2.4)
