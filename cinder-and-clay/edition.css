@@ -1,0 +1,17 @@
+#edition {
+  display: none;
+  position: absolute;
+  top: 168px;
+  right: 6px;
+  padding: 7px 9px;
+  border: 2px solid #ffdf9c;
+  border-radius: 12px;
+  background: #593440;
+  color: #fff4d9;
+  box-shadow: 0 2px 0 #392431;
+  text-decoration: none;
+}
+
+#game:has(#home .hud):has(#page[data-current="home"]):has(#popup:empty):has(#over:empty) #edition {
+  display: block;
+}

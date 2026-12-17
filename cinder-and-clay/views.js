@@ -231,7 +231,7 @@ function homeView() {
               "　" +
               (stress ? "İpek Şölen" : s.identity?.[0] || profileName) +
               "</span>",
-            '<span style="color:#ffd775">' +
+            '<span class="power">' +
               art(19, 16) +
               ' <b id="power">' +
               fmt(stats().power) +
@@ -261,9 +261,9 @@ function homeView() {
       "go:season",
       art(12, 34) + "<small>Season</small>",
       ...battleHud.season,
-      "stroke",
+      "stroke battleShortcut",
     ) +
-    at("go:gifts", art(13, 29), ...battleHud.gifts) +
+    at("go:gifts", art(13, 29), ...battleHud.gifts, "battleShortcut") +
     at(
       "go:features",
       art("a13", 42) +
@@ -271,7 +271,7 @@ function homeView() {
           ? "<small>Gates</small>"
           : "<small>1–" + (s.cleared >= 5 ? 10 : 5) + "</small>"),
       ...battleHud.features,
-      "stroke",
+      "stroke battleShortcut",
     ) +
     rail() +
     '<div class="tray"><div style="position:absolute;top:12px;left:232px;height:131px;border-left:2px dashed #c08a5f"></div>' +
@@ -310,23 +310,23 @@ function homeView() {
     quest() +
     button(
       "fire",
-      art("d0", 147, 75) +
-        '<span class="coin">' +
-        art(s.bag.length && !forgeBusy ? s.bag[0].icon : 3, 22) +
+      art("d0", 136, 68) +
+        '<span class="plinth">' +
+        art(s.bag.length && !forgeBusy ? s.bag[0].icon : 3, 21) +
         '<span data-money="1001"></span></span>',
       "bell" + (forgeBusy ? " firing" : ""),
     ) +
-    at("go:upgrade", "Lv." + s.kiln, 225, H - 133, 41, 35, "bubble") +
+    button("go:upgrade", "<span>Lv." + s.kiln + "</span>", "kilnLevel stroke") +
     at(
       "bulk",
       art(16, 30) + (s.sweep ? "<small>Stop</small>" : "<small>Auto</small>"),
-      273,
-      H - 137,
-      42,
-      46,
-      "stroke",
+      267,
+      H - 146,
+      44,
+      52,
+      "forgeTool stroke",
     ) +
-    at("go:pending", art(20, 29), 316, H - 137, 40, 44) +
+    at("go:pending", art(20, 30) + "<small>Bag</small>", 312, H - 146, 44, 52, "forgeTool stroke") +
     at("locked", "›", 341, H - 259, 20, 34, "bubble")
   );
 }
@@ -334,6 +334,7 @@ function navigation() {
   if (b.practice || ["season", "merit", "treasure", "hull"].includes(page))
     return "";
   return (
+    (isShop() ? shopNav() : "") +
     '<div class="nav">' +
     list(["Hero", "Pals", "Trial", "Village", "Guild", "Shop"], (n, i) => {
       let on =
@@ -371,7 +372,8 @@ function navigation() {
   );
 }
 function progressView() {
-  let retry = s.farm && !["vs", "victory"].includes(b.phase) && b.row % 5;
+  let retry =
+    s.farm && !["vs", "victory", "rewind"].includes(b.phase) && b.row % 5;
   return (
     '<div class="stage stroke">' +
     (b.trial ? "Trial " + b.trial.n : stageName(b.stage)) +
@@ -403,6 +405,12 @@ function progressView() {
       : "")
   );
 }
+function statChange(amount, previous, format = num) {
+  if (previous == null || previous === amount) return format(amount);
+  const delta = amount - previous;
+  return format(amount) + '<b class="delta ' +
+    (delta > 0 ? 'up">↑ +' : 'down">↓ −') + format(Math.abs(delta)) + '</b>';
+}
 function gearCard(g, other) {
   let statsList = { HP: g.hp, ATK: g.att, DEF: g.def };
   let additional = list(Object.entries(g.bonus), ([k, v]) =>
@@ -417,13 +425,15 @@ function gearCard(g, other) {
         1008: "Dodge",
         1037: "Spell crit",
       }[k] ||
-        D.Attribute[k]?.key ||
+        D.Attribute[k]?.key?.replace(/^partner_/, "Pal ").replaceAll("_", " ") ||
         "Bonus",
-      k === "1003" ? "+" + v / 1e4 : "+" + v / 100 + "%",
+      "+" + statChange(v, other?.bonus[k], (value) =>
+        k === "1003" ? value / 1e4 : value / 100 + "%",
+      ),
     ),
   );
   return card(
-    '<div style="display:flex;gap:10px;text-align:left;min-height:105px">' +
+    '<div class="gearCard">' +
       tile(g.icon, "Lv." + g.lv, g.q, "none", 49) +
       '<div style="flex:1"><b style="color:' +
       (["", "#683c2d", "#148458", "#20519e", "#923996"][g.q] || "#b34931") +
@@ -431,24 +441,23 @@ function gearCard(g, other) {
       glazes[g.q] +
       " " +
       slots[g.part] +
-      '</b><div style="margin-top:7px;font-size:13px;line-height:1.38">' +
+      '</b><div class="gearStats">' +
       list(Object.keys(statsList), (k) =>
         line(
           k,
-          num(statsList[k]) +
-            (other
-              ? g[k === "ATK" ? "att" : k.toLowerCase()] >
-                other[k === "ATK" ? "att" : k.toLowerCase()]
-                ? ' <b class="up">↑</b>'
-                : g[k === "ATK" ? "att" : k.toLowerCase()] <
-                    other[k === "ATK" ? "att" : k.toLowerCase()]
-                  ? ' <b class="down">↓</b>'
-                  : ""
-              : ""),
+          statChange(statsList[k], other?.[k === "ATK" ? "att" : k.toLowerCase()]),
         ),
       ) +
       additional +
       "</div></div></div>",
+  );
+}
+function reminder() {
+  return (
+    '<div class="reminder"><span>In-game kiln alerts?</span>' +
+    button("notify:0", "Later", "btn") +
+    button("notify:1", "Allow", "btn green") +
+    "</div>"
   );
 }
 function offer() {
@@ -457,22 +466,23 @@ function offer() {
   let old = s.wear[g.part],
     diff = g.power - (old?.power || 0);
   return (
-    '<div class="pane pop flow" style="width:285px;position:absolute;bottom:' +
+    '<div class="pane pop flow comparison" style="width:310px;position:absolute;bottom:' +
     (old ? "18%" : "22%") +
     '">' +
-    (old ? '<div class="bubble">Currently worn</div>' + gearCard(old) : "") +
-    line(
-      '<b class="' +
-        (diff >= 0 ? "up" : "down") +
-        '">' +
-        art(19, 22) +
-        " " +
-        (diff >= 0 ? "+" : "") +
-        num(diff) +
-        "</b>",
-      s.known[g.id] ? "Loose gear" : "New design",
-    ) +
+    (old
+      ? '<div class="gearHeader"><b>Currently worn</b></div>' + gearCard(old)
+      : "") +
+    '<div class="gearHeader candidate"><b>' +
+    (g.uid === s.rolls && visit().inspected !== g ? "New gear" : "In bag") +
+    '</b><span class="' +
+    (diff >= 0 ? "up" : "down") +
+    '" aria-label="Power change">' +
+    (diff > 0 ? "↑ +" : diff < 0 ? "↓ " : "") +
+    num(diff) +
+    art(19, 19) +
+    "</span></div>" +
     gearCard(g, old) +
+    (modal === "notify" ? reminder() : "") +
     row(
       old ? button("sell", "Sell", "btn red") : "",
       button("equip", "Equip", "btn green"),
@@ -481,21 +491,22 @@ function offer() {
   );
 }
 function odds(kiln = false) {
+  const pals = !kiln && familiarPress();
   let n = kiln ? s.kiln : rate,
-    a = kiln ? D.Treasure_level[n].pro_quality : D.Card_pool["1-" + n].group;
+    a = kiln ? D.Treasure_level[n].pro_quality : D.Card_pool[(pals ? "2-" : "1-") + n].group;
   return sheet(
-    kiln ? "Upgrade kiln" : "Seal odds",
+    kiln ? "Upgrade kiln" : pals ? "Familiar odds" : "Seal odds",
     flow(
       kiln
         ? row(coin(1), coin(1002))
         : row(button("rate:-1", "‹"), "Press Lv." + n, button("rate:1", "›")),
     ) +
-      '<div class="scroll">' +
+      '<div class="scroll oddsList">' +
       line("Glaze", "Lv." + n + (kiln && n < 35 ? "　　 Lv." + (n + 1) : "")) +
       list(
         a,
         ([id, v], i) =>
-          '<div class="line" style="border-bottom:1px solid #b785593d;min-height:25px;font-size:12px"><span>' +
+          '<div class="line" style="--band:' + ["#b6b3b2","#79d3a2","#91baf8","#d5a1ed","#f5c45d","#ed977f"][Math.min(i,5)] + '"><span>' +
           art(i > 8 ? 10 : 24, 16, 16, "filter:hue-rotate(" + i * 52 + "deg)") +
           " " +
           glazes[i + 1] +
@@ -512,7 +523,9 @@ function odds(kiln = false) {
       "</div>" +
       (kiln
         ? kilnControls()
-        : "<p>Draw seals to raise your press level and discover finer glazes.</p>"),
+        : pals
+          ? "<p>Draw familiars to raise the familiar press level.</p>"
+          : "<p>Draw seals to raise your press level and discover finer glazes.</p>"),
   );
 }
 function kilnControls() {
@@ -524,7 +537,10 @@ function kilnControls() {
       '<b id="heat"></b>' +
         row(
           button("speed", "Skip " + skipSeconds + "s " + money(slipId, 1)),
-          button("speedGem", "Skip " + skipSeconds + "s " + money(gemId, skipCost)),
+          button(
+            "speedGem",
+            "Skip " + skipSeconds + "s " + money(gemId, skipCost),
+          ),
         ),
     );
   return flow(
@@ -544,106 +560,64 @@ function kilnControls() {
       ),
   );
 }
-function price(n) {
-  let [a, c] = quote(n);
-  return (
-    (a ? money(1012, a) : "") + (a && c ? " + " : "") + (c ? money(2, c) : "")
-  );
+function familiarPress() {
+  return page === "shop" && visit().palPress && canOpen(10) && !s.guide;
 }
-function draws() {
+function draws(pals = false) {
+  const drawButton = (n, style, h) => {
+    const [tickets, cost] = pressQuote(pals ? 2 : 1, n);
+    return button(
+      (pals ? "hatch:" : "draw:") + n,
+      "×" + n + "　" +
+        (tickets ? money(pals ? 1013 : 1012, tickets) : "") +
+        (tickets && cost ? " + " : "") +
+        (cost ? money(2, cost) : ""),
+      "btn " + style,
+      "min-height:" + h + "px",
+    );
+  };
   return flow(
     row(
-      button(
-        "adPitch",
-        art(14, 21) + " Test ad " + s.ads + "/3",
-        "btn",
-        "min-height:46px",
-      ),
-      button("draw:15", "×15　" + price(15), "btn gold", "min-height:46px"),
+      pals
+        ? button("book:pals", art(22, 24) + "My team", "btn", "min-height:46px")
+        : button("adPitch", art(14, 22) + " Ad ×15　" + s.ads + "/3", "btn", "min-height:46px"),
+      drawButton(15, "gold", 46),
     ) +
-      row(
-        button("draw:35", "×35　" + price(35), "btn green", "min-height:44px"),
-        tier().level >= 15
-          ? button("draw:999", "×999 " + price(999), "btn gold")
-          : "",
-      ),
+    row(
+      drawButton(35, "green", 44),
+      (pals ? petTier() : tier()).level >= 15 ? drawButton(999, "gold", 44) : "",
+    ),
   );
 }
 function machine() {
-  let t = tier(),
-    prev = D.Card_pool["1-" + (t.level - 1)]?.num || 0;
+  const pals = familiarPress(),
+    t = pals ? petTier() : tier(),
+    total = pals ? s.petDraws : s.draws,
+    prev = D.Card_pool[t.type + "-" + (t.level - 1)]?.num || 0;
   return (
-    row(
-      button("skillTab", "Spells", "btn gold"),
-      button(canOpen(10) ? "book:pals" : "locked", "Familiars"),
-    ) +
-    '<div style="flex:1;max-height:274px;position:relative;overflow:hidden;background:url(art/p1.webp) center/100% 100%;border:3px solid #7c4327;border-radius:24px;box-shadow:0 3px 0 #2b1525"><div class="shine"></div></div>' +
-    '<div class="wood" style="border-radius:12px;padding:7px">' +
+    '<div class="pressType">' +
+    button("skillTab", art(4, 24) + "Spells", pals ? "tab" : "tab sel") +
+    button("palTab", art(22, 26) + "Familiars", pals ? "tab sel" : "tab") +
+    '</div><div class="pressShop"><div class="machineArt"><div class="shine"></div></div></div>' +
+    '<div class="wood counter">' +
     row(
       '<b class="stroke">Lv.' + t.level + "</b>",
-      '<div style="width:195px">' +
+      '<div style="width:128px">' +
         meter(
-          t.num ? ((s.draws - prev) * 100) / (t.num - prev) : 100,
-          t.num ? s.draws - prev + " / " + (t.num - prev) : "Max",
+          t.num ? ((total - prev) * 100) / (t.num - prev) : 100,
+          t.num ? total - prev + " / " + (t.num - prev) : "Max",
         ) +
         "</div>" +
         button("rates", "i", "btn x"),
     ) +
     "</div>" +
-    draws()
+    draws(pals)
   );
 }
-// Each larger lot adds to the preceding display, from one cut stone to a treasury.
+// Painted as a single collection, ordered by offer within each currency.
 function showcase(key, tier) {
-  const stone = key === "e8" ? 2 : 1;
-  const pieces = [
-    [[0, 0, 38]],
-    [
-      [-15, 6, 33],
-      [10, -6, 38],
-    ],
-    [
-      [-21, 10, 32],
-      [22, 10, 30],
-      [0, -8, 42],
-    ],
-    [[0, 0, 55, key]],
-    [
-      [-7, 0, 64, key],
-      [25, 18, 25],
-      [7, 23, 20],
-    ],
-    [
-      [-23, -2, 53, key],
-      [16, 0, 63, key],
-      [-23, 20, 27],
-      [0, 22, 23],
-    ],
-    [
-      [0, -13, 49, key],
-      [-26, 7, 55, key],
-      [25, 7, 55, key],
-      [0, 18, 33],
-      [-25, 25, 19],
-      [23, 25, 18],
-    ],
-  ][Math.min(6, tier)];
-  return (
-    '<span class="lot">' +
-    list(pieces, ([x, y, w, k]) =>
-      art(
-        k ?? stone,
-        w,
-        w,
-        "position:absolute;left:" +
-          (66 + x - w / 2) +
-          "px;top:" +
-          (37 + y - w / 2) +
-          "px",
-      ),
-    ) +
-    "</span>"
-  );
+  const first = { e9: 0, e8: 7, e11: 13, 16: 17, e10: 21 }[key];
+  return '<span class="lot">' + art("lot" + (first + tier), 110, 90) + "</span>";
 }
 function shelf() {
   const wares = {
@@ -665,23 +639,32 @@ function shelf() {
     items = [];
   if (page === "daily")
     return (
-      title("Daily parcel") +
-      card(
-        '<p>One per day　0 / 1</p><b id="dailyClock"></b><br>' +
-          art("e8", 160) +
-          row(money(1001, 60), money(1002, 6), money(2, 200)) +
-          button(
-            "sim:Daily parcel • $0.99",
-            "$0.99",
-            "btn green",
-            "width:100%;margin-top:15px",
-          ),
-      )
+      '<div class="parcel" data-a="sim:Daily parcel • $0.99"><div class="dailyArt">' +
+      art("e8", 195, 176) +
+      "</div>" +
+      '<div class="dailyOffer"><b>Kiln keeper’s chest</b><span id="dailyClock"></span>' +
+      '<div class="contents">' +
+      [
+        [3, 60, "Fuel"],
+        [15, 6, "Time slips"],
+        [2, 200, "Diamonds"],
+      ]
+        .map(
+          ([id, n, label]) =>
+            "<div>" + art(id, 36) + "<b>×" + n + "</b>" + label + "</div>",
+        )
+        .join("") +
+      "</div>" +
+      button("sim:Daily parcel • $0.99", "$0.99", "btn green") +
+      "<small>Daily limit　0 / 1　·　Local preview</small></div></div>"
     );
   if (page === "packs")
     return (
-      title("Gift packs") +
-      '<div class="wood" style="flex:1;opacity:.74"></div>'
+      '<div class="packShelf"><div>' +
+      art(25, 84) +
+      "<h2>No packs today</h2><p>Find today’s chest at the daily stall.</p>" +
+      button("go:daily", "View daily parcel", "btn gold") +
+      "</div></div>"
     );
   if (page === "gems" || (page === "supply" && !season)) {
     for (let v of vals(
@@ -692,7 +675,7 @@ function shelf() {
       items.push([
         v.recharge ? "e8" : "e9",
         num(a) + (v.recharge ? " Diamonds" : " Gems"),
-        "First +" + num(gift) + " Diamonds",
+        num(gift),
         "$" + D.Pay_mall[v.id].price,
       ]);
     }
@@ -714,7 +697,41 @@ function shelf() {
             ]?.toString()),
         v.limit > 0 ? "Limit " + v.limit : "",
         money(...v.price),
+        i % 4,
       ]),
+    );
+  }
+  if (!season) {
+    const gems = page === "gems";
+    return (
+      '<div class="catalogHead">' +
+      art(gems ? 1 : 2, 25) +
+      (gems ? "Gem bundles" : "Diamonds & supplies") +
+      '<small>Preview　<span class="range">1–6</span> / ' +
+      items.length +
+      "</small></div>" +
+      '<div class="scroll catalog"><div class="stock">' +
+      list(items, ([key, n, t, c, quantityTier], i) => {
+        const bonus = quantityTier === undefined;
+        const action =
+          "sim:" +
+          n +
+          " • " +
+          (bonus ? c : c.replace(/<[^>]*>/g, "").trim() + " Diamonds");
+        return (
+          '<div class="product"><div class="glazeCard" data-a="' + action + '">' +
+          "<b>" +
+          n +
+          "</b>" +
+          showcase(key, bonus ? i : quantityTier) +
+          '<span class="bonus">' +
+          (bonus ? "First " + art(2, 18) + "+" + t : t || "Exchange") +
+          "</span>" +
+          button(action, c, "btn " + (bonus ? "gold" : "green")) +
+          "</div></div>"
+        );
+      }) +
+      "</div></div>"
     );
   }
   return (
@@ -722,17 +739,13 @@ function shelf() {
       {
         merit: "Merit exchange",
         treasure: "Season vault",
-        gems: "Gems",
-        supply: "Supplies",
       }[page],
     ) +
-    (season
-      ? row(
-          coin(page === "merit" ? 270016 : 270017),
-          button("go:meritInfo", "?", "btn x"),
-        )
-      : "") +
-    '<div class="scroll"><div class="wrap">' +
+    row(
+      coin(page === "merit" ? 270016 : 270017),
+      button("go:meritInfo", "?", "btn x"),
+    ) +
+    '<div class="scroll seasonStock"><div class="wrap">' +
     list(items, ([key, n, t, c], i) =>
       card(
         "<b>" +
@@ -743,18 +756,11 @@ function shelf() {
             ],
           ) +
           "</b><br>" +
-          (["gems", "supply"].includes(page) && ["e8", "e9"].includes(key)
-            ? showcase(key, i)
-            : art(key, 74)) +
+          art(key, 74) +
           "<small>" +
           t +
           "</small>" +
-          button(
-            season ? "locked" : "sim:" + n + " • " + c.replace(/<[^>]*>/g, ""),
-            c,
-            "btn gold",
-            "width:100%",
-          ),
+          button("locked", c, "btn gold", "width:100%"),
       ),
     ) +
     "</div></div>"
@@ -788,13 +794,12 @@ function wardrobe() {
     key = keys[selection],
     free = i === 1 && !selection;
   return (
-    title("Glaze studio") +
     row(
       button("flip", "⇄", "btn x"),
       button("practice", "Effect preview"),
       button("locked", "?", "btn x"),
     ) +
-    '<div class="middle" style="position:relative;flex:1;background:url(art/p2.webp) center/100% 100%;border-radius:14px"><div style="position:absolute;bottom:26%;transform:scaleX(' +
+    '<div class="middle showroom"><div style="position:absolute;bottom:26%;transform:scaleX(' +
     (flip ? -1 : 1) +
     ')">' +
     (i === 4
@@ -849,21 +854,22 @@ function wardrobe() {
     "</div>"
   );
 }
-function shop() {
+function shopName() {
+  return {
+    shop: "Seal press",
+    gems: "Gems",
+    packs: "Gift packs",
+    supply: "Supplies",
+    daily: "Daily parcel",
+  }[page] || "Glaze studio";
+}
+function shopNav() {
   return (
-    '<div class="screen market" style="--bg:url(art/p3.webp);padding-top:' +
-    Math.max(55, H - 705) +
-    'px;gap:8px"><div class="row wallets">' +
-    (page === "shop"
-      ? coin(2) + coin(1012) + coin(1013)
-      : coin(2) + coin(1) + coin(999)) +
-    '</div><div class="viewport"><div class="flow content">' +
-    (page === "shop"
-      ? machine()
-      : outfits.includes(page)
-        ? wardrobe()
-        : shelf()) +
-    "</div></div>" +
+    '<div class="shopHead">' +
+    "<b>" +
+    shopName() +
+    "</b></div>" +
+    '<div class="shopNav">' +
     tabs(
       ["Seals", "Gems", "Packs", "Supply", "Daily", "Studio"],
       shopPages,
@@ -871,6 +877,23 @@ function shop() {
       [4, 1, 25, 20, 13, 32],
     ) +
     "</div>"
+  );
+}
+function shop() {
+  return (
+    '<div class="screen market"><div class="row wallets">' +
+    (page === "shop"
+      ? coin(2) + coin(1012) + coin(1013)
+      : coin(2) + coin(1) + coin(999)) +
+    '</div><div class="viewport"><div class="flow content stall-' +
+    page +
+    '">' +
+    (page === "shop"
+      ? machine()
+      : outfits.includes(page)
+        ? wardrobe()
+        : shelf()) +
+    "</div></div></div>"
   );
 }
 function spellDesc(id) {
@@ -932,7 +955,7 @@ function skillBox(id) {
   return tile(
     skillIcon(id),
     spare + "/" + (cost || "Max"),
-    1,
+    Math.min(7, D.Skill[id].quality + 1),
     "info:" + id,
     49,
     (worn ? '<i class="worn">Equipped</i>' : "Lv." + lv) +
@@ -941,8 +964,9 @@ function skillBox(id) {
 }
 function character() {
   return (
-    '<div class="pane flow" style="position:absolute;bottom:54px;width:360px;height:515px;pointer-events:auto;animation:slide .32s both;background:linear-gradient(#ffeac2,#be7951)">' +
-    head("Kiln keeper") +
+    '<div class="pane flow heroSheet">' +
+    head(page === "skills" ? "Spell book" : "Kiln keeper") +
+    '<div class="viewport"><div class="flow content">' +
     (page === "character"
       ? card(
           row(
@@ -950,7 +974,9 @@ function character() {
             flow(
               "<b>Lv." +
                 s.level +
-                "　Pip</b>" +
+                "　" +
+                (s.identity?.[0] || "Pip") +
+                "</b>" +
                 jobName(s.job) +
                 "<br>" +
                 spellName(innate()) +
@@ -1007,7 +1033,7 @@ function character() {
         ) +
         "</div><b>Owned　HP • ATK • DEF　+" +
         stats().own +
-        '%</b><div class="scroll card spellShelf"><div class="five">' +
+        '%</b><div class="scroll card spellShelf" tabindex="0" aria-label="Spells"><div class="five">' +
         list(
           ids.filter((id) => s.skills[id]),
           skillBox,
@@ -1039,6 +1065,7 @@ function character() {
                 : ""),
           ),
         )) +
+    "</div></div>" +
     tabs(["Class", "Spells"], ["character", "skills"], page) +
     "</div>"
   );
@@ -1120,14 +1147,25 @@ function seasonView() {
             ),
           ) +
           (hull === 1
-            ? "In use • Combo +" + D.Season_ship_skin["1-1"].attr[0][1]/100 +
-              "%<br>Cannon damage +" + D.Season_ship_skin["1-1"].use_attr[0][1]/100 + "%" +
-              button("go:star", "Star up　0/" + D.Season_ship_skin["1-1"].expend[0][1], "btn gold")
+            ? "In use • Combo +" +
+              D.Season_ship_skin["1-1"].attr[0][1] / 100 +
+              "%<br>Cannon damage +" +
+              D.Season_ship_skin["1-1"].use_attr[0][1] / 100 +
+              "%" +
+              button(
+                "go:star",
+                "Star up　0/" + D.Season_ship_skin["1-1"].expend[0][1],
+                "btn gold",
+              )
             : hull === 6
               ? "Global HP +1% • Auxiliary +1<br>Auxiliary damage +6% • Main +25%" +
                 row(
                   button("go:shipSkill", "Skill"),
-                  button("locked", "Activate 0/" + D.Season_ship_skin["6-0"].expend[0][1], "btn off"),
+                  button(
+                    "locked",
+                    "Activate 0/" + D.Season_ship_skin["6-0"].expend[0][1],
+                    "btn off",
+                  ),
                 )
               : "Locked • Preview") +
           '</div><div class="strip">' +
@@ -1141,10 +1179,11 @@ function seasonView() {
             ).replace("item ", i ? "item padlock " : "item "),
           ) +
           "</div>"
-        : shelf() +
-          '<div class="exchange">' +
+        : '<div class="viewport"><div class="flow content">' +
+          shelf() +
+          "</div></div>" +
           tabs(["Merit", "Treasure"], ["merit", "treasure"], page, [24, 25]) +
-          button("go:season", "Hall", "btn green") +
+          '<div class="exchange">' + button("go:season", "Hall", "btn green") +
           "</div>") +
     (hall
       ? tabs(
@@ -1179,11 +1218,9 @@ function profile() {
             "toggle:" + i,
             line(
               stress && i === 5 ? "İstekleri engelle • küçük ışığa dönüş" : f,
-              '<b class="bubble ' +
-                (s.options[i] ? "green" : "red") +
-                '">' +
-                (s.options[i] ? "ON" : "OFF") +
-                "</b>",
+              (s.options[i]
+                ? '<b class="settingSwitch on">ON</b>'
+                : '<b class="settingSwitch">OFF</b>'),
             ),
             "card",
           ),
@@ -1439,6 +1476,30 @@ function awards() {
         "</span>",
     ) +
     "</div>" +
+    (drawView || enh
+      ? '<div class="powerSum stroke" id="awardGain">' +
+        (drawView && s.guide === 36 && s.draws === 15
+          ? "Power +" +
+            num(
+              [...new Set(cards)].reduce(
+                (sum, id) => sum + D.Skill_level[id + "-1"].power,
+                0,
+              ),
+            )
+          : enh
+            ? "Power +" +
+              num(
+                changes.reduce(
+                  (sum, [id, from, to]) =>
+                    sum +
+                    D.Skill_level[id + "-" + to].power -
+                    D.Skill_level[id + "-" + from].power,
+                  0,
+                ),
+              )
+            : "") +
+        "</div>"
+      : "") +
     (drawView ? '<div class="pane redraw">' + draws() + "</div>" : "") +
     button("back", drawView ? "Close" : "Tap to continue", "btn red") +
     "</div>"
@@ -1534,18 +1595,7 @@ function popView() {
         ),
       );
     case "notify":
-      return sheet(
-        "Reminders",
-        flow(
-          "Show kiln reminders inside this game? Your device settings stay unchanged." +
-            row(
-              button("notify:0", "Later"),
-              button("notify:1", "Allow", "btn green"),
-            ),
-        ),
-        258,
-        false,
-      );
+      return offer();
     case "equipmentDetail":
       return sheet(
         "Worn gear",
@@ -1677,9 +1727,26 @@ function popView() {
       return sheet(
         "Next star",
         flow(
-          card("Passive • Combo " + [1,2].map(n => D.Season_ship_skin["1-"+n].attr[0][1]/100+"%").join(" → ")) +
-            card("Active • Cannon " + [1,2].map(n => D.Season_ship_skin["1-"+n].use_attr[0][1]/100+"%").join(" → ")) +
-            button("locked", "Fragments 0 / " + D.Season_ship_skin["1-1"].expend[0][1], "btn off"),
+          card(
+            "Passive • Combo " +
+              [1, 2]
+                .map((n) => D.Season_ship_skin["1-" + n].attr[0][1] / 100 + "%")
+                .join(" → "),
+          ) +
+            card(
+              "Active • Cannon " +
+                [1, 2]
+                  .map(
+                    (n) =>
+                      D.Season_ship_skin["1-" + n].use_attr[0][1] / 100 + "%",
+                  )
+                  .join(" → "),
+            ) +
+            button(
+              "locked",
+              "Fragments 0 / " + D.Season_ship_skin["1-1"].expend[0][1],
+              "btn off",
+            ),
         ),
       );
     case "shipSkill":
@@ -1707,8 +1774,9 @@ function popView() {
     case "gifts":
       return sheet(
         "Gift center",
-        flow(
+        '<div class="giftBook flow">' +
           tabs(["Rewards", "Link"], ["gift:0", "gift:1"], "gift:" + giftTab) +
+          '<div class="viewport"><div class="flow content">' +
             art(13, 90, 90, "margin:auto") +
             card(
               (giftTab ? "Link an account" : "Share your journey") +
@@ -1725,8 +1793,8 @@ function popView() {
               list(["X", "YouTube", "TikTok"], (n, i) =>
                 tile([14, 22, 21][i], n, 2, "sim:Visit " + n, 55),
               ),
-            ),
-        ),
+            ) +
+          "</div></div></div>",
       );
     case "features":
       return features();
@@ -1753,9 +1821,9 @@ function defeat() {
     ) +
     button(
       "dismiss",
-      "Tap to continue",
-      "stroke",
-      "margin-top:130px;height:50px",
+      "Continue",
+      "btn",
+      "margin:12px auto;height:46px;width:216px;flex:none",
     ) +
     "</div>"
   );

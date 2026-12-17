@@ -69,6 +69,14 @@ function tone(freq, vol, len, delay, bus, fall = 1) {
 }
 function snd(k) {
   if (!audio || silent || !s.options[1]) return;
+  if (k === "rewind") {
+    noise(1980, 0.41, 0.09);
+    for (let i = 0; i < 4; i++) {
+      const delay = i * 0.16;
+      tone(1397 - i * 101, 0.027, 0.145, delay, foley, 0.84);
+      tone(2440 - i * 143, 0.013, 0.09, delay + 0.075, foley, 0.72);
+    }
+  }
   if (k === "air") {
     noise(1550, 0.45, 0.23);
     tone(124, 0.07, 0.31, 0, foley, 0.44);

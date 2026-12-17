@@ -16,7 +16,8 @@ function resize() {
     Math.min(800, Math.round((innerHeight * 360) / innerWidth)),
   );
   scale = Math.min(innerHeight / H, innerWidth / 360);
-  F = H - 450;
+  // Keep space for the boss crest and the timer on short displays.
+  F = H - 450 + Math.max(0, Math.round((764 - H) * 0.55));
   root.style.height = H + "px";
   root.style.transform = "translate(-50%,-50%) scale(" + scale + ")";
   density = Math.min(3, Math.max(2, Math.ceil(scale * devicePixelRatio)));
@@ -41,9 +42,11 @@ for (let [p, n] of Object.entries({
   e: 16,
   p: 6,
   road: 1,
+  balustrade: 1,
+  mist: 2,
 }))
   for (let i = 0; i < n; i++) {
-    let key = p === "road" ? p : p + i,
+    let key = n === 1 ? p : p + i,
       img = new Image();
     img.src = "art/" + key + ".webp";
     assets[key] = img;
@@ -107,16 +110,23 @@ function bakeRoad(a) {
     draw(c);
     return layer;
   }
-  function strip(x, y, sw, sh, h) {
-    const pitch = Math.round(((sw * w) / 1536) * density);
-    const width = 360 + pitch / density;
-    const layer = plate(width, h, (c) => {
-      for (let px = 0; px < canvas.width + pitch; px += pitch)
-        c.drawImage(a, x, y, sw, sh, px / density, 0, pitch / density, h);
+  // Mirror inside straight sections of wood. Both ends of each period
+  // have identical texels, even when scaled to an odd device-pixel width.
+  function strip(image, x, y, sw, sh, h, span) {
+    const half = Math.round(span * density),
+      pitch = half * 2;
+    const layer = plate(360 + pitch / density, h, (c) => {
+      for (let px = 0; px < canvas.width + pitch; px += half) {
+        const reverse = px % pitch;
+        c.save();
+        c.translate((px + reverse) / density, 0);
+        if (reverse) c.scale(-1, 1);
+        c.drawImage(image, x, y, sw, sh, 0, 0, half / density, h);
+        c.restore();
+      }
     });
     return (top, walk) => {
       const start = Math.round((walk + 95) * density) % pitch;
-      ctx.imageSmoothingQuality = "low"; // Pre-filtered at output resolution
       ctx.drawImage(
         layer,
         start,
@@ -128,37 +138,56 @@ function bakeRoad(a) {
         360,
         h,
       );
-      ctx.imageSmoothingQuality = "medium";
     };
   }
-  const sky = plate(w, high + 1, (c) => {
-    c.drawImage(a, 0, 0, 1536, 618, 0, 0, w, high + 1);
-    c.fillStyle = "#31517743";
-    c.fillRect(0, 0, w, high);
+  const sky = plate(w, high + 49, (c) => {
+    c.drawImage(a, 0, 0, 1536, 634, 0, 0, w, high + 49);
+    const tint = c.createLinearGradient(0, 0, 0, high + 49);
+    tint.addColorStop(0, "#17356680");
+    tint.addColorStop(0.62, "#29619729");
+    tint.addColorStop(1, "#5f78a052");
+    c.fillStyle = tint;
+    c.fillRect(0, 0, w, high + 49);
   });
+  // The kiln and rail share the back focal plane. Fade into cool
+  // airborne slip, then reflected light from the deck at the horizon.
+  const haze = plate(360, high + 50, (c) => {
+    const g = c.createLinearGradient(0, high - 150, 0, high + 50);
+    g.addColorStop(0, "#a5cfd200");
+    g.addColorStop(0.52, "#cee4e68a");
+    g.addColorStop(0.8, "#d6e2d599");
+    g.addColorStop(1, "#ffdfb258");
+    c.fillStyle = g;
+    c.fillRect(0, 0, 360, high + 50);
+  });
+  const rail = assets.balustrade;
   return {
-    sky,
-    rail: strip(282, 618, 694, 110, 48),
-    shortRail: strip(282, 618, 694, 110, 24),
-    deck: strip(762, 728, 216, 206, 105),
-    lip: strip(480, 934, 512, 90, 46),
+    sky, haze,
+    rail: strip(rail, 0, 0, rail.naturalWidth, rail.naturalHeight, 42, 176),
+    deck: strip(a, 578, 729, 380, 205, 105, 178),
+    lip: strip(a, 515, 934, 510, 90, 46, 224),
   };
 }
-function scenery(walk = b.walk) {
+function scenery(walk = b.walk, sub = 0) {
   const a = assets.road;
-  if (!a.naturalWidth) return;
+  if (
+    !a.complete ||
+    !a.naturalWidth ||
+    !assets.balustrade.complete ||
+    !assets.balustrade.naturalWidth
+  )
+    return;
   const high = F - 82;
   const road = (roadLayers ||= bakeRoad(a));
+  ctx.imageSmoothingQuality = "low";
   if (b.practice) {
-    paint("p5", 180, (high + 24) / 2, 360, high + 24, false);
+    paint("p5", 180, (high + 49) / 2, 360, high + 49, false);
     ctx.fillStyle = "#31517743";
-    ctx.fillRect(0, 0, 360, high);
-    road.shortRail(high + 24, walk);
+    ctx.fillRect(0, 0, 360, high + 49);
   } else {
     const horizon =
       (road.sky.width - canvas.width) *
       (0.5 + 0.5 * Math.sin(walk * 0.00066 - 0.5));
-    ctx.imageSmoothingQuality = "low";
     ctx.drawImage(
       road.sky,
       horizon,
@@ -168,11 +197,27 @@ function scenery(walk = b.walk) {
       0,
       0,
       360,
-      high + 1,
+      high + 49,
     );
-    road.rail(high, walk);
+    // Travel persists across arena replacement. Wrap in the offscreen
+    // margin, independently of the village, railing and ground.
+    for (let i = 0; i < 2; i++) {
+      const travel =
+        walk * (0.17 + 0.14 * i) +
+        (s.options[6] ? 0 : cloudSeconds + sub) * (4 + i * 3);
+      const x = ((1376 + 208 * i - (travel % 614)) % 614) - 126;
+      ctx.globalAlpha = i ? 0.86 : 0.63;
+      paint("mist" + i, x, high + 31 - i * 14, 166 + i * 43, 65);
+    }
+    ctx.globalAlpha = 1;
   }
-  // Painted festival props travel with the rail, behind the landing.
+  ctx.globalAlpha = 0.62;
+  road.rail(high + 7, walk);
+  ctx.globalAlpha = 1;
+  ctx.imageSmoothingQuality = "medium";
+  road.deck(high + 48, walk);
+  road.lip(high + 152, walk);
+  // Ground each prop on the rear edge of the deck, below the bottom bar.
   for (let i = 0; i < 3; i++) {
     const x =
       ((((i * 298 + 137 * b.stage + 70 - walk) % 894) + 894) % 894) - 55;
@@ -180,14 +225,15 @@ function scenery(walk = b.walk) {
     const h = i === 1 ? 47 : 39;
     if (x < -h / 2 || x > 360 + h / 2) continue;
     ctx.save();
-    ctx.globalAlpha = 0.74;
-    shadow(x, high + 26, h * 0.44, 2.7);
-    paint(key, x, high + 26 - h / 2, h);
+    ctx.globalAlpha = 0.50;
+    const img = assets[key];
+    const height = h * Math.min(1, img.naturalHeight / (img.naturalWidth || 1));
+    shadow(x, high + 49, h * 0.42, 2.1);
+    paint(key, x, high + 49 - height / 2, h);
     ctx.restore();
   }
-  // Cut only through open wood between perspective lines. The lip repeats separately.
-  road.deck(high + 48, walk);
-  road.lip(high + 152, walk);
+
+  ctx.drawImage(road.haze, 0, 0, 360, high + 50);
   if (!s.options[6] && (b.phase === "run" || b.phase === "victory"))
     for (let i = 0; i < 8; i++) {
       ctx.fillStyle = "#fffacd9c";
@@ -293,12 +339,15 @@ function renderPortrait() {
 }
 window.addEventListener("load", renderPortrait);
 
+function guardianSize() {
+  return Math.min(131, Math.max(116, F - 181));
+}
 function drawActor(u, subtick = 0) {
   let hero = !u.id,
     model = hero ? 1001 : D.MainUnit1[u.id].model,
     index = hero ? 0 : b.practice ? 14 : enemyArt[model],
     boss = index === 10,
-    size = hero ? 50 : boss ? 131 : index >= 8 ? 63 : 46;
+    size = hero ? 53 : boss ? guardianSize() : index >= 8 ? 63 : 46;
   let running = hero
     ? u.moving || ["run", "victory"].includes(b.phase)
     : u.moving;
@@ -340,6 +389,7 @@ function drawActor(u, subtick = 0) {
     w = size,
     h = Math.min(size, (w * img.naturalHeight) / (img.naturalWidth || 1));
   if (hero) {
+    ctx.scale(1.08, 1.08);
     if (b.practice && b.flip) ctx.scale(-1, 1);
     if (running && !u.pose)
       ctx.transform(1, 0, -Math.cos(gait) * 0.09, 1, 0, 0);
@@ -396,7 +446,7 @@ function barPosition(x, y, index) {
     width: boss ? 94 : 47,
     by: Math.max(
       b.practice ? 96 : 170,
-      F + y - (boss ? 124 : index >= 8 ? 70 : index === 0 ? 57 : 53),
+      F + y - (boss ? guardianSize() : index >= 8 ? 70 : index === 0 ? 64 : 53),
     ),
   };
 }
@@ -406,8 +456,10 @@ function health(u) {
   const { x, width, by } = barPosition(u.x, u.y, index);
   ctx.save();
   ctx.globalAlpha = clamp(u.age * 5);
-  ctx.fillStyle = "#452335";
-  ctx.fillRect(x - width / 2 - 1, by - 1, width + 2, 7);
+  ctx.fillStyle = "#fff3bd";
+  ctx.fillRect(x - width / 2 - 2, by - 2, width + 4, 9);
+  ctx.fillStyle = "#301f32";
+  ctx.fillRect(x - width / 2 - 1.5, by - 1.5, width + 3, 8);
   ctx.fillStyle = "#ffd854";
   ctx.fillRect(x - width / 2, by, width * clamp(u.trail / u.max), 5);
   ctx.fillStyle = !u.id ? "#63df50" : "#ed365c";
@@ -418,6 +470,19 @@ function health(u) {
 }
 function projectile(o) {
   if (o.wait > 0) return;
+  // The leading flare touches the training dummy before the projectile
+  // centre arrives. Keep release, damage and recovery on the fixed clock.
+  if (b.practice && o.spell === 1041) {
+    const ram = b.foes.find(u => u.uid === o.target);
+    const distance = ram && ram.x - o.x;
+    if (distance > 0 && distance < 48) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = clamp((52 - distance) / 21);
+      paint("f8", ram.x - 8, F + ram.y - 24, 109 - distance);
+      ctx.restore();
+    }
+  }
   let dir = o.source ? -1 : 1,
     key = o.pal
       ? "f2"
@@ -472,6 +537,9 @@ const battleHud = {
 const hudBoxes = Object.values(battleHud);
 const maxShake = 5;
 
+// Keep a visual anchor independent of saved actor data. A destroyed
+// target leaves the number at the last point of contact.
+const numberAnchors = new WeakMap();
 // Reserve the full outlined peak width and rise distance until each number fades.
 function hitNumbers(units, speechBox) {
   const bars = units
@@ -485,6 +553,8 @@ function hitNumbers(units, speechBox) {
     );
   const reserved = speechBox ? [speechBox] : [],
     recent = [];
+  const timed = !b.practice && b.row % 5 === 0;
+  const bounds = timed ? [...hudBoxes, [151, 135, 58, 32], [103, 99, 154, 37]] : hudBoxes;
   const top = b.practice
     ? 92
     : s.farm && b.row % 5
@@ -494,6 +564,17 @@ function hitNumbers(units, speechBox) {
         : 168;
   for (const v of b.fx) {
     if (v.kind !== "number") continue;
+    if (!numberAnchors.has(v)) {
+      numberAnchors.set(v, units.find(u => u.hp > 0 && u.x === v.x &&
+        u.y === v.y && (u.id ? D.MainUnit1[u.id].model : 1001) === v.model));
+    }
+    const follow = numberAnchors.get(v);
+    const anchor = follow?.hp > 0 && units.includes(follow) ? follow : v;
+    // In a rapid volley the next blow takes over the crest. Never
+    // relocate a fading digit to the floor to make space for it.
+    const nextHit = v.t > 0.15 && b.fx.some(n => n.kind === "number" &&
+      n.model === v.model && n.x === v.x && n.y === v.y && n.t >= 0 && n.t < v.t);
+    if (nextHit && v.t >= 0.30) continue;
     // A queued hit holds the next beat only around the same target. Preserve
     // the order and spacing of a flurry even if several lanes free at once.
     if (
@@ -519,22 +600,19 @@ function hitNumbers(units, speechBox) {
       ) + 6;
     const boss = roadIndex.models[v.model] === 5,
       pos = barPosition(
-        v.x,
-        v.y,
+        anchor.x,
+        anchor.y,
         boss ? 10 : v.model === 1001 ? 0 : b.practice ? 14 : enemyArt[v.model],
       );
-    const upper = pos.by - top >= 36;
-    const low = upper ? pos.by - 8 : pos.by + 63;
-    const high = upper
-      ? Math.min(low, Math.max(top + (b.practice ? 65 : 26), low - 38))
-      : pos.by + 39;
-    const prefer = Math.max(half + maxShake + 2, Math.min(358 - half, v.x));
+    const low = pos.by - 10;
+    const high = Math.min(low, Math.max(boss ? 165 : top + 26, low - 16));
+    const prefer = Math.max(half + maxShake + 2, Math.min(358 - half, anchor.x));
     const fits = (x, end, start) =>
       x >= half + maxShake + 2 &&
       x <= 358 - half &&
       start + 6 + maxShake < F + 70 &&
       (b.practice ||
-        !hudBoxes.some(
+        !bounds.some(
           ([left, y, w, h]) =>
             end - 27 <= y + h &&
             start + 6 + maxShake >= y &&
@@ -555,6 +633,10 @@ function hitNumbers(units, speechBox) {
       );
     // Keep the chosen lane when an older label fades or a foe leaves.
     let track = v.track;
+    if (track && track.origin != null) {
+      track.x += prefer - track.origin;
+      track.origin = prefer;
+    }
     if (
       !track ||
       track.H !== H ||
@@ -564,19 +646,19 @@ function hitNumbers(units, speechBox) {
     ) {
       track = null;
       // Keep small pairs side by side. Stack wider values near the impact.
-      for (const [end, start, reach = 56] of [
-        [high, low, half <= 28 ? 56 : 24],
-        [top + 26, top + 31],
-        [F - 12, F + 4],
-        [F + 39, F + 53],
-      ]) {
+      const lanes = [[high, low, 16], [low - 5, low, 32]];
+      if (!boss && v.model !== 1001) {
+        if (high - 35 >= top + 26) lanes.push([high - 35, high - 34, 18]);
+        lanes.push([high, low, 52]);
+      }
+      for (const [end, start, reach] of lanes) {
         for (let d = 0; d <= reach; d += 2) {
           let x = prefer - d;
           if (!fits(x, end, start)) {
             x = prefer + d;
             if (!d || !fits(x, end, start)) continue;
           }
-          track = { x, half, start, end, H, top };
+          track = { x, half, start, end, H, top, origin: prefer };
           break;
         }
         if (track) break;
@@ -584,7 +666,7 @@ function hitNumbers(units, speechBox) {
     }
     if (!track) {
       // Hold only the visual clock until a local lane becomes available.
-      if (!v.track) {
+      if (!v.track && !timed && v.model !== 1001 && pos.by >= top + 30) {
         v.t = 0;
         recent.push(v.x);
       }
@@ -602,7 +684,7 @@ function hitNumbers(units, speechBox) {
         0.35 * clamp(r * 8) +
         0.3 * Math.sin(Math.min(1, r * 5) * Math.PI));
     ctx.save();
-    ctx.globalAlpha = clamp((1 - r) * 3.5);
+    ctx.globalAlpha = nextHit ? clamp((0.30 - v.t) / 0.15) : clamp((1 - r) * 4);
     if (b.phase === "victory")
       ctx.globalAlpha *= clamp((0.46 - b.duration + b.left) * 6);
     label(display, track.x, y, size, "#fff", 4);
@@ -670,7 +752,7 @@ function shatter(id, r) {
     boss = idx === 10;
   const img = assets[id ? foeArt(D.MainUnit1[id].model, idx) : "a0"];
   if (!img?.naturalWidth) return;
-  const w = boss ? 131 : idx >= 8 ? 63 : idx === 0 ? 50 : 46,
+  const w = boss ? guardianSize() : idx >= 8 ? 63 : idx === 0 ? 50 : 46,
     h = Math.min(w, (w * img.height) / img.width);
   const progress = clamp((r - 0.065) * 1.13);
   ctx.save();
@@ -826,7 +908,7 @@ function drawDrops() {
   for (let i = drops.length - 1; i >= 0; --i) {
     const d = drops[i];
     const age = (now - d.start) / 1090;
-    if (age >= 1 || s.options[6]) {
+    if (age >= 1 || s.options[6] || page !== "home" || over) {
       d.node?.remove();
       drops.splice(i, 1);
       continue;
@@ -841,6 +923,8 @@ function drawDrops() {
     if (y + size / 2 <= H - 334 && page === "home") {
       if (d.node) d.node.hidden = true;
       paint("i" + d.icon, x, y, size);
+    } else if (modal) {
+      if (d.node) d.node.hidden = true;
     } else {
       if (!d.node) {
         const img = (d.node = new Image(23, 23));
@@ -853,18 +937,50 @@ function drawDrops() {
     }
   }
 }
+let cloudSeconds = 0;
+const moment = $("#moment");
+function rewindClock(t) {
+  const active = b.phase === "rewind" && !over && !paused && !loadingRoad;
+  if (moment.hidden === active) {
+    moment.hidden = !active;
+    moment.classList.toggle("active", active);
+    root.classList.toggle("rewinding", active);
+  }
+  if (!active) return;
+  const time = s.options[6] ? 0 : Math.min(t, b.duration);
+  moment.style.setProperty("--angle", -time * 245 + "deg");
+  moment.style.setProperty("--shift", -6 * Math.sin(time * 13) + "px");
+}
 function render(subtick = 0) {
   ctx.setTransform(density, 0, 0, density, 0, 0);
   ctx.imageSmoothingQuality = "medium";
   ctx.save();
+  // Use the unconsumed fraction of a tick only for visual motion.
+  // Never advance past the final step of a scrolling phase.
+  const scrolling = (b.phase === "run" || b.phase === "victory") && b.left > dt;
+  scenery(b.walk + (scrolling ? subtick * 190 : 0), subtick);
   if (shake > 0.01 && s.options[4] && !s.options[6]) {
     ctx.translate(-shake, shake * 0.65);
     shake *= 0.68;
   }
-  // Use the unconsumed fraction of a tick only for visual motion.
-  // Never advance past the final step of a scrolling phase.
-  const scrolling = (b.phase === "run" || b.phase === "victory") && b.left > dt;
-  scenery(b.walk + (scrolling ? subtick * 190 : 0));
+
+  if (b.phase === "rewind") {
+    // The rewind dial takes the stage. Leave ongoing menus interactive.
+    const age = b.duration - b.left + subtick;
+    ctx.fillStyle = "#54372299";
+    ctx.fillRect(0, 0, 360, H - 380);
+    if (!s.options[6]) {
+      for (let i = 0; i < 22; i++) {
+        const y = 106 + ((i * 37) % (H - 495));
+        const x = 370 - ((age * (610 + 51 * i) + 97 * i) % 591);
+        ctx.fillStyle = i % 3 ? "#efb16a42" : "#fff1b370";
+        ctx.fillRect(x, y, 75 + 17 * (i % 7), i % 4 === 0 ? 3 : 1);
+      }
+    }
+    ctx.restore();
+    rewindClock(b.duration - b.left + subtick);
+    return;
+  }
   const units = [b.hero, ...b.foes].sort((a, c) => a.y - c.y);
   s.team.forEach((id, i) => {
     const x = b.hero.x - 29 - (i % 3) * 23,
@@ -901,7 +1017,7 @@ function render(subtick = 0) {
   const foe = speech && b.foes.find((u) => u.uid === speech.uid);
   if (
     foe &&
-    (H > 755 || b.row % 5) &&
+    (b.row % 5 || (H >= 785 && !b.fx.some(v => v.kind === "number" && v.model !== 1001))) &&
     b.phase === "fight" &&
     b.time > speech.start &&
     b.time < speech.until
@@ -960,9 +1076,9 @@ function render(subtick = 0) {
   if (b.phase === "vs") {
     ctx.save();
     ctx.globalAlpha = clamp(t * 4);
-    ctx.fillStyle = "#19315bd9";
+    ctx.fillStyle = "#59766ce0";
     ctx.fillRect(0, 0, 360, F + 80);
-    ctx.fillStyle = "#b52f37dc";
+    ctx.fillStyle = "#ac513bdc";
     ctx.beginPath();
     ctx.moveTo(360, 0);
     ctx.lineTo(360, F + 80);
@@ -974,8 +1090,11 @@ function render(subtick = 0) {
     }
     let f = clamp((t - 0.18) * 4);
     ctx.save();
-    ctx.translate(-90 + 175 * f, F + 8 + 4 * Math.sin(12 * t));
-    ctx.scale(2.55, 2.55);
+    // Keep the duel inside the clear space below the stage shortcuts.
+    const bossSize = 136 + (H - 710) * 0.28;
+    const pipScale = 2.22 + (H - 710) * 0.002;
+    ctx.translate(-90 + 166 * f, Math.min(F, H - 429) + 4 * Math.sin(12 * t));
+    ctx.scale(pipScale, pipScale);
     drawPip(ctx, 1);
     ctx.restore();
     paint(
@@ -984,8 +1103,8 @@ function render(subtick = 0) {
         Math.sin(9 * t) > 0.1 ? 11 : 10,
       ),
       460 - 180 * f,
-      F - 130 + 6 * Math.sin(8 * t),
-      178,
+      164 + bossSize / 2 + 5 * Math.sin(8 * t),
+      bossSize,
     );
     if (t > 0.38) {
       ctx.translate(180, F - 72);
@@ -1041,52 +1160,7 @@ function render(subtick = 0) {
       label("+5 Fuel", 180, center + 53, 21);
     }
   }
-  if (b.phase === "rewind") {
-    ctx.save();
-    ctx.globalAlpha = 0.65;
-    for (let i = 0; i < 12; i++) {
-      let ang = i * 0.5236 + t;
-      label(
-        [
-          "XII",
-          "I",
-          "II",
-          "III",
-          "IV",
-          "V",
-          "VI",
-          "VII",
-          "VIII",
-          "IX",
-          "X",
-          "XI",
-        ][i],
-        180 + Math.sin(ang) * 111,
-        F - 96 - Math.cos(ang) * 111,
-        19,
-      );
-    }
-    ctx.restore();
-    ctx.fillStyle = "#461d789e";
-    ctx.fillRect(0, 0, 360, F + 80);
-    for (let i = 0; i < 17; i++) {
-      ctx.fillStyle = "#b7a1ff55";
-      ctx.fillRect(
-        390 - ((i * 87 + t * 720) % 520),
-        F - 195 + 12 * i,
-        30 + i * 3,
-        2,
-      );
-    }
-    for (let i = 0; i < 3; i++) {
-      const f = (t * 2.6 + i / 3) % 1;
-      ctx.globalAlpha = Math.sin(f * Math.PI);
-      label("‹", 108 - 54 * f, F - 96, 54, "#75f5ff", 4);
-      label("‹", 310 - 54 * f, F - 96, 54, "#75f5ff", 4);
-    }
-    ctx.globalAlpha = 1;
-    label("Rewind", 180, F - 95, 30 + 2 * Math.sin(14 * t));
-  }
+  rewindClock(t + subtick);
   if (
     (["reset", "victory", "vs"].includes(b.phase) && b.left < 0.82) ||
     b.time < 0.55

@@ -7,7 +7,8 @@
       content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"
     />
     <title>Cinder &amp; Clay • Kiln Road</title>
-    <link rel="stylesheet" href="clay.css" />
+    <link rel="stylesheet" href="clay.css?v=ui1218b" />
+    <link rel="stylesheet" href="edition.css" />
   </head>
   <body>
     <main id="game">
@@ -20,6 +21,12 @@
       <div id="lesson"></div>
       <div id="over"></div>
       <div id="notice"></div>
+      <div id="moment" role="status" hidden>
+        <div class="dial">
+          <img src="art/clock.webp" alt="" /><i></i><i></i>
+        </div>
+        <div class="turn"><span>‹‹‹</span>Rewind<span>‹‹‹</span></div>
+      </div>
       <div id="boot">
         <div>Cinder <em>&amp;</em> Clay<small>K I L N　R O A D</small></div>
         <footer>
@@ -27,17 +34,21 @@
           <span>Warming the kiln…</span>
         </footer>
       </div>
+      <a id="edition" href="v1.html"><span aria-hidden="true">⇄</span> V1</a>
     </main>
+    <script>
+      document.getElementById("edition").search = location.search;
+    </script>
     <script src="tables.js"></script>
     <script src="campaign-data.js?v=7"></script>
     <script src="campaign.js?v=7"></script>
     <script src="state.js"></script>
     <script src="battle.js?v=7"></script>
-    <script src="sound.js"></script>
-    <script src="stage.js?v=7"></script>
-    <script src="views.js?v=7"></script>
+    <script src="sound.js?v=ui1218b"></script>
+    <script src="stage.js?v=ui1218b"></script>
+    <script src="views.js?v=ui1218b"></script>
     <script src="journeys.js"></script>
-    <script src="game.js?v=7"></script>
+    <script src="game.js?v=ui1218b"></script>
     <script src="qa.js"></script>
   </body>
 </html>

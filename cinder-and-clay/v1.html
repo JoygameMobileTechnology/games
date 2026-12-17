@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Cinder &amp; Clay • Kiln Road</title>
+    <link rel="stylesheet" href="v1.css" />
+    <link rel="stylesheet" href="edition.css" />
+  </head>
+  <body>
+    <main id="game">
+      <canvas width="1080" height="1380"></canvas>
+      <div id="home"></div>
+      <div id="page"></div>
+      <div id="nav"></div>
+      <div id="popup"></div>
+      <div id="flash"></div>
+      <div id="lesson"></div>
+      <div id="over"></div>
+      <div id="notice"></div>
+      <div id="boot">
+        <div>Cinder <em>&amp;</em> Clay<small>K I L N　R O A D</small></div>
+        <footer>
+          <div class="meter"><i></i></div>
+          <span>Warming the kiln…</span>
+        </footer>
+      </div>
+      <a id="edition" href="index.html"><span aria-hidden="true">⇄</span> V2</a>
+    </main>
+    <script>
+      document.getElementById("edition").search = location.search;
+    </script>
+    <script src="v1/tables.js"></script>
+    <script src="v1/campaign-data.js?v=7"></script>
+    <script src="v1/campaign.js?v=7"></script>
+    <script src="v1/state.js"></script>
+    <script src="v1/battle.js?v=7"></script>
+    <script src="v1/sound.js"></script>
+    <script src="v1/stage.js?v=7"></script>
+    <script src="v1/views.js?v=7"></script>
+    <script src="v1/journeys.js"></script>
+    <script src="v1/game.js?v=7"></script>
+    <script src="v1/qa.js"></script>
+  </body>
+</html>

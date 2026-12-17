@@ -102,7 +102,7 @@ function guide() {
   }
   box.innerHTML =
     '<div class="guide' +
-    (trade ? " docked trade" : docked ? " docked" : "") +
+    (g >= 41 && g <= 44 ? " lessonAbove" : trade ? " docked trade" : docked ? " docked" : "") +
     '" style="' +
     (a ? "" : "background:#1f102136") +
     '">' +
@@ -146,12 +146,29 @@ function tutorialNext() {
     s.guide + 1;
   save();
 }
+let awardSequence = 0;
+function awardGain(amount) {
+  const badge = $("#awardGain");
+  if (!badge) return;
+  badge.textContent = "Power +" + num(amount);
+  if (!s.options[6])
+    badge.animate(
+      [
+        { transform: "scale(.9)", opacity: 0.55 },
+        { transform: "scale(1.07)", offset: 0.64 },
+        { transform: "none" },
+      ],
+      240,
+    );
+}
 function toast(text) {
   $("#notice").innerHTML = '<div class="toast">' + text + "</div>";
 }
 function float(text) {
   let e = document.createElement("div");
   e.className = "float";
+  const comparison = $("#popup .comparison");
+  if (comparison) e.style.top = Math.max(6, Math.min(H * 0.23, comparison.offsetTop - 42)) + "px";
   e.innerHTML = text;
   $("#flash").append(e);
   setTimeout(() => e.remove(), 1850);
@@ -217,6 +234,10 @@ function rankRoll(level) {
   $("#flash").append(el);
   setTimeout(() => el.remove(), 1810);
 }
+function selectTab(tabs, action) {
+  for (const tab of tabs.querySelectorAll(".tab"))
+    tab.classList.toggle("sel", tab.dataset.a === action);
+}
 // Animate only the clipped viewport. Frame, wallets, exits and tab hit areas stay put.
 function slideContent(frame, html, direction) {
   frame.querySelector(".pressCover")?.remove();
@@ -227,17 +248,15 @@ function slideContent(frame, html, direction) {
   const incoming = template.querySelector(".content");
   const viewport = frame.querySelector(".viewport");
   viewport.replaceChildren(incoming);
-  for (const selector of [":scope > .tabs", ":scope > .wallets"]) {
-    const node = frame.querySelector(selector);
-    if (node)
-      node.innerHTML = template.querySelector(
-        selector.split(" > ")[1],
-      ).innerHTML;
+  for (const selector of [".head", ".wallets"]) {
+    const node = frame.querySelector(":scope > " + selector);
+    if (node) node.innerHTML = template.querySelector(selector).innerHTML;
   }
-  if (s.options[6] || !direction) {
-    incoming.scrollTop = old.scrollTop;
-    return;
-  }
+  // Keep fixed tab buttons mounted, including keyboard focus and guide targets.
+  const tabs = frame.querySelector(":scope > .tabs");
+  if (tabs) selectTab(tabs, template.querySelector(".tabs .sel").dataset.a);
+  if (!direction) incoming.scrollTop = old.scrollTop;
+  if (s.options[6] || !direction) return;
   old.inert = true;
   viewport.prepend(old);
   const timing = { duration: 320, easing: "cubic-bezier(.22,.68,.24,1)" };
@@ -249,13 +268,52 @@ function slideContent(frame, html, direction) {
   shift(old, 0, -100 * direction).onfinish = () => old.remove();
   shift(incoming, 100 * direction, 0);
 }
-function panel() {
-  $("#popup").innerHTML = modal
-    ? '<div class="shade" data-a="back">' + popView() + "</div>"
-    : "";
-  $("#over").innerHTML = over
-    ? '<div class="shade" data-a="dismiss">' + defeat() + "</div>"
-    : "";
+function lossPanel() {
+  const layer = $("#over");
+  if (!over) layer.replaceChildren();
+  else if (!layer.firstElementChild)
+    layer.innerHTML =
+      '<div class="shade" data-a="dismiss">' + defeat() + "</div>";
+}
+function panel(peerFrame, direction) {
+  const popup = $("#popup");
+  // Keep per-dialog scroll during a purchase, subpage or inventory update.
+  const positions = visit().dialogs;
+  const old = popup.dataset.screen;
+  function scrollers() {
+    return [...popup.querySelectorAll(".scroll,.strip")].filter(
+      (node) => !node.closest("[inert]"),
+    );
+  }
+  if (old)
+    positions.set(
+      old,
+      scrollers().map((el) => [el.scrollLeft, el.scrollTop]),
+    );
+  popup.dataset.screen = modal;
+  if (peerFrame) slideContent(peerFrame, popView(), direction);
+  else if (roadTabs.includes(old) && roadTabs.includes(modal) && $(".journal")) {
+    const journal = $(".journal");
+    const tpl = document.createElement("template");
+    tpl.innerHTML = popView();
+    journal.replaceChildren(...tpl.content.querySelector(".journal").childNodes);
+    journal.scrollTop = 0;
+    selectTab(journal.nextElementSibling, "book:" + modal);
+  } else
+    popup.innerHTML = modal
+      ? '<div class="shade" data-a="back">' + popView() + "</div>"
+      : "";
+  if (
+    modal &&
+    positions.has(modal) &&
+    !["draw", "enhance", "reward", "hatched"].includes(modal)
+  ) {
+    scrollers().forEach((el, i) => {
+      const offset = positions.get(modal)[i];
+      if (offset) el.scrollTo(...offset);
+    });
+  }
+  lossPanel();
 }
 function base() {
   $("#home").innerHTML = b.practice
@@ -273,6 +331,7 @@ function base() {
 function redraw() {
   root.classList.toggle("reduce", !!s.options[6]);
   let offset = $("#page .strip")?.scrollLeft || 0;
+  const top = $("#page .scroll")?.scrollTop || 0;
   const same = $("#page").dataset.current === page;
   $("#page").dataset.current = page;
   base();
@@ -289,7 +348,9 @@ function redraw() {
   if (same && $("#page").firstElementChild)
     $("#page").firstElementChild.style.animation = "none";
   renderPortrait();
-  if ($("#page .strip")) $("#page .strip").scrollLeft = offset;
+  if (same && $("#page .strip")) $("#page .strip").scrollLeft = offset;
+  if (same && $("#page .scroll")) $("#page .scroll").scrollTop = top;
+  if (!same) placePage();
   panel();
   live();
   guide();
@@ -347,7 +408,57 @@ function live() {
       "%,#1b102abf 0)";
   }
 }
+// Session-local presentation state belongs to the current save slot.
+const pageVisits = new WeakMap();
+function visit() {
+  if (!pageVisits.has(s))
+    pageVisits.set(s, {
+      studio: "outfits",
+      positions: new Map(),
+      dialogs: new Map(),
+    });
+  return pageVisits.get(s);
+}
+function rememberPage() {
+  const dest = $("#page > :last-child");
+  if (!dest || b.practice) return;
+  const area = dest.querySelector(".viewport .content:last-child") || dest;
+  visit().positions.set(page, {
+    top: area.querySelector(".scroll")?.scrollTop || 0,
+    left: area.querySelector(".strip")?.scrollLeft || 0,
+    selection,
+    preview,
+  });
+  if (outfits.includes(page)) visit().studio = page;
+}
+function placePage() {
+  const pos = visit().positions.get(page);
+  if (!pos || b.practice) return;
+  const area =
+    $("#page .viewport .content:last-child") || $("#page > :last-child");
+  const list = area?.querySelector(".scroll"),
+    strip = area?.querySelector(".strip");
+  if (list) list.scrollTop = pos.top;
+  if (strip) strip.scrollLeft = pos.left;
+}
 function openPage(v) {
+  const ui = visit();
+  if (
+    v === "home" &&
+    ["character", "skills"].includes(page) &&
+    ui.fromShop &&
+    !s.guide
+  ) {
+    v = ui.fromShop;
+    ui.fromShop = "";
+  }
+  if (v === "character" && isShop() && !s.guide) ui.fromShop = page;
+  if (shopPages.includes(v) || outfits.includes(v)) ui.fromShop = "";
+  if (v === "home") ui.fromShop = "";
+  rememberPage();
+  if (v === "outfits" && !outfits.includes(page)) v = visit().studio;
+  if (v === page && !modal && v !== "home") return;
+
   if (
     v === "home" &&
     page !== "home" &&
@@ -359,8 +470,12 @@ function openPage(v) {
     s.hintedTask = true;
     s.guide = 14;
   }
-  const market = isShop() && $("#page .market:last-child");
+  const market = isShop() && $("#page > .market:last-child");
   const old = $("#page").lastElementChild;
+  const sameGroup = (pages) => pages.includes(page) && pages.includes(v);
+  const hero = sameGroup(["character", "skills"]);
+  const exchange = sameGroup(["merit", "treasure"]);
+  const studio = sameGroup(outfits);
   let order = [
     "character",
     "skills",
@@ -376,12 +491,32 @@ function openPage(v) {
   page = v;
   modal = "";
   previous = [];
-  selection = 0;
-  preview = false;
+  const pos = visit().positions.get(v);
+  selection = pos?.selection ?? 0;
+  preview = pos?.preview ?? false;
   snd("slide");
-  if (market && isShop()) {
+  if (old && ((market && isShop()) || hero || exchange)) {
     $("#page").dataset.current = page;
-    slideContent(market, shop(), dir);
+    if (studio) {
+      const content = old.querySelector(".content:last-child");
+      const tabs = content.querySelector(".tabs");
+      content.innerHTML = wardrobe();
+      content.querySelector(".tabs").replaceWith(tabs);
+      selectTab(tabs, "go:" + page);
+      if (!s.options[6])
+        content.querySelector(".strip").animate(
+          [{ transform: "translateX(" + dir * 16 + "px)", opacity: 0.35 }, {}],
+          { duration: 180, easing: "ease-out" },
+        );
+    } else {
+      const view = hero ? character() : exchange ? seasonView() : shop();
+      slideContent(old, view, dir);
+    }
+    if (market) {
+      $(".shopHead b").textContent = shopName();
+      selectTab($(".shopNav"), "go:" + (outfits.includes(page) ? "outfits" : page));
+    }
+    placePage();
     panel();
     live();
     guide();
@@ -422,12 +557,13 @@ function showModal(v, stack = true) {
     profilePages.includes(modal) &&
     $(".account")
   ) {
-    let direction = Math.sign(
+    if (v === modal) return;
+    const direction = Math.sign(
       profilePages.indexOf(v) - profilePages.indexOf(modal),
     );
     modal = v;
     snd("slide");
-    slideContent($(".account"), profile(), direction);
+    panel($(".account"), direction);
     renderPortrait();
     return;
   }
@@ -465,7 +601,7 @@ function back() {
   if (over) {
     over = "";
     s.pendingLoss = false;
-    panel();
+    lossPanel();
     guide();
     return;
   }
@@ -485,17 +621,16 @@ function back() {
     s.retryHint = true;
     s.guide = 21;
   }
+  const exitingAd = modal === "ad";
   if (modal === "reward") delete s.heldAward;
   if (modal === "practiceForge") practicePiece = null;
-  if (modal === "notify") {
-    modal = "offer";
-    previous = [];
-  } else if (modal) {
+  if (modal) {
     modal = previous.pop() || "";
   } else if (b.practice) return leavePractice();
   else openPage("home");
   panel();
   guide();
+  if (exitingAd) revealLoss();
 }
 function locked() {
   snd("locked");
@@ -509,8 +644,10 @@ function firePress() {
     toast("Auto bellows off");
     return;
   }
-  if (s.bag.length)
+  if (s.bag.length) {
+    visit().inspected = s.bag[0];
     return showModal(s.bag.length > 1 ? "pending" : "offer", false);
+  }
   if (!s.wallet[1001]) return showModal("sources");
   forgeBusy = true;
   let token = serial;
@@ -561,7 +698,9 @@ function doEquip() {
   if (!wearable(s.bag[0])) return toast("For a different class");
   let before = stats().power,
     g = s.bag[0];
+  if (modal === "notify") modal = "offer";
   equip();
+  visit().inspected = s.bag[0];
   lockUntil = performance.now() + 330;
   snd("confirm");
   if (!s.bag.length) modal = "";
@@ -704,6 +843,7 @@ function taskTap() {
   } else if (id !== 2) float(money(id, n));
 }
 function enterPractice() {
+  rememberPage();
   const market = $("#page .market");
   s.battle = b;
   b = arena(1, false, true);
@@ -725,6 +865,7 @@ function leavePractice() {
   attachTrial();
   save();
   redraw();
+  placePage();
   if (!s.options[6])
     $("#page .market")?.animate(
       [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0)" }],
@@ -757,13 +898,26 @@ function refreshStudio(ship = false) {
 function revealLoss() {
   if (s.pendingLoss && !forgeBusy && modal !== "ad" && !over) {
     over = "defeat";
-    panel();
+    lossPanel();
   }
+}
+function refreshPress() {
+  const host = $("#page .stall-shop:last-child");
+  if (!host) return;
+  const tpl = document.createElement("template");
+  tpl.innerHTML = machine();
+  selectTab(host.querySelector(".pressType"), familiarPress() ? "palTab" : "skillTab");
+  for (const selector of [".counter", ".flow"])
+    host.querySelector(selector).replaceWith(tpl.content.querySelector(selector));
+  live();
 }
 function press(input) {
   let [a, v] = input.split(":"),
     n = Number(v);
-  if (roadAction(a, n, v)) return;
+  if (roadAction(a, n, v)) {
+    if (a === "hatch" && familiarPress()) refreshPress();
+    return;
+  }
   if (a === "go") return go(v);
   switch (a) {
     case "none":
@@ -801,6 +955,7 @@ function press(input) {
       if (modal === "openingComplete" && continueRoad()) openPage("home");
       break;
     case "challenge":
+      if (b.phase === "rewind") return;
       if (s.openingComplete) return showModal("openingComplete");
       if (s.cleared < LAST_STAGE && b.row % 5) challenge();
       else toast("Road complete");
@@ -828,7 +983,9 @@ function press(input) {
       break;
     case "notify":
       s.allow = n;
-      back();
+      modal = "offer";
+      $(".reminder")?.remove();
+      snd("confirm");
       break;
     case "detail":
       slot = n;
@@ -836,6 +993,7 @@ function press(input) {
       break;
     case "inspect":
       s.bag.unshift(...s.bag.splice(n, 1));
+      visit().inspected = s.bag[0];
       showModal("offer", false);
       break;
     case "refill":
@@ -872,6 +1030,12 @@ function press(input) {
       taskTap();
       break;
     case "currency":
+      if (n === 1012 || n === 1013)
+        return toast(
+          n === 1012
+            ? "Spell seals • Earned from orders"
+            : "Familiar seals • Earned from orders",
+        );
       if (n === 999) go("gems");
       else go("supply");
       break;
@@ -903,11 +1067,19 @@ function press(input) {
       } else locked();
       break;
     }
-    case "skillTab":
-      if (!learned()) locked();
+    case "palTab":
+    case "skillTab": {
+      const pals = a === "palTab";
+      if (pals && !canOpen(10)) return toast("Claim order 21 to meet familiars");
+      if (!pals && !learned()) return toast("Claim the Clear 1–5 order first");
+      if (!!familiarPress() === pals) return;
+      visit().palPress = pals;
+      refreshPress();
+      snd("slide");
       break;
+    }
     case "rates":
-      rate = tier().level;
+      rate = (familiarPress() ? petTier() : tier()).level;
       showModal("rates");
       break;
     case "rate":
@@ -920,15 +1092,19 @@ function press(input) {
       let roll = draw(n);
       if (!roll) return toast("More Diamonds needed");
       cards = roll;
-      let gained = 0;
+      let gained = 0,
+        gain = 0;
+      const awardToken = ++awardSequence;
       for (const id of roll) {
         if (before.has(id)) continue;
         before.add(id);
         const i = gained++;
         setTimeout(
           () => {
-            if (modal === "draw")
-              float("Power +" + num(D.Skill_level[id + "-1"].power));
+            if (modal === "draw" && awardSequence === awardToken) {
+              gain += D.Skill_level[id + "-1"].power;
+              awardGain(gain);
+            }
           },
           405 + 300 * i,
         );
@@ -964,7 +1140,8 @@ function press(input) {
       break;
     case "sim":
       quoteText = v;
-      showModal("simulation");
+      if (modal === "skipPitch") previous = [];
+      showModal("simulation", modal !== "skipPitch");
       break;
     case "select":
       selection = n;
@@ -978,22 +1155,22 @@ function press(input) {
     case "free":
       if (!s.mallet) {
         s.mallet = true;
-        prizes = [[31, "Mallet"]];
         const token = serial;
-        lockUntil = performance.now() + 660;
+        lockUntil = performance.now() + 380;
         setTimeout(() => {
-          if (token === serial) {
-            refreshStudio();
-            toast("Claimed");
-            snd("confirm");
-          }
-        }, 370);
-        setTimeout(() => {
-          if (token === serial) {
-            showModal("reward");
-            snd("glaze");
-          }
-        }, 640);
+          if (token !== serial || page !== "weapons") return;
+          refreshStudio();
+          const applied = $('[data-a="apply"]');
+          if (applied && !s.options[6])
+            applied.animate(
+              [
+                { filter: "brightness(1.7)", transform: "scale(.96)" },
+                { filter: "none", transform: "none" },
+              ],
+              460,
+            );
+          snd("glaze");
+        }, 360);
       }
       break;
     case "apply":
@@ -1003,7 +1180,7 @@ function press(input) {
         renderPortrait();
         break;
       }
-      redraw();
+      refreshStudio();
       break;
     case "practice":
       enterPractice();
@@ -1081,7 +1258,7 @@ function press(input) {
       snd("glaze");
       showModal("enhance");
       const delta = stats().power - initial;
-      setTimeout(() => float("Power +" + num(delta)), 390);
+      awardGain(delta);
       break;
     }
     case "edit":
@@ -1103,10 +1280,13 @@ function press(input) {
       back();
       toast("Saved • English preview");
       break;
-    case "gift":
+    case "gift": {
+      if (giftTab === n) break;
+      const direction = n - giftTab;
       giftTab = n;
-      panel();
+      panel($(".giftBook"), direction);
       break;
+    }
     case "toggle":
       s.options[n] = !s.options[n];
       volume();
@@ -1154,6 +1334,7 @@ function activate(input) {
   if (qaMode) running = true;
   if (performance.now() < lockUntil) return;
   if (forgeBusy && input !== "dismiss") return;
+  if (over && input === "back") input = "dismiss";
   if (over && !["dismiss", "retryFire"].includes(input)) return;
   snd("tap");
   if (s.guide && !over && modal !== "pause") {
@@ -1183,7 +1364,8 @@ root.addEventListener("click", (e) => {
   activate(a.dataset.a);
 });
 window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !s.guide) activate("back");
+  if (e.key === "Escape" && (!s.guide || over) && moment.hidden)
+    activate("back");
 });
 window.addEventListener("resize", guide);
 root.addEventListener("animationend", () => {
@@ -1213,7 +1395,8 @@ event = (k, v, u) => {
       );
     return;
   }
-  if (k === "drop" && goods[v] != null && (!isShop() || v === 1)) scatter(v, u);
+  if (k === "drop" && goods[v] != null && page === "home" && !over)
+    scatter(v, u);
   if (
     k === "progress" &&
     $(".quest") &&
@@ -1235,7 +1418,7 @@ event = (k, v, u) => {
   if (k === "hit" && v) shake = maxShake;
   if (k === "kiln") {
     base();
-    panel();
+    if (modal === "upgrade") panel();
     toast("Kiln Lv." + s.kiln);
     snd("glaze");
   }
@@ -1270,6 +1453,7 @@ function frame(now) {
   );
   last = now;
   if (running && !paused && !document.hidden) {
+    cloudSeconds += delta;
     acc += delta * (b.practice ? 1 : s.fast || 1);
     while (acc >= dt) {
       tick();
@@ -1360,3 +1544,25 @@ if (!qaMode) {
   hideBoot();
   guide();
 }
+// Reflect list position after a swipe or a tab restoration, without a layout
+// read on every frame of combat.
+$("#page").addEventListener(
+  "scroll",
+  ({ target }) => {
+    if (
+      !target.matches(".catalog") ||
+      !target.clientHeight ||
+      !target.isConnected
+    )
+      return;
+    const first =
+      2 * Math.round((3 * target.scrollTop) / target.clientHeight) + 1;
+    const last = Math.min(
+      first + 5,
+      target.firstElementChild.childElementCount,
+    );
+    target.parentElement.querySelector(".range").textContent =
+      first + "–" + last;
+  },
+  true,
+);
