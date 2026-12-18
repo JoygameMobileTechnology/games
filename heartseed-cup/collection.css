@@ -1,0 +1,851 @@
+/* Fixed 360-unit geometry. The extra height belongs to the book's lower margin. */
+.heroes,
+.dossier,
+.lesson {
+  --dark: #291936;
+  --paper: #ffefd0;
+  --edge: #482641;
+  --well: #dbb381;
+  --violet: #604583;
+  font:
+    14px big,
+    cup;
+}
+.heroes {
+  background: linear-gradient(#291a48ea, #543c82bb 29%, #312051ca);
+}
+header .shrineFunds {
+  gap: 4px;
+}
+.categories.champions {
+  top: 96px;
+  height: 43px;
+  gap: 5px;
+  padding: 0 9px 4px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.champions button,
+.detailTabs button {
+  font: 16px big;
+  flex: 1;
+  border-radius: 5px;
+  background: linear-gradient(#916bbd, #694ca2);
+  border: 2px solid var(--dark);
+  box-shadow:
+    inset 0 2px #d2a4ee,
+    inset 0 -3px #4c3475,
+    0 2px #1e1038;
+}
+.champions button.active,
+.detailTabs button.active {
+  background: linear-gradient(#ffe177, #ffb535);
+  box-shadow:
+    inset 0 2px #fff6b4,
+    inset 0 -3px #e37c35,
+    0 2px #241336;
+  border-color: var(--dark);
+}
+.collectionPage {
+  position: absolute;
+  inset: 141px 0 90px;
+  overflow: auto;
+  padding: 0 10px 18px;
+  color: var(--edge);
+}
+.collectionPage:not(.Heroes) {
+  background: var(--paper);
+  padding: 14px 9px 26px;
+  border-top: 3px solid var(--dark);
+}
+.roster {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px 6px;
+}
+.collectorCard {
+  height: 142px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(#fff4c1, #edb273);
+  border: 2px solid var(--dark);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 2px #ffdba0,
+    0 3px #160e2b91;
+  color: var(--edge);
+}
+.collectorCard .crop {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 70% 22%, #fff8c0, transparent 65%),
+    linear-gradient(125deg, var(--accent), #fbd48f);
+  height: 85px;
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid #ffe9ad;
+  border-radius: 3px 3px 0 0;
+}
+.crop img {
+  width: 129%;
+  height: 119%;
+  object-fit: cover;
+  object-position: 50% 6%;
+  position: absolute;
+  top: 2%;
+  left: -15%;
+  filter: drop-shadow(0 2px 1px #40173580);
+}
+.classMark {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  display: grid;
+  place-items: center;
+  background: #372044;
+  border-radius: 2px 1px 8px;
+  width: 20px;
+  height: 21px;
+}
+.collectorCard .rank {
+  position: absolute;
+  top: 66px;
+  left: 2px;
+  color: #fff184;
+  font: 16px big;
+}
+.collectorCard .microGrid {
+  position: absolute;
+  right: 1px;
+  top: 66px;
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  gap: 1px;
+  padding: 2px;
+  background: #291936;
+  border-radius: 3px;
+}
+.microGrid i {
+  height: 4px;
+  background: #765274;
+}
+.microGrid i.set {
+  background: #adff77;
+}
+.collectorCard .meter,
+.coreStats .meter {
+  width: 100%;
+  height: 12px;
+  border-radius: 0;
+  line-height: 11px;
+}
+.collectorCard .meter span,
+.coreStats .meter span {
+  font: 10px/11px big;
+  text-shadow: none;
+  -webkit-text-stroke: 1.8px #22122b;
+}
+.collectorCard strong {
+  display: grid;
+  align-items: center;
+  font: 12px/18px big;
+  height: 19px;
+  width: 100%;
+  white-space: nowrap;
+  letter-spacing: -0.25px;
+}
+.clan,
+.traits span {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  background: #fff5d3;
+  border: 1.5px solid #452137;
+}
+.clan {
+  margin: 1px 2px 0;
+  flex: 1;
+  max-height: 20px;
+  width: calc(100% - 4px);
+  gap: 4px;
+}
+.clan img,
+.traits img {
+  background: var(--accent);
+  margin-right: 2px;
+}
+.trainUp {
+  position: absolute;
+  right: 0;
+  top: 76px;
+  color: #acff46;
+  font: 900 21px cup;
+}
+.inventoryFrame {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+.loose {
+  background: #e7c694;
+  flex: 1;
+  border: 2px solid #805343;
+  box-shadow: inset 0 3px 6px #84413045;
+  overflow: auto;
+  padding: 12px;
+  text-align: left;
+}
+.looseStone,
+.insetStone {
+  width: 43px;
+  height: 43px;
+  border-radius: 5px;
+  margin: 2px;
+  background: linear-gradient(#c2f974, #51a867);
+  border: 2px solid #51344a;
+}
+.looseStone img + img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.collectionPage.Runes,
+.leaf.Rune,
+.leaf.Talent {
+  padding: 6px 6px 16px;
+}
+[data-page='hero'] {
+  align-items: start;
+  background: linear-gradient(transparent 77px, #150b26ad 125px);
+  backdrop-filter: none;
+}
+.dossier {
+  position: absolute;
+  top: calc(var(--h) * 0.115);
+  left: 19px;
+  width: 322px;
+  animation: spring 0.29s both;
+  pointer-events: none;
+}
+.dossier > * {
+  pointer-events: auto;
+}
+.folio,
+.lesson {
+  background: linear-gradient(106deg, #fff6dd, #ffedc8 70%, #ffe3ab);
+  border: 3px solid var(--dark);
+  box-shadow:
+    inset 0 0 0 2px #fffad8,
+    0 3px #251430;
+  border-radius: 8px;
+  color: var(--edge);
+  position: relative;
+}
+.folio h2,
+.lesson h2 {
+  height: 42px;
+  line-height: 42px;
+  text-align: left;
+  margin: 0;
+  background: linear-gradient(#8558a5, #654384);
+  border-radius: 4px 4px 0 0;
+  padding: 0 9px;
+  box-shadow: inset 0 2px #ddbfef;
+}
+.leaf {
+  height: 389px;
+  margin: 0 6px;
+  overflow-y: auto;
+}
+.dossierTop {
+  display: flex;
+  gap: 10px;
+  height: 211px;
+}
+.standee {
+  width: 150px;
+  position: relative;
+  background: radial-gradient(ellipse 48px 9px at 50% 79%, #6d392c67 40%, transparent);
+}
+.watermark {
+  opacity: 0.13;
+  filter: sepia(1);
+  position: absolute;
+  inset: 4px 0 15px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 42%, transparent);
+}
+.standee > img {
+  position: absolute;
+  bottom: 40px;
+  left: 14px;
+  animation: heroRest 3s infinite ease-in-out;
+}
+@keyframes heroRest {
+  50% {
+    translate: 0 -3px;
+    rotate: -1deg;
+  }
+}
+.standee b {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  font: 22px big;
+  color: #ffdd61;
+}
+.traits {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  bottom: 4px;
+  width: 100%;
+}
+.traits span {
+  flex: 1;
+  letter-spacing: -0.3px;
+}
+.coreStats {
+  width: 144px;
+  text-align: left;
+  line-height: 20px;
+}
+.statLink {
+  width: 100%;
+  text-align: left;
+}
+.statLink i {
+  display: block;
+  float: right;
+  color: #fff5df;
+  text-align: center;
+  background: var(--edge);
+  width: 15px;
+  line-height: 15px;
+  border-radius: 2px;
+  margin-top: 2px;
+}
+.coreStats > div:not(.skillStrip, .meter) {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 23px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  background: #d6a46855;
+}
+.coreStats > div > b {
+  flex: 1;
+  text-align: center;
+  font: 18px big;
+  padding-right: 14px;
+}
+.skillStrip {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.skillStrip button {
+  background: #683c4b;
+  border: 1px solid #462239;
+  border-radius: 50%;
+}
+.coreStats .meter {
+  text-align: center;
+}
+.coreStats .btn {
+  margin-top: 5px;
+  min-height: 39px;
+}
+.loadout,
+.trainingLoot {
+  position: relative;
+  background: #9553312e;
+  margin-top: 24px;
+  padding: 18px 0 10px;
+}
+.legend {
+  font-size: 13px;
+  padding: 2px 16px;
+  text-align: center;
+  background: #ffe5a5;
+  border: 1.5px solid #946052;
+  border-radius: 14px;
+  width: max-content;
+  margin: auto;
+}
+.loadout .legend,
+.trainingLoot .legend {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+.paired {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.gemBoard {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  gap: 2px;
+}
+.gemBoard button {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+.vacant {
+  background: linear-gradient(130deg, #603b32, #a46e44);
+  border: 1px solid #865736;
+  box-shadow: inset 1px 2px 4px #391c28;
+}
+.vacant img {
+  filter: brightness(0.25) sepia(1);
+  opacity: 0.43;
+}
+.wheel {
+  height: 119px;
+  width: 119px;
+  border: 3px solid #ffd789;
+  border-radius: 50%;
+  outline: 2px solid var(--edge);
+  background:
+    radial-gradient(circle, #cd8454 24%, #321a2b 25% 26%, transparent 27%),
+    repeating-conic-gradient(#341f30 0deg 2deg, #85523a 2deg 29deg, #351b2c 29deg 30deg);
+  box-shadow: inset 0 0 16px #452038;
+}
+.wheel:not(.filled) img:first-child {
+  filter: sepia(1) brightness(0.5);
+}
+.detailTabs {
+  display: flex;
+  height: 38px;
+  gap: 4px;
+  margin: 5px 7px 10px;
+}
+.detailTabs button {
+  font-size: 14px;
+}
+.detailTabs .locked {
+  filter: grayscale(0.95);
+}
+.heroStrip {
+  display: flex;
+  position: relative;
+  gap: 6px;
+  overflow: auto;
+  padding: 4px 6px 6px;
+  margin-top: 5px;
+}
+.heroStrip .collectorCard {
+  width: 65px;
+  flex: none;
+  height: 72px;
+}
+.heroStrip .collectorCard.picked {
+  outline: 3px solid #adf945;
+  outline-offset: -1px;
+}
+.heroStrip .crop {
+  height: 100%;
+}
+.heroStrip .rank,
+.heroStrip .microGrid {
+  top: 49px;
+}
+.returnBook {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 11px);
+  background: #25162e;
+  border-radius: 4px;
+  width: 40px;
+  height: 40px;
+  font: 33px/1 big;
+}
+.stoneSetup {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 9px 3px 3px;
+}
+.stoneSetup .paired {
+  margin: 6px 0 10px;
+  justify-content: space-between;
+}
+.bonuses {
+  width: 162px;
+  max-height: 120px;
+  overflow: auto;
+  align-self: start;
+}
+.bonuses b {
+  display: block;
+  background: #cff29e;
+  margin-bottom: 2px;
+  border-left: 4px solid #538954;
+}
+.stoneSetup .loose {
+  margin-top: -9px;
+  padding-top: 16px;
+}
+.stoneSetup .legend {
+  position: relative;
+  z-index: 1;
+}
+.leaf.Talent .tier:first-child {
+  padding-top: 5px;
+}
+.leaf.Talent .tile {
+  border-radius: 50%;
+  padding: 2px;
+}
+.leaf.Talent .treeHeader {
+  box-shadow: 0 2px #533243;
+}
+.leaf.Talent .tree {
+  margin-bottom: 15px;
+}
+.lesson {
+  width: 272px;
+  animation: spring 0.27s both;
+  padding: 0 12px 10px;
+}
+.lesson h2 {
+  text-align: center;
+  background: linear-gradient(#ffda79, #e6a553);
+  font-size: 18px;
+  line-height: 35px;
+  height: 35px;
+  box-shadow: inset 0 2px #fff5ad;
+  margin: 0 -12px;
+}
+.lesson > img {
+  position: absolute;
+  left: 7px;
+  top: -23px;
+  filter: drop-shadow(0 2px 1px #64372a59);
+}
+.lesson .returnBook {
+  top: -6px;
+  left: auto;
+  right: -6px;
+  height: 28px;
+  width: 28px;
+  font-size: 25px;
+}
+.stepUp {
+  height: 42px;
+  font: 21px/42px big;
+  color: #ffdf70;
+}
+.statGain {
+  height: 25px;
+  display: grid;
+  grid-template-columns: 21px 54px 1fr 14px 1fr 27px;
+  align-items: center;
+  background: #8e4c382b;
+}
+.statGain:nth-child(even) {
+  background: #8e4c3812;
+}
+.statGain span:first-of-type {
+  text-align: left;
+  font-size: 12px;
+}
+.statGain strong,
+.statGain i {
+  color: #acff67;
+  font: 14px big;
+  text-shadow: none;
+  -webkit-text-stroke: 2.2px #244125;
+}
+.statGain i {
+  font: 900 21px/22px cup;
+}
+.trainingLoot {
+  margin-top: 21px;
+  display: flex;
+  justify-content: space-evenly;
+  padding: 23px 0 11px;
+}
+.well {
+  height: 43px;
+  width: 43px;
+  background: #613e56;
+  box-shadow:
+    inset 0 2px 5px #241630,
+    0 1px white;
+  border-radius: 4px;
+  border: 1.6px solid #2e1d32;
+}
+.well b {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font: 13px big;
+}
+.well:first-of-type,
+.well:last-of-type {
+  background: #b680f3;
+}
+.reward0 img {
+  filter: hue-rotate(-42deg);
+}
+.fee {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.lesson > .btn {
+  height: 47px;
+}
+.lesson.success {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: white;
+  width: 310px;
+  padding-bottom: 0;
+  animation: none;
+}
+.success h2 {
+  margin: 0 -37px;
+  background: #ffcd35;
+  animation: acclaim 0.48s both;
+  font-size: 21px;
+}
+@keyframes acclaim {
+  0%,
+  26% {
+    scale: 2.4;
+    opacity: 0;
+  }
+  58% {
+    opacity: 1;
+  }
+  85% {
+    scale: 0.92;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.success > img {
+  top: 38px;
+  left: 2px;
+  animation: pop 0.32s 0.34s backwards;
+}
+.success .stepUp {
+  height: 94px;
+  line-height: 94px;
+  font-size: 24px;
+}
+.success .statGain {
+  height: 32px;
+  position: relative;
+  animation: pop 0.33s calc(0.54s + var(--n) * 0.16s) backwards;
+}
+.success .statGain:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent, #ffdc5770, transparent);
+  animation: sweepGain 0.4s calc(0.6s + var(--n) * 0.16s) both;
+}
+@keyframes sweepGain {
+  from {
+    translate: -40%;
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    translate: 40%;
+    opacity: 0;
+  }
+}
+.success .trainingLoot {
+  margin-top: 43px;
+  background: none;
+  padding-top: 36px;
+  animation: pop 0.32s 1.29s backwards;
+}
+.success .legend {
+  background: #241631;
+  color: white;
+}
+.succeed {
+  position: absolute;
+  top: calc(100% + 14px);
+  width: 138px;
+  left: 86px;
+  font-size: 17px;
+  height: 45px;
+  animation: fade 0.3s 1.7s backwards;
+}
+@media (min-aspect-ratio: 6/13) {
+  .dossier {
+    top: 80px;
+  }
+  .returnBook {
+    top: calc(100% + 1px);
+  }
+}
+.well span,
+.xpCost {
+  font: 12px big;
+  color: #ccff86;
+  rotate: -10deg;
+}
+.well span {
+  position: absolute;
+  left: 3px;
+  top: 12px;
+}
+.reward2 span {
+  color: #b6ffff;
+}
+.xpCost {
+  font-size: 14px;
+}
+.fee img {
+  margin-left: 7px;
+}
+[data-page='upgrade'].veil {
+  background: #10091aee;
+  backdrop-filter: none;
+}
+[data-page='upgrade'] .success .statGain {
+  background: transparent;
+}
+@media (min-aspect-ratio: 6/13) {
+  .dossier .leaf {
+    height: 365px;
+  }
+  .dossier .loadout {
+    margin-top: 14px;
+    padding: 12px 0 6px;
+  }
+  .dossier .dossierTop {
+    height: 207px;
+  }
+  .dossier .returnBook {
+    width: 38px;
+    height: 38px;
+    font-size: 31px;
+  }
+  .dossier .heroStrip {
+    margin-top: 1px;
+  }
+}
+.runeSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: #efce9d;
+  border-radius: 7px;
+  padding: 5px 0;
+}
+.runeSummary h2 {
+  font-size: 18px;
+}
+.runeSummary > div > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 3px 10px;
+}
+.runeSummary .btn {
+  font-size: 16px;
+}
+:is(.Rune, .Runes) p {
+  font-size: 13px;
+}
+.runeItem b,
+.runeItem small {
+  display: block;
+  font: 12px/15px big;
+}
+.runeItem small {
+  font-size: 11px;
+  color: #ffedb1;
+}
+.runeItem.worn {
+  background: linear-gradient(#a9e469, #539338);
+}
+.signs button {
+  display: flex;
+  width: 100%;
+  margin-bottom: 3px;
+}
+
+.reserveTitle {
+  margin: 14px auto 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #e2d8ff;
+  font: 15px big;
+}
+.reserveTitle::before, .reserveTitle::after {
+  content: '';
+  height: 2px;
+  flex: 1;
+  background: #9577c8;
+  box-shadow: 0 1px #281935;
+}
+.reserves {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 -3px;
+}
+.reserve { padding: 4px 3px }
+.reserve span {
+  display: block;
+  position: relative;
+  height: 107px;
+  border: 2px solid #281737;
+  border-radius: 8px;
+  box-shadow: inset 0 2px #b1a4cf, inset 0 -4px #352854, 0 2px #291539;
+  background: linear-gradient(#8073a0, #594774);
+  overflow: hidden;
+}
+.reserve img:first-child {
+  margin-top: 8px;
+  filter: saturate(.58) brightness(.8);
+}
+.reserve img + img {
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  translate: -50%;
+  width: 100%;
+  object-fit: fill;
+  filter: saturate(.45);
+}
+.reserve strong {
+  position: absolute;
+  inset: auto 0 4px;
+  background: #20163387;
+  font: 12px/19px big;
+  color: #e1d9ed;
+}
