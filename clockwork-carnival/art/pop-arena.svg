@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 360 740" preserveAspectRatio="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#6db2c5"/><stop offset="1" stop-color="#d3cfac"/>
+    </linearGradient>
+    <radialGradient id="sand" r=".66">
+      <stop stop-color="#beb395"/><stop offset=".75" stop-color="#ada487"/><stop offset="1" stop-color="#92896d"/>
+    </radialGradient>
+    <pattern id="grain" width="123" height="103" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <path fill="#72573d" opacity=".09" d="M9 17l6 -1 3 2-6 1ZM52 57l3-2 4 1-2 2ZM79 40l3-2 1 2ZM24 65l5-1-2 2Z"/>
+      <g fill="#ebe2c2" opacity=".21">
+        <circle cx="34" cy="60" r="2.5"/><circle cx="40" cy="64" r="1.3"/>
+        <circle cx="93" cy="21" r="1.7"/><circle cx="108" cy="75" r="3.2"/>
+        <circle cx="85" cy="18" r="1"/><circle cx="16" cy="10" r="1.4"/>
+      </g>
+    </pattern>
+    <g id="wheel" fill="none" stroke="#4f566e" stroke-width="2.4">
+      <circle r="38"/><circle r="32" stroke="#ccc5a9"/>
+      <path d="M0-38V38M-38 0H38M-27-27L27 27M-27 27L27-27M-20 54L0 0L20 54"/>
+      <circle r="7" fill="#cca458"/>
+      <g fill="#bc7062" stroke-width="1.4">
+        <rect x="-7" y="-39" width="14" height="11" rx="4"/>
+        <rect x="-34" y="-28" width="14" height="11" rx="4" fill="#c6a059"/>
+        <rect x="20" y="-28" width="14" height="11" rx="4" fill="#c6a059"/>
+        <rect x="31" y="-1" width="14" height="11" rx="4"/>
+        <rect x="-45" y="-1" width="14" height="11" rx="4"/>
+      </g>
+    </g>
+    <g id="tent" stroke="#49393b" stroke-width="1.8">
+      <path d="M0 0V-14L17-10 0-5" fill="#c39245"/>
+      <path d="M-38 49V25H38V49" fill="#dbcfad"/>
+      <path d="M-36 47V25H-23V47M36 47V25H23V47" fill="currentColor" stroke="none"/>
+      <path d="M-10 47Q-9 26 0 25Q9 26 10 47" fill="#584351"/>
+      <path d="M-43 25Q-15 19 0 0Q15 19 43 25Q40 37 29 29Q23 38 15 30Q7 39 0 31Q-7 39-15 30Q-23 38-29 29Q-40 37-43 25Z" fill="currentColor"/>
+      <path d="M0 2Q-4 16-14 29Q-21 35-27 28Q-12 20 0 2Q12 20 27 28Q21 35 14 29Q4 16 0 2" fill="#dbcfad" stroke="none"/>
+      <path d="M-42 25Q0 33 42 25" fill="none"/>
+      <circle r="3.6" fill="#d2a555"/>
+    </g>
+    <g id="bush" stroke="#384e40" stroke-width="1.6">
+      <path d="M-21 9Q-31-5-16-10Q-13-23 1-17Q14-23 17-8Q30-2 21 10Q8 20-3 14Q-12 20-21 9Z" fill="#447457"/>
+      <path d="M-23 0Q-24-8-15-9Q-12-22 1-16Q14-21 16-7Q23-6 23 1Q12-3 8 4Q-2-1-9 5Q-15-2-23 0Z" fill="#82a955" stroke="none"/>
+      <path d="M-9-10Q-6-15 0-12M7-10L9-9" fill="none" stroke="#b8cb78" stroke-width="3"/>
+    </g>
+    <g id="post" stroke="#483637" stroke-width="1.6">
+      <rect x="-6" y="-8" width="12" height="19" rx="4" fill="#8f5f47"/>
+      <circle r="7" fill="#cea459" cy="-3"/><circle r="3.5" fill="#efe2b5" cy="-4" stroke="none"/>
+    </g>
+    <g id="bunny" stroke="#40333a" stroke-width="1.6">
+      <path d="M-7-3Q-17-22-9-21Q-5-21-2-9Q0-23 5-21Q10-20 5-6C18 7 1 14-8 8Q-16 4-7-3Z" fill="#d8c8a8"/>
+      <path d="M-9-16L-6-10M3-16L2-11" stroke="#c38a74" stroke-width="2.4"/>
+      <path d="M0 0v2M6-1v2M3 4h1"/>
+      <path d="M-8 8L-3 11L-9 15M-3 11L4 8V15Z" fill="#af615a"/>
+    </g>
+    <g id="chick" stroke="#40333a" stroke-width="1.6">
+      <path d="M-6-7Q-12-15-3-12Q-1-19 3-12L2-9Q12-7 10 3Q9 12-5 10Q-16 8-13 2Q-11-6-6-7Z" fill="#d0a957"/>
+      <path d="M6 3L10-1L15 4L9 6Z" fill="#bc7445"/>
+      <path d="M2-1V1M7-3V-1"/>
+      <path d="M-8-4L-5-6" stroke="#e7d8a7" stroke-width="3"/>
+    </g>
+    <g id="bear" stroke="#443137" stroke-width="1.5">
+      <path d="M-10 10Q-19 2-11-7Q-16-15-9-16Q-4-17-3-11L3-10Q5-17 10-13Q14-10 9-6Q16 8 5 10Z" fill="#b67c54"/>
+      <ellipse cx="5" cy="4" rx="5" ry="4" fill="#e2b682" stroke="none"/>
+      <path d="M-1-2v2M7-3v1M4 2h2L5 3Z"/>
+      <path d="M-11 8Q-1 12 7 9L6 14L-9 13Z" fill="#738ec9"/>
+      <path d="M-9-11L-11-18L1-20L2-13M-12-10L5-13" fill="#534763"/>
+    </g>
+    <g id="fox" stroke="#4a3738" stroke-width="1.5">
+      <path d="M-11 0L-12-14L-3-8L4-9L11-16L10-3L15 4L5 11L-8 8L-15 3Z" fill="#cf764b"/>
+      <path d="M-12 3Q-3 1 3 5Q9 0 13 4L5 10L-7 7Z" fill="#e7d7ad" stroke="none"/>
+      <path d="M-8-10L-6-8M8-11L7-9M0-2V0M7-2V0M3 4H5L4 5Z"/>
+      <path d="M-10 9L1 10L-1 16ZM1 11L8 8L8 15Z" fill="#5c9889"/>
+    </g>
+    <g id="sides">
+      <use xlink:href="#bush" x="6" y="152"/><use xlink:href="#bush" x="4" y="238"/>
+      <use xlink:href="#bush" x="-5" y="309"/><use xlink:href="#bush" x="5" y="391"/>
+      <use xlink:href="#bush" x="-3" y="468"/><use xlink:href="#bush" x="3" y="552"/>
+      <use xlink:href="#bush" x="21" y="624"/>
+      <use xlink:href="#post" x="22" y="157"/><use xlink:href="#post" x="17" y="233"/>
+      <use xlink:href="#post" x="17" y="312"/><use xlink:href="#post" x="17" y="391"/>
+      <use xlink:href="#post" x="17" y="470"/><use xlink:href="#post" x="17" y="549"/>
+      <use xlink:href="#post" x="27" y="616"/>
+    </g>
+    <g id="flags" stroke="#433a49" stroke-width="1.3">
+      <path d="M0 0Q43 35 90 10" fill="none"/>
+      <path d="M8 6L9 22L21 13ZM64 20L73 32L78 16Z" fill="#bc6e5e"/>
+      <path d="M26 15L30 30L40 19Z" fill="#cc9f4e"/>
+      <path d="M45 20L53 34L59 20Z" fill="#7586b5"/>
+    </g>
+  </defs>
+
+  <!-- Fairground skyline, with the central tent framed by the two heart rows. -->
+  <path fill="url(#sky)" d="M0 0H360V124H0Z"/>
+  <path fill="#d7d8c6" d="M-3 35Q10 21 25 30Q37-3 58 22Q74 10 85 30Q104 24 112 40H-3ZM219 41Q228 25 249 29Q265 8 283 26Q300 11 312 32Q331 27 339 41Z"/>
+  <path fill="#648568" d="M0 96Q29 61 71 90Q114 59 173 97Q239 53 292 85Q324 70 360 84V126H0Z"/>
+  <use xlink:href="#wheel" x="281" y="53"/>
+  <use xlink:href="#tent" transform="translate(79 23) scale(1.2)" color="#b76556"/>
+  <use xlink:href="#flags" transform="translate(-7 -4) scale(1.06)"/>
+  <use xlink:href="#flags" transform="translate(85 6) rotate(-11)"/>
+  <use xlink:href="#flags" transform="translate(171 -1) scale(1.1)"/>
+  <use xlink:href="#flags" transform="translate(267 9) rotate(-13) scale(1.1)"/>
+  <use xlink:href="#tent" transform="translate(19 90) scale(1.2)" color="#6979a5"/>
+  <use xlink:href="#tent" transform="translate(340 90) scale(1.2)" color="#6979a5"/>
+  <use xlink:href="#tent" transform="translate(180 91) scale(1.15)" color="#b46255"/>
+  <use xlink:href="#bush" x="60" y="134"/><use xlink:href="#bush" x="102" y="138"/>
+  <use xlink:href="#bush" x="260" y="136"/><use xlink:href="#bush" x="299" y="135"/>
+
+  <!-- A shallow rail leaves the full width of the simulation unobstructed. -->
+  <g stroke="#483c33" stroke-width="2.2">
+    <rect x="15" y="141" width="330" height="490" rx="32" fill="#87684e"/>
+    <rect x="15" y="136" width="330" height="489" rx="32" fill="#d6ccb0"/>
+    <rect x="23" y="144" width="314" height="473" rx="25" fill="url(#sand)"/>
+  </g>
+  <rect x="24" y="145" width="312" height="471" rx="24" fill="url(#grain)"/>
+  <path fill="#463e30" opacity=".23" d="M24 182V169Q24 145 48 145H312Q336 145 336 169V182Q333 154 309 154H51Q28 154 24 182"/>
+  <path d="M46 139H314M48 621H312" fill="none" stroke="#eae1c8" stroke-width="2.4"/>
+  <g transform="translate(180 381)" stroke="#776b52" opacity=".13" fill="none">
+    <circle r="58" stroke-width="2.5" stroke-dasharray="2 7.11"/>
+    <circle r="46" stroke-width="3"/>
+    <circle r="38" stroke-width="1.4"/>
+    <path d="M0-38V-31M38 0H31M0 38V31M-38 0H-31M-13-12L0 0L17-20" stroke-width="5"/>
+    <circle r="5" fill="#776b52"/>
+  </g>
+  <use xlink:href="#sides"/><use xlink:href="#sides" transform="translate(360 0) scale(-1 1)"/>
+  <use xlink:href="#bunny" transform="translate(8 193) rotate(23)"/>
+  <use xlink:href="#chick" transform="translate(5 264) rotate(12)"/>
+  <use xlink:href="#bear" transform="translate(7 292) rotate(9)"/>
+  <use xlink:href="#fox" transform="translate(6 357) rotate(18)"/>
+  <use xlink:href="#bunny" transform="translate(7 437) rotate(11)"/>
+  <use xlink:href="#bear" transform="translate(6 513) rotate(24)"/>
+  <use xlink:href="#chick" transform="translate(8 592) rotate(-12)"/>
+  <g transform="translate(360 0) scale(-1 1)">
+    <use xlink:href="#fox" transform="translate(9 183) rotate(10)"/>
+    <use xlink:href="#chick" transform="translate(5 209) rotate(-6)"/>
+    <use xlink:href="#bunny" transform="translate(6 277) rotate(19)"/>
+    <use xlink:href="#bear" transform="translate(8 350) rotate(-14)"/>
+    <use xlink:href="#chick" transform="translate(6 432) rotate(10)"/>
+    <use xlink:href="#fox" transform="translate(6 507) rotate(14)"/>
+    <use xlink:href="#bunny" transform="translate(10 587) rotate(27)"/>
+  </g>
+
+  <!-- Lower midway -->
+  <path d="M122 633H238L293 740H67Z" fill="#b89e77"/>
+  <use xlink:href="#bush" x="66" y="652"/><use xlink:href="#bush" x="304" y="650"/>
+  <use xlink:href="#tent" transform="translate(26 639) scale(1.7)" color="#bb6957"/>
+  <use xlink:href="#tent" transform="translate(334 639) scale(1.7)" color="#bb6957"/>
+  <use xlink:href="#bunny" transform="translate(103 667) rotate(16) scale(1.3)"/>
+  <use xlink:href="#chick" transform="translate(252 665) scale(-1.4 1.4)"/>
+  <use xlink:href="#bush" x="95" y="693"/><use xlink:href="#bush" x="262" y="696"/>
+  <use xlink:href="#bush" x="7" y="732"/><use xlink:href="#bush" x="355" y="735"/>
+  <use xlink:href="#flags" transform="translate(-8 703) rotate(5)"/>
+  <use xlink:href="#flags" transform="translate(82 721) rotate(-15)"/>
+  <use xlink:href="#flags" transform="translate(172 707) rotate(4) scale(1.1)"/>
+  <use xlink:href="#flags" transform="translate(270 724) rotate(-17) scale(1.1)"/>
+</svg>

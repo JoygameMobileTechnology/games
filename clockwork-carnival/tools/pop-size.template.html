@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clockwork Carnival • Pop boyut atölyesi</title>
+    <style>
+      @font-face { font-family:Pop; src:url(data:font/woff2;base64,GAME_FONT_LAT); font-weight:100 1000 }
+      @font-face { font-family:Pop; src:url(data:font/woff2;base64,GAME_FONT_TR); unicode-range:U+0100-024F; font-weight:100 1000 }
+      * { box-sizing:border-box }
+      body { margin:0; font:14px/1.45 system-ui,-apple-system,sans-serif; --ink:#392747; --plum:#55448f; --gold:#ffca56; --paper:#fff8e9; --edge:#d7ccbc; --field:#b7ac8f; --faded:#75677c; --sun:#ffb349 }
+      body:not(.inline) { background:#312850; color:#fff8ea }
+      main { margin:0 auto; max-width:1370px }
+      body:not(.inline) main { width:96%; padding-block:15px }
+      header,footer,.bar,.split,.btns,.number,.pager,.knob { display:flex; align-items:center; gap:8px }
+      header,.split,footer { justify-content:space-between }
+      header { margin-bottom:12px; flex-wrap:wrap }
+      .inline header { display:none }
+      h1,h2,h3,p { margin:0 }
+      h1,h2,h3,.brand,.tile b,.tile output,button { font:900 17px/1.15 Pop,system-ui,sans-serif }
+      h1 { font-size:30px; letter-spacing:-.025em }
+      .brand { font-size:13px; color:var(--gold); margin-bottom:4px }
+      header p { font-size:13px; color:#e9e0fa; margin-top:6px }
+      button,select,textarea,input { font-family:inherit; color:var(--ink); font-size:14px }
+      button,select { border:1px solid var(--edge); background:#fffdf7; font-weight:680; padding:8px 11px; border-radius:10px; min-height:36px; cursor:pointer; white-space:nowrap }
+      button { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-weight:750; font-size:13px }
+      button:hover,select:hover { border-color:var(--plum); filter:brightness(.98) }
+      button:active { transform:translateY(1px) }
+      button:disabled { opacity:.46; cursor:default }
+      button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #3991ff; outline-offset:2px }
+      button svg { width:16px; height:16px; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; fill:none }
+      .bar label { display:flex; position:relative; flex-direction:column; gap:3px; font-weight:650; font-size:12px; min-width:0 }
+      .bar select { width:100%; font-size:13px; min-width:0 }
+      .bar .tag { align-self:end }
+      .bar .tag[aria-pressed=true] { background:var(--gold); border-color:var(--sun) }
+      .board { position:relative; color:var(--ink); border-radius:18px; overflow:hidden; background:var(--field); border:3px solid #61413f; box-shadow:inset 0 0 0 3px #ead7a9,0 3px #301c344d; isolation:isolate }
+      .board:before { content:''; position:absolute; inset:0; background:var(--arena) center center/130% 179%; z-index:-1 }
+      #tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:6px; user-select:none; -webkit-user-select:none }
+      .tile,.ruler { position:relative; min-width:0; height:var(--row,94px); padding:0 0 6px; flex-direction:column; justify-content:flex-end; gap:1px; background:none; border:none; border-radius:10px; touch-action:pan-y; cursor:ns-resize; box-shadow:none }
+      .tile:before { content:''; position:absolute; height:0; left:0; right:0; bottom:45px; border-bottom:1px dashed #4c382f45 }
+      .tile:hover { background:#fff6c024; filter:none }
+      .tile[aria-pressed=true] { touch-action:none; background:#ffeba85c; box-shadow:inset 0 0 0 2px #ffe998, inset 0 0 0 3.5px #85502b; z-index:2 }
+      .tile:active { transform:none }
+      .tile canvas { position:absolute; bottom:33px; left:50%; transform:translateX(-50%); pointer-events:none }
+      .tile b { font-size:13px; font-weight:850; letter-spacing:-.15px; max-width:100%; overflow:hidden; text-overflow:ellipsis; line-height:16px; padding:0 1px; text-shadow:0 1px #fff6 }
+      .tile output { font-size:12px; color:#50412e; line-height:15px; font-variant-numeric:tabular-nums }
+      .tile.changed output { color:#fff; background:var(--plum); padding-inline:6px; border-radius:5px; text-shadow:none }
+      .tile.noted:after { content:''; position:absolute; top:8px; right:8px; border:1.5px solid var(--ink); width:8px; height:8px; background:var(--gold); border-radius:50% 50% 50% 0 }
+      .ruler { display:flex; align-items:center; justify-content:center; gap:7px; cursor:default; touch-action:auto; font-size:11px; font-weight:700 }
+      .ruler i { border-inline:1px solid; height:9px; background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat }
+      .hint { font-size:12px; line-height:1.5; padding:10px 1px 0; opacity:.9 }
+      .inline .hint,.inline footer,.inline .bar label { color:var(--foreground) }
+      .inline .hint { opacity:.92 }
+      .tools { display:flex; flex-direction:column; gap:10px }
+      aside,.files { padding:12px 14px; background:var(--paper); border-radius:16px; color:var(--ink) }
+      .pager { justify-content:space-between }
+      .pager h2 { font-size:23px; line-height:1.15; text-align:center; overflow-wrap:anywhere; letter-spacing:-.5px }
+      .pager button,.knob button { width:34px; padding:0; font-size:19px }
+      .compare { position:relative; display:grid; grid-template-columns:1fr 1fr; justify-items:center; align-items:end; border-radius:12px; background:var(--arena) center/130% 186%,var(--field); margin:8px 0 3px; padding:8px 0; overflow:hidden }
+      .compare canvas { position:absolute; bottom:36px; pointer-events:none }
+      .compare>div { position:relative; min-width:0; overflow:hidden; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:var(--cmp,91px); font-size:12px; font-weight:750 }
+      .compare>div:first-child { border-right:1px solid #fff7 }
+      .compare b { font-size:12px; position:relative }
+      .compare span { position:relative; background:#fff7ceab; color:#433338; border-radius:5px; min-width:58px; text-align:center }
+      .knob { justify-content:space-between; gap:5px; margin:7px 0 4px }
+      .knob button { font-weight:700; font-size:16px; width:39px }
+      .number { justify-content:center; gap:0; font-size:19px; font-weight:800 }
+      .number input { width:65px; text-align:center; background:#fff; border-radius:9px; border:1px solid var(--edge); padding:4px 2px; font:900 23px/1.22 Pop,system-ui; color:var(--plum); margin-right:4px; appearance:textfield }
+      .number input::-webkit-inner-spin-button { appearance:none }
+      input[type=range] { width:100%; margin:0; height:26px; accent-color:var(--plum); cursor:ew-resize }
+      .rangeBounds { display:flex; justify-content:space-between; font-size:11px; font-weight:650; color:var(--faded) }
+      .cap,aside label { font-size:12px; font-weight:750 }
+      .plain { border:0; background:none; color:var(--plum); font-size:12px; min-height:26px; padding:3px; text-decoration:underline; text-underline-offset:2px }
+      .plain:disabled { text-decoration:none }
+      .editBox { margin-top:5px }
+      textarea { border-radius:10px; border:1px solid var(--edge); resize:vertical; width:100%; min-height:57px; display:block; padding:9px; background:#fff; line-height:1.4; margin-top:5px }
+      .files { display:grid; gap:6px }
+      .primary { background:var(--gold); border:1.5px solid #a96a36; box-shadow:inset 0 -3px #ffaf49,0 2px #ad6a47; min-height:43px; font:900 16px/1.1 Pop,system-ui }
+      .btns { gap:6px; flex-wrap:wrap }
+      .btns button { flex:1; font-size:12px; padding:7px 5px }
+      .tiny { font-size:11.5px; line-height:1.44; color:var(--faded) }
+      #counter { color:var(--ink); font-size:12px; font-weight:700 }
+      .bar svg,.files svg { flex-shrink:0 }
+      #msg { min-height:16px; color:#4d4366; font-size:12px; overflow-wrap:anywhere }
+      footer { margin:6px 0; font-size:12px; flex-wrap:wrap }
+      footer .plain { color:inherit }
+      #file { display:none }
+      dialog { max-width:min(92%,470px); border:none; border-radius:17px; color:var(--ink); background:var(--paper); padding:20px }
+      dialog::backdrop { background:#241530aa }
+      dialog h3 { font-size:20px; margin-bottom:9px }
+      dialog textarea { height:140px; font:12px ui-monospace,monospace; margin:12px 0 }
+      dialog button { margin-top:7px }
+      .compare>div b,.compare>div span { line-height:16px }
+      .mobileEdit,#back { display:none }
+      .layout { display:grid; grid-template-areas:"arena tools batch" "arena tools roster"; grid-template-columns:var(--screenWidth,360px) 290px minmax(0,1fr); grid-template-rows:auto 1fr; align-items:start; gap:12px 18px }
+      header p { max-width:365px; text-wrap:balance; font-size:13px; text-align:right }
+      .arena { grid-area:arena; position:sticky; top:10px; justify-self:center; width:min(100%,var(--screenWidth,360px)) }
+      .arena .files { margin-top:16px }
+      .screen { position:relative; border-radius:18px; overflow:hidden; box-shadow:0 0 0 2px #211b38,0 5px 0 #211b38; isolation:isolate; user-select:none; container-type:inline-size }
+      #field { width:100%; height:auto; display:block; touch-action:pan-y }
+      #play { position:absolute; top:5.6%; left:50%; translate:-50% 0; width:12%; aspect-ratio:1; min-height:0; border:2px solid #4e3045; box-shadow:inset 0 0 0 2px #ffe198,0 2px #4e3045; background:linear-gradient(#ffed8f,#ff9339); border-radius:50%; font:900 4.7cqw Pop; padding:0; color:white; -webkit-text-stroke:1px #4e3045 }
+      .formations { display:flex; position:absolute; bottom:4.4%; left:5%; right:5%; border-radius:14px; padding:3px; background:#482d42; box-shadow:0 3px #39233a }
+      .formations button { flex:1; min-height:0; padding:2.6cqw 0; border:none; color:#fff3d7; font:850 3.55cqw Pop; background:transparent }
+      .formations button[aria-pressed=true] { background:linear-gradient(#ffe990,#ffb244); color:#392747; box-shadow:inset 0 -2px #ed853e }
+      .batch { grid-area:batch; color:var(--ink); padding:12px 14px; background:#ffe49a; border-radius:16px; box-shadow:inset 0 -3px #dc9340 }
+      .batch h2 { font-size:21px }
+      .batch output { font:900 23px Pop; color:var(--plum); font-variant-numeric:tabular-nums }
+      .groupButtons { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0 4px }
+      .groupButtons button { padding:6px 2px; background:#fffaf0; gap:4px; min-height:39px; border:1px solid #b37135; box-shadow:0 2px #ba713e; font-size:12px }
+      .groupButtons b { font-weight:850; color:var(--plum) }
+      #group { display:block; margin:5px 0 0 }
+      .batch .plain { min-height:23px; text-decoration:none; padding:0 }
+      .batch .tiny { color:#673d23; margin:3px 0 2px; font-size:11.5px; min-height:16px }
+      .tools { grid-area:tools }
+      #lineup { color:var(--ink); background:var(--paper); border-radius:16px; padding:12px; color-scheme:light }
+      .camps,.lineActions { display:flex; gap:6px }
+      .camps button { flex:1; font:850 15px Pop; padding:5px; gap:9px }
+      .camps span { background:#39274717; font:800 13px Pop; min-width:24px; border-radius:6px; padding:2px 4px }
+      #blue[aria-pressed=true] { color:#183b79; background:#c4e3ff; border-color:#548ce1; box-shadow:inset 0 -2px #7ab4ff }
+      #red[aria-pressed=true] { color:#862838; background:#ffcfcb; border-color:#e67883; box-shadow:inset 0 -2px #ff9390 }
+      .sets { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:7px; margin-top:9px }
+      .sets button { padding:4px; min-height:33px; color:var(--plum); font-size:12px; gap:4px }
+      .sets button span { font:900 18px/1 Pop }
+      #nextSet { background:var(--gold); color:var(--ink); border-color:#d08b45; box-shadow:inset 0 -2px #f4a344 }
+      #whichSet { font:850 13px Pop; min-width:42px; text-align:center; color:var(--faded) }
+      #lines { margin:8px 0; display:grid; gap:4px; max-height:194px; overflow:auto; padding:2px }
+      .troop { display:grid; grid-template-columns:30px minmax(0,1fr) 28px 30px 28px 24px; align-items:center; gap:2px }
+      .troop button,.troop select,.troop input { min-height:32px; height:32px; min-width:0; padding:0; font-size:13px; text-align:center; border-radius:7px }
+      .troop select { text-align:left; font-size:12px; background:transparent; border-color:transparent }
+      .troop button { font-size:17px }
+      .troop input { font:850 15px Pop; background:none; border:0; appearance:textfield }
+      .troop input::-webkit-inner-spin-button { appearance:none }
+      .portrait,.erase { background:none; border:0 }
+      .portrait[aria-pressed=true] { background:#ffe39c; box-shadow:0 0 0 1px #d58e46 }
+      .troop:has([aria-pressed=true]) { background:#ffe9ae85; border-radius:7px }
+      .portrait.spaced { position:relative }
+      .portrait.spaced:after { content:'↔'; position:absolute; right:-3px; bottom:0; border-radius:4px; padding:0 2px; background:var(--plum); color:white; font:bold 10px/13px system-ui }
+      .erase { color:var(--faded) }
+      .lineActions>* { flex:1; min-width:0; padding:5px 3px; font-size:12px; text-align:center; color:var(--plum) }
+      .lineActions button { white-space:normal; line-height:1.1 }
+      #lineup label { display:flex; gap:6px; align-items:center; margin-top:10px; cursor:pointer; font-size:12px; font-weight:700 }
+      #mixed { width:17px; height:17px; margin:0; accent-color:var(--plum) }
+      #total { background:#eee8dc; color:var(--ink); border-radius:10px; font-size:13px; line-height:36px; padding:0 9px }
+      #spacing { grid-column:1 / -1; background:#e0efff; border-radius:11px; padding:6px 10px 9px; margin-top:8px; --team-ink:#234e98 }
+      #spacing.red { background:#ffe4df; --team-ink:#963449 }
+      #spacing b { font:850 14px Pop }
+      #spacing label { display:grid; grid-template-columns:66px minmax(0,1fr) 68px; gap:5px; align-items:center }
+      #spacing output { font-variant-numeric:tabular-nums; text-align:right; font-weight:800; white-space:nowrap }
+      #spacing b,#spacing output,#spacing .plain { color:var(--team-ink) }
+      #spacing input { min-width:0; height:29px; touch-action:pan-y; accent-color:var(--team-ink) }
+      #gapHint { font-size:11px; text-align:center; margin-top:3px; color:var(--team-ink) }
+      .roster { grid-area:roster; min-width:0 }
+      .bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px 8px; margin-bottom:9px }
+      .bar .tag { font-size:12px; padding:4px; white-space:normal; line-height:1.05 }
+      .bar select { padding:5px }
+      .bar .tag[aria-pressed=true] { color:var(--ink) }
+      #msg { font-size:11.5px; line-height:1.35; min-height:16px }
+      #info { cursor:help }
+      .roster .hint { margin:0 }
+      dialog p+p { margin-top:10px }
+      @media (min-width:1130px) {
+        .batch { display:grid; grid-template-columns:minmax(0,1fr) minmax(246px,1fr); gap:2px 16px; align-items:center }
+        .batch h2 { font-size:18px }
+        .batch .groupButtons { margin:0 }
+        #group { margin:0 }
+        .batch .tiny { grid-column:1 / -1 }
+        .batch .split:nth-of-type(3) { justify-content:space-around }
+      }
+      @media(min-width:1350px) { #tiles { grid-template-columns:repeat(6,minmax(0,1fr)) } }
+      @media(min-width:1130px) and (max-width:1349px) { .layout { gap:12px }
+      .tile b { font-size:12px } }
+      @media (max-width:1129px) {
+        .layout { grid-template-columns:minmax(0,var(--screenWidth,360px)) minmax(260px,1fr); grid-template-areas:"arena batch" "arena tools" "roster roster"; gap:12px 16px }
+        main { max-width:820px }
+        .arena { position:relative; top:auto }
+        .tools,.batch { max-width:420px; width:100%; justify-self:center }
+        #tiles { grid-template-columns:repeat(6,minmax(0,1fr)) }
+        .bar { grid-template-columns:repeat(6,minmax(0,1fr)) }
+        .bar .tag { font-size:11px }
+        .tile b { font-size:12px }
+        header p { display:none }
+        #back { display:inline-flex }
+        .roster { margin-top:8px }
+      }
+      @media (max-width:675px) {
+        .mobileEdit { display:flex; justify-content:center; position:sticky; bottom:8px; z-index:4; padding-top:8px; pointer-events:none }
+        .mobileEdit button { background:var(--gold); border:1.5px solid var(--ink); padding:8px 14px; pointer-events:auto; box-shadow:0 2px var(--ink) }
+        aside { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 10px }
+        .pager,.editBox { grid-column:span 2 }
+        .pager h2 { font-size:19px }
+        .compare { margin:6px 0 }
+        .compare b,.compare>div,.cap,.tile b { font-size:11px }
+        .compare canvas { bottom:32px }
+        .compare>div { overflow:visible }
+        .number input { font-size:20px; width:47px; margin-right:1px }
+        .number { font-size:15px }
+        .knob button { width:29px; font-size:13px }
+        .knob { gap:2px; margin:5px 0 }
+        .rangeBounds { font-size:10px }
+        textarea { font-size:16px }
+        .hint { font-size:11.5px }
+        .primary { min-height:44px }
+        #panel { scroll-margin:8px }
+        .bar label { font-size:11px }
+        .bar select { font-size:12px }
+        body:not(.inline) main { padding-top:10px }
+        .layout { display:flex; flex-direction:column; align-items:center; gap:12px }
+        main { max-width:440px }
+        .batch { order:-1; padding:10px 12px }
+        .batch h2 { font-size:18px }
+        .batch output { font-size:19px }
+        .batch .tiny { margin:0; font-size:11px }
+        .groupButtons { margin-top:4px }
+        .groupButtons button { min-height:34px }
+        .bar { grid-template-columns:repeat(3,minmax(0,1fr)) }
+        #tiles { grid-template-columns:repeat(4,minmax(0,1fr)) }
+        .roster { width:100% }
+        header { margin-bottom:10px }
+        .brand { font-size:12px }
+        h1 { font-size:24px }
+        .ruler { grid-column:span 3 }
+        .arena { display:contents }
+        .screen { width:min(100%,var(--screenWidth,360px)) }
+        .arena .files { width:100%; max-width:420px; order:1; margin-top:0 }
+        .roster { order:2 }
+        .bar .tag { font-size:12px }
+      }
+      @media(max-width:360px) { #tiles { grid-template-columns:repeat(3,minmax(0,1fr)) }
+      .ruler { grid-column:auto }
+      .groupButtons button { font-size:11px }
+      .btns button { font-size:11px } }
+      .unit,.unit:hover,.unit:active { position:absolute; aspect-ratio:1; min-height:0; padding:0; transform:translate(-50%,-50%); background:transparent; border:0; cursor:ns-resize; touch-action:pan-y }
+      .unit[aria-pressed=true] { touch-action:none }
+      .unit:focus-visible,.unit:hover { outline:1.5px dashed #fff8d7; outline-offset:0 }
+      [hidden] { display:none!important }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="brand">CLOCKWORK CARNIVAL　/　POP V2</div>
+          <h1>Karakter boyutları</h1>
+        </div>
+        <p>Bir karakteri sahadan ya da kadrodan seç. Boyunu değiştirmek için yukarı veya aşağı sürükle.</p>
+      </header>
+      <div class="layout">
+        <section class="arena" aria-label="Oyun ekranı">
+          <div class="screen" id="screen">
+            <canvas
+              id="field"
+              width="720"
+              height="1480"
+              aria-label="Pop sahasında 26 karakter ve 3 yardımcı"
+            ></canvas>
+            <button id="play" aria-label="Animasyonu durdur" title="Animasyonu durdur">Ⅱ</button>
+            <div class="formations" role="group" aria-label="Diziliş">
+              <button id="custom" aria-pressed="true">Yan yana</button>
+              <button id="spread" aria-pressed="false">Açık diziliş</button>
+              <button id="packed" aria-pressed="false">Maç dizilişi</button>
+            </div>
+          </div>
+          <div class="files">
+            <div class="split">
+              <span id="counter">Boyut ve yorumlar</span>
+              <button class="plain" id="restore">İlk taslağa dön</button>
+            </div>
+            <button class="primary" id="export">
+              <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>
+              JSON indir
+            </button>
+            <div class="btns">
+              <button id="png">Kadro PNG</button>
+              <button id="fieldPng">Saha PNG</button>
+              <button id="import">JSON yükle</button>
+              <input id="file" type="file" accept="application/json,.json" />
+            </div>
+            <div class="split">
+              <button class="plain" id="copy">Metin olarak al</button>
+              <button class="plain" id="all">Tümünü sıfırla</button>
+            </div>
+            <p id="msg" role="status"></p>
+          </div>
+        </section>
+        <section class="batch">
+          <div class="split">
+            <h2>Tüm kadro</h2>
+            <output id="groupValue" for="group">%100</output>
+          </div>
+          <div class="groupButtons">
+            <button id="smaller">
+              Hepsini küçült
+              <b>−5</b>
+            </button>
+            <button id="bigger">
+              Hepsini büyüt
+              <b>+5</b>
+            </button>
+          </div>
+          <input
+            type="range"
+            id="group"
+            min="50"
+            max="150"
+            step="1"
+            value="100"
+            aria-label="Tüm karakterlerin boyutu"
+          />
+          <div class="split">
+            <button class="plain" id="groupReset">%100’e dön</button>
+            <button id="undo" class="plain" disabled>Geri al</button>
+          </div>
+          <p class="tiny" id="groupInfo" role="status"></p>
+        </section>
+        <div class="tools">
+          <section id="lineup" aria-label="Yan yana diziliş">
+            <div class="camps" role="group" aria-label="Düzenlenecek takım">
+              <button id="blue">Mavi <span></span></button>
+              <button id="red">Kırmızı <span></span></button>
+            </div>
+            <div class="sets" role="group" aria-label="Beşli karakter grupları">
+              <button id="prevSet"><span aria-hidden="true">‹</span> Önceki 5’li</button>
+              <output id="whichSet" aria-live="polite"></output>
+              <button id="nextSet">Sonraki 5’li <span aria-hidden="true">›</span></button>
+            </div>
+            <div id="lines"></div>
+            <div class="lineActions">
+              <select id="addType" aria-label="Takıma karakter ekle"></select>
+              <button id="solo" title="Bu takımda yalnızca seçili karakter kalsın"></button>
+            </div>
+            <label><input type="checkbox" id="mixed" /> Farklı türleri aynı sıraya diz</label>
+          </section>
+          <aside id="panel">
+            <div class="pager">
+              <button id="prev" aria-label="Önceki karakter">‹</button>
+              <h2 id="title">Okçu</h2>
+              <button id="next" aria-label="Sonraki karakter">›</button>
+            </div>
+            <div id="spacing">
+              <div class="split">
+                <b id="gapTitle">Ek aralık</b>
+                <button class="plain" id="resetGap">Aralığı sıfırla</button>
+              </div>
+              <label>Yatay
+                <input type="range" id="gapX" min="-8" max="18" step="0.01" value="0" />
+                <output for="gapX" id="valueX">0 px</output>
+              </label>
+              <label>Üst boşluk
+                <input type="range" id="gapTop" min="-8" max="18" step="0.01" value="0" />
+                <output for="gapTop" id="valueTop">0 px</output>
+              </label>
+              <label>Alt boşluk
+                <input type="range" id="gapBottom" min="-8" max="18" step="0.01" value="0" />
+                <output for="gapBottom" id="valueBottom">0 px</output>
+              </label>
+              <p id="gapHint">Boyut değişince aralıklar da ayarlanır.</p>
+            </div>
+            <div class="compare">
+              <div>
+                <canvas id="old" aria-hidden="true"></canvas>
+                <b>Oyundaki</b>
+                <span id="oldPx"></span>
+              </div>
+              <div>
+                <canvas id="new" aria-hidden="true"></canvas>
+                <b>Önerin</b>
+                <span id="newPx"></span>
+              </div>
+            </div>
+            <div class="tune">
+              <div class="knob">
+                <button id="less" aria-label="Yüzde 5 küçült">−5</button>
+                <label class="number">
+                  %
+                  <input
+                    type="number"
+                    aria-label="Boyut yüzdesi"
+                    min="40"
+                    max="200"
+                    step="1"
+                    id="value"
+                    inputmode="numeric"
+                  />
+                </label>
+                <button id="more" aria-label="Yüzde 5 büyüt">+5</button>
+              </div>
+              <input type="range" id="range" min="40" max="200" step="1" aria-label="Karakter boyutu" />
+              <div class="rangeBounds">
+                <span>%40</span>
+                <span>%200</span>
+              </div>
+              <div class="split">
+                <span id="delta" class="cap"></span>
+                <button class="plain" id="reset">Sıfırla</button>
+              </div>
+            </div>
+            <div class="editBox">
+              <label for="note" id="noteTitle">Yorum</label>
+              <textarea
+                id="note"
+                rows="2"
+                maxlength="1200"
+                placeholder="Örn. Yayı biraz daha büyük olsun."
+              ></textarea>
+            </div>
+          </aside>
+        </div>
+        <section class="roster">
+          <div class="bar">
+            <label>
+              Takım
+              <select id="team">
+                <option value="0">Mavi</option>
+                <option value="1">Kırmızı</option>
+              </select>
+            </label>
+            <label>
+              Biçim
+              <select id="tier">
+                <option value="0">Temel</option>
+                <option value="1">Gümüş</option>
+                <option value="2">Altın</option>
+              </select>
+            </label>
+            <label>
+              Poz
+              <select id="pose">
+                <option value="idle">Bekleme</option>
+                <option value="run">Koşu</option>
+                <option value="attack">Saldırı</option>
+              </select>
+            </label>
+            <label>
+              Toplam birlik
+              <output id="total" hidden></output>
+              <select id="count">
+                <option value="20">1–20</option>
+                <option value="29" selected>29</option>
+                <option value="40">40</option>
+                <option value="65">65+</option>
+              </select>
+            </label>
+            <label>
+              Genişlik
+              <select id="width">
+                <option value="360">360 px</option>
+                <option value="390">390 px</option>
+                <option value="430">430 px</option>
+              </select>
+            </label>
+            <button class="tag" id="original" aria-pressed="false">Oyundakini gör</button>
+          </div>
+          <div>
+            <div class="board"><div id="tiles" aria-label="Birlikler"></div></div>
+            <div class="mobileEdit"><button id="jump"></button></div>
+          </div>
+          <p class="hint" id="hint"></p>
+        </section>
+      </div>
+      <footer>
+        <span id="description"></span>
+        <button class="plain" id="info">Ölçek nasıl hesaplanıyor?</button>
+        <button id="back" class="plain">Sahaya dön ↑</button>
+      </footer>
+    </main>
+    <template id="troopRow">
+      <div class="troop">
+        <button class="portrait"><canvas width="56" height="56" style="width:28px;height:28px"></canvas></button>
+        <select></select>
+        <button class="decrease">−</button>
+        <input type="number" min="1" max="30" inputmode="numeric" />
+        <button class="increase">+</button>
+        <button class="erase">×</button>
+      </div>
+    </template>
+    <dialog id="details">
+      <h3>Boyutları karşılaştır</h3>
+      <p>
+        Yan yana görünümünde Mavi veya Kırmızı takımı seç. Her satırdaki karakteri ve adedini değiştirebilirsin.
+        “Sonraki 5’li” seçili takıma sıradaki beş karakterden beşer tane koyar. Son grupta dört karakter var.
+        Bir karakteri tek başına görmek için onu seçip “Sadece” düğmesine bas. Diğer takım aynı kalır.
+      </p>
+      <p>
+        Karakterin resmine dokunarak yatay aralığını, üst ve alt boşluğunu ayarla. 0 px oyunun normal
+        aralığıdır. Üst ve alt her iki takımda da ekranda gördüğün yöndedir. Her takımın üç aralık
+        ayarı da ayrıdır. “Aralığı sıfırla” yalnızca seçili takımdaki bu karakteri etkiler.
+        Karakterin boyutu ve yorumu iki takımda ortaktır.
+      </p>
+      <p>
+        Karakterin boyutunu tek başına veya topluca değiştirdiğinde iki takımın kendi aralıkları
+        yeni boyuta göre güncellenir. Örneğin 10 px büyümede yatay aralığa 10 px, üst ve alt
+        boşluklara 5’er px eklenir. Küçültürken aralıklar en az −8 px olur. Aynı yüzdeye
+        dönersen elle değiştirmediğin aralıklar eski değerlerine döner.
+      </p>
+      <p>
+        Ayarlar karakterin tüm biçimlerine uygulanır. Yan yana iki karakterin yatay ayarlarının
+        ortalaması kullanılır. İki sıra arasında üstteki sıranın alt payı ile alttaki sıranın üst payı
+        toplanır. Karışık sıralarda her yönde en çok yer isteyen karakter belirleyicidir.
+      </p>
+      <p>
+        Oyun, birlikleri türlerine göre sıralar. “Farklı türleri aynı sıraya diz” seçeneği liste sırasını kullanır.
+        Yer kalmadığında birlikler yeni sıraya geçer. Ölçek iki takımın toplamına göre hesaplanır.
+      </p>
+      <p>
+        Açık diziliş ve Maç dizilişi 26 karakteri ve 3 yardımcıyı birlikte gösterir. Bu görünümlerde
+        “Toplam birlik” ayarıyla daha kalabalık bir maçtaki boyutları deneyebilirsin.
+        360 px genişlikte bir arena birimi bir ekran pikselidir. Dar ekranda saha sığacak kadar küçülür. Piksel
+        değerleri saydam kenarları da içerir.
+      </p>
+      <p>
+        Toplu %100, başladığın boyutları korur. Tek karakterin yüzdesi ilk Pop çizimine göredir.
+        “Oyundakini gör” güncel maç boyutlarını ve aralıklarını gösterir. Toplu düğmeler kaydırıcıyı
+        5 puan değiştirir. Karakterlere tek tek yaptığın ayarlar korunur. Her boyut %40 ile %200 arasında kalır.
+      </p>
+      <p>
+        JSON, takımları, aralıkları, son yüzdeleri ve yorumları saklar. İstersen metni kopyalayıp paylaşabilirsin. Bu sayfa oyundaki
+        dosyaları değiştirmez.
+      </p>
+      <button onclick="this.closest('dialog').close()">Kapat</button>
+    </dialog>
+    <dialog id="confirmReset">
+      <h3>Oyundaki boyutlara dönülsün mü?</h3>
+      <p>Boyutlar ve aralıklar güncel maç ayarlarına döner, yorumlar temizlenir.</p>
+      <div class="btns">
+        <button onclick="this.closest('dialog').close()">Vazgeç</button>
+        <button id="clear">Tümünü sıfırla</button>
+      </div>
+    </dialog>
+    <dialog id="transfer">
+      <h3>Boyutlar ve yorumlar</h3>
+      <p class="tiny">Bu metni ya da indirdiğin JSON dosyasını sohbete gönderebilirsin.</p>
+      <textarea aria-label="Dışa aktarılan sonuç" id="textOut" readonly></textarea>
+      <div class="btns">
+        <button id="clip">Metni kopyala</button>
+        <button onclick="this.closest('dialog').close()">Kapat</button>
+      </div>
+    </dialog>
+    <script>
+      'use strict'
+      const roster = ROSTER_DATA
+      const clamp = (x, l, h) => Math.max(l, Math.min(h, x)),
+        M = null
+      const terrain = new Image()
+      terrain.src = 'data:image/svg+xml;base64,GAME_BG'
+      document.documentElement.style.setProperty('--arena', 'url(' + terrain.src + ')')
+      /*DRAW_CODE*/
+      const castStyle = { active: performers }
+      let ctx
+      const $ = (id) => document.getElementById(id),
+        selects = ['team', 'tier', 'pose', 'count', 'width']
+      const initial = START_DATA
+      const schema = 'clockwork.pop.sizes.v1'
+      const key = 'clockwork.pop.studio.v2.' + PRESET_KEY
+      let active = 1,
+        original = false,
+        drag = null
+      const noGap = () => ({ x: 0, top: 0, bottom: 0 })
+      const colors = ['blue', 'red']
+      const gapInputs = { x: $('gapX'), top: $('gapTop'), bottom: $('gapBottom') }
+      const gapAxes = Object.keys(gapInputs)
+      const maxGap = 120
+      const gamePercent = (i) => popSizes[roster[i].id].percent
+      function gameDefaults() {
+        return roster.map(({ id }) => {
+          const preset = popSizes[id]
+          const extraGapPx = readTeamGaps(), gapBasis = {}
+          for (const color of colors) {
+            preset[color].forEach((value, index) => {
+              const axis = gapAxes[index]
+              if (Array.isArray(value)) {
+                gapBasis[color] ??= {}
+                gapBasis[color][axis] = { px: value[0], percent: value[1] }
+              } else extraGapPx[color][axis] = value
+            })
+          }
+          return { percent: preset.percent, note: '', extraGapPx, gapBasis }
+        })
+      }
+      let edits = gameDefaults(),
+        historyStack = [],
+        working = ''
+      let group = 100,
+        basis = edits.map((e) => e.percent)
+      const artIndex = new Map(roster.map((u, i) => [u.id, i]))
+      const modes = ['custom', 'spread', 'packed']
+      const batchSize = 5
+      // Follow roster order, including the gap between the turret and bees in the art IDs.
+      const sets = Array.from({ length: Math.ceil(roster.length / batchSize) }, (_, page) =>
+        roster.slice(page * batchSize, (page + 1) * batchSize).map((u) => u.id),
+      )
+      const rowsForSet = (page) => sets[page].map((artId) => ({ artId, count: batchSize }))
+      const sample = () => ({
+        mode: 'custom',
+        mixed: [false, false],
+        teams: [rowsForSet(0), rowsForSet(1)],
+      })
+      let lineup = sample()
+      const custom = () => lineup.mode === 'custom'
+      const team = () => lineup.teams[+$('team').value]
+      const currentSet = () => sets.findIndex((ids) =>
+        ids.length === team().length && ids.every((id, n) => id === team()[n].artId),
+      )
+      const total = (rows) => rows.reduce((n, row) => n + row.count, 0)
+      const troopCount = () => custom() ? lineup.teams.reduce((n, rows) => n + total(rows), 0) : +$('count').value
+      const countLabel = () => custom() ? String(troopCount()) : label('count')
+      let fieldScale = 1
+      const hasGap = ({ x, top, bottom }) => x !== 0 || top !== 0 || bottom !== 0
+      const spaced = (i) => Object.values(edits[i].extraGapPx).some(hasGap)
+      const edited = (i) => edits[i].percent !== gamePercent(i) || !!edits[i].note.trim() ||
+        colors.some((color, side) => {
+          const gap = popGap({ ...form(i), side }, fieldScale)
+          return gapAxes.some(axis => edits[i].extraGapPx[color][axis] !== gap[axis])
+        })
+      const ratio = () => +$('width').value / 360
+      const form = (i) => roster[i].forms[+$('tier').value] || roster[i].forms[0]
+      const arenaPixels = (i, pct) => (popSpan(form(i)) * fieldScale * pct) / 100
+      const pixels = (i, pct = gamePercent(i)) => arenaPixels(i, pct) * ratio()
+      const round = (x) => Math.round(x * 1e4) / 1e4
+      const px = (v) => v.toFixed(1).replace('.', ',') + ' px'
+      const view = () => Object.fromEntries(selects.map((id) => [id, $(id).value]))
+      const label = (id) => $(id).selectedOptions[0].textContent
+      const make = (type, cls) => {
+        const e = document.createElement(type)
+        if (cls) e.className = cls
+        return e
+      }
+      const draft = () => ({ edits, group, basis, lineup })
+      function store() {
+        try {
+          localStorage.setItem(key, JSON.stringify({ view: view(), ...draft(), active }))
+          $('msg').textContent = 'Taslak bu cihazda kayıtlı.'
+        } catch {
+          $('msg').textContent = 'Taslağı saklamak için JSON indir.'
+        }
+      }
+      const validGap = (v) => Number.isFinite(v) && v >= -8 && v <= maxGap && round(v) === v
+      function readGap({ x, y, top, bottom }, legacy = false) {
+        const valid = (v, steps) => validGap(v) && (!legacy || (v <= 18 && Number.isInteger(v * steps)))
+        // Older drafts added y to the full row height. Each neighboring
+        // row received half, including quarter pixels from half-pixel steps.
+        if (y !== undefined) {
+          if (!legacy || !valid(y, 2) || top !== undefined || bottom !== undefined) throw Error('legacy gap')
+          top = bottom = y / 2
+        }
+        if (!valid(x, 2) || !valid(top, 4) || !valid(bottom, 4)) throw Error('gap')
+        return { x, top, bottom }
+      }
+      function readTeamGaps(value) {
+        if (value === undefined) return { blue: noGap(), red: noGap() }
+        if ('blue' in value || 'red' in value) {
+          if ('x' in value || 'y' in value || 'top' in value || 'bottom' in value) throw Error('mixed gaps')
+          return { blue: readGap(value.blue), red: readGap(value.red) }
+        }
+        // Preserve both on-screen values from a shared draft once, at import.
+        const blue = readGap(value, true)
+        return { blue, red: { x: blue.x, top: blue.bottom, bottom: blue.top } }
+      }
+      const validPercent = (v) => Number.isInteger(v) && v >= 40 && v <= 200
+      function validate(list) {
+        if (!Array.isArray(list) || list.length !== roster.length) throw Error('count')
+        return list.map(({ percent, note, extraGapPx, gapBasis = {} }) => {
+          if (!validPercent(percent) || typeof note !== 'string' || note.length > 1200) throw Error('row')
+          const anchors = {}
+          for (const [color, axes] of Object.entries(gapBasis)) {
+            if (!colors.includes(color)) throw Error('gap color')
+            for (const [axis, anchor] of Object.entries(axes)) {
+              if (!gapAxes.includes(axis) || !validPercent(anchor.percent) || !validGap(anchor.px))
+                throw Error('gap basis')
+              anchors[color] ??= {}
+              anchors[color][axis] = { percent: anchor.percent, px: anchor.px }
+            }
+          }
+          return { percent, note, extraGapPx: readTeamGaps(extraGapPx), gapBasis: anchors }
+        })
+      }
+      function settings(v) {
+        for (const id of selects)
+          if (Array.from($(id).options).some((o) => o.value === v?.[id])) $(id).value = v[id]
+      }
+      function readFile(data) {
+        if (data?.schema !== schema || !Array.isArray(data.units) || data.units.length !== roster.length)
+          throw Error('schema')
+        return validate(
+          roster.map((u) => data.units.find((x) => x.artId === u.id && x.unitType === u.forms[0].type)),
+        )
+      }
+      function readLineup(value) {
+        if (!modes.includes(value?.mode) || !Array.isArray(value.teams) || value.teams.length !== 2)
+          throw Error('formation')
+        const teams = value.teams.map((rows) => {
+          if (!Array.isArray(rows) || rows.length > roster.length) throw Error('team')
+          const seen = new Set()
+          return rows.map(({ artId, count }) => {
+            if (!artIndex.has(artId) || seen.has(artId) || !Number.isInteger(count) || count < 1 || count > 30)
+              throw Error('troop')
+            seen.add(artId)
+            return { artId, count }
+          })
+        })
+        return { mode: value.mode, mixed: teams.map((_, side) => value.mixed?.[side] === true), teams }
+      }
+      // Keep unrounded starting values. Dragging back to 100% must restore every
+      // unit exactly, including units that temporarily reached a size limit.
+      const scaled = (value, factor) => clamp(Math.round((value * factor) / 100), 40, 200)
+      // Measure from the last manual setting, never from the previous slider
+      // tick. Clamping and rounding then leave the return trip lossless.
+      function resizeUnit(unit, percent) {
+        if (unit.percent === percent) return
+        for (const color of colors) {
+          const axes = unit.gapBasis[color] ??= {}
+          for (const axis of gapAxes)
+            axes[axis] ??= { percent: unit.percent, px: unit.extraGapPx[color][axis] }
+        }
+        unit.percent = percent
+      }
+      function sizeGaps() {
+        edits.forEach(({ percent, extraGapPx, gapBasis }, i) => {
+          for (const [color, axes] of Object.entries(gapBasis)) {
+            for (const [axis, start] of Object.entries(axes)) {
+              const delta = arenaPixels(i, percent - start.percent)
+              extraGapPx[color][axis] = popGapAt(start.px, delta, axis === 'x')
+              if (percent === start.percent) delete axes[axis]
+            }
+            if (!Object.keys(axes).length) delete gapBasis[color]
+          }
+        })
+      }
+      function restoreDraft(data) {
+        const next = validate(data.edits)
+        if (data.lineup) lineup = readLineup(data.lineup)
+        const valid =
+          Number.isInteger(data.group) &&
+          data.group >= 50 &&
+          data.group <= 150 &&
+          Array.isArray(data.basis) &&
+          data.basis.length === next.length &&
+          data.basis.every(
+            (v, i) => Number.isFinite(v) && v > 0 && v <= 400 && scaled(v, data.group) === next[i].percent,
+          )
+        group = valid ? data.group : 100
+        basis = valid ? data.basis : next.map((e) => e.percent)
+        edits = next
+      }
+      function changeGroup(value, mode) {
+        const next = clamp(Math.round(value), 50, 150)
+        if (next === group) return
+        if (mode) saveAction(mode)
+        else {
+          snapshot()
+          working = ''
+        }
+        group = next
+        edits.forEach((unit, i) => resizeUnit(unit, scaled(basis[i], group)))
+        original = false
+        refresh()
+        store()
+      }
+      function groupControls() {
+        $('groupValue').textContent = '%' + group
+        $('group').value = group
+        $('smaller').disabled = group <= 50
+        $('bigger').disabled = group >= 150
+        $('groupReset').disabled = group === 100
+        const limited = basis.filter((v, i) => Math.round((v * group) / 100) !== edits[i].percent).length
+        $('groupInfo').textContent = original
+          ? 'Şu an oyundaki boyutları görüyorsun.'
+          : limited
+            ? limited + ' karakter %40 veya %200 sınırında.'
+            : group === 100
+              ? 'Başlangıç boyutları %100 kabul edilir.'
+              : 'Tüm kadro %' + Math.abs(100 - group) + (group < 100 ? ' küçüldü.' : ' büyüdü.')
+        $('restore').hidden = !initial
+      }
+      if (initial) {
+        if (!initial.lineup) initial.view = { ...initial.view, count: String(roster.length) }
+        initial.lineup ??= sample()
+        settings(initial.view)
+        restoreDraft({ edits: readFile(initial), group: initial.group, basis: initial.basis, lineup: initial.lineup })
+      }
+      try {
+        const state = JSON.parse(localStorage.getItem(key))
+        if (state) {
+          restoreDraft(state)
+          settings(state.view)
+          if (Number.isInteger(state.active) && roster[state.active]) active = state.active
+        }
+      } catch {}
+      function snapshot() {
+        const str = JSON.stringify(draft())
+        if (str === historyStack.at(-1)?.str) return
+        historyStack.push({ str, active, view: view() })
+        if (historyStack.length > 90) historyStack.shift()
+      }
+      function saveAction(id) {
+        if (id !== working) snapshot()
+        working = id
+      }
+      function showData() {
+        return {
+          schema,
+          group,
+          basis: [...basis],
+          lineup,
+          game: 'Clockwork Carnival',
+          style: 'Pop V2',
+          view: { ...view(), count: String(troopCount()) },
+          boardWidth: 360,
+          scaleAtView: round(fieldScale * ratio()),
+          changed: roster.filter((_, i) => edited(i)).length,
+          units: roster.map((unit, i) => {
+            const { percent, note, gapBasis } = edits[i],
+              f = form(i)
+            return {
+              artId: unit.id,
+              name: unit.name,
+              unitType: unit.forms[0].type,
+              formTypes: unit.forms.map((g) => g.type),
+              isSummon: f.sub,
+              percent,
+              multiplier: percent / gamePercent(i),
+              currentCastScale: round((unit.cast * gamePercent(i)) / 100),
+              suggestedCastScale: round((unit.cast * percent) / 100),
+              currentFramePx: round(pixels(i)),
+              suggestedFramePx: round(pixels(i, percent)),
+              ...(spaced(i) ? { extraGapPx: edits[i].extraGapPx } : {}),
+              ...(Object.keys(gapBasis).length ? { gapBasis } : {}),
+              note,
+            }
+          }),
+        }
+      }
+      function loadData(data) {
+        const next = readFile(data)
+        const formation = data.lineup ? readLineup(data.lineup) : { ...lineup, mode: 'spread' }
+        snapshot()
+        working = ''
+        restoreDraft({ edits: next, group: data.group, basis: data.basis })
+        lineup = formation
+        settings(data.view)
+        original = false
+        refresh()
+        store()
+      }
+      function download(url, filename) {
+        const a = make('a')
+        a.href = url
+        a.download = filename
+        document.body.append(a)
+        a.click()
+        a.remove()
+      }
+      function instantCanvas(c) {
+        c.width = 300
+        c.height = 320
+        c.style.width = '150px'
+        c.style.height = '160px'
+        c.setAttribute('aria-hidden', 'true')
+        return c
+      }
+      function bindResize(btn, i, side) {
+        const selected = () => active === i && (side === undefined || side === +$('team').value)
+        btn.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 || drag) return
+          if (e.pointerType === 'touch' && !selected()) return
+          e.preventDefault()
+          choose(i, side)
+          btn.focus({ preventScroll: true })
+          btn.setPointerCapture(e.pointerId)
+          drag = { y: e.clientY, p: edits[i].percent, id: e.pointerId, i }
+        })
+        btn.addEventListener('pointermove', (e) => {
+          if (!drag || drag.id !== e.pointerId || i !== drag.i) return
+          const distance = drag.y - e.clientY
+          if (Math.abs(distance) < 2 && !drag.moved) return
+          drag.moved = true
+          adjust(drag.p + distance, 'drag')
+        })
+        function release(e) {
+          if (drag?.id === e.pointerId) {
+            drag = null
+            working = ''
+            refresh()
+          }
+        }
+        for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) btn.addEventListener(k, release)
+        btn.onclick = () => {
+          if (!selected()) choose(i, side)
+        }
+        btn.ondblclick = () => {
+          choose(i, side)
+          adjust(gamePercent(i))
+        }
+        btn.onkeydown = (e) => {
+          if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault()
+            if (!selected()) choose(i, side)
+            adjust(
+              edits[i].percent + (e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 5 : 1),
+              'key',
+            )
+          }
+        }
+        btn.onkeyup = () => (working = '')
+      }
+      const tiles = roster.map(({ name }, i) => {
+        const btn = make('button', 'tile')
+        const c = instantCanvas(make('canvas')),
+          caption = make('b'),
+          amount = make('output')
+        caption.textContent = name
+        btn.append(c, caption, amount)
+        btn.title = name + ' · Yukarı / aşağı sürükle'
+        bindResize(btn, i)
+        $('tiles').append(btn)
+        return { btn, c, amount }
+      })
+      const rule = make('div', 'ruler')
+      rule.innerHTML = '<i></i><span>32 px</span>'
+      $('tiles').append(rule)
+      instantCanvas($('old'))
+      instantCanvas($('new'))
+      function actorFor(i, x, y, side = +$('team').value) {
+        const f = form(i),
+          pose = $('pose').value
+        return {
+          ...f,
+          x,
+          y: y - 7,
+          side,
+          uid: i + 1,
+          aimX: 0,
+          aimY: side ? 1 : -1,
+          face: side ? -1 : 1,
+          a: {},
+          b: { unitBehaviour: { selfDestruct: f.destruct } },
+          moving: pose === 'run',
+          speed: 30,
+          swipe: pose === 'attack' ? 0.18 : 0,
+          age: 3,
+          top: 10,
+          hp: 10,
+          received: 1,
+          dealt: 1,
+          wind: 0,
+          flash: 0,
+          pushX: 0,
+          pushY: 0,
+          stride: Math.PI / 4 - (i + 1) * 7,
+        }
+      }
+      function drawActor(c, i, pct) {
+        ctx = c.getContext('2d')
+        ctx.setTransform(2, 0, 0, 2, 0, 0)
+        ctx.clearRect(0, 0, 150, 160)
+        const u = actorFor(i, 75, 148)
+        actorPaint(u, 1, fieldScale * ratio(), undefined, pct)
+      }
+      // Rows store art IDs, since the two summoned bees share a unit type.
+      function changeTeam(rows, selected) {
+        snapshot()
+        lineup.teams[+$('team').value] = rows
+        choose(artIndex.get(selected) ?? active)
+      }
+      function moveSet(step) {
+        const current = currentSet()
+        const page = current < 0 ? (step > 0 ? 0 : sets.length - 1) : (current + step + sets.length) % sets.length
+        const rows = rowsForSet(page)
+        changeTeam(rows, rows[0].artId)
+        $('lines').scrollTop = 0
+      }
+      function pickSide(side) {
+        $('team').value = side
+        const selected = team().find((row) => row.artId === roster[active].id) ?? team()[0]
+        choose(artIndex.get(selected?.artId) ?? active)
+      }
+      function characterOptions(select, current) {
+        const used = new Set(team().map((r) => r.artId))
+        select.replaceChildren()
+        if (current === undefined) select.add(new Option('＋ Karakter ekle', ''))
+        for (const { name, id } of roster) {
+          if (!used.has(id) || id === current) select.add(new Option(name, id))
+        }
+        select.value = current ?? ''
+      }
+      function buildRow({ artId }, index) {
+        const row = $('troopRow').content.firstElementChild.cloneNode(true)
+        const i = artIndex.get(artId)
+        const name = roster[i].name
+        const select = row.querySelector('select')
+        const count = row.querySelector('input')
+        const button = (selector, label, action) => {
+          const el = row.querySelector(selector)
+          el.title = label
+          el.setAttribute('aria-label', label)
+          el.onclick = action
+        }
+        const update = (value) => {
+          const n = clamp(Math.round(value), 1, 30)
+          const entry = team()[index]
+          count.value = entry.count
+          if (!Number.isFinite(n) || entry.count === n) return
+          const next = team().slice()
+          next[index] = { artId, count: n }
+          changeTeam(next, artId)
+        }
+        characterOptions(select, artId)
+        select.setAttribute('aria-label', (index + 1) + '. karakter')
+        select.onchange = () => {
+          const next = team().slice()
+          next[index] = { artId: +select.value, count: next[index].count }
+          changeTeam(next, +select.value)
+        }
+        count.setAttribute('aria-label', name + ' adedi')
+        count.onchange = () => update(count.valueAsNumber)
+        count.onkeydown = (e) => { if (e.key === 'Enter') count.blur() }
+        button('.portrait', name + ' boyutunu ayarla', () => choose(i))
+        button('.decrease', 'Bir ' + name + ' çıkar', () => update(team()[index].count - 1))
+        button('.increase', 'Bir ' + name + ' ekle', () => update(team()[index].count + 1))
+        button('.erase', name + ' grubunu kaldır', () => {
+          const next = team().filter((r) => r.artId !== artId)
+          changeTeam(next, active === i ? (next[index] ?? next.at(-1))?.artId : roster[active].id)
+        })
+        return row
+      }
+      let visibleRows
+      function lineupControls() {
+        $('lineup').hidden = !custom()
+        $('total').hidden = !custom()
+        $('count').hidden = custom()
+        if (!custom()) return
+        $('total').textContent = troopCount() + ' · Otomatik'
+        $('mixed').checked = lineup.mixed[+$('team').value]
+        for (const [side, id] of ['blue', 'red'].entries()) {
+          $(id).setAttribute('aria-pressed', String(side === +$('team').value))
+          $(id).firstElementChild.textContent = total(lineup.teams[side])
+        }
+        const rows = team()
+        const page = currentSet()
+        $('whichSet').textContent = page < 0 ? 'Özel' : (page + 1) + ' / ' + sets.length
+        const signature = $('team').value + '/' + rows.map((row) => row.artId).join(',')
+        // Preserve focus on the stepper while changing a quantity.
+        if (signature !== visibleRows) {
+          visibleRows = signature
+          $('lines').replaceChildren(...rows.map(buildRow))
+          characterOptions($('addType'))
+          $('addType').disabled = rows.length === roster.length
+        }
+        $('solo').textContent = 'Sadece ' + roster[active].name
+        $('solo').disabled = rows.length === 1 && rows[0].artId === roster[active].id
+        rows.forEach(({ artId, count }, index) => {
+          const row = $('lines').children[index]
+          const input = row.querySelector('input')
+          if (document.activeElement !== input || count !== input.valueAsNumber) input.value = count
+          row.querySelector('.decrease').disabled = count <= 1
+          row.querySelector('.increase').disabled = count >= 30
+          row.querySelector('.portrait').setAttribute('aria-pressed', String(artId === roster[active].id))
+          const gap = edits[artIndex.get(artId)].extraGapPx[colors[+$('team').value]]
+          row.querySelector('.portrait').classList.toggle('spaced', hasGap(gap))
+          if (loaded) {
+            const c = row.querySelector('canvas').getContext('2d')
+            c.clearRect(0, 0, 56, 56)
+            performers.still(c, form(artIndex.get(artId)).art, 28, 28, 54, 54, +$('team').value)
+          }
+        })
+      }
+      $('blue').onclick = () => pickSide(0)
+      $('red').onclick = () => pickSide(1)
+      $('prevSet').onclick = () => moveSet(-1)
+      $('nextSet').onclick = () => moveSet(1)
+      $('addType').onchange = (e) => {
+        if (!e.target.value) return
+        const artId = +e.target.value
+        changeTeam([...team(), { artId, count: batchSize }], artId)
+        $('lines').scrollTop = $('lines').scrollHeight
+      }
+      $('solo').onclick = () => {
+        const artId = roster[active].id
+        const count = team().find((row) => row.artId === artId)?.count ?? batchSize
+        changeTeam([{ artId, count }], artId)
+      }
+      $('mixed').onchange = () => {
+        snapshot()
+        lineup.mixed[+$('team').value] = $('mixed').checked
+        refresh()
+        store()
+      }
+      const field = $('field')
+      const g = field.getContext('2d', { alpha: false })
+      let loaded = false,
+        scene = [],
+        playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
+      let seconds = null,
+        lastTime = 0,
+        ticker
+      const fieldButtons = new Map()
+      function positionButtons() {
+        // Each copy needs a separate hit area. Keep its node during a drag,
+        // even when the selected percentage changes the size of that area.
+        const keep = new Set()
+        for (const { i, side, uid, x, y } of scene) {
+          const key = custom() ? side + '/' + uid : i
+          keep.add(key)
+          let el = fieldButtons.get(key)
+          if (!el) {
+            el = make('button', 'unit')
+            el.setAttribute('aria-label', roster[i].name)
+            bindResize(el, i, custom() ? side : undefined)
+            fieldButtons.set(key, el)
+            $('screen').append(el)
+          }
+          const s = Math.max(30, pixels(i, shown(i)) / ratio())
+          el.style.left = (x / 360) * 100 + '%'
+          el.style.top = ((y + 7 - s * 0.42) / 740) * 100 + '%'
+          el.style.width = (Math.min(54, s) / 360) * 100 + '%'
+          el.setAttribute('aria-pressed', String(i === active && (!custom() || side === +$('team').value)))
+          el.title = roster[i].name + ' · %' + shown(i)
+        }
+        for (const [key, el] of fieldButtons) {
+          if (keep.has(key)) continue
+          el.remove()
+          fieldButtons.delete(key)
+        }
+      }
+      function membersFor(side) {
+        if (custom()) {
+          return lineup.teams[side].flatMap(({ artId, count }) => {
+            const i = artIndex.get(artId)
+            return Array.from({ length: count }, (_, copy) => ({
+              ...actorFor(i, 0, 0, side), i, uid: 1 + i + roster.length * (2 * copy + side),
+            }))
+          })
+        }
+        const split = Math.ceil(roster.length / 2)
+        const start = side === +$('team').value ? 0 : split
+        return roster.slice(start, start + split).map((_, index) => {
+          const i = start + index
+          return { ...actorFor(i, 0, 0, side), i }
+        })
+      }
+      function arrange() {
+        const teams = [membersFor(0), membersFor(1)]
+        const mixed = (side) => custom() && lineup.mixed[side]
+        teams.forEach((members, side) => {
+          if (!mixed(side)) members.sort((a, b) => a.order - b.order || a.type - b.type)
+        })
+        fieldScale = crowdScale({ troops: { length: troopCount() }, packing: 0 })
+        if (lineup.mode === 'spread') {
+          sizeGaps()
+          teams.forEach((members, side) => {
+            for (let r = 0; r < 3; r++) {
+              const row = members.slice(5 * r, 5 * r + 5)
+              row.forEach((u, j) => {
+                u.x = 180 + (j - (row.length - 1) / 2) * 58
+                u.y = side ? 319 - 58 * r : 473 + 58 * r
+              })
+            }
+          })
+        } else {
+          // Establish the game's common scale before applying local spacing.
+          // A crowded row on one side must not resize the opposing army.
+          const layout = () => teams.map((members, side) => rankRows(members, fieldScale, mixed(side)))
+          let ranks = layout()
+          while (fieldScale > 0.8 && ranks.some((rank) => rank.depth > 192)) {
+            fieldScale = Math.max(0.8, fieldScale - 0.04)
+            ranks = layout()
+          }
+          sizeGaps()
+          teams.forEach((members, side) => {
+            const color = colors[side]
+            const gapFor = original ? popGap : u => edits[u.i].extraGapPx[color]
+            placeRows(rankRows(members, fieldScale, mixed(side), gapFor), side)
+          })
+        }
+        scene = teams.flat().sort((a, b) => a.y - b.y)
+        positionButtons()
+      }
+      function shown(i) {
+        return original ? gamePercent(i) : edits[i].percent
+      }
+      function drawHud() {
+        for (const side of [0, 1]) {
+          const x = side ? 180 : 10
+          const grad = g.createLinearGradient(0, 43, 0, 83)
+          grad.addColorStop(0, side ? '#ec5165' : '#5e94fd')
+          grad.addColorStop(1, side ? '#ff8d80' : '#92caff')
+          g.fillStyle = grad
+          g.lineWidth = 1.5
+          g.strokeStyle = '#4c3140'
+          g.beginPath()
+          g.roundRect(x, 43, 170, 40, 11)
+          g.fill()
+          g.stroke()
+          for (let j = 0; j < 4; j++)
+            performers.still(g, side ? 37 : 38, side ? 310 - j * 24 : 50 + j * 24, 99, 24, 24)
+          const members = scene.filter((u) => u.side === side)
+          if (members.length) performers.still(g, members[0].art, side ? 328 : 32, 63, 28, 28, side)
+          g.font = '900 14px Pop'
+          g.textAlign = 'center'
+          g.fillStyle = '#fff9e8'
+          g.lineWidth = 2.2
+          const name = side ? 'Kırmızı' : 'Mavi',
+            caption = name + ' · ' + members.length
+          g.strokeText(caption, x + 85, 68)
+          g.fillText(caption, x + 85, 68)
+        }
+      }
+      function paintField(exporting = false) {
+        const time = seconds ?? 1
+        if (!loaded) return
+        g.setTransform(2, 0, 0, 2, 0, 0)
+        g.fillStyle = '#82ab50'
+        g.fillRect(0, 0, 360, 740)
+        g.drawImage(terrain, 0, 0, 360, 740)
+        drawHud()
+        ctx = g
+        const pose = $('pose').value
+        for (const u of scene) {
+          const progress = (time + u.uid * 0.07) % 1
+          u.stride = seconds === null ? Math.PI / 4 - u.uid * 7 : time * 15
+          if (pose === 'attack') {
+            u.drawTime = 0.28
+            u.wind = seconds !== null && progress < 0.28 ? 0.28 - progress : 0
+            u.swipe = seconds === null ? 0.18 : progress >= 0.28 && progress < 0.46 ? 0.46 - progress : 0
+          }
+          if (u.i === active && !exporting && (!custom() || u.side === +$('team').value)) {
+            const r = Math.max(13, (pixels(u.i, shown(u.i)) / ratio()) * 0.46)
+            g.beginPath()
+            g.ellipse(u.x, u.y + 7, r, 5, 0, 0, 2 * Math.PI)
+            g.strokeStyle = '#5a320f'
+            g.lineWidth = 4
+            g.stroke()
+            g.strokeStyle = '#ffe55a'
+            g.lineWidth = 2.5
+            g.stroke()
+          }
+          actorPaint(u, time, fieldScale, undefined, shown(u.i))
+        }
+      }
+      function animate(now) {
+        if (!playing) return
+        if (now - lastTime >= 60) {
+          seconds = (seconds ?? 1) + Math.min(100, now - lastTime) * 0.001
+          lastTime = now
+          paintField()
+        }
+        ticker = requestAnimationFrame(animate)
+      }
+      function playControl() {
+        const el = $('play')
+        el.textContent = playing ? 'Ⅱ' : '▶'
+        el.title = playing ? 'Animasyonu durdur' : 'Animasyonu oynat'
+        el.setAttribute('aria-label', el.title)
+      }
+      $('play').onclick = () => {
+        playing = !playing
+        playControl()
+        if (playing) ticker = requestAnimationFrame(animate)
+        else cancelAnimationFrame(ticker)
+      }
+      for (const mode of modes) {
+        $(mode).onclick = () => {
+          lineup.mode = mode
+          refresh()
+          store()
+        }
+      }
+      $('fieldPng').onclick = () => {
+        if (!loaded) return
+        paintField(true)
+        // Keep the download in the original click event, including on mobile.
+        download(field.toDataURL(), 'Clockwork-Pop-Saha.png')
+        paintField()
+      }
+      function updateField() {
+        document.querySelector('.layout').style.setProperty('--screenWidth', $('width').value + 'px')
+        for (const mode of modes) $(mode).setAttribute('aria-pressed', String(lineup.mode === mode))
+        $('field').setAttribute('aria-label', 'Pop sahasında ' + (custom() ? troopCount() : roster.length) + ' birlik')
+        arrange()
+        lineupControls()
+        paintField()
+      }
+      function choose(i, side) {
+        if (side !== undefined) $('team').value = side
+        working = ''
+        active = (i + roster.length) % roster.length
+        refresh()
+        store()
+      }
+      function adjust(raw, mode) {
+        if (!Number.isFinite(raw)) return
+        const percent = clamp(Math.round(raw), 40, 200)
+        if (edits[active].percent === percent) return
+        if (mode) saveAction(mode)
+        else {
+          snapshot()
+          working = ''
+        }
+        resizeUnit(edits[active], percent)
+        basis[active] = (percent * 100) / group
+        original = false
+        refresh()
+        store()
+      }
+      // In match view each type appears on just one side of the field.
+      const spacingColor = () => colors[custom() ? +$('team').value : scene.find((u) => u.i === active).side]
+      function spacingControls() {
+        $('spacing').hidden = lineup.mode === 'spread'
+        if ($('spacing').hidden) return
+        const color = spacingColor()
+        const red = color === 'red'
+        const gap = edits[active].extraGapPx[color]
+        $('spacing').classList.toggle('red', red)
+        $('gapTitle').textContent = roster[active].name + (red ? ' · Kırmızı' : ' · Mavi')
+        $('resetGap').disabled = !hasGap(gap)
+        for (const [axis, slider] of Object.entries(gapInputs)) {
+          const v = gap[axis]
+          const display = Math.round(v * 100) / 100
+          const value = (display > 0 ? '+' : '') + String(display).replace('.', ',') + ' px'
+          if (working !== slider.id) slider.max = v <= 18 ? 18 : Math.min(maxGap, Math.ceil(v) + 4)
+          slider.value = v
+          slider.setAttribute('aria-valuetext', value)
+          slider.nextElementSibling.textContent = value
+        }
+      }
+      for (const [axis, slider] of Object.entries(gapInputs)) {
+        slider.oninput = () => {
+          saveAction(slider.id)
+          const color = spacingColor()
+          edits[active].extraGapPx[color][axis] = slider.valueAsNumber
+          delete edits[active].gapBasis[color]?.[axis]
+          original = false
+          refresh()
+          store()
+        }
+        slider.onchange = () => (working = '')
+      }
+      $('resetGap').onclick = () => {
+        snapshot()
+        working = ''
+        const color = spacingColor()
+        edits[active].extraGapPx[color] = noGap()
+        delete edits[active].gapBasis[color]
+        original = false
+        refresh()
+        store()
+      }
+      function flags() {
+        const n = edits.filter((_, j) => edited(j)).length,
+          m = edits.filter((e) => e.note.trim()).length
+        $('counter').textContent = n + ' karakter · ' + m + ' yorum'
+        $('undo').disabled = !historyStack.length
+        $('all').disabled = !n
+      }
+      function refresh() {
+        const a = edits[active],
+          prefix = original ? 'Oyundaki boyutlar' : 'Önerilen boyutlar'
+        groupControls()
+        updateField()
+        spacingControls()
+        $('original').setAttribute('aria-pressed', String(original))
+        $('original').textContent = original ? 'Önerime dön' : 'Oyundakini gör'
+        $('tiles').setAttribute('aria-label', prefix)
+        let max = 0
+        tiles.forEach(({ btn, c, amount }, i) => {
+          const pct = shown(i)
+          amount.textContent = '%' + pct
+          btn.setAttribute('aria-pressed', String(i === active))
+          btn.setAttribute('aria-label', roster[i].name + ', yüzde ' + pct)
+          btn.classList.toggle('noted', !!edits[i].note.trim())
+          btn.classList.toggle('changed', pct !== gamePercent(i))
+          drawActor(c, i, pct)
+          max = Math.max(max, pixels(i, pct))
+        })
+        const frame = pixels(active, a.percent)
+        const factor = $('pose').value === 'attack' ? 1.12 : 1
+        const size = Math.max(innerWidth >= 942 ? 110 : innerWidth < 642 ? 92 : 98, Math.ceil(max * factor + 54))
+        if (!drag || size >= parseInt($('tiles').style.getPropertyValue('--row') || 0))
+          $('tiles').style.setProperty('--row', size + 'px')
+        rule.firstElementChild.style.width = 32 * ratio() + 'px'
+        rule.lastElementChild.textContent = '32 px'
+        $('jump').textContent = roster[active].name + ' · %' + a.percent + '   /   Düzenle ve yorumla ↑'
+        $('title').textContent = roster[active].name
+        $('oldPx').textContent = px(pixels(active))
+        $('newPx').textContent = px(frame)
+        document
+          .querySelector('.compare')
+          .style.setProperty('--cmp', Math.max(96, Math.ceil(frame * factor) + 48) + 'px')
+        const current = gamePercent(active)
+        drawActor($('old'), active, current)
+        drawActor($('new'), active, a.percent)
+        $('delta').textContent =
+          a.percent === current
+            ? 'Aynı boy'
+            : '%' + Math.round(Math.abs(a.percent - current) * 100 / current) + (a.percent > current ? ' büyük' : ' küçük')
+        $('range').value = a.percent
+        if (document.activeElement !== $('value') || working !== 'number') $('value').value = a.percent
+        $('reset').disabled = a.percent === current
+        if ($('note').value !== a.note) $('note').value = a.note
+        $('noteTitle').textContent = roster[active].name + ' için yorum'
+        $('description').textContent =
+          prefix + ' · ' + label('width') + ' · ' + countLabel() + ' birlik · Piksel değerleri çizim alanıdır.'
+        if (innerWidth <= 675)
+          $('hint').textContent =
+            'Bir karaktere dokun. Seçili karakteri yukarı veya aşağı sürükle. Yorum ve indirme alanı yukarıda.'
+        else
+          $('hint').textContent =
+            'Boyut için ↑ ↓ tuşlarını kullan veya karakteri yukarı ve aşağı sürükle. Çift tıklayarak oyundaki boyuta dön.'
+        flags()
+      }
+      $('group').oninput = (e) => changeGroup(+e.target.value, 'batch')
+      $('group').onchange = () => (working = '')
+      $('smaller').onclick = () => changeGroup(group - 5)
+      $('bigger').onclick = () => changeGroup(group + 5)
+      $('groupReset').onclick = () => changeGroup(100)
+      $('restore').onclick = () => loadData(initial)
+      $('prev').onclick = () => choose(active - 1)
+      $('next').onclick = () => choose(active + 1)
+      $('more').onclick = () => adjust(edits[active].percent + 5)
+      $('less').onclick = () => adjust(edits[active].percent - 5)
+      $('reset').onclick = () => adjust(gamePercent(active))
+      $('original').onclick = () => {
+        original = !original
+        refresh()
+      }
+      $('range').oninput = (e) => adjust(Number(e.target.value), 'range')
+      $('value').oninput = (e) => {
+        const v = e.target.valueAsNumber
+        if (v >= 40 && v <= 200) adjust(v, 'number')
+      }
+      $('value').onkeydown = (e) => {
+        if (e.key === 'Enter') e.target.blur()
+      }
+      $('value').onblur = (e) => {
+        working = ''
+        if (e.target.value) adjust(e.target.valueAsNumber)
+        e.target.value = edits[active].percent
+      }
+      $('range').onchange = () => (working = '')
+      $('note').oninput = (e) => {
+        saveAction('text')
+        edits[active].note = e.target.value
+        tiles[active].btn.classList.toggle('noted', !!e.target.value.trim())
+        flags()
+        store()
+      }
+      $('note').onblur = () => (working = '')
+      $('undo').onclick = () => {
+        const entry = historyStack.pop()
+        if (!entry) return
+        working = ''
+        restoreDraft(JSON.parse(entry.str))
+        active = entry.active
+        settings(entry.view)
+        original = false
+        refresh()
+        store()
+      }
+      $('jump').onclick = () => $(custom() ? 'lineup' : 'panel').scrollIntoView({ block: 'start' })
+      $('back').onclick = () => $('group').scrollIntoView({ block: 'center' })
+      $('info').onclick = () => $('details').showModal()
+      $('all').onclick = () => $('confirmReset').showModal()
+      $('clear').onclick = () => {
+        snapshot()
+        working = ''
+        restoreDraft({ edits: gameDefaults() })
+        original = false
+        $('confirmReset').close()
+        refresh()
+        store()
+      }
+      for (const id of selects)
+        $(id).onchange = () => {
+          if (id === 'team' && custom()) return pickSide(+$('team').value)
+          if (id === 'pose') seconds = null
+          refresh()
+          store()
+        }
+      $('export').onclick = () => {
+        const raw = JSON.stringify(showData(), null, 2)
+        download('data:application/json;charset=utf-8,' + encodeURIComponent(raw), 'Clockwork-Pop-Boyutlar.json')
+        $('msg').textContent = 'JSON indirme engellenirse “Metin olarak al”ı kullan.'
+      }
+      $('import').onclick = () => $('file').click()
+      $('file').onchange = async (e) => {
+        const file = e.target.files[0]
+        if (!file) return
+        try {
+          if (file.size > 1500000) throw Error()
+          loadData(JSON.parse(await file.text()))
+          $('msg').textContent = 'Boyutlar, aralıklar ve yorumlar yüklendi.'
+        } catch {
+          $('msg').textContent = 'Dosya geçersiz. Bu atölyeden indirdiğin JSON dosyasını seç.'
+        }
+        e.target.value = ''
+      }
+      $('copy').onclick = () => {
+        $('textOut').value = JSON.stringify(showData(), null, 2)
+        $('clip').textContent = 'Metni kopyala'
+        $('transfer').showModal()
+        $('textOut').select()
+      }
+      $('clip').onclick = async () => {
+        $('textOut').select()
+        try {
+          await navigator.clipboard.writeText($('textOut').value)
+          $('clip').textContent = 'Kopyalandı'
+        } catch {
+          $('clip').textContent = document.execCommand('copy') ? 'Kopyalandı' : 'Metni seçip kopyala'
+        }
+      }
+      function sheet() {
+        const cols = 6,
+          w = 840,
+          cell = 132
+        const max = Math.max(...edits.map((e, i) => pixels(i, e.percent)))
+        const h = Math.max(110, Math.ceil(max * 1.15 + 61))
+        const H = h * 5 + 126
+        const out = make('canvas')
+        out.width = w
+        out.height = H
+        const g = out.getContext('2d')
+        g.fillStyle = '#312850'
+        g.fillRect(0, 0, w, H)
+        g.fillStyle = '#ffcf62'
+        g.font = '900 14px Pop'
+        g.fillText('CLOCKWORK CARNIVAL   /   POP V2', 24, 28)
+        g.fillStyle = '#fff8ea'
+        g.font = '900 25px Pop'
+        g.fillText('Karakter boyutları', 24, 59)
+        g.textAlign = 'right'
+        g.font = '750 14px system-ui'
+        g.fillText(
+          label('team') +
+            ' takım   ·   ' +
+            label('tier') +
+            '   ·   ' +
+            label('pose') +
+            '   ·   ' +
+            countLabel() +
+            ' birlik   ·   ' +
+            label('width'),
+          w - 24,
+          56,
+        )
+        g.fillStyle = '#b9ac91'
+        g.beginPath()
+        g.roundRect(16, 76, w - 32, h * 5 + 6, 12)
+        g.fill()
+        g.save()
+        g.clip()
+        const fieldW = w - 32,
+          fieldH = h * 5 + 6
+        g.drawImage(terrain, 16 - fieldW * 0.15, 76 - fieldH * 0.395, fieldW * 1.3, fieldH * 1.79)
+        g.restore()
+        g.textAlign = 'center'
+        const buffer = instantCanvas(make('canvas'))
+        for (let row = 0; row < 5; row++) {
+          const y = 77 + (1 + row) * h - 46
+          g.strokeStyle = 'rgba(60,38,41,.28)'
+          g.setLineDash([3, 4])
+          g.beginPath()
+          g.moveTo(29, y + 0.5)
+          g.lineTo(w - 29, y + 0.5)
+          g.stroke()
+          for (let col = 0; col < 6; col++) {
+            const i = row * cols + col,
+              x = 24 + col * cell + cell / 2
+            if (i === 29) {
+              g.setLineDash([])
+              g.strokeStyle = '#443448'
+              g.lineWidth = 1
+              const len = 16 * ratio()
+              g.beginPath()
+              g.moveTo(x - len, y - 11)
+              g.lineTo(x + len, y - 11)
+              g.moveTo(x - len, y - 16)
+              g.lineTo(x - len, y - 6)
+              g.moveTo(x + len, y - 16)
+              g.lineTo(x + len, y - 6)
+              g.stroke()
+              g.fillStyle = '#392747'
+              g.font = '750 12px system-ui'
+              g.fillText('32 px', x, y + 17)
+              continue
+            }
+            drawActor(buffer, i, edits[i].percent)
+            g.drawImage(buffer, x - 75, y - 148, 150, 160)
+            g.fillStyle = '#392747'
+            g.font = '900 15px Pop'
+            g.fillText(roster[i].name, x, y + 21)
+            g.fillStyle = edits[i].percent === gamePercent(i) ? '#473c34' : '#432076'
+            g.font = '750 12px system-ui'
+            g.fillText('%' + edits[i].percent + '    ' + px(pixels(i, edits[i].percent)), x, y + 37)
+          }
+        }
+        g.fillStyle = '#fff8e9'
+        g.textAlign = 'left'
+        g.font = '600 12px system-ui'
+        g.fillText(
+          '26 karakter + 3 yardımcı    /    Yüzdeler ilk Pop çizimine göredir. Piksel değerlerine çizimin saydam kenarları dahildir.',
+          24,
+          H - 15,
+        )
+        return out
+      }
+      $('png').onclick = () => download(sheet().toDataURL(), 'Clockwork-Pop-Boyutlar.png')
+      refresh()
+      window.addEventListener('load', refresh)
+      Promise.all([performers.ready, terrain.decode(), document.fonts.ready])
+        .then(() => {
+          loaded = true
+          playControl()
+          refresh()
+          store()
+          window.addEventListener('resize', refresh)
+          window.readyForReview = true
+          if (playing) ticker = requestAnimationFrame(animate)
+        })
+        .catch((e) => {
+          $('msg').textContent = 'Görseller yüklenemedi. HTML dosyasını tarayıcıda aç.'
+          console.error(e)
+        })
+    </script>
+  </body>
+</html>

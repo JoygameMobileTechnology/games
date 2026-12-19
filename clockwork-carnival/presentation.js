@@ -23,7 +23,7 @@ function offerLine(k, v) {
   return columns(
     img(t?.art ?? (k === 'BitPackDiamond' ? 43 : currency(k)), 31),
     resourceLabel(k),
-    t ? t.name : fmt(v),
+    t ? nameTag(t.type) : fmt(v),
   )
 }
 function rankName(elo) {
@@ -44,7 +44,7 @@ function rankOutcome(r) {
    ${section(old === current ? current : old + ' → ' + current)}
    ${bar(P.elo, ladder().maxElo, fmt(prior) + ' → ' + fmt(P.elo) + ' Elo')}
    ${row(img(0, 38), P.shield + ' / 3 shields', small(P.shield < r.wasShield ? 'Protected!' : ladder().canDemoteFromHere ? 'Demotion possible' : 'Tier floor'))}
-   ${crest ? pop('crestReward', img(47, 24) + current + ' crest', 'gold') : small(crossed.length ? crossed.map(rewardText).join(' • ') : 'Best rating • ' + fmt(P.high))}
+   ${crest ? pop('crestReward', img(47, 24) + current + ' crest', 'gold') : small(crossed.length ? crossed.map(rewardLabel).join(' • ') : 'Best rating • ' + fmt(P.high))}
    ${columns(tr('Coins', 'Altın'), r.base + ' + ' + r.bonus, img(32, 22) + fmt(r.base + r.bonus))}
    ${r.extra ? B('bonus', r.claimed ? 'Claimed ✓' : '+' + r.extra.bits + ' cards • +' + r.extra.amount + ' ' + resourceLabel(r.extra.k), 'green') : ''}
    </section>
@@ -69,7 +69,7 @@ function awardPage(v, r, compact = false) {
     }
   }
   const pct = (x) => Number((x * 100).toFixed(1)) + '%'
-  let caption = name(id),
+  let caption = compact ? t.name : nameTag(id),
     effect = r.text,
     detail = owned(id) ? tr('Owned • Level ', 'Seviye ') + P.lv[id] : 'Eligible in chests',
     art = t.art
@@ -160,7 +160,7 @@ function upgradePage(t) {
   return `<article class="won">
     ${wallet()}${img(art, 169)}
     <h2 class="levelToken">${level}</h2>
-    ${section(name(sel) + tr(' Level Up!', ' Seviye Atladı!'))}
+    ${section(nameTag(sel) + tr(' Level Up!', ' Seviye Atladı!'))}
     <div class="deltas">${html(now.slice(0, 2), ([label, value], i) => {
       const caption = tr(label, (t.raw ? ['Etki 1', 'Etki 2'] : ['Can', 'Hasar'])[i])
       return `<div class="delta">${statIcon(t.raw ? 'skill' : i ? 'damage' : 'hp')}
@@ -238,7 +238,7 @@ function animateUpgrade() {
 function masteryPage(r) {
   let gains = r.gains || r.deck.map(() => r.mp)
   return `<div class="prize">${big(tr('Mastery', 'Ustalık'))}
-    ${grid(html(r.deck, (id, i) => B('masterBoost ' + id, `${img(U[id].art, 60)}<span>${name(id)}</span><b>${!gains[i] && P.mp[id] === 10000 ? 'MAX' : '+' + gains[i]}</b>${bar(P.mp[id], U[id].track.find((g) => g.gate > P.mp[id])?.gate || 10000, P.mp[id] + ' pts')}`, 'receipt')))}
+    ${grid(html(r.deck, (id, i) => B('masterBoost ' + id, `${img(U[id].art, 60)}${nameTag(id)}<b>${!gains[i] && P.mp[id] === 10000 ? 'MAX' : '+' + gains[i]}</b>${bar(P.mp[id], U[id].track.find((g) => g.gate > P.mp[id])?.gate || 10000, P.mp[id] + ' pts')}`, 'receipt')))}
     <div class="pool">${img(34, 54)}<h2>+${sum(gains)}</h2></div>
     ${B('toResult', tr('Back to summary', 'Özete dön'), 'green')}</div>`
 }
@@ -566,7 +566,7 @@ function receiptRows() {
     if (P.roadReady)
       rows.push({
         art: U[10].art,
-        label: tr('Claim Bell Mortar on the midway', 'Ana ekrandan Bell Mortar’ı al'),
+        label: tr('Claim ' + U[10].name + ' on the midway', 'Ana ekrandaki ödülü al · ' + U[10].name),
       })
     if (!rows.length) rows.push({ art: 36, label: tr('Tickets', 'Bilet') + ' · ' + P.tickets })
   }
@@ -575,8 +575,11 @@ function receiptRows() {
 function receiptHTML(rows) {
   return html(
     rows,
-    (x) =>
-      `<div>${img(x.art, 24)}<span>${safe(x.label)}${x.detail ? small(safe(x.detail)) : ''}</span></div>`,
+    (x) => {
+      const t = performers.has(x.art) && T[baseArt(x.art)]
+      const label = t ? safe(x.label).replace(t.name, nameTag(t.type)) : safe(x.label)
+      return `<div>${img(x.art, 24)}<span>${label}${x.detail ? small(safe(x.detail)) : ''}</span></div>`
+    },
   )
 }
 function victoryShow() {

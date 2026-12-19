@@ -34,8 +34,31 @@ const B = (action, label, cls = '') => `<button class="${cls}" data-a="${action}
   grid = (s, n = 4) => `<div class="grid" style="--cols:${n}">${s}</div>`,
   bar = (p, n, l = '') =>
     `<div class="bar"><span style="width:${clamp(p / n, 0, 1) * 100}%"></span><b>${l || fmt(p) + ' / ' + fmt(n)}</b></div>`
-const name = (id) => (stress ? 'İğneci Şövalye' : U[id]?.name || 'Toy'),
-  currency = (k) => ({ Coin: 32, Gem: 33, Chip: 35, Dice: 45 })[k] ?? 36,
+const name = (id) => {
+  if (stress) return 'İğneci Şövalye'
+  const t = U[id], role = castStyle.active.roles?.[t?.art]
+  return role ? tr(role[0], role[1]) : t?.name || 'Toy'
+}
+function nameTag(id, tag = 'span') {
+  return `<${tag} data-performer="${id}">${safe(name(id))}</${tag}>`
+}
+function abilityText(art) {
+  const role = castStyle.active.roles?.[art]
+  return role?.[2] ? tr(role[2], role[3]) : tr(acts[art], actsTR[art])
+}
+// Update the open screen in place. Re-dealing or rebuilding a modal on a
+// shortcut would interrupt selection, animations and scroll position.
+function refreshCastText() {
+  for (const label of root.querySelectorAll('[data-performer]')) {
+    const card = label.closest('.collectible')
+    const next = name(+label.dataset.performer)
+    if (card) card.ariaLabel = card.ariaLabel.replace(label.textContent, next)
+    label.textContent = next
+  }
+  for (const tip of root.querySelectorAll('[data-ability]'))
+    tip.textContent = abilityText(+tip.dataset.ability)
+}
+const currency = (k) => ({ Coin: 32, Gem: 33, Chip: 35, Dice: 45 })[k] ?? 36,
   owned = (id) => P.lv[id] > 0,
   scenery = (i) => `<img class="venue" src="art/v${i}.webp">`,
   tr = (a, b) => (P.lang === 'Türkçe' || stress ? b : a)
@@ -111,12 +134,13 @@ function hearts(side, final = false) {
 function tray(c, i) {
   let t = U[c.base],
     art = formArt(t, t.forms.indexOf(c.cardEffect === 2 ? c.parent : c.UnitType))
+  const cast = castStyle.icon(art, 77, false, c.cardEffect ? 1 : c.MinAmount)
   let label = ['+' + c.MinAmount, tr('Upgrade', 'Geliştir'), '×' + c.Multiplier, tr('Merge', 'Birleştir')][
     c.cardEffect
   ]
   return B(
     'pick ' + i,
-    `<div class="shine"></div><b class="pickLevel">L${P.lv[c.base]}</b><div class="stars">${'✦'.repeat(1 + t.g.Rarity)}</div><div class="cluster">${img(art, 77)}</div><div class="label"><strong>${label}</strong><span>${name(c.base)}</span></div>`,
+    `<div class="shine"></div><b class="pickLevel">L${P.lv[c.base]}</b><div class="stars">${'✦'.repeat(1 + t.g.Rarity)}</div><div class="cluster">${cast}</div><div class="label"><strong>${label}</strong>${nameTag(c.base)}</div>`,
     'choice eff' + c.cardEffect + ' pos' + i,
   )
 }
@@ -152,11 +176,41 @@ function finalHeart(m) {
   ${html(seq(7), (i) => `<span class="heartRain" style="--i:${i};--dx:${(i - 3) * 32}px">${img(37, 24)}</span>`)}
   ${B('pause', 'Ⅱ', 'endPause')}</div>`
 }
-function pairing() {
-  return `<div class="duel"><div class="roulette"><div class="roll">${html(T.slice(0, 9), (t) => img(t.art, 76))}</div>
-    <h2>${tr('Finding a rival •••', 'Rakip aranıyor •••')}</h2></div>
-    <div class="arrive">${img(M ? U[M.decks[1][0]].art : 9, 88, true)}<h2>${M?.rival || 'Rival'}</h2>${small('★ ' + (M?.profile.rating ?? P.elo))}</div>
-    ${big('VS')}${row(img(P.avatar, 95))}<h2>${safe(P.name)}</h2>${small('★ ' + (view === 'rankPair' ? P.elo : P.tickets))}</div>`
+function pairing(spinMs) {
+  const ranked = view === 'rankPair'
+  const rating = ranked ? P.elo : P.tickets
+  const targetArt = ranked ? 45 : M ? U[M.decks[1][0]].art : 9
+  function ticket(kind, art, label, score) {
+    return `<div class="duelCard ${kind}"${kind === 'candidate' ? ' aria-hidden="true"' : ''}>
+      <div class="duelPortrait">${img(art, 66, kind !== 'player')}</div>
+      <div class="duelName${label.length > 8 ? ' compact' : ''}">${safe(label)}</div>
+      <div class="duelScore">${img(ranked ? 47 : 36, 21)}${score}</div>
+    </div>`
+  }
+  // Cosmetic candidates must not advance the seeded match. The last ticket
+  // belongs to the match itself and stays in the same strip through the stop.
+  const previews = [
+    ['Mina', 6], ['Atlas', -9], ['Rory', 17], ['Nova', 3],
+    ['Bruno', -12], ['Ivy', 8], ['Finn', -4], ['Cleo', 11],
+  ]
+  const reel = html(previews, (_, i) => {
+    const [label, offset] = previews[(i + P.played) % previews.length]
+    const art = (targetArt + T.length - previews.length + i) % T.length
+    return ticket('candidate', art, label, Math.abs(rating + offset))
+  })
+  // Ranked decks and opponent ratings are decided after team selection.
+  const target = ranked
+    ? ticket('winner', targetArt, tr('Team draft', 'Takım seçimi'), tr('Ranked', 'Dereceli'))
+    : ticket('winner', targetArt, M?.rival ?? tr('Rival', 'Rakip'), M?.profile.rating ?? rating)
+  return `<div class="duel" style="--spin:${spinMs}ms">
+    <div class="roulette"><div class="roll">${reel}${target}</div></div>
+    ${big('VS')}
+    ${ticket('player', P.avatar, P.name, rating)}
+    <div class="duelTitle">
+      <span>${tr('Finding a rival…', 'Rakip aranıyor…')}</span>
+      <span>${tr('Rival found!', 'Rakip bulundu!')}</span>
+    </div>
+  </div>`
 }
 // Shared face for the collection, equipment, victory and tin reveals.
 function cardFace(id, { equipped = false, amount = 0, reward = false } = {}) {
@@ -185,7 +239,7 @@ function cardFace(id, { equipped = false, amount = 0, reward = false } = {}) {
        <i></i><b>${lv || '★'}</b>${full ? '<em class="maxLevel">MAX</em>' : '<em>↑</em>'}
      </span>`
   return `<span class="collectible rarity${t.g?.Rarity || 0} ${locked ? 'sealedCard' : ''} ${can ? 'can' : ''}" aria-label="${safe(name(id))} · ${status}">
-    ${img(t.art, 60)}${seal}<strong>${name(id)}</strong>${foot}
+    ${img(t.art, 60)}${seal}${nameTag(id, 'strong')}${foot}
     ${amount ? `<b class="cardGain">+${fmt(amount)}</b>` : ''}
   </span>`
 }
@@ -260,7 +314,7 @@ function detail(which) {
         : t.tickets + tr(' tickets', ' bilet')
   if (sp)
     return (
-      `<div class="portrait"><div><h2>${name(sel)}</h2>${small(lv ? tr('Level ', 'Seviye ') + lv : tr('Locked • ', 'Kilitli • ') + lock)}${small('Cue • ' + t.raw.Charge + ' charges')}${action}</div>${img(t.art, 139)}</div>` +
+      `<div class="portrait"><div>${nameTag(sel, 'h2')}${small(lv ? tr('Level ', 'Seviye ') + lv : tr('Locked • ', 'Kilitli • ') + lock)}${small('Cue • ' + t.raw.Charge + ' charges')}${action}</div>${img(t.art, 139)}</div>` +
       section('Effects') +
       `<p>${cueInfo[sel - 120]}</p>` +
       strip([
@@ -274,7 +328,7 @@ function detail(which) {
     )
   const rarity = tr(rarities[t.g.Rarity], ['Sıradan', 'Nadir', 'Destansı', 'Efsanevi'][t.g.Rarity])
   const top = `<div class="portrait">
-    <div><h2>${name(sel)}</h2><strong>${rarity}</strong>${small(tr(acts[t.art], actsTR[t.art]))}${action}</div>
+    <div>${nameTag(sel, 'h2')}<strong>${rarity}</strong><small data-ability="${t.art}">${abilityText(t.art)}</small>${action}</div>
     ${img(formArt(t, lv >= 10 ? 2 : lv >= 5 ? 1 : 0), 181)}
   </div>`
   let tabs = row(
@@ -412,11 +466,18 @@ const cueInfo = [
   'Leave a pool of ink on defeat.',
   'Explode when defeated.',
 ]
+// Persisted rewards use the original catalogue text. Resolve character
+// names only when rendering a track or receipt for the current style.
+function rewardLabel(x) {
+  if (x['Reward Type'] !== 'Unit') return rewardText(x)
+  const t = T.find(t => t.g.Name === x['Reward Value'])
+  return nameTag(t.type) + (t.availability === 2 ? ' • Pass' : ' in tins')
+}
 function pathPage(k) {
   let a = k === 'road' ? D.road : k === 'command' ? D.command : D.milestones,
     p = k === 'road' ? P.best : k === 'command' ? P.xp : P.high,
     n = a.find((x) => x.Points > p)
-  return `<div class="trackTop">${cross()}${img(k === 'road' ? 36 : k === 'command' ? 39 : 47, 53)}<h2>${k === 'road' ? 'Midway map' : k === 'command' ? 'Commander ' + level() : 'Ranked prizes'}</h2>${bar(p, n?.Points || p)}${k === 'command' ? pop('commandStats', 'View bonuses') : ''}</div><div class="track scroll">${html(a, (x) => (x.ID === 'UnlockSnail' && P.roadReady ? B('claimRoad', img(4, 63) + '50 · Bell Mortar ' + control(0, 32), 'node now roadGift') : `<div class="node ${x === n ? 'now' : ''} ${x.Points <= p ? 'earned' : ''}">${x['Reward Type'] === 'ArenaUnlock' ? scenery(venue(x.Points)) : ''}<b>${fmt(x.Points)} ${P.receipts[x.ID] ? '✓' : ''}</b><span>${rewardText(x)}</span></div>`))}</div>`
+  return `<div class="trackTop">${cross()}${img(k === 'road' ? 36 : k === 'command' ? 39 : 47, 53)}<h2>${k === 'road' ? 'Midway map' : k === 'command' ? 'Commander ' + level() : 'Ranked prizes'}</h2>${bar(p, n?.Points || p)}${k === 'command' ? pop('commandStats', 'View bonuses') : ''}</div><div class="track scroll">${html(a, (x) => (x.ID === 'UnlockSnail' && P.roadReady ? B('claimRoad', img(4, 63) + '50 · ' + nameTag(10) + control(0, 32), 'node now roadGift') : `<div class="node ${x === n ? 'now' : ''} ${x.Points <= p ? 'earned' : ''}">${x['Reward Type'] === 'ArenaUnlock' ? scenery(venue(x.Points)) : ''}<b>${fmt(x.Points)} ${P.receipts[x.ID] ? '✓' : ''}</b><span>${rewardLabel(x)}</span></div>`))}</div>`
 }
 function tinInfo() {
   let p = packData(tin)
@@ -672,7 +733,7 @@ function popup(v) {
       )
     case 'actions':
       return cap(
-        name(sel),
+        nameTag(sel),
         img(t.art, 158) +
           row(
             pop(t.raw ? 'spellInfo' : 'detail', 'Info'),
@@ -704,10 +765,10 @@ function popup(v) {
             '<button data-a="yes" class="green" hidden></button>',
           ) +
           img(t.art, 123) +
-          small(name(sel)) +
+          nameTag(sel, 'small') +
           small(
             P.guide === sel
-              ? tr('Try replacing Spring Ace in slot 3', '3. yuvadaki Spring Ace yerine dene')
+              ? tr('Try replacing ' + nameTag(P.deck[2]) + ' in slot 3', '3. yuvadaki ' + nameTag(P.deck[2]) + ' yerine dene')
               : tr('Hold a slot to preview removing its toy', 'Boş yuva için basılı tut'),
           ),
         'wide equipment' + (P.guide === sel ? ' guided' : ''),
@@ -1063,12 +1124,12 @@ function popup(v) {
               150,
             )) +
           section(
-            r?.text ||
+            (r?.title === 'New arrival' ? nameTag(i) : r?.text) ||
               (v.startsWith('arena')
                 ? D.venues[P.arena].name
                 : v === 'leagueResult'
                   ? 'Weekly standings'
-                  : name(i)),
+                  : nameTag(i)),
           ) +
           B('next', 'Continue', 'green'),
       )

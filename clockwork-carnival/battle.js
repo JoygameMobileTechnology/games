@@ -161,6 +161,7 @@ function start(rank = false, team = P.deck, rival = null) {
   kick = 0
   let m = (M = {
     serial: P.played + 1,
+    packing: 0,
     ranked: rank,
     arena,
     band: b,
@@ -237,6 +238,10 @@ function commit(m, i, auto = false) {
   tone('select')
   return true
 }
+// The renderer needs the old rows until both teams finish moving. formRanks
+// consumes the old list and sets the new combat coordinates immediately.
+const pickOrigins = new WeakMap()
+const revealAt = 1.62
 function put(m) {
   if (m.shown) return
   m.shown = true
@@ -245,7 +250,9 @@ function put(m) {
   m.answer = m.step ? rivalPick(m) : null
   offsetPick(m, 1, m.answer)
   if (m.answer) applyCard(m.count[1], m.answer)
+  const before = { troops: m.troops.slice(), scale: crowdScale(m) }
   formRanks(m)
+  pickOrigins.set(m.troops, before)
   tone(m.hand[m.chosen].cardEffect ? 'upgrade' : 'spawn')
 }
 function formArt(t, tier) {
@@ -355,50 +362,132 @@ function actor(m, s, type, x, y, base = forms[type]?.base ?? type, from = null, 
   u.initialSpeed = u.speed
   return u
 }
-function formRanks(m) {
-  let old = m.troops
-  m.troops = []
-  for (let s = 0; s < 2; s++) {
-    let n = m.count[s],
-      rows = [],
-      r = 0
-    for (let id of Object.keys(n)
-      .map(Number)
-      .sort((a, b) => order[a].DeploymentOrder - order[b].DeploymentOrder)) {
-      if (!n[id]) continue
-      let left = n[id]
-      while (left > 0) {
-        const rowsConfig = D.config[24].rows
-        let k = Math.min(left, rowsConfig[r % rowsConfig.length])
-        rows.push(Array(k).fill(id))
-        left -= k
-        r++
-      }
+// Existing combat and save data use sparse indices for the three forms.
+function baseArt(i) {
+  if (i >= 118) return i - 90
+  if (i >= 92) return i - 92
+  if (i >= 64) return i - 64
+  if (i >= 28) return i - 28
+  return i
+}
+// Index by the costume, since summons and upgraded forms have separate unit IDs.
+// Keep these proportions out of actorSize(), which also sets projectile origins.
+const castScale = [
+  1.16, 1.01, 0.94, 1.10, 1.18, 0.96, // Beetle through Pin Dancer
+  0.94, 1.29, 1.03, 1.14, 1.05, 0.99, // Wax Twins through Long Lens
+  1.16, 1.04, 1.1, 1.18, 1, 1.17,     // Shell Waltzer through Velvet Maw
+  1.04, 1.12, 1.21, 0.98, 1.1, 1.04, // Mirror Spy through Lace Loom
+  1.22, 1.13, 1.17, 1.17, 0.94, 1,    // Drake, Hookmaster, sentries and drones
+]
+function actorSpan(u) {
+  return actorSize(u) * (castScale[baseArt(u.art)] ?? 1)
+}
+function crowdScale(m) {
+  const count = m.troops.length
+  // Recover the space reserved for unusually deep formations as units leave.
+  return Math.max(0.8, 1.24 + 0.31 * clamp((65 - count) / 45, 0, 1) - m.packing * count)
+}
+function footRadius(span) {
+  return clamp(span * 0.45 + 0.85, 9.005, 15)
+}
+
+// Build lines from the front to the back. Keep types together when there is
+// space, then pack short lines together in deployment order for large armies.
+function rankRows(units, scale, compact = false, gapFor) {
+  const rows = []
+  const limits = D.config[24].rows
+  const width = 284
+  let row
+  for (const u of units) {
+    const span = actorSpan(u) * scale
+    // Visual rows can add a different offset for each team and upgrade.
+    // Mixed neighbors each contribute half their pitch.
+    const gap = gapFor?.(u, scale)
+    const pitch = Math.max(18.81, span * 0.9 + 2.5) + (gap?.x ?? 0)
+    const halfHeight = Math.max(span * 0.96 + 2.5, 18.5) / 2
+    if (
+      !row ||
+      (!compact && row.type !== u.type) ||
+      row.units.length >= row.limit ||
+      row.width + (row.last + pitch) / 2 > width
+    ) {
+      row = { type: u.type, units: [], width: 0, front: 0, rear: 0, limit: limits[rows.length % limits.length] }
+      rows.push(row)
     }
-    const pitch = Math.min(22, 176 / Math.max(1, rows.length - 1))
-    rows.forEach((row, j) =>
-      row.forEach((id, i) => {
-        let x = 180 + (i - (row.length - 1) / 2) * 22 + (row.length < 12 && j % 2 ? 6 : 0),
-          y = s ? 182 + (rows.length - 1 - j) * pitch : 598 - (rows.length - 1 - j) * pitch
-        let u = actor(m, s, id, x, y),
-          idx = old.findIndex((v) => v.type === id && v.side === s && v.hp > 0)
-        if (idx >= 0 && m.state === 'pick') {
-          let v = old.splice(idx, 1)[0]
+    if (row.units.length) row.width += (row.last + pitch) / 2
+    row.last = pitch
+    // Top and bottom are screen edges. Red deploys toward the bottom.
+    const top = gap?.top ?? 0, bottom = gap?.bottom ?? 0
+    row.front = Math.max(row.front, halfHeight + (u.side ? bottom : top))
+    row.rear = Math.max(row.rear, halfHeight + (u.side ? top : bottom))
+    u.x = row.width
+    row.units.push(u)
+  }
+  let depth = 0
+  for (let j = 0; j < rows.length; j++) {
+    if (j) depth += rows[j - 1].rear + rows[j].front
+    rows[j].offset = depth
+  }
+  if (!compact && depth > 180) return rankRows(units, scale, true, gapFor)
+  return { rows, depth }
+}
+function placeRows({ rows, depth }, side) {
+  const fit = depth > 192 ? 192 / depth : 1
+  for (const row of rows) {
+    const y = (side ? 182 : 598) + (side ? 1 : -1) * (depth - row.offset) * fit
+    for (const u of row.units) {
+      u.x += 180 - row.width / 2
+      u.y = y
+    }
+  }
+}
+function formRanks(m) {
+  const old = m.troops
+  m.troops = []
+  for (let side = 0; side < 2; side++) {
+    const counts = m.count[side]
+    const ids = Object.keys(counts)
+      .map(Number)
+      .sort((a, b) => order[a].DeploymentOrder - order[b].DeploymentOrder)
+    for (const id of ids)
+      for (let i = 0; i < counts[id]; i++) m.troops.push(actor(m, side, id, 0, 0))
+  }
+  const teams = [0, 1].map(side => m.troops.filter(u => u.side === side))
+  m.packing = 0
+  const normal = crowdScale(m)
+  let scale = normal, ranks
+  // Fit late waves before the first collision pass, so a packed back row
+  // doesn't get pushed through the front line when the countdown ends.
+  for (;;) {
+    ranks = teams.map(units => rankRows(units, scale))
+    if (scale <= 0.8 || ranks.every(r => r.depth <= 192)) break
+    scale = Math.max(0.8, scale - 0.04)
+  }
+  m.packing = (normal - scale) / Math.max(1, m.troops.length)
+  ranks.forEach((rank, side) => {
+    placeRows(rank, side)
+    rank.rows.forEach(row => {
+      row.units.forEach((u, i) => {
+        u.footRadius = footRadius(actorSpan(u) * scale)
+        const idx = m.state === 'pick'
+          ? old.findIndex(v => v.type === u.type && v.side === side && v.hp > 0)
+          : -1
+        if (idx >= 0) {
+          const v = old.splice(idx, 1)[0]
           u.age = 1
-          u.ox = v.x - x
-          u.oy = v.y - y
+          u.ox = v.x - u.x
+          u.oy = v.y - u.y
         } else {
-          u.age = -i * 0.025 - (s && m.state === 'pick' ? 0.49 : 0)
+          u.age = -i * 0.025 - (side && m.state === 'pick' ? 0.49 : 0)
           if (m.state === 'pick') {
             u.arrival = true
-            u.ox = s ? (180 - x) * 0.16 : 65 + 115 * m.chosen - x
-            u.oy = s ? -23 : 453 - y
+            u.ox = side ? (180 - u.x) * 0.16 : 65 + 115 * m.chosen - u.x
+            u.oy = side ? -23 : 453 - u.y
           }
         }
-        m.troops.push(u)
-      }),
-    )
-  }
+      })
+    })
+  })
 }
 function flash(u) {
   u.flash = 0.105
@@ -434,7 +523,7 @@ function hurt(m, u, d, a, forced = false) {
       u.age = 0
       return
     }
-    effect('fall', u, angle)
+    effect('fall', u, angle, u.b.unitBehaviour?.selfDestruct && u.swipe > 0 ? { burst: true } : null)
     effect('smoke', u, angle)
     if (u.a.unitToSpawn)
       for (let child of m.troops)
@@ -727,9 +816,10 @@ function move(m, u, targets) {
     const timing = u.base === 89 ? 122 : 124
     const hit = D.clocks[timing] / D.clocks[119]
     u.drawTime = hit
+    u.castAt = m.age + hit
     u.castUntil = m.age + D.clocks[timing + 1] / D.clocks[119]
     m.casts.push({
-      at: m.age + hit,
+      at: u.castAt,
       apply() {
         if (u.hp <= 0) return
         const child = summonComponent(m, u, u.a.minionUnitPrefab)
@@ -841,15 +931,17 @@ const cells = Array.from({ length: 352 }, () => []),
   offsets = [-17, -16, -15, -1, 0, 1, 15, 16, 17]
 function settleFeet(m) {
   while (used.length) used.pop().length = 0
-  let size = 18.01
+  // Allies leave room for each other's bodies. Opponents still need to be
+  // able to close to the shortest melee range (18.2). Keep radii < half a cell.
+  const scale = crowdScale(m)
+  for (const u of m.troops) u.footRadius = footRadius(actorSpan(u) * scale)
   for (let a of m.troops) {
     let x = clamp(a.x, 38, 322),
       y = clamp(a.y, 170, 609),
       k = 0
     for (let tries = 0; tries < 360; tries++) {
       k = (x >> 5) + (y >> 5) * 16
-      let near = null,
-        min = size * size
+      let near = null, size = 0, min = Infinity
       for (let j = 0; j < 9; j++) {
         let list = cells[k + offsets[j]]
         for (let i = 0; i < list.length; i++) {
@@ -857,7 +949,9 @@ function settleFeet(m) {
             dx = b.x - x,
             dy = b.y - y,
             d = dx * dx + dy * dy
-          if (d < min) {
+          const gap = a.side === b.side ? a.footRadius + b.footRadius : 18.01
+          if (d < gap * gap && d < min) {
+            size = gap
             near = b
             min = d
           }
@@ -981,7 +1075,7 @@ function tick(m) {
     case 'pick':
       m.age += dt
       if (m.age >= 1.18 && m.age < 1.18 + dt) tone('wind')
-      if (m.age >= 1.62) put(m)
+      if (m.age >= revealAt) put(m)
       if (m.step === flow.maxDraftRounds && m.age >= 3.74) {
         m.state = 'countdown'
         m.age = 0

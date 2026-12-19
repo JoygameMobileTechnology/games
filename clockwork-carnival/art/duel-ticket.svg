@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 88">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#ffb55e"/>
+      <stop offset=".62" stop-color="#ffd68a"/>
+      <stop offset="1" stop-color="#ffbd65"/>
+    </linearGradient>
+    <pattern id="diamonds" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path fill="#fff6cb" opacity=".27" d="m9 2 7 7-7 7-7-7zm18 18 7 7-7 7-7-7z"/>
+    </pattern>
+    <path id="shape" d="M25 4H243Q256 4 253 17L249 33C238 34 235 49 245 51L241 68Q239 79 228 79H13Q0 79 3 66L14 15Q16 4 25 4Z"/>
+  </defs>
+  <g stroke="#512c3a" stroke-width="2.6" stroke-linejoin="round">
+    <use href="#shape" y="5" fill="#b55939"/>
+    <use href="#shape" fill="url(#paper)"/>
+  </g>
+  <use href="#shape" fill="url(#diamonds)"/>
+  <path d="M8 63 18 17Q19 8 27 8H242Q251 8 249 17" stroke="#fff3ba" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M11 74H225Q235 74 237 66" fill="none" stroke="#f29546" stroke-width="4" stroke-linecap="round"/>
+  <path d="M225 8 211 75" stroke="#b7613e" stroke-dasharray="4 5" stroke-linecap="round" stroke-width="2"/>
+  <path d="m231 31 1 7 7 2-7 4-4 8-1-8-6-3 7-3Z" fill="#e88739"/>
+</svg>

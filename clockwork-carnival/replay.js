@@ -95,13 +95,15 @@ function dryRun() {
       }
       driveToFight(m)
       waves++
-      for (let j = 0; j < 256; j++) {
-        tick(m)
+      // Check the formation before the first collision pass as well as in motion.
+      for (let j = 0; j <= 256; j++) {
+        if (j) tick(m)
         for (let a = 0; a < m.troops.length; a++)
           for (let b = a + 1; b < m.troops.length; b++) {
             let u = m.troops[a],
               v = m.troops[b]
-            if (dist(u, v) < 18 * 18) {
+            const gap = u.side === v.side ? u.footRadius + v.footRadius : 18
+            if (!(dist(u, v) >= (gap - 0.001) ** 2)) {
               overlaps++
               first ||= 'Arena ' + (i + 1) + ' round ' + w.round + ' tick ' + j + ' ' + u.type + '/' + v.type
             }

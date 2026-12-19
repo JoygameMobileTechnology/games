@@ -94,7 +94,8 @@ function route(v, push = true, dir = 0) {
   if (preview || (top && P.result)) rails.querySelector('header').inert = true
   page.className = playing ? 'battle' : shopTab ? 'shopPage' : ''
   if (playing) {
-    board.style.backgroundImage = 'url(art/floor' + (M.arena + 1) + '.webp)'
+    board.style.setProperty('--floor', 'url(art/floor' + (M.arena + 1) + '.webp)')
+    board.style.setProperty('--venue', M.arena)
     page.innerHTML = hud()
     if (M.state === 'pick') renderPhase()
     paint(M, 0, 0)
@@ -112,8 +113,12 @@ function route(v, push = true, dir = 0) {
   else if (v === 'pairing' || v === 'rankPair') {
     if (!frozen && v === 'pairing') start()
     if (v === 'rankPair') M = null
-    page.innerHTML = pairing()
-    if (!frozen)
+    const spinMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2200
+    page.innerHTML = pairing(spinMs)
+    if (!frozen) {
+      setTimeout(() => {
+        if (token === routeToken) sound('bell')
+      }, spinMs)
       setTimeout(() => {
         if (token !== routeToken) return
         if (v === 'rankPair') {
@@ -124,7 +129,8 @@ function route(v, push = true, dir = 0) {
         } else {
           route('battle', false)
         }
-      }, 11100)
+      }, spinMs + 1150)
+    }
   } else if (v === 'deckDraft') page.innerHTML = deckView()
   else page.innerHTML = outcome(v)
   if (old !== v)
@@ -506,7 +512,7 @@ function action(cmd) {
       if (!P.result || P.result.boosted?.includes(n)) return toast('Already boosted')
       if (P.mp[n] >= 10000) return toast('Mastery complete')
       if (!P.Chip) return openPanel('boost')
-      return ask('Use 1 washer for +10 mastery on ' + name(n) + '?', () => {
+      return ask('Use 1 washer for +10 mastery on ' + nameTag(n) + '?', () => {
         if (wind(n)) {
           ;(P.result.boosted ??= []).push(n)
           save()
@@ -688,7 +694,7 @@ function action(cmd) {
       if (!P.lv[id]) return toast('Unlock first')
       if (P.mp[id] >= 10000) return toast('Mastery complete')
       if (!P.Chip) return openPanel('boost')
-      return ask('Use 1 washer for +' + masteryPoints[9] + ' mastery on ' + name(id) + '?', () => {
+      return ask('Use 1 washer for +' + masteryPoints[9] + ' mastery on ' + nameTag(id) + '?', () => {
         if (!wind(id)) return toast('Mastery unavailable')
         sound('upgrade')
         refresh()
@@ -707,7 +713,7 @@ function action(cmd) {
           ? '+' +
               P.result.extra.bits +
               ' ' +
-              name(P.result.extra.id) +
+              nameTag(P.result.extra.id) +
               tr(' cards and ', ' kartı ve ') +
               fmt(P.result.extra.amount) +
               ' ' +
@@ -791,7 +797,7 @@ function action(cmd) {
       return ask(
         d.n +
           ' ' +
-          name(d.id) +
+          nameTag(d.id) +
           ' cards for ' +
           d.cost +
           ' coins • ' +

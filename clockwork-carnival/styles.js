@@ -8,18 +8,21 @@ const castStyle = (() => {
   }
   const names = Object.keys(modes)
   const key = 'clockwork-carnival.cast-style.v1'
-  let selected = 'classic'
+  let selected = 'pop'
   try {
     const saved = localStorage.getItem(key)
     if (names.includes(saved)) selected = saved
   } catch {}
-  const apply = () => document.body.classList.toggle('inkEdition', selected === 'ink')
+  function apply() {
+    document.body.classList.toggle('inkEdition', selected === 'ink')
+    document.body.classList.toggle('popEdition', selected === 'pop')
+  }
   apply()
 
-  function icon(i, w, rival = false) {
+  function icon(i, w, rival = false, count = 0) {
     return modes[selected]
-      .icon(i, w, rival)
-      .replace('<i ', `<i data-cast="${i}" data-width="${w}" data-rival="${+rival}" `)
+      .icon(i, w, rival, count)
+      .replace('<i ', `<i data-cast="${i}" data-width="${w}" data-rival="${+rival}" data-count="${count}" `)
   }
   function picker() {
     const labels = [tr('Classic', 'Klasik'), 'Pop', 'Rubber Hose', 'Ink']
@@ -38,9 +41,10 @@ const castStyle = (() => {
     } catch {}
     apply()
     for (const art of root.querySelectorAll('[data-cast]')) {
-      const { cast, width, rival } = art.dataset
-      art.outerHTML = icon(+cast, +width, rival === '1')
+      const { cast, width, rival, count } = art.dataset
+      art.outerHTML = icon(+cast, +width, rival === '1', +count)
     }
+    refreshCastText()
     for (const btn of root.querySelectorAll('.lookPicker button'))
       btn.setAttribute('aria-pressed', btn.dataset.a === 'look ' + name)
     animate(performance.now(), true)
