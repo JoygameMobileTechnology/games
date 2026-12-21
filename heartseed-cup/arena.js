@@ -347,8 +347,6 @@ function paint() {
   ctx.clearRect(0, 0, 360, 800)
   ctx.imageSmoothingQuality = 'medium'
   ctx.lineCap = 'round'
-  for (let i = 0; i < 6; i++)
-    oval(11 + (i % 2) * 337, 128 + ((i * 105 + r.t * 0.24) % 457), 1.7, 2, '#fff595')
   const actors = stageFeet()
   spellGround()
   for (let a of actors) actor(a)

@@ -195,7 +195,7 @@ function talentDetail(wall) {
           else h.points -= cost
           save()
           refresh()
-          sfx('ok')
+          sfx('fit')
         },
         available && allowed(x) && cost && points >= cost ? 'green' : 'muted',
       ),
@@ -1379,7 +1379,7 @@ function pageContent(id, arg) {
             save()
             back()
             refresh()
-            sfx('ok')
+            sfx('fit')
           }),
       ]
     case 'wallTalent':
@@ -1414,7 +1414,7 @@ function pageContent(id, arg) {
         save()
         back()
         refresh()
-        sfx('ok')
+        sfx(equipped ? 'remove' : 'fit')
       }
       return bare(
         '<div class="socketTip">' +

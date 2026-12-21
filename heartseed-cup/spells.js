@@ -52,7 +52,7 @@ function spellImpact(a, b, radius, style, field) {
     life: field ? Math.min(12, b.until - r.t) : 24,
   }
   fx.push(e)
-  if (cast) spellSound(style)
+  if (cast) spellSound(style, b.x)
   return e
 }
 // Sum only the simultaneous area receipts on the same actor. Separate

@@ -469,7 +469,7 @@ function nextWave() {
     }),
   )
   r.banner = ids.some((i) => E(i).boss) ? 'Boss wave' : 'Wave ' + r.w
-  sfx('wave')
+  sfx(r.banner === 'Boss wave' ? 'boss' : 'wave')
 }
 // S2 has two recorded progress anchors. Interpolation is an authored
 // estimate, independent of the combat schedule and of the reward fixtures.

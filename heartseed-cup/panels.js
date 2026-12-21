@@ -289,7 +289,7 @@ function revealLoot() {
   layer.insertAdjacentHTML('beforeend', treasureSheet())
   layer.dataset.page = 'marketLoot'
   stack[stack.length - 1] = { id: 'marketLoot' }
-  sfx('loot')
+  sfx(loot.length > 1 ? 'treasure' : 'loot')
 }
 function treasureSheet() {
   let drops = loot.length ? loot : [['s16', 'Moss Hart +6']]
@@ -445,7 +445,7 @@ function gearPanel(h) {
           () => {
             if (!equip(selection, selectedGear)) return denied(worn ? 'Already equipped' : 'Not owned')
             refresh()
-            sfx('ok')
+            sfx('fit')
           },
           worn ? 'blue' : owns ? 'green' : 'muted',
         ),

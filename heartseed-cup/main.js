@@ -51,15 +51,20 @@ game.addEventListener('pointermove', (e) => {
   if (pressed && !pressed.contains(document.elementFromPoint(e.clientX, e.clientY))) stopPress()
 })
 game.addEventListener('pointercancel', stopPress)
-game.addEventListener('pointerup', () => clearTimeout(holdTimer))
+game.addEventListener('pointerup', () => {
+  clearTimeout(holdTimer)
+  if (ac?.state === 'suspended') wake()
+})
 game.addEventListener('click', (e) => {
   if (lock) return
   let b = e.target.closest('[data-act]'),
     valid = !e.detail || pressed == b
   stopPress()
   if (b && valid) {
-    sfx()
+    wake()
+    const before = cueSerial
     callbacks[b.dataset.act]?.()
+    if (before === cueSerial) sfx()
     return
   }
   if (e.target.classList.contains('veil') || e.target.classList.contains('sheet')) return back()
@@ -87,6 +92,7 @@ game.addEventListener('click', (e) => {
   }
 })
 window.addEventListener('keydown', (e) => {
+  wake()
   if (e.target.tagName == 'INPUT') return
   if (e.key == 'Enter' && e.target.classList.contains('ticket')) e.target.click()
   if (e.key == 'Escape') {
@@ -106,8 +112,8 @@ window.addEventListener('pagehide', save)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     save()
-    ac?.suspend()
-  } else ac?.resume()
+    ac?.suspend().catch(() => {})
+  } else if (ac) wake()
 })
 let prevTime = 0,
   bank = 0,
@@ -198,6 +204,9 @@ window.addEventListener(
   { once: true },
 )
 requestAnimationFrame(frame)
+game.addEventListener('change', (e) => {
+  if (e.target.dataset.mix === 'sound') sfx('tap')
+})
 game.addEventListener('input', (e) => {
   if (e.target.dataset.mix) {
     p[e.target.dataset.mix + 'Vol'] = Number(e.target.value)

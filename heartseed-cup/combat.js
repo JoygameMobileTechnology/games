@@ -54,7 +54,7 @@ function spawn(z) {
     if (alt % 6 == 0) a.y -= 12
   }
   r.foes.push(a)
-  sfx('spawn')
+  sfx('spawn', a.x)
   spark(a, 'ring', 18, '#ffedc2')
 }
 function heal(a, b, h, drain = false) {
@@ -80,7 +80,10 @@ function heal(a, b, h, drain = false) {
   }
   if (B(855)) a.bonus = (a.bonus || 0) + extra / 2
   if (B(862) && a != b) area(a, b, 47, a.atk, 'bloom')
-  if (gain > 20 && !drain) spark(b, 'beam', 6, '#fdeb82', { x: b.x, y: b.y - 55 }, '', 18)
+  if (gain > 20 && !drain) {
+    sfx('heal', b.x)
+    spark(b, 'beam', 6, '#fdeb82', { x: b.x, y: b.y - 55 }, '', 18)
+  }
   if (!fast && drain && gain > 0) spellLabel(b, gain, false, true)
   else if (gain >= 1) spark(b, 'text', 12, '#8cff94', b, '+' + Math.floor(gain))
   return gain
@@ -102,6 +105,7 @@ function summon(a, b, scale, duration, kind) {
     m.range = 100
   }
   r.allies.push(m)
+  sfx('summon', m.x)
   spark(m, 'ring', 25, '#6ffff0')
   return m
 }
@@ -156,7 +160,7 @@ function hit(a, b, h, spell = false, tag = element(a), impact = null) {
     b.ward -= absorb
     if (!b.ward) {
       spark(b, 'spark', 23, '#83f6ff')
-      sfx('break')
+      sfx('break', b.x)
     }
     b.absorbed = (b.absorbed || 0) + absorb
   }
@@ -167,7 +171,7 @@ function hit(a, b, h, spell = false, tag = element(a), impact = null) {
   b.flash = r.t + 6
   b.impact = Math.atan2(b.y - a.y, b.x - a.x)
   if (!fast && v > 0) {
-    sfx('hit')
+    sfx(b === r.wall ? 'wall' : crit ? 'crit' : 'hit', b.x)
     if (impact) impact.targets.push({ uid: b.uid, x: b.x, y: b.y, crit })
     else spark(b, 'spark', crit ? 15 : 9, crit ? '#ffe453' : b.foe ? '#fff2cd' : '#ff4387')
     if (p.damage && impact) spellLabel(b, v, crit, false)
@@ -184,7 +188,7 @@ function hit(a, b, h, spell = false, tag = element(a), impact = null) {
   if (!alive(b)) {
     spark({ ...b, art: b.art || 'h' + b.id }, 'fall', b.foe ? foeSize(b) : 38, '#fff', b, '', 25)
     if (b.foe) {
-      sfx('fall')
+      sfx('fall', b.x)
       r.xp += b.boss ? r.wave.bossXp : r.wave.killXp
       r.kills++
       spark(b, 'xp', 5, '#66ffff', { x: 55, y: 88 }, '', 29)
@@ -217,7 +221,7 @@ function hit(a, b, h, spell = false, tag = element(a), impact = null) {
       attributes(b)
       b.revive = r.t + b.reviveSeconds * 60
       b.stack = 0
-      sfx('down')
+      sfx('down', b.x)
     }
   }
   if (b.foe && b.id == 2 && alive(a) && !a.foe) {
@@ -315,6 +319,14 @@ function ready(a, k, seconds) {
   cooldownEffects(a, k)
   return true
 }
+const rangedCues = { 1: 'kindle', 2: 'twig', 14: 'frost' }
+function attackCue(a) {
+  if (a.foe) return 'scratch'
+  if (a.id === 10) return 'beam'
+  if (a.id === 13) return 'bow'
+  if (a.range < 200) return 'blade'
+  return rangedCues[a.id] || 'cast'
+}
 function attack(a, b) {
   let h = a.atk + (a.id === 9 && !a.foe && !a.owner ? a.flat.atk * 0.02 * (a.stack || 0) : 0),
     k = (i) => +has(a, i),
@@ -323,9 +335,7 @@ function attack(a, b) {
   a.hits++
   a.swing = t
   if (a.range < 200) a.contact = { x: b.x, y: b.y, aim: a.aim, face: a.face }
-  sfx(
-    a.foe ? 'scratch' : a.id == 10 ? 'beam' : a.id == 13 ? 'bow' : a.range < 200 ? 'blade' : 'cast',
-  )
+  sfx(attackCue(a), a.x)
   if (a.foe) {
     hit(a, b, h)
     enrage(a)
@@ -711,7 +721,7 @@ function tick() {
           a.y = a.oy
           a.rise = r.t
           spark(a, 'beam', 10, '#ffe799', { x: a.x, y: a.y - 75 }, '', 24)
-          sfx('rise')
+          sfx('rise', a.x)
           a.born = r.t
           spark(a, 'ring', 50, '#ffe458')
         }
@@ -938,7 +948,7 @@ function tick() {
   if (w.fieldChest && dt == 300) {
     r.chests.push({ x: [92, 257, 155][r.chests.length % 3], y: 310 + rnd() * 100, born: r.t })
     spark(r.chests.at(-1), 'spark', 37, '#69ff9c')
-    sfx('loot')
+    sfx('chest', r.chests.at(-1).x)
   }
   let clear = !r.q.length && !r.foes.length
   if (clear && r.w == 30) return finish(true)

@@ -201,7 +201,7 @@ function gemGrid(h, edit = false) {
           ;(p.inventory ??= []).push(...h.stones.splice(j - 1, 1))
           save()
           refresh()
-          sfx('ok')
+          sfx('remove')
         },
         stone ? 'insetStone' : 'vacant',
         '',
@@ -439,7 +439,7 @@ function runeInventory(h) {
       () => {
         if (!switchRune(h, stone)) return denied('Runes are locked')
         refresh()
-        sfx(equipped ? 'tab' : 'ok')
+        sfx(equipped ? 'remove' : 'fit')
       },
       'tile runeItem ' + (equipped ? 'worn' : ''),
       '',

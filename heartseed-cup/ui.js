@@ -242,6 +242,7 @@ function denied(msg = 'Locked') {
 function chooseStage(n) {
   if (n < 1 || n > 510) return
   stage = n
+  sfx('tab')
   render()
   let a = $('island')
   a.animate([{ scale: 1 }, { scale: 0.64, offset: 0.32 }, { scale: 1.07, offset: 0.77 }, { scale: 1 }], {
@@ -458,6 +459,7 @@ function openPage(id, arg) {
   if (id == 'locked') return denied('Clear the earlier courses to unlock')
   if (topPage() === id) return replace(id, arg)
   stack.push({ id, arg, anchor })
+  if (!['reward', 'mailReward', 'wallReveal', 'unpack'].includes(id)) sfx('page')
   modal(id, arg)
 }
 function modal(id, arg, index = stack.length - 1) {
@@ -519,6 +521,7 @@ function modal(id, arg, index = stack.length - 1) {
 }
 function back() {
   if (!stack.length) return
+  sfx('back')
   let old = stack.pop(),
     layer = over.lastElementChild
   if (layer) {
@@ -838,7 +841,7 @@ function fragments(x, y) {
 function commit(index, all = false) {
   if (lock || !r.hand || r.replay) return
   lock = true
-  sfx('ok')
+  sfx(r.kind === 'recruit' ? 'recruit' : 'pick')
   document.querySelectorAll('.ticket').forEach((a, i) => {
     a.style.animationDelay = '0s'
     let selected = all || i == index

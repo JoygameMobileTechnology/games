@@ -48,6 +48,7 @@ function battlefield() {
           '<b>▶▶</b>',
           () => {
             r.speed = 3 - r.speed
+            sfx(r.speed === 2 ? 'ok' : 'back')
             save()
             refresh()
           },
@@ -250,7 +251,7 @@ function treeFace(i, preview = false) {
       skinFocus = i
       if (owned && !equipped) {
         p.skin = i
-        sfx('ok')
+        sfx('fit')
         save()
       } else if (!owned) sfx('error')
       refresh()
