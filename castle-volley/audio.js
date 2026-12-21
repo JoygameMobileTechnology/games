@@ -8,26 +8,48 @@ const sound = (() => {
     last = {},
     notes = [],
     enabled = true,
-    volume = 0;
-  // Synthesize before the first gesture so starting an aim never waits on the score.
-  const score = window.AudioBuffer ? compose() : null;
+    volume = 0,
+    score = null;
+  // Synthesize lazily with a precomputed sine table so boot never blocks parsing.
   function compose() {
     // A plucked melody over a soft alternating bass.
     const rate = 24000,
       len = 32 * rate,
       buffer = new AudioBuffer({ numberOfChannels: 2, length: len, sampleRate: rate });
+    const tableSize = 4096,
+      tableMask = tableSize - 1,
+      toTable = tableSize / (Math.PI * 2);
+    const sinLut = new Float32Array(tableSize);
+    for (let i = 0; i < tableSize; i++) sinLut[i] = Math.sin((i * Math.PI * 2) / tableSize);
+    const fastSin = (x) => sinLut[(x * toTable) & tableMask];
     for (let side = 0; side < 2; side++) {
       let p = buffer.getChannelData(side);
       function note(start, hz, time, gain, decay) {
-        for (let i = 0; i < rate * time; i++) {
-          const t = i / rate,
-            w = t * hz * Math.PI * 2;
-          p[(Math.floor(start * rate) + i) % len] +=
-            gain *
-            (Math.sin(w + 0.21 * Math.sin(w * 2.01)) + Math.sin(w * 1.002) * 0.3) *
-            Math.min(t * 60, 1) *
-            Math.exp((-decay * t) / time) *
-            (1 - t / time);
+        const count = Math.ceil(rate * time);
+        const invCount = 1 / (rate * time);
+        const attack = Math.min(count, Math.ceil(rate / 60));
+        const invAttack = 60 / rate;
+        const dw = (hz * Math.PI * 2) / rate;
+        const dw2 = dw * 2.01;
+        const dw3 = dw * 1.002;
+        const expStep = Math.exp(-decay * invCount);
+        let idx = Math.floor(start * rate) % len;
+        let w = 0,
+          w2 = 0,
+          w3 = 0,
+          env = gain;
+        for (let i = 0; i < count; i++) {
+          const att = i < attack ? i * invAttack : 1;
+          p[idx] +=
+            env *
+            att *
+            (1 - i * invCount) *
+            (fastSin(w + 0.21 * fastSin(w2)) + fastSin(w3) * 0.3);
+          env *= expStep;
+          w += dw;
+          w2 += dw2;
+          w3 += dw3;
+          if (++idx === len) idx = 0;
         }
       }
       for (let i = 0; i < 8; i++) {
@@ -55,7 +77,7 @@ const sound = (() => {
     return buffer;
   }
   function unlock() {
-    if (!window.AudioContext || !score) return;
+    if (!window.AudioContext || !window.AudioBuffer) return;
     if (ctx) {
       if (ctx.state === 'suspended') ctx.resume();
       return;
@@ -69,11 +91,6 @@ const sound = (() => {
     bed = ctx.createGain();
     bed.gain.value = 0;
     bed.connect(limiter);
-    loop = ctx.createBufferSource();
-    loop.buffer = score;
-    loop.loop = true;
-    loop.connect(bed);
-    loop.start();
     sync();
   }
   function sync() {
@@ -89,6 +106,14 @@ const sound = (() => {
       screenId !== 'restock'
         ? 1
         : 0;
+    if (volume > 0 && !loop) {
+      score ||= compose();
+      loop = ctx.createBufferSource();
+      loop.buffer = score;
+      loop.loop = true;
+      loop.connect(bed);
+      loop.start();
+    }
     bus.gain.setTargetAtTime(enabled && !document.hidden && !suspended ? 1 : 0, ctx.currentTime, 0.012);
     bed.gain.setTargetAtTime(volume, ctx.currentTime, 0.09);
   }

@@ -171,40 +171,35 @@ class Court {
     if (vy > 0 && y >= rules.drain) return { d: 0, x, y: rules.drain, nx: 0, ny: 0, type: 'drip' };
     let best = null,
       t = limit + 1e-10;
-    function accept(d, nx, ny, cell, type) {
-      if (d < -1e-9 || d > limit + 1e-10 || d > t + 1e-9) return;
-      // Coplanar seams share one impulse. At a square corner invert both axes.
-      if (best && Math.abs(d - t) <= 1e-9 && type !== 'drip') {
-        if (type === 'tile' && best.type === 'tile' && isFinite(cell.hp) && isFinite(best.cell.hp)) {
-          (best.tiles ??= [best.cell]).push(cell);
-          best.nx ||= nx;
-          best.ny ||= ny;
-        }
-        return;
-      }
-      t = Math.max(0, d);
-      best = { d: t, nx, ny, cell, type, x: x + vx * t, y: y + vy * t };
-    }
-    for (const c of this.cells) {
+    const indices = this.board.solidIndices;
+    const cells = this.cells;
+    const sx = Math.sign(vx),
+      sy = Math.sign(vy);
+    const invVx = sx ? 1 / vx : 0,
+      invVy = sy ? 1 / vy : 0;
+    for (let idx = 0; idx < indices.length; idx++) {
+      const c = cells[indices[idx]];
       if (!c.hp) continue;
       let dx = c.x - x,
         dy = c.y - y;
-      const extent = c.size / 2 + 0.16;
-      if (Math.abs(dx) > limit + extent + 0.00001 || Math.abs(dy) > limit + extent + 0.00001) continue;
-      const sx = Math.sign(vx),
-        sy = Math.sign(vy);
+      const extent = c.size * 0.5 + 0.16;
+      const bound = limit + extent + 0.00001;
+      if (dx > bound || dx < -bound || dy > bound || dy < -bound) continue;
       if ((!sx && Math.abs(dx) > extent) || (!sy && Math.abs(dy) > extent)) continue;
-      const ax = sx ? (dx - sx * extent) / vx : -Infinity,
-        ay = sy ? (dy - sy * extent) / vy : -Infinity;
-      let entry = Math.max(ax, ay),
-        exit = Math.min(sx ? (dx + sx * extent) / vx : Infinity, sy ? (dy + sy * extent) / vy : Infinity);
-      if (entry > t + 1e-9 || entry > exit + 1e-10) continue;
+      const ax = sx ? (dx - sx * extent) * invVx : -Infinity,
+        ay = sy ? (dy - sy * extent) * invVy : -Infinity;
+      let entry = ax > ay ? ax : ay;
+      if (entry > t + 1e-9) continue;
+      const exitX = sx ? (dx + sx * extent) * invVx : Infinity,
+        exitY = sy ? (dy + sy * extent) * invVy : Infinity;
+      const exit = exitX < exitY ? exitX : exitY;
+      if (entry > exit + 1e-10) continue;
       let nx = ax >= ay - 1e-10 ? -sx : 0,
         ny = ay >= ax - 1e-10 ? -sy : 0;
       if (c.hp === Infinity && c.kind !== 'E') {
         // Clip the expanded slab to the hypotenuse. Normal points into free space.
-        const rx = '14'.includes(c.kind) ? 1 : -1,
-          ry = '12'.includes(c.kind) ? 1 : -1;
+        const rx = c.kind === '1' || c.kind === '4' ? 1 : -1,
+          ry = c.kind === '1' || c.kind === '2' ? 1 : -1;
         const dot = rx * vx + ry * vy,
           dist = dx * rx + dy * ry + Math.SQRT2 * 0.2;
         if (dot < 0 && dist / dot > entry) {
@@ -214,9 +209,21 @@ class Court {
         } else if (dot >= 0 && entry * dot > dist) continue;
         if (entry > exit + 1e-10) continue;
       }
-      accept(entry, nx, ny, c, 'tile');
+      if (entry < -1e-9 || entry > limit + 1e-10 || entry > t + 1e-9) continue;
+      if (best && Math.abs(entry - t) <= 1e-9) {
+        if (best.type === 'tile' && isFinite(c.hp) && isFinite(best.cell.hp)) {
+          (best.tiles ??= [best.cell]).push(c);
+          best.nx ||= nx;
+          best.ny ||= ny;
+        }
+        continue;
+      }
+      t = entry > 0 ? entry : 0;
+      best = { d: t, nx, ny, cell: c, type: 'tile', x: x + vx * t, y: y + vy * t };
     }
-    for (const bar of this.board.bars) {
+    const bars = this.board.bars;
+    for (let bi = 0; bi < bars.length; bi++) {
+      const bar = bars[bi];
       // Project into moving and fixed axes to share the same sweep on vertical tracks.
       const vertical = bar.vertical,
         u = vertical ? y : x,
@@ -233,36 +240,62 @@ class Court {
         const until = from + Math.max(1e-7, (((dir > 0 ? travel : travel * 2) - phase) * 80 * speed) / 120);
         const dx = this.barAt(tick, bar) - u - du * from,
           rel = du - (dir * 1.5) / speed;
-        const sx = Math.sign(rel),
-          sy = Math.sign(dv);
-        const ax = sx ? from + (dx - sx * 1.55) / rel : Math.abs(dx) <= 1.55 ? -Infinity : Infinity;
-        const ay = sy ? (dy - sy * 0.43) / dv : Math.abs(dy) <= 0.43 ? -Infinity : Infinity;
-        const entry = Math.max(ax, ay);
+        const bsx = Math.sign(rel),
+          bsy = Math.sign(dv);
+        const ax = bsx ? from + (dx - bsx * 1.55) / rel : Math.abs(dx) <= 1.55 ? -Infinity : Infinity;
+        const ay = bsy ? (dy - bsy * 0.43) / dv : Math.abs(dy) <= 0.43 ? -Infinity : Infinity;
+        const entry = ax > ay ? ax : ay;
         if (
           entry >= from - 1e-9 &&
           entry <= until &&
-          (!sx || entry <= from + (dx + sx * 1.55) / rel) &&
-          (!sy || entry <= (dy + sy * 0.43) / dv)
+          (!bsx || entry <= from + (dx + bsx * 1.55) / rel) &&
+          (!bsy || entry <= (dy + bsy * 0.43) / dv)
         ) {
-          const nu = ax >= ay ? -sx : 0,
-            nv = ay > ax ? -sy : 0;
-          accept(entry, vertical ? nv : nu, vertical ? nu : nv, null, 'bar');
-          if (best?.type === 'bar' && !best.bar) best.bar = bar;
+          if (entry >= -1e-9 && entry <= limit + 1e-10 && entry <= t + 1e-9) {
+            if (!(best && Math.abs(entry - t) <= 1e-9)) {
+              const nu = ax >= ay ? -bsx : 0,
+                nv = ay > ax ? -bsy : 0;
+              t = entry > 0 ? entry : 0;
+              best = {
+                d: t,
+                nx: vertical ? nv : nu,
+                ny: vertical ? nu : nv,
+                cell: null,
+                type: 'bar',
+                bar,
+                x: x + vx * t,
+                y: y + vy * t,
+              };
+            }
+          }
         }
         from = until;
       }
     }
     let side = vx ? ((vx < 0 ? 0.2 : 8.8) - x) / vx : Infinity;
     let top = vy < 0 ? (0.2 - y) / vy : Infinity;
-    if (Math.min(top, side) < Infinity)
-      accept(
-        Math.min(top, side),
-        side <= top + 1e-10 ? -Math.sign(vx) : 0,
-        top <= side + 1e-10 ? 1 : 0,
-        null,
-        'bank',
-      );
-    if (vy > 0) accept((rules.drain - y) / vy, 0, 0, null, 'drip');
+    let wallD = top < side ? top : side;
+    if (wallD < Infinity && wallD >= -1e-9 && wallD <= limit + 1e-10 && wallD <= t + 1e-9) {
+      if (!(best && Math.abs(wallD - t) <= 1e-9)) {
+        t = wallD > 0 ? wallD : 0;
+        best = {
+          d: t,
+          nx: side <= top + 1e-10 ? -sx : 0,
+          ny: top <= side + 1e-10 ? 1 : 0,
+          cell: null,
+          type: 'bank',
+          x: x + vx * t,
+          y: y + vy * t,
+        };
+      }
+    }
+    if (vy > 0) {
+      const dripD = (rules.drain - y) / vy;
+      if (dripD >= -1e-9 && dripD <= limit + 1e-10 && dripD <= t + 1e-9) {
+        t = dripD > 0 ? dripD : 0;
+        best = { d: t, nx: 0, ny: 0, cell: null, type: 'drip', x: x + vx * t, y: y + vy * t };
+      }
+    }
     return best;
   }
   reflect(b, h) {
@@ -368,8 +401,13 @@ class Court {
       if (!this.end) this.emit('drip', hit);
       return false;
     };
-    b.trail.unshift({ x: b.x, y: b.y });
-    if (b.trail.length > 10) b.trail.pop();
+    const trail = b.trail;
+    if (trail.length >= 10) {
+      const pt = trail.pop();
+      pt.x = b.x;
+      pt.y = b.y;
+      trail.unshift(pt);
+    } else trail.unshift({ x: b.x, y: b.y });
     for (let i = 0; remaining > 1e-9 && i < 6; i++) {
       const left = (remaining * b.speed) / 120;
       let h = this.cast(b, left, this.t - remaining);
@@ -452,7 +490,12 @@ class Court {
         this.emit('stocked');
       }
     }
-    this.balls = this.balls.filter((b) => this.move(b));
+    let write = 0;
+    for (let i = 0; i < this.balls.length; i++) {
+      const b = this.balls[i];
+      if (this.move(b)) this.balls[write++] = b;
+    }
+    this.balls.length = write;
     this.spawn();
     if (!this.goals && !this.strike && !this.pending.length) {
       this.end = 'win';

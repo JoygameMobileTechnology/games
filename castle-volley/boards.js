@@ -187,13 +187,18 @@ const boards = layouts.map(([name, hint, volleys, grid, barY], i) => {
           { fixed: 6.5, vertical: true, min: 2.5, travel: 7, offset: 7 },
         ]
       : [];
+  const fullGrid = grid.concat(Array(13 - grid.length).fill(blank));
+  const solidIndices = [];
+  const joined = fullGrid.join('');
+  for (let idx = 0; idx < joined.length; idx++) if (durability[joined[idx]]) solidIndices.push(idx);
   return {
     level: i + 1,
     name,
     hint,
     barY,
     bars,
-    grid: grid.concat(Array(13 - grid.length).fill(blank)),
+    grid: fullGrid,
+    solidIndices,
     unlockAfter: i,
     cols: 9,
     rows: 13,
@@ -327,6 +332,10 @@ function designCourt(level) {
     .map(hitPoints)
     .filter((n) => n && isFinite(n));
   const hp = targets.reduce((s, n) => s + n, 0);
+  const gridStrs = grid.map((row) => row.join(''));
+  const solidIndices = [];
+  for (let r = 0; r < 13; r++)
+    for (let c = 0; c < 9; c++) if (durability[grid[r][c]]) solidIndices.push(r * 9 + c);
   return {
     level,
     name: name + ' ' + (round + 1),
@@ -334,7 +343,8 @@ function designCourt(level) {
       level === 12 ? 'Tap Glove, then choose a row' : level === 17 ? 'Tap TNT, then choose a box' : lesson[1],
     lesson,
     bars,
-    grid: grid.map((row) => row.join('')),
+    grid: gridStrs,
+    solidIndices,
     unlockAfter: level - 1,
     cols: 9,
     rows: 13,

@@ -1,7 +1,7 @@
 'use strict';
 // Continuous projected drain below the playing surface. The channel, banks,
 // launcher island and molten droplets share the court's depth buffer.
-function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
+function createMoat({ T, scene, staticRoot, C, part, bevel, spin, finish, orb, shadow }) {
   const time = { value: 0 };
   const impacts = Array.from({ length: 6 }, () => new T.Vector2(-200, 1));
   const current = new T.ShaderMaterial({
@@ -30,7 +30,7 @@ function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
         float pulse=0.; contact=0.;
         for(int i=0;i<6;i++){
           float age=impacts[i].y;
-          if(age>=1.) continue;
+          if(age>=1.) break;
           vec2 offset=p-vec2(impacts[i].x-180.,29.);
           float r=length(offset);
           float crest=r-29.*age;
@@ -54,11 +54,14 @@ function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
       varying float swell, contact;
       varying vec2 slope;
       uniform float time;
+      const vec3 L_SOFT = vec3(-0.494555, 0.413628, 0.764312);
+      const vec3 L_GLEAM = vec3(0.140028, -0.340068, 0.930186);
       void main(){
         vec2 p=point.xy;
         vec3 n=normalize(vec3(-slope,1.));
-        float soft=dot(n,normalize(vec3(-.55,.46,.85)));
-        float gleam=pow(max(0.,dot(n,normalize(vec3(.14,-.34,.93)))),35.);
+        float soft=dot(n,L_SOFT);
+        float gd=max(0.,dot(n,L_GLEAM));
+        float gleam=gd>0.01?pow(gd,35.):0.;
         float deep=sin(flow.x+.42*sin(flow.y*2.1+time*.32))+
                    .82*cos(flow.y*1.43-.33*sin(flow.x*2.4-time*.7));
         float vein=abs(deep+.23*sin(2.*flow.x+flow.y*2.7+time*.2));
@@ -75,7 +78,7 @@ function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
         gl_FragColor=vec4(c,1.);
       }`,
   });
-  part(scene, new T.PlaneGeometry(362, 86, 144, 40), current, 180, -568 / C, -10);
+  part(scene, new T.PlaneGeometry(362, 86, 64, 18), current, 180, -568 / C, -10);
   const cream = finish(0xffdfaa, 0.28);
   const sand = finish(0xe7a467, 0.24);
   const cap = finish(0xffedc3, 0.31);
@@ -91,24 +94,25 @@ function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
         gl_FragColor=vec4(green,1.);
       }`,
   });
-  function arc(material, profile) {
-    const o = spin(scene, material, 180, -607 / C, 0, profile, 'z');
-    // 48 angular segments. Leave the front open to the lawn.
+  function arc(parent, material, profile) {
+    const o = spin(parent, material, 180, -607 / C, 0, profile, 'z');
+    // Angular segments divisible by 4. Leave the front open to the lawn.
     const sector = o.geometry.index.count / 4;
     o.geometry.setDrawRange(sector, 2 * sector);
   }
+  const dest = staticRoot || scene;
   // Overlapping stone lip and recessed shadow line both follow the drain.
-  bevel(scene, sand, 180, -539 / C, -4, 362, 6, 7, 1.2);
-  bevel(scene, cap, 180, -539.5 / C, 0, 362, 5, 2, 0.85);
-  bevel(scene, sand, 180, -606 / C, -6, 362, 9, 8, 1.4);
-  bevel(scene, cream, 180, -606 / C, -2, 362, 9, 4, 1.7);
-  bevel(scene, cap, 180, -604 / C, 0, 362, 3, 2, 0.75);
+  bevel(dest, sand, 180, -539 / C, -4, 362, 6, 7, 1.2, 1);
+  bevel(dest, cap, 180, -539.5 / C, 0, 362, 5, 2, 0.85, 1);
+  bevel(dest, sand, 180, -606 / C, -6, 362, 9, 8, 1.4, 1);
+  bevel(dest, cream, 180, -606 / C, -2, 362, 9, 4, 1.7, 1);
+  bevel(dest, cap, 180, -604 / C, 0, 362, 3, 2, 0.75, 1);
   // Loading dock and the raised turntable. The polished ring is flush with
   // the near bank, and bevels back toward the grass around the trunnions.
-  bevel(scene, sand, 51, -583 / C, -6, 127, 76, 12, 4);
-  bevel(scene, cream, 51, -583 / C, -1, 126, 75, 3, 1.45);
-  bevel(scene, cap, 51, -583 / C, 0.35, 119, 66, 1.5, 0.73);
-  arc(sand, [
+  bevel(dest, sand, 51, -583 / C, -6, 127, 76, 12, 4, 1);
+  bevel(dest, cream, 51, -583 / C, -1, 126, 75, 3, 1.45, 1);
+  bevel(dest, cap, 51, -583 / C, 0.35, 119, 66, 1.5, 0.73, 1);
+  arc(dest, sand, [
     [0, -16],
     [52, -16],
     [53, -13],
@@ -116,7 +120,7 @@ function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
     [51, -1],
     [0, -1],
   ]);
-  arc(cream, [
+  arc(dest, cream, [
     [46, -2],
     [54, -2],
     [54, 0],
@@ -124,7 +128,7 @@ function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
     [48, 2],
     [46, 0],
   ]);
-  arc(grass, [
+  arc(scene, grass, [
     [0, -1],
     [47, -1],
     [47, 0],
@@ -134,9 +138,11 @@ function createMoat({ T, scene, C, part, bevel, spin, finish, orb, shadow }) {
     vertexShader: `varying vec3 n;
       void main(){n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `varying vec3 n;
+      const vec3 L_AMBER = vec3(-0.344699, 0.506910, 0.790780);
       void main(){
         vec3 N=normalize(n);
-        float glint=pow(max(0.,dot(N,normalize(vec3(-.34,.5,.78)))),16.);
+        float gd=max(0.,dot(N,L_AMBER));
+        float glint=gd>0.01?pow(gd,16.):0.;
         vec3 hot=vec3(1.,.63+.29*N.y,.055)+vec3(.1,.7,.9)*glint;
         gl_FragColor=vec4(hot,1.);
       }`,

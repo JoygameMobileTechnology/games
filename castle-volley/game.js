@@ -621,7 +621,9 @@ function update(ms) {
           remainder--;
         }
         if (!live()) remainder = 0;
-        fx = fx.filter((f) => sim.t - f.t < 97);
+        let expired = 0;
+        while (expired < fx.length && sim.t - fx[expired].t >= 97) expired++;
+        if (expired) fx.splice(0, expired);
       }
   }
 }

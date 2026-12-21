@@ -75,17 +75,95 @@ function dot(x, y, r, color, alpha = 1, sy = 1) {
   ctx.fill();
   ctx.restore();
 }
-function light(x, y, r, color = '#ffdd7e', a = 0.6, ys = 1) {
-  if (a <= 0 || r <= 0) return;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(1, ys);
-  ctx.globalCompositeOperation = 'lighter';
-  let grad = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+const nativeFillText = ctx.fillText;
+const glowCache = new Map();
+function glowSprite(color) {
+  let c = glowCache.get(color);
+  if (c) return c;
+  c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   grad.addColorStop(0, color);
   grad.addColorStop(1, color + '00');
-  dot(0, 0, r, grad, a);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  glowCache.set(color, c);
+  return c;
+}
+function light(x, y, r, color = '#ffdd7e', a = 0.6, ys = 1) {
+  if (a <= 0 || r <= 0) return;
+  const ry = r * ys;
+  ctx.save();
+  ctx.globalAlpha *= clamp(a);
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.drawImage(glowSprite(color), x - r, y - ry, r * 2, ry * 2);
   ctx.restore();
+}
+const hpCache = new Map();
+let hpCacheDpi = 0;
+function hpSprite(n) {
+  if (hpCacheDpi !== dpi) {
+    hpCache.clear();
+    hpCacheDpi = dpi;
+  }
+  let entry = hpCache.get(n);
+  if (entry) return entry;
+  const w = 36,
+    h = 30;
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w * dpi);
+  c.height = Math.ceil(h * dpi);
+  const g = c.getContext('2d');
+  g.scale(dpi, dpi);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.font = '900 17px ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif';
+  g.shadowColor = 'rgba(42,17,6,.68)';
+  g.shadowBlur = dpi * 1.1;
+  g.shadowOffsetY = dpi * 1.9;
+  g.strokeStyle = '#432936';
+  g.lineWidth = 3.2;
+  g.strokeText(n, w / 2, h / 2, 22);
+  g.shadowColor = 'transparent';
+  g.fillStyle = cream;
+  g.fillText(n, w / 2, h / 2, 22);
+  entry = { c, w, h };
+  hpCache.set(n, entry);
+  return entry;
+}
+const shardCache = new Map();
+function shardSprite(k, variant) {
+  const key = k + ':' + variant;
+  let c = shardCache.get(key);
+  if (c) return c;
+  const im = art[k];
+  c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d');
+  g.translate(16, 16);
+  const z = 24;
+  g.beginPath();
+  g.moveTo(-z * 0.56, -z * 0.36);
+  g.lineTo(z * 0.33, -z * 0.5);
+  g.lineTo(z * 0.56, z * 0.16);
+  g.lineTo(-z * 0.4, z * 0.56);
+  g.closePath();
+  g.clip();
+  g.drawImage(
+    im,
+    im.width * (variant % 2 ? 0.52 : 0.01),
+    im.height * (variant % 3 ? 0.04 : 0.53),
+    im.width * 0.43,
+    im.height * 0.44,
+    -z * 0.6,
+    -z * 0.6,
+    z * 1.2,
+    z * 1.2,
+  );
+  shardCache.set(key, c);
+  return c;
 }
 function stroke(x, y, r, w, col, a = 1, ratio = 1) {
   ctx.save();
@@ -381,7 +459,12 @@ function cell(c, focus, demo) {
       ctx.filter = 'none';
       if (c.kind === 'B') fit('bell', 0, -4, 24);
       if (c.kind === 'V' && c.hp > 5) fit('vine', 0, -4, 31);
-      if (!'aqCB'.includes(c.kind)) text(c.hp, 0, -4, 18, cream, 22, 3);
+      if (!'aqCB'.includes(c.kind)) {
+        if (ctx.fillText === nativeFillText) {
+          const im = hpSprite(c.hp);
+          ctx.drawImage(im.c, -im.w * 0.5, -4 - im.h * 0.5, im.w, im.h);
+        } else text(c.hp, 0, -4, 18, cream, 22, 3);
+      }
     },
     0,
     s * 0.924 * (1 - 0.18 * bounce),
@@ -462,34 +545,17 @@ function effects() {
         const r = spin + j * 2.4,
           dist = (24 + ((j * 17) % 51)) * ease(p * 0.83),
           z = (10 + ((j * 3) % 7)) * (1 - 0.47 * p) * (type === 'chip' ? 0.78 : 1);
-        const im = art[d.kind === 'C' ? (j % 2 ? 'violet' : 'orange') : k];
+        const shardKey = d.kind === 'C' ? (j % 2 ? 'violet' : 'orange') : k;
+        const shard = shardSprite(shardKey, j % 6);
         const tx = x + cos(r) * dist + d.dx * 25 * p,
           ty = y + sin(r) * dist + 83 * p * p - 44 * p + d.dy * 12 * p;
+        const sz = z * (32 / 24);
         group(
           tx,
           ty,
           1 - p * p,
           1,
-          () => {
-            ctx.beginPath();
-            ctx.moveTo(-z * 0.56, -z * 0.36);
-            ctx.lineTo(z * 0.33, -z * 0.5);
-            ctx.lineTo(z * 0.56, z * 0.16);
-            ctx.lineTo(-z * 0.4, z * 0.56);
-            ctx.closePath();
-            ctx.clip();
-            ctx.drawImage(
-              im,
-              im.width * (j % 2 ? 0.52 : 0.01),
-              im.height * (j % 3 ? 0.04 : 0.53),
-              im.width * 0.43,
-              im.height * 0.44,
-              -z * 0.6,
-              -z * 0.6,
-              z * 1.2,
-              z * 1.2,
-            );
-          },
+          () => ctx.drawImage(shard, -sz * 0.5, -sz * 0.5, sz, sz),
           r + p * (8 + j),
           0.25 + 0.75 * Math.abs(cos(j + p * 13)),
         );
@@ -507,8 +573,15 @@ function ballPos(b) {
     y = lerp(py(t.y), py(b.y), remainder);
   return { x, y, travel: b.age > 14 || b.vy >= 0 || b.contact != null ? 100 : Math.hypot(x - 180, 584 - y) };
 }
+const trailPts = [];
+const trailStyles = [
+  [6.7, 'rgba(255,181,40,.43)'],
+  [4.3, 'rgba(255,253,206,.9)'],
+];
 function balls() {
-  for (let b of screenId === 'celebration' ? sim.afterglow : sim.balls) {
+  const list = screenId === 'celebration' ? sim.afterglow : sim.balls;
+  for (let bi = 0; bi < list.length; bi++) {
+    const b = list[bi];
     ctx.save();
     if (b.vy > 0) {
       ctx.beginPath();
@@ -521,10 +594,14 @@ function balls() {
       continue;
     }
     // Keep the launch streak inside the bore until the shot has cleared the lip.
-    let t =
-      b.age < 22 && !b.contact
-        ? b.trail.filter((p) => Math.hypot(px(p.x) - 180, py(p.y) - 584) > 25)
-        : b.trail;
+    trailPts.length = 0;
+    trailPts.push(b);
+    const clipLaunch = b.age < 22 && !b.contact;
+    const tr = b.trail;
+    for (let i = 0; i < tr.length; i++) {
+      const pt = tr[i];
+      if (!clipLaunch || Math.hypot(px(pt.x) - 180, py(pt.y) - 584) > 25) trailPts.push(pt);
+    }
     if (spatial) {
       ctx.beginPath();
       ctx.rect(0, 0, 360, 620);
@@ -532,21 +609,18 @@ function balls() {
       ctx.arc(x, y, 7.8, 0, 2 * pi);
       ctx.clip('evenodd');
     }
-    ctx.save();
     // Two continuous tapered ribbons follow the actual reflected history.
-    const points = [b, ...t];
-    for (const [radius, color] of [
-      [6.7, 'rgba(255,181,40,.43)'],
-      [4.3, 'rgba(255,253,206,.9)'],
-    ]) {
-      ctx.fillStyle = color;
+    const plen = trailPts.length;
+    for (let si = 0; si < 2; si++) {
+      const radius = trailStyles[si][0];
+      ctx.fillStyle = trailStyles[si][1];
       ctx.beginPath();
       for (const side of [-1, 1]) {
-        for (let n = 0; n < points.length; n++) {
-          const i = side < 0 ? n : t.length - n;
-          const curr = points[i],
-            front = points[i - 1] || curr,
-            back = points[i + 1] || curr;
+        for (let n = 0; n < plen; n++) {
+          const i = side < 0 ? n : plen - 1 - n;
+          const curr = trailPts[i],
+            front = trailPts[i - 1] || curr,
+            back = trailPts[i + 1] || curr;
           const dx = front.x - back.x,
             dy = front.y - back.y;
           const norm = (side * radius * (1 - i / 10.5)) / (Math.hypot(dx, dy) || 1);
@@ -556,7 +630,6 @@ function balls() {
       ctx.closePath();
       ctx.fill();
     }
-    ctx.restore();
     if (spatial) {
       light(x, y, 16, '#ffcb4e', 0.24);
       ctx.restore();
@@ -632,16 +705,26 @@ function board() {
   const angle = g.t - g.last < 44 ? g.angle : (heading ?? g.angle);
   spatial = court3d?.render(angle, path?.[1]?.cell, show && sample);
   if (spatial) {
-    for (const c of g.cells) {
-      if (!c.hp || !isFinite(c.hp)) continue;
+    const useCache = ctx.fillText === nativeFillText;
+    const indices = g.board.solidIndices;
+    for (let idx = 0; idx < indices.length; idx++) {
+      const c = g.cells[indices[idx]];
+      if (!c.hp || !isFinite(c.hp) || 'aqCB'.includes(c.kind)) continue;
       const d = g.t - c.hit,
-        s = entryScale(c),
-        b = reduced ? 0 : sin(pi * clamp(d / 9));
+        s = entryScale(c);
+      if (s <= 0) continue;
+      const b = reduced ? 0 : sin(pi * clamp(d / 9));
       const x = px(c.x),
-        y = py(c.y);
-
-      if (!'aqCB'.includes(c.kind))
-        group(x, y - 1 + 2 * b, 1, s * (1 + 0.07 * b), () => text(c.hp, 0, 0, 17, cream, 22, 3.2));
+        y = py(c.y) - 1 + 2 * b;
+      const sc = s * (1 + 0.07 * b);
+      if (useCache) {
+        const im = hpSprite(c.hp);
+        const w = im.w * sc,
+          h = im.h * sc;
+        ctx.drawImage(im.c, x - w * 0.5, y - h * 0.5, w, h);
+      } else {
+        group(x, y, 1, sc, () => text(c.hp, 0, 0, 17, cream, 22, 3.2));
+      }
     }
   } else {
     // Cast on the stone first. Then overlap lips back to front, keeping the
@@ -984,6 +1067,43 @@ function hud() {
     }
   }
 }
+const victoryGlyphCache = new Map();
+let victoryGlyphDpi = 0;
+function victoryGlyph(letter) {
+  if (victoryGlyphDpi !== dpi) {
+    victoryGlyphCache.clear();
+    victoryGlyphDpi = dpi;
+  }
+  let entry = victoryGlyphCache.get(letter);
+  if (entry) return entry;
+  const w = 54,
+    h = 64;
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w * dpi);
+  c.height = Math.ceil(h * dpi);
+  const g = c.getContext('2d');
+  g.scale(dpi, dpi);
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+  g.font = '900 40px ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif';
+  const drawLayer = (y, col, outline) => {
+    g.shadowColor = 'rgba(42,17,6,.68)';
+    g.shadowBlur = dpi * 1.1;
+    g.shadowOffsetY = dpi * 1.9;
+    g.strokeStyle = '#432936';
+    g.lineWidth = outline;
+    g.strokeText(letter, w / 2, h / 2 + y, 32);
+    g.shadowColor = 'transparent';
+    g.fillStyle = col;
+    g.fillText(letter, w / 2, h / 2 + y, 32);
+  };
+  drawLayer(3, '#e0750a', 8);
+  drawLayer(0, cream, 4);
+  entry = { c, w, h };
+  victoryGlyphCache.set(letter, entry);
+  return entry;
+}
 function celebration() {
   let a = clamp(elapsed / 460),
     b = clamp((elapsed - 460) / 1780);
@@ -996,6 +1116,7 @@ function celebration() {
     fit('star', 180 + d * cos(r), 344 + d * sin(r) * 1.6, 11 + (i % 13), r, a);
   }
   fit('star', 180, 344, 135 * spring(a) * (1 - 0.58 * b ** 5), b, 1 - b ** 3);
+  const useCache = ctx.fillText === nativeFillText;
   group(180, 389, 1 - b ** 4, 1 - 0.48 * b ** 6, () => {
     [...'Victory!'].forEach((letter, i) => {
       const t = spring((elapsed - 155 - i * 61) / 264);
@@ -1005,8 +1126,13 @@ function celebration() {
         t,
         t,
         () => {
-          text(letter, 0, 3, 40, '#e0750a', 32, 8);
-          text(letter, 0, 0, 40, cream, 32, 4);
+          if (useCache) {
+            const g = victoryGlyph(letter);
+            ctx.drawImage(g.c, -g.w / 2, -g.h / 2, g.w, g.h);
+          } else {
+            text(letter, 0, 3, 40, '#e0750a', 32, 8);
+            text(letter, 0, 0, 40, cream, 32, 4);
+          }
         },
         0.044 * (i - 3.5),
       );
@@ -1035,17 +1161,22 @@ function celebration() {
   const fade = clamp((elapsed - 1840) / 400);
   if (fade > 0) victoryHall(fade);
 }
+let skyGrad = null,
+  skyGradH = 0;
 function victoryHall(alpha = 1) {
   ctx.save();
   ctx.globalAlpha *= alpha;
-  const sky = ctx.createRadialGradient(180, 345, 15, 180, 345, Math.max(440, height * .6));
-  sky.addColorStop(0, '#79daff');
-  sky.addColorStop(.47, '#2676e0');
-  sky.addColorStop(1, '#1b3589');
-  ctx.fillStyle = sky;
+  if (!skyGrad || skyGradH !== height) {
+    skyGradH = height;
+    skyGrad = ctx.createRadialGradient(180, 345, 15, 180, 345, Math.max(440, height * 0.6));
+    skyGrad.addColorStop(0, '#79daff');
+    skyGrad.addColorStop(0.47, '#2676e0');
+    skyGrad.addColorStop(1, '#1b3589');
+  }
+  ctx.fillStyle = skyGrad;
   ctx.fillRect(-offsetX, -offsetY, width, height);
   const hallHeight = Math.max(height, 2 * width, 1060);
-  sprite('hall', 180, .5 * hallHeight - offsetY, hallHeight / 2, hallHeight, 0, .12);
+  sprite('hall', 180, 0.5 * hallHeight - offsetY, hallHeight / 2, hallHeight, 0, 0.12);
   ctx.restore();
 }
 function paint() {
@@ -1144,22 +1275,26 @@ function panel(k, x, y, w, h, sourceEdge, edge) {
       );
     }
 }
+let sideShades = null;
 // Keep the court at physical scale. Stretch only the plain UI margins on tall phones.
 function stage(dt) {
   const h = height - offsetY - 740;
   // Continue the courtyard beyond the walls on shorter portrait screens.
   if (offsetX > 0) {
     ctx.drawImage(art.garden, 0, 0, 887, 1360, -offsetX, -offsetY, width, 603 + offsetY);
-    ctx.save();
-    for (const x of [0, 360]) {
-      const side = x === 0 ? -1 : 1;
-      const shade = ctx.createLinearGradient(x, 0, x + side * 14, 0);
-      shade.addColorStop(0, '#612d1466');
-      shade.addColorStop(1, '#612d1400');
-      ctx.fillStyle = shade;
-      ctx.fillRect(x, -offsetY, side * 14, 602 + offsetY);
+    if (!sideShades) {
+      sideShades = [0, 360].map((x) => {
+        const side = x === 0 ? -1 : 1;
+        const g = ctx.createLinearGradient(x, 0, x + side * 14, 0);
+        g.addColorStop(0, '#612d1466');
+        g.addColorStop(1, '#612d1400');
+        return [x, side * 14, g];
+      });
     }
-    ctx.restore();
+    for (let i = 0; i < 2; i++) {
+      ctx.fillStyle = sideShades[i][2];
+      ctx.fillRect(sideShades[i][0], -offsetY, sideShades[i][1], 602 + offsetY);
+    }
   }
   // Extra skyward ground on taller devices. Never stretch the grid or parapets.
   if (offsetY > 42) ctx.drawImage(art.bastion, 0, 0, 1080, 72, 0, -offsetY, 360, offsetY - 41);
