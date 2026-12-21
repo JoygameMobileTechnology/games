@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#886043" />
+    <title>Castle Volley</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        background: #695047;
+        overflow: hidden;
+        margin: 0;
+      }
+      body::before {
+        content: '';
+        position: fixed;
+        inset: -35px;
+        background: url(art/castle.webp) center/cover;
+        filter: blur(24px) saturate(.54) brightness(.64) sepia(.28);
+      }
+      main {
+        position: fixed;
+        inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+          env(safe-area-inset-left);
+        display: grid;
+        place-items: center;
+      }
+      #game {
+        overflow: clip;
+        position: relative;
+        box-shadow: 0 0 65px #452921a6;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #focus {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #alias {
+        position: absolute;
+        left: 38%;
+        top: 32%;
+        width: 163px;
+        height: 43px;
+        user-select: text;
+        -webkit-user-select: text;
+        touch-action: manipulation;
+        transform-origin: left top;
+        background: #fff7de;
+        border: 2px solid #c37a2e;
+        border-radius: 12px;
+        color: #553521;
+        font: bold 16px system-ui;
+        text-align: center;
+      }
+      #alias:focus { outline: 3px solid #21b9a7; }
+      button {
+        position: absolute;
+        border: none;
+        background: transparent;
+        color: transparent;
+        outline: none;
+        pointer-events: none;
+      }
+      button:focus-visible {
+        border-radius: 18px;
+        outline: 3px solid #ffef87;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- These color transforms keep the painted gold edges and specular glints. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <filter id="chestnut" color-interpolation-filters="sRGB">
+          <feColorMatrix values=".86 0 .58 0 .03   .03 .84 .31 0 .02   .06 .08 .22 0 .02   0 0 0 1 0"/>
+        </filter>
+        <filter id="porcelain" color-interpolation-filters="sRGB">
+          <feColorMatrix values=".48 .2 .78 0 .47   .09 .53 .88 0 .305   0 .02 1.26 0 .155   0 0 0 1 0"/>
+        </filter>
+        <filter id="meadow" color-interpolation-filters="sRGB">
+          <feColorMatrix values=".92 0 .19 0 .03   .02 .88 .69 0 .03   .05 .02 .28 0 .02   0 0 0 1 0"/>
+        </filter>
+        <filter id="lagoon" color-interpolation-filters="sRGB">
+          <feColorMatrix values=".92 0 .08 0 .03   .04 .88 .54 0 .02   .05 .02 .85 0 .03   0 0 0 1 0"/>
+        </filter>
+      </defs>
+    </svg>
+    <main>
+      <div id="game">
+        <canvas aria-label="Castle Volley. Drag towards the boxes, then release."></canvas>
+        <div id="focus"></div>
+        <input hidden id="alias" aria-label="Profile name" maxlength="18" autocomplete="off" enterkeyhint="done">
+      </div>
+    </main>
+    <script src="assets.js"></script>
+    <script src="boards.js"></script>
+    <script src="simulation.js"></script>
+    <script src="save.js"></script>
+    <script src="audio.js"></script>
+    <script src="vendor/engine.js"></script>
+    <script src="moat.js"></script>
+    <script src="court3d.js"></script>
+    <script src="game.js"></script>
+    <script src="paint.js"></script>
+    <script src="ui.js"></script>
+    <script src="qa.js"></script>
+  </body>
+</html>
