@@ -239,11 +239,10 @@ const powers = [
   { key: 'blast', name: 'TNT', icon: 'powder', gate: 17, price: 2100, tip: 'Blast a 3 × 3 area' },
 ];
 const discoveries = [...milestones, ...powers].sort((a, b) => a.gate - b.gate);
-// Stored samples are shown separately from progress to a new obstacle.
-const resultGates = [...milestones, ...powers.filter(p => p.gate > 9)];
+// A power and its stored sample unlock together on the preceding win.
 function resultProgress(wins, earned) {
   let base = 0;
-  for (const next of resultGates) {
+  for (const next of discoveries) {
     const end = next.gate - 1;
     if (wins < end || (earned && wins === end))
       return {next, n: wins - base, total: end - base};

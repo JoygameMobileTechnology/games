@@ -8,6 +8,8 @@ const art = {},
 const live = () => ['hud', 'guide', 'beam', 'row', 'blast', 'shower'].includes(screenId);
 let width,
   height,
+  offsetX,
+  offsetY,
   scale,
   dpi,
   clock = 0,
@@ -47,18 +49,33 @@ let suspended = false,
   stamp = 0,
   backward = false,
   qaStore;
+// Keep one uniformly scaled 360 × 740 play area. Extend the scenery to the
+// screen edges while reserving the safe area for controls and touch targets.
+const viewport = document.querySelector('main');
 function resize() {
-  const { clientWidth: w, clientHeight: h } = document.querySelector('main');
-  scale = Math.min(w / 360, h / 740);
-  dpi = Math.max(2, Math.min(4, devicePixelRatio * scale));
-  width = 360;
+  const { clientWidth: w, clientHeight: h } = viewport;
+  if (!w || !h) return;
+  const style = getComputedStyle(viewport);
+  const top = parseFloat(style.paddingTop), bottom = parseFloat(style.paddingBottom);
+  const side = Math.max(parseFloat(style.paddingLeft), parseFloat(style.paddingRight));
+  if (w <= 2 * side || h <= top + bottom) return;
+  scale = Math.min((w - 2 * side) / 360, (h - top - bottom) / 740);
+  const frameWidth = w <= h ? w : 360 * scale;
+  width = w <= h ? w / scale : 360;
   height = h / scale;
-  box.style.width = 360 * scale + 'px';
+  offsetX = (width - 360) / 2;
+  offsetY = (height - 740 + (top - bottom) / scale) / 2;
+  dpi = clamp(devicePixelRatio * scale, 2, 4);
+  box.style.width = frameWidth + 'px';
   box.style.height = h + 'px';
   canvas.width = Math.round(width * dpi);
   canvas.height = Math.round(height * dpi);
   focusLayer.style.transformOrigin = '0 0';
-  focusLayer.style.transform = 'translateY(' + ((height - 740) * scale) / 2 + 'px) scale(' + scale + ')';
+  focusLayer.style.transform = `translate(${offsetX * scale}px, ${offsetY * scale}px) scale(${scale})`;
+  nameField.style.left = (offsetX + 137) * scale + 'px';
+  nameField.style.top = (offsetY + 231) * scale + 'px';
+  nameField.style.transform = 'scale(' + scale + ')';
+  lastNames = '';
 }
 function clearPointer() {
   if (drag && aim != null) {
@@ -477,8 +494,8 @@ function up(x, y, id = 0) {
 function coords(e) {
   let r = canvas.getBoundingClientRect();
   return [
-    ((e.clientX - r.left) / r.width) * width,
-    ((e.clientY - r.top) / r.height) * height - (height - 740) / 2,
+    ((e.clientX - r.left) / r.width) * width - offsetX,
+    ((e.clientY - r.top) / r.height) * height - offsetY,
     e.pointerId,
   ];
 }
@@ -587,7 +604,7 @@ function update(ms) {
           remainder--;
         }
       }
-      if (elapsed >= 2240) setScene('results', 1700);
+      if (elapsed >= 2240) setScene('results', reduced ? 0 : 1700);
       break;
     case 'results':
       if (sim.gift && elapsed >= 1360 && elapsed - ms < 1360) sound.play('stocked');
@@ -757,7 +774,7 @@ async function boot() {
   c.drawImage(art.blue, 10, 10, 70, 74);
   art.shadow = shadow;
   resize();
-  window.onresize = resize;
+  new ResizeObserver(resize).observe(viewport);
   paint();
   requestAnimationFrame(loop);
   if (new URLSearchParams(location.search).get('sonarQA') === '1') installQA();

@@ -81,14 +81,14 @@ function flyingGold() {
   }
 }
 function shopPage() {
-  sprite('hall', 180, 370, Math.max(380, height * 0.5), height);
+  backdrop('hall');
   const bob = reduced ? 0 : sin(clock * 0.003) * 2;
   fit('champion', 180, 165 + bob, 167, bob * 0.018);
   for (const side of [-1, 1]) {
     sprite('treasure', 180 + side * 116, 151, 156, 102);
     sprite('treasure', 180 + side * 65, 183, 104, 66);
   }
-  panel('garnet', 180, 437, 396, 516, 130, 20);
+  panel('garnet', 180, 437, width + 36, 516, 130, 20);
   panel('scarlet', 180, 236, 336, 90, 130, 24);
   fit('buckler', 59, 234, 62);
   text('No Ads', 136, 234, 23, cream, 97, 3.7);
@@ -342,8 +342,9 @@ function choiceContents(id, p, opacity) {
             ? 'You lost one life'
             : 'You’ll lose one life';
       text(warning, 180, 245, 19, ink, 231);
-      keeper(book.full ? (failed ? 'downed' : 'retry') : 'broken', 180, 302 + lift, 95);
-      if (!book.full) text('−1', 180, 302 + lift, 30, cream, 50, 4);
+      const lost = !book.full && !book.unlimited;
+      keeper(lost ? 'broken' : book.unlimited ? 'heart' : failed ? 'downed' : 'retry', 180, 298 + lift, 84);
+      if (lost) text('−1', 180, 298 + lift, 30, cream, 50, 4);
     }
   });
   const name = offer ? 'Refill' : failed ? 'Retry' : discard;
@@ -471,10 +472,9 @@ function fireworks() {
   }
 }
 function salute() {
-  const p = ease((elapsed - 160) / 520),
+  const p = reduced ? 1 : ease((elapsed - 160) / 520),
     cycle = reduced ? 0 : sin((elapsed - 520) * 0.005);
-  group(180, 420 + 130 * (1 - p), p, 1, () => {
-    dot(0, 0, 70, ink, 0.4, 0.21);
+  group(180, 510, p, 1.28 * (0.92 + 0.08 * p), () => {
     group(
       0,
       0,
@@ -500,106 +500,127 @@ function salute() {
     );
   });
 }
-function results() {
-  const hh = (420 + (height - 740) / 2 + 2) / 0.47;
-  sprite('hall', 180, 420 + 0.03 * hh, hh / 2, hh);
-  fireworks();
-  const final = selected === boards.length,
-    wins = book.wins,
-    gift = sim.gift,
-    { next, n, total } = resultProgress(wins, earned),
-    old = n - Number(!!earned),
-    fill = clamp((elapsed - 620) / 740),
-    coins = clamp((elapsed - 765) / 900);
-  const meter = lerp(old, n, 0.5 - 0.5 * cos(fill * pi));
-  wallet(book.data.dew - Math.round((1 - coins) * earned));
-  group(180, 120, ease(elapsed / 310), spring(elapsed / 485), () => {
-    text(
-      final ? 'Castle complete!' : 'Level cleared!',
-      0,
-      4,
-      37,
-      '#ef7214',
-      314,
-      7,
-    );
-    text(
-      final ? 'Castle complete!' : 'Level cleared!',
-      0,
-      0,
-      37,
-      gold,
-      314,
-      4,
-    );
-  });
-  if (earned) {
-    fit('coin', 69, 175, 31);
-    text('+' + earned, 109, 176, 19, cream, 48, 3);
-    fit('pig', 157, 175, 32);
-    text('+100', 201, 176, 19, cream, 52, 3);
-    fit('star', 248, 175, 29);
-    text('+350', 291, 176, 19, cream, 53, 3);
-    text('Wallet', 90, 199, 12, cream, 75, 2);
-    text('Piggy bank', 180, 199, 12, cream, 85, 2);
-    text('Star bonus', 270, 199, 12, cream, 75, 2);
-  } else text(book.full ? 'Replay cleared' : 'Replay • +25 in bank', 180, 176, 18);
-  salute();
-  if (gift) {
-    const rise = clamp((elapsed - 970) / 390);
-    const pop = clamp((elapsed - 1360) / 355);
-    group(49, 286, rise, spring(rise), () => {
-      light(0, 0, 49, gold, .44 + .48 * sin(pi * pop));
-      fit('ripple', 0, 0, 95 * pop, 0, 1 - pop);
-      fit(gift.icon, 0, 0, 52 + 11 * sin(pi * pop));
-      text(gift.name + (fill === 1 ? ' unlocked!' : ''), 0, -37, 14, gold, 89, 3);
-      panel('ribbon', 0, 31, 88, 26, 72, 10);
-      text('+1 stored', 0, 31, 14, cream, 69);
-    });
+function victoryTitle(title) {
+  const goldFace = ctx.createLinearGradient(0, -17, 0, 17);
+  goldFace.addColorStop(0, '#ffffbc');
+  goldFace.addColorStop(.48, '#ffdf39');
+  goldFace.addColorStop(1, '#ff9b0b');
+  text(title, 0, 4, 42, '#bb5516', 309, 13, '#fff4cb');
+  text(title, 0, 4, 42, '#bb5516', 309, 7, '#88330e');
+  text(title, 0, 0, 42, goldFace, 309, 6, '#88330e');
+}
+
+function resultRewards(time) {
+  if (book.full) {
+    text('Full Power', 180, 180, 22, gold, 205, 4);
+    return;
   }
-  fit('pig', 316, 286, 52);
-  panel('ribbon', 315, 317, 68, 26, 72, 10);
-  text(book.pig - Math.round((earned ? 100 : book.full ? 0 : 25) * (1 - coins)), 315, 317, 15, cream, 51);
-  if (earned)
-    for (let i = 0; i < 8; i++) {
-      const t = clamp((coins - 0.045 * i) / 0.68),
-        right = i % 2;
-      fit(
-        'coin',
-        lerp(right ? 157 : 69, right ? 315 : 37, t) + sin(t * pi) * (right ? 41 : -54),
-        lerp(175, right ? 283 : 49, t) - sin(pi * t) * 39,
-        19,
-        t * 5,
-        sin(pi * t),
-      );
-    }
-  group(180, 486, ease(elapsed / 310), spring(elapsed / 490), () => {
-    panel('parchment', 0, 0, 303, 104, 130, 26);
-    const item = next?.icon || 'map';
-    const label = next ? next.name + ' at Level ' + next.gate : 'Levels cleared';
-    text(label, 0, -21, 19, sienna, 250);
-    panel('ribbon', -16, 15, 206, 34, 72, 13);
-    const ratio = meter / total;
-    if (ratio > 0) sprite('primary', -111 + 95 * ratio, 15, 190 * ratio, 23);
-    text((fill === 1 ? n : old) + ' / ' + total, -16, 15, 16, cream, 107, 3);
-    const pop = earned && n === total ? clamp((elapsed - 1360) / 355) : 0;
-    if (pop) {
-      light(108, 10, 52, gold, 0.87 * sin(pi * pop));
-      fit('ripple', 108, 10, 94 * pop, 0, 1 - pop);
-      text('✓', 54, 15, 21 * spring(pop), cream, 25, 3);
-    }
-    fit(item, 107, 12, 48 + 9 * sin(pi * fill) + 14 * sin(pi * pop));
+  const rewards = earned
+    ? [['coin', earned], ['pig', 100], ['star', 350]]
+    : [['pig', sim.board.replayBank]];
+  if (sim.gift) rewards.push([sim.gift.icon, 1]);
+  const gap = rewards.length > 3 ? 74 : 88;
+  rewards.forEach(([icon, amount], i) => {
+    const x = 180 + (i - (rewards.length - 1) / 2) * gap;
+    const t = reduced ? 1 : clamp((time - 200 - 90 * i) / 290);
+    group(x, 180, ease(t), spring(t), () => {
+      light(0, 0, 40, '#ffe691', .24);
+      fit(icon, 0, 0, 44);
+      text('+' + amount, 0, 30, 21, cream, gap - 7, 4);
+    });
   });
-  const p = clamp((elapsed - 1515) / 220);
-  group(0, 18 * (1 - p), ease(p), 1, () => {
-    button(final ? 'Home' : 'Continue', 578, () => transition(final ? home : () => start(selected + 1)));
-    button(
-      final ? 'Replay' : 'Home',
-      657,
-      () => transition(final ? () => start(boards.length) : home),
-      'secondary',
-      final ? 'retry' : 'home',
+}
+
+function resultMeter(time) {
+  const { next, n, total } = resultProgress(book.wins, earned);
+  const old = n - Number(!!earned);
+  const t = clamp((time - 620) / 740);
+  const ratio = lerp(old, n, .5 - .5 * cos(t * pi)) / total;
+  const done = n === total && t === 1;
+  const pop = earned && done && !reduced ? sin(pi * clamp((time - 1360) / 355)) : 0;
+  const label = next ? next.name + (done ? ' unlocked!' : '') : 'Levels cleared';
+  resultFrame();
+  text(label, 148, 485, 19, cream, 200, 3, '#162269');
+  resultTrack(ratio, (t === 1 ? n : old) + ' / ' + total);
+  resultIcon(next?.icon || 'map', time, done, pop);
+}
+
+function resultFrame() {
+  ctx.save();
+  const rim = ctx.createLinearGradient(0, 453, 0, 560);
+  rim.addColorStop(0, '#fff49c');
+  rim.addColorStop(.25, '#ffc72e');
+  rim.addColorStop(.72, '#fba521');
+  rim.addColorStop(1, '#c4610b');
+  ctx.fillStyle = rim;
+  ctx.strokeStyle = '#793612';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(21, 452, 318, 109, 30);
+  ctx.fill();
+  ctx.stroke();
+  const blue = ctx.createLinearGradient(0, 453, 0, 545);
+  blue.addColorStop(0, '#4266d4');
+  blue.addColorStop(1, '#202f85');
+  ctx.fillStyle = blue;
+  ctx.strokeStyle = '#182464';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(29, 460, 302, 90, 22);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function resultTrack(ratio, counter) {
+  panel('ribbon', 146, 521, 205, 36, 72, 15);
+  // Clip a full-width fill so its bevel stays round even on the first frame.
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(51, 509, 190, 23, 10);
+  ctx.clip();
+  ctx.beginPath();
+  ctx.rect(51, 509, 190 * ratio, 23);
+  ctx.clip();
+  sprite('primary', 146, 520, 208, 35);
+  ctx.restore();
+  text(counter, 146, 520, 17, cream, 118, 3);
+}
+
+function resultIcon(icon, time, done, pop) {
+  group(285, 505, 1, 1 + .12 * pop, () => {
+    sprite('medal', 0, 0, 66, 69);
+    if (icon === 'bar') {
+      const slide = reduced ? 0 : 4 * sin(time / 345);
+      fit('bar', slide, -2, 44);
+      text('◀   ▶', slide, -3, 9, gold, 33, 1);
+    } else fit(icon, 0, -3, 46);
+    if (done) text('✓', 20, 17, 30, '#91ff41', 32, 5, '#0c652f');
+    else fit('lock', 20, 17, 25);
+  });
+}
+
+function results() {
+  victoryHall();
+  fireworks();
+  const final = selected === boards.length;
+  const time = reduced ? 1800 : elapsed;
+  const remaining = 1 - clamp((time - 765) / 900);
+  wallet(book.data.dew - Math.round(remaining * earned));
+  group(180, 110, ease(time / 310), .87 + .13 * spring(time / 485), () => {
+    victoryTitle(final ? 'Castle complete!' : 'Well done!');
+  });
+  resultRewards(time);
+  salute();
+  const entry = ease((time - 240) / 340);
+  group(0, 14 * (1 - entry), entry, 1, () => resultMeter(time));
+  group(0, 0, ease((time - 1515) / 185), 1, () => {
+    const primary = final ? 'Home' : 'Continue';
+    press(primary, 180, 614, 184, 76, () => transition(final ? home : () => start(selected + 1)), (v) =>
+      keycap('lime', 190, 85, v, () => text(primary, 0, -4, 25, cream, 155, 4, '#084915')),
     );
+    circle(final ? 'Replay' : 'Home', 316, 48, final ? 'retry' : 'home',
+      () => transition(final ? () => start(boards.length) : home), 50);
   });
 }
 
@@ -676,7 +697,6 @@ let draft;
 function beginProfile() {
   const { avatar, frame, alias } = book.data;
   draft = { avatar, frame };
-  nameField.style.top = ((height - 740) / 2 + 231) * scale + 'px';
   nameField.value = alias;
   nameField.hidden = true;
 }
@@ -701,8 +721,6 @@ nameField.onkeydown = (e) => {
 };
 function profileGallery() {
   nameField.hidden = elapsed < 160 && document.activeElement !== nameField;
-  nameField.style.top = ((height - 740) / 2 + 231) * scale + 'px';
-  nameField.style.transform = 'scale(' + scale + ')';
   sprite(framesArt[draft.frame], 98, 252, 74, 74);
   fit(portraits[draft.avatar], 98, 250, 64);
   text('Up to 18 characters', 222, 287, 13, sienna, 161);

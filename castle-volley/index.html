@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
     />
-    <meta name="theme-color" content="#886043" />
+    <meta name="theme-color" content="#163c83" />
     <title>Castle Volley</title>
     <style>
       * {
@@ -17,28 +17,23 @@
         -webkit-tap-highlight-color: transparent;
       }
       body {
-        background: #695047;
+        background: #101c35;
         overflow: hidden;
         margin: 0;
       }
-      body::before {
-        content: '';
-        position: fixed;
-        inset: -35px;
-        background: url(art/castle.webp) center/cover;
-        filter: blur(24px) saturate(.54) brightness(.64) sepia(.28);
-      }
       main {
         position: fixed;
-        inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+        inset: 0;
+        height: 100dvh;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
           env(safe-area-inset-left);
-        display: grid;
-        place-items: center;
       }
       #game {
         overflow: clip;
-        position: relative;
-        box-shadow: 0 0 65px #452921a6;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
       }
       canvas {
         display: block;

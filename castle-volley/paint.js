@@ -102,7 +102,7 @@ function shade(a) {
   ctx.save();
   ctx.globalAlpha *= clamp(a);
   ctx.fillStyle = '#241714';
-  ctx.fillRect(-4, -height, 370, height * 3);
+  ctx.fillRect(-offsetX, -offsetY, width, height);
   ctx.restore();
 }
 function press(name, x, y, w, h, action, draw) {
@@ -152,10 +152,13 @@ function wallet(value = book.data.dew) {
   fit('coin', 39, 49, 25);
   text(n, 28 + w / 2, 49, 17, cream, w - 60);
 }
+function backdrop(key, alpha = 1, drift = 0) {
+  const h = Math.max(height, (width + 4) * 2);
+  sprite(key, 180 + drift, height / 2 - offsetY, h / 2, h, 0, alpha);
+}
 function scenery(dim = 0.1) {
-  const h = Math.max(height, 740);
   const drift = reduced ? 0 : sin(clock * 0.0005) * 2;
-  sprite('castle', 180 + drift, 370, h * 0.515, h * 1.03);
+  backdrop('castle', 1, drift);
   shade(dim);
   if (!reduced)
     for (let i = 0; i < 15; i++) {
@@ -206,7 +209,7 @@ function hero(y, size) {
   );
 }
 function opening() {
-  sprite('launch', 180, 370, Math.max(370, height * 0.5), height);
+  backdrop('launch');
   group(180, 116, ease(elapsed / 250), 0.86 + 0.14 * spring(elapsed / 500), () => {
     ctx.translate(-180, 0);
     heading(0);
@@ -266,11 +269,11 @@ function homeScene() {
   if (move < 1) {
     // Opaque page edges keep the castle from bleeding through the shop.
     // Clip overscan before drawing the fixed wallet and navigation.
-    const edge = Math.round((page ? 1 - move : move) * 360 * dpi) / dpi;
+    const edge = Math.round((page ? 1 - move : move) * width * dpi) / dpi;
     for (const i of [0, 1]) {
-      group(edge - (i ? 0 : 360), 0, 1, 1, () => {
+      group(edge - (i ? 0 : width), 0, 1, 1, () => {
         ctx.beginPath();
-        ctx.rect(0, -height, 360, 3 * height);
+        ctx.rect(-offsetX, -offsetY, width, height);
         ctx.clip();
         homePage(i);
       });
@@ -280,10 +283,10 @@ function homeScene() {
   homeResources();
   flyingGold();
   if (book.full && page === 1) text('FULL POWER', 182, 91, 15, gold, 160, 3);
-  const bottom = (height - 740) / 2, navY = 693 + bottom / 2;
-  panel('nav', 180, 708 + bottom / 2, 400, 120 + bottom, 130, 16);
+  const bottom = height - offsetY - 740, navY = 693 + Math.min(16, bottom / 2);
+  panel('nav', 180, 708 + bottom / 2, width + 40, 120 + bottom, 130, 16);
   const selection = lerp(previousPage, page, move);
-  panel('scarlet', 60 + 120 * selection, navY + 5, 124, 130 + bottom, 130, 20);
+  panel('scarlet', 60 + 120 * selection, 698 + bottom / 2, 124, 130 + bottom, 130, 20);
   tabs.forEach((label, i) => {
     const weight = i === page ? move : i === previousPage ? 1 - move : 0,
       x = 60 + 120 * i;
@@ -1030,13 +1033,23 @@ function celebration() {
     }
   if (elapsed > 1180) fireworks();
   const fade = clamp((elapsed - 1840) / 400);
-  if (fade > 0) {
-    const hh = (420 + (height - 740) / 2 + 2) / 0.47;
-    sprite('hall', 180, 420 + 0.03 * hh, hh / 2, hh, 0, fade);
-  }
+  if (fade > 0) victoryHall(fade);
+}
+function victoryHall(alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  const sky = ctx.createRadialGradient(180, 345, 15, 180, 345, Math.max(440, height * .6));
+  sky.addColorStop(0, '#79daff');
+  sky.addColorStop(.47, '#2676e0');
+  sky.addColorStop(1, '#1b3589');
+  ctx.fillStyle = sky;
+  ctx.fillRect(-offsetX, -offsetY, width, height);
+  const hallHeight = Math.max(height, 2 * width, 1060);
+  sprite('hall', 180, .5 * hallHeight - offsetY, hallHeight / 2, hallHeight, 0, .12);
+  ctx.restore();
 }
 function paint() {
-  ctx.setTransform(dpi, 0, 0, dpi, 0, (dpi * (height - 740)) / 2);
+  ctx.setTransform(dpi, 0, 0, dpi, dpi * offsetX, dpi * offsetY);
   buttons = [];
   let id = screenId;
   if (id === 'opening') opening();
@@ -1096,7 +1109,7 @@ function paint() {
     else {
       const cover = clamp(p * p * 1.07);
       shade(clamp(cover * 1.4));
-      sprite('launch', 180, 370, height * 0.5, height, 0, cover);
+      backdrop('launch', cover);
       group(0, 0, clamp((cover - .45) / .55), 1, () => heading(116));
     }
   }
@@ -1133,11 +1146,25 @@ function panel(k, x, y, w, h, sourceEdge, edge) {
 }
 // Keep the court at physical scale. Stretch only the plain UI margins on tall phones.
 function stage(dt) {
-  const h = (height - 740) / 2;
+  const h = height - offsetY - 740;
+  // Continue the courtyard beyond the walls on shorter portrait screens.
+  if (offsetX > 0) {
+    ctx.drawImage(art.garden, 0, 0, 887, 1360, -offsetX, -offsetY, width, 603 + offsetY);
+    ctx.save();
+    for (const x of [0, 360]) {
+      const side = x === 0 ? -1 : 1;
+      const shade = ctx.createLinearGradient(x, 0, x + side * 14, 0);
+      shade.addColorStop(0, '#612d1466');
+      shade.addColorStop(1, '#612d1400');
+      ctx.fillStyle = shade;
+      ctx.fillRect(x, -offsetY, side * 14, 602 + offsetY);
+    }
+    ctx.restore();
+  }
   // Extra skyward ground on taller devices. Never stretch the grid or parapets.
-  if (h > 42) ctx.drawImage(art.bastion, 0, 0, 1080, 72, 0, -h, 360, h - 41);
+  if (offsetY > 42) ctx.drawImage(art.bastion, 0, 0, 1080, 72, 0, -offsetY, 360, offsetY - 41);
   ctx.drawImage(art.bastion, 0, -42, 360, 588);
-  ctx.drawImage(art.garden, 0, 1360, 887, 414, 0, 602, 360, 138 + h);
+  ctx.drawImage(art.garden, 0, 1360, 887, 414, -offsetX, 602, width, 138 + h);
   if (court3d?.available()) return;
   sprite('lava', 180 + sin(dt * 0.0009) * 26, 573, 423, 66);
   ctx.save();

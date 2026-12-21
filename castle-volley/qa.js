@@ -107,8 +107,10 @@ function installQA() {
           settleScene(4050);
           if (n < limit) {
             paint();
-            down(180, 578);
-            up(180, 578);
+            const next = buttons.find((b) => b.name === 'Continue');
+            if (!next) break;
+            down(next.x, next.y);
+            up(next.x, next.y);
             settleScene(1680);
             if (screenId === 'countdown' && intro()) {
               paint();
