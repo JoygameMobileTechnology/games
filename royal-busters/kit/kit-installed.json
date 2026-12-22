@@ -1,0 +1,43 @@
+{
+ "updatedAt": "2026-12-22T08:06:30.262Z",
+ "modules": [
+  {
+   "id": "sonar-core",
+   "version": "1.0.0",
+   "files": [
+    "sonar-core.js"
+   ],
+   "global": "window.SonarCore",
+   "source": "builtin"
+  },
+  {
+   "id": "sonar-ui",
+   "version": "1.0.0",
+   "files": [
+    "sonar-ui.css",
+    "sonar-ui.js"
+   ],
+   "global": "window.SonarUI",
+   "source": "builtin"
+  },
+  {
+   "id": "sonar-audio",
+   "version": "1.0.0",
+   "files": [
+    "sonar-audio.js"
+   ],
+   "global": "window.SonarAudio",
+   "source": "builtin"
+  },
+  {
+   "id": "sonar-3d",
+   "version": "1.0.0",
+   "files": [
+    "vendor/three-kit.js",
+    "sonar-3d.js"
+   ],
+   "global": "window.SonarThree & window.THREE",
+   "source": "builtin"
+  }
+ ]
+}
