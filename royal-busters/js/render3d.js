@@ -4,15 +4,17 @@
   "use strict";
   const THREE = G.THREE, T = G.RB_T, S = G.RB_Sim, K = 0.24, FL = T.stage;
   const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
+  // Light from the upper left. Shade squares the base colour, so gold falls to orange and red to maroon instead of going grey.
   const COMMON = `
     vec3 shadeIt(vec3 c, vec3 n, float gloss){
       n = normalize(n);
-      float l = dot(n.xy, vec2(-.42,.82));
-      float s = 1. + (l > 0. ? .34*l : .46*l) - .10*(1.-abs(n.z))*(1.-abs(l));
-      vec3 h = normalize(vec3(-.40,.62,.95));
-      float sp = pow(max(dot(n,h),0.), 46.) * step(.02, 1.-n.z);
-      float sp2 = pow(max(dot(n,h),0.), 9.) * .16 * step(.02, 1.-n.z);
-      return c*s + (sp*.75+sp2)*gloss;
+      float l = dot(n.xy, vec2(-.42,.82)), up = max(l,0.), dn = max(-l,0.);
+      float side = (1.-abs(n.z))*(1.-abs(l));
+      vec3 deep = c*c*vec3(.64,.50,.62);
+      vec3 k = mix(c, deep, clamp(dn*.95 + side*.20, 0., 1.));
+      k = mix(k, min(c*1.22+vec3(.10,.09,.06), vec3(1.)), up*.72);
+      vec3 h = normalize(vec3(-.40,.62,.95)); float s = max(dot(n,h),0.), curved = step(.02, 1.-n.z);
+      return k + ((smoothstep(.955,.995,s)*.42 + pow(s,40.)*.22)*curved + pow(s,7.)*.15*curved)*vec3(1.,.97,.90)*gloss;
     }`;
   const proj = `gl_Position = projectionMatrix * viewMatrix * vec4(w.x, w.y + w.z*${K}, w.z, 1.);`;
   function b64(s, A) { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new A(u.buffer); }
@@ -21,13 +23,15 @@
     if (geoCache[name]) return geoCache[name];
     const m = G.RB_MODELS[name], q = b64(m.p, Int16Array), p = new Float32Array(q.length); for (let i = 0; i < q.length; i++) p[i] = q[i] / 32767 * m.s;
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("normal", new THREE.BufferAttribute(b64(m.n, Int8Array), 3, true));
+    // The trunk is stretched along x, and its packed normals lean toward the ends. Drop that lean, or the whole log shades as one long gradient.
+    if (name === "logbar") { const a = new Float32Array(p.length); for (let i = 0; i < p.length; i += 3) { const y = p[i + 1], z = p[i + 2] - 0.36, l = Math.hypot(y, z) || 1; a[i + 1] = y / l; a[i + 2] = z / l; } g.setAttribute("normal", new THREE.BufferAttribute(a, 3)); }
     g.setAttribute("color", new THREE.BufferAttribute(b64(m.c, Uint8Array), 3, true)); g.setIndex(new THREE.BufferAttribute(b64(m.i, Uint16Array), 1)); return (geoCache[name] = g);
   }
   function pieceMat() {
     return new THREE.ShaderMaterial({
-      uniforms: { glow: { value: 0 }, tint: { value: 1 }, alpha: { value: 1 }, mul: { value: new THREE.Vector3(1, 1, 1) } }, transparent: true,
-      vertexShader: `attribute vec3 color; varying vec3 c; varying vec3 n; void main(){ c=color; n=mat3(modelMatrix)*normal; vec4 w=modelMatrix*vec4(position,1.); ${proj} }`,
-      fragmentShader: `precision highp float; uniform float glow,tint,alpha; uniform vec3 mul; varying vec3 c; varying vec3 n; ${COMMON} void main(){ vec3 k=shadeIt(c*mul,n,1.); k=mix(k,vec3(1.),glow)*tint; gl_FragColor=vec4(k*alpha,alpha); }`,
+      uniforms: { glow: { value: 0 }, tint: { value: 1 }, alpha: { value: 1 }, mul: { value: new THREE.Vector3(1, 1, 1) }, fall: { value: new THREE.Vector2(0, 0) } }, transparent: true,
+      vertexShader: `attribute vec3 color; uniform vec2 fall; varying vec3 c; varying vec3 n; varying float v; void main(){ v=(position.y-fall.x)*fall.y; c=color; n=mat3(modelMatrix)*normal; vec4 w=modelMatrix*vec4(position,1.); ${proj} }`,
+      fragmentShader: `precision highp float; uniform float glow,tint,alpha; uniform vec3 mul; varying vec3 c; varying vec3 n; varying float v; ${COMMON} void main(){ vec3 b=c*mul; float q=v*smoothstep(.85,1.,normalize(n).z); b=q>0.?mix(b,min(b*1.16+.05,vec3(1.)),q):mix(b,b*b*vec3(.90,.84,.90),-q*.32); vec3 k=shadeIt(b,n,1.); k=mix(k,vec3(1.),glow)*tint; gl_FragColor=vec4(k*alpha,alpha); }`,
       blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
     });
   }
@@ -114,25 +118,27 @@
 
     // ---- pieces ----
     function mesh(g, order, ownMat) { const m = new THREE.Mesh(typeof g === "string" ? geo(g) : g, ownMat || pieceMat()); m.frustumCulled = false; m.renderOrder = order || 12; return m; }
+    /** Turns on the top-to-bottom falloff for a piece that never spins. */
+    function topLit(m) { const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox; m.material.uniforms.fall.value.set((b.max.y + b.min.y) / 2, 2 / (b.max.y - b.min.y)); return m; }
     function setU(o, k, v) { o.traverse((m) => { if (m.material && m.material.uniforms) m.material.uniforms[k].value = v; }); }
     R.setU = setU; const slabs = {}; const P = { navy: hex("#2f2f63"), dn: hex("#22224a"), cy: hex("#45c6ff"), dc: hex("#2b93dd"), gold: hex("#ffbe1a"), dg: hex("#e8920c"), red: hex("#e3141c"), dr: hex("#a30b12"), st: hex("#efdcb8"), ds: hex("#cbb189"), wd: hex("#c9803a") };
     const mk = (key, f) => slabs[key] || (slabs[key] = f());
     function build(it, L) {
       const g = new THREE.Group(), add = (m, x, y, z) => { m.position.set(x || 0, y || 0, z || 0); g.add(m); return m; }; g.userData = { it };
-      if (it.type === S.CORNER) { const m = add(mesh("corner")); m.rotation.z = [0, -Math.PI / 2, Math.PI, Math.PI / 2][it.color]; }
-      else if (it.type === S.PEDESTAL) add(mesh("pedestal"));
+      if (it.type === S.CORNER) { const m = add(mesh("corner")); m.material.uniforms.mul.value.set(0.97, 0.88, 0.79); m.rotation.z = [0, -Math.PI / 2, Math.PI, Math.PI / 2][it.color]; }
+      else if (it.type === S.PEDESTAL) add(topLit(mesh("pedestal")));
       else if (it.type === S.BARRIER) {
         const w = it.w, h = it.h, body = g.userData.body = new THREE.Group(); g.add(body); const ar = mk("arrow", () => { const a = slab(0.15, 0.15, 0.02, [[0, 0, P.gold], [0, 0.05, P.gold], [0.02, 0.07, P.gold]], 2); a.rotateZ(Math.PI / 4); a.scale(0.8, 1.25, 1); return a; });
-        const s = mk("bar" + w + "x" + h, () => slab(w - 0.05, h - 0.06, 0.2, [[0, 0.02, P.dg], [0, 0.26, P.gold], [0.03, 0.34, P.gold], [0.09, 0.38, P.gold], [0.17, 0.38, P.gold], [0.19, 0.33, P.dr], [0.21, 0.33, P.dr], [0.225, 0.42, P.red], [0.26, 0.45, P.red]], 5)); body.add(mesh(s));
+        const s = mk("bar" + w + "x" + h, () => slab(w - 0.05, h - 0.06, 0.2, [[0, 0.02, P.dg], [0, 0.26, P.gold], [0.03, 0.34, P.gold], [0.09, 0.38, P.gold], [0.17, 0.38, P.gold], [0.19, 0.33, P.dr], [0.21, 0.33, P.dr], [0.225, 0.42, P.red], [0.26, 0.45, P.red]], 5)); body.add(topLit(mesh(s)));
         for (const k of [-1, 1]) { const m = mesh(ar); m.position.set(it.vert ? 0 : k * (w / 2 - 0.42), it.vert ? k * (h / 2 - 0.42) : 0, 0.43); body.add(m); }
-      } else if (it.type === S.CHEST) { g.userData.closed = new THREE.Group(); g.userData.open = new THREE.Group(); g.add(g.userData.closed, g.userData.open); g.userData.closed.add(mesh("chest_body"), mesh("chest_lid", 13)); g.userData.open.add(mesh("chest_tray")); g.userData.orbs = [];
+      } else if (it.type === S.CHEST) { g.userData.closed = new THREE.Group(); g.userData.open = new THREE.Group(); g.add(g.userData.closed, g.userData.open); g.userData.closed.add(topLit(mesh("chest_body")), topLit(mesh("chest_lid", 13))); g.userData.open.add(topLit(mesh("chest_tray"))); g.userData.orbs = [];
         [["#ff3a2a", -0.4, 0.4], ["#35c22d", 0.4, 0.4], ["#ffc92b", -0.4, -0.4], ["#3aa5ff", 0.4, -0.4]].forEach(([c, x, y]) => { const m = mesh("orb", 14); m.material.uniforms.mul.value.set(...hex(c)); m.position.set(x, y, 0.86); m.userData.col = hex(c); g.userData.open.add(m); g.userData.orbs.push(m); }); g.userData.open.visible = false;
       } else if (it.type === S.ROTATOR) { const a = g.userData.arms = new THREE.Group(); g.add(a); for (let i = 0; i < it.arms / 2; i++) { const m = mesh("rotor_arm"); m.rotation.z = i * Math.PI / 2; a.add(m); } add(mesh("rotor_hub", 13)); }
       else if (it.type === S.VAULT) {
-        const w = it.w, h = it.h; add(mesh(mk("v" + w + "x" + h, () => slab(w - 0.02, h - 0.02, 0.16, [[0, 0, P.dn], [0, 0.74, P.navy], [0.02, 0.82, P.navy], [0.06, 0.85, P.navy], [0.14, 0.85, P.navy], [0.16, 0.80, P.dc], [0.19, 0.80, P.cy], [0.2, 0.80, P.cy]], 4)), 14));
+        const w = it.w, h = it.h; add(topLit(mesh(mk("v" + w + "x" + h, () => slab(w - 0.02, h - 0.02, 0.16, [[0, 0, P.dn], [0, 0.74, P.navy], [0.02, 0.82, P.navy], [0.06, 0.85, P.navy], [0.14, 0.85, P.navy], [0.16, 0.80, P.dc], [0.19, 0.80, P.cy], [0.2, 0.80, P.cy]], 4)), 14)));
         const sl = mk("slat" + w, () => slab(w - 0.56, 0.035, 0.012, [[0, 0, P.dc], [0, 0.015, P.dc], [0.004, 0.02, P.dc]], 1)); for (let i = 1; i < h * 2; i++) if (Math.abs(i / 2 - h / 2) > 0.3) add(mesh(sl, 15), 0, h / 2 - i * 0.5, 0.80);
-        for (const x of [-1, 1]) for (const y of [-1, 1]) add(mesh("bolt", 15), x * (w / 2 - 0.34), y * (h / 2 - 0.34), 0.05); add(mesh("vault_plate", 16), 0, 0, 0.05);
-      } else if (it.type === S.LOG) { g.userData.trunk = mesh("logbar"); g.userData.cap = mesh("logcap", 13); g.userData.head = mesh("logmachine", 13); g.userData.spin = new THREE.Group(); g.userData.spin.add(g.userData.trunk, g.userData.cap, g.userData.head); g.add(g.userData.spin); }
+        for (const x of [-1, 1]) for (const y of [-1, 1]) add(mesh("bolt", 15), x * (w / 2 - 0.34), y * (h / 2 - 0.34), 0.05); add(topLit(mesh("vault_plate", 16)), 0, 0, 0.05);
+      } else if (it.type === S.LOG) { g.userData.trunk = mesh("logbar"); g.userData.cap = mesh("logcap", 13); g.userData.cap.scale.x = 2.4; g.userData.cap.material.uniforms.mul.value.set(0.74, 0.64, 0.56); g.userData.head = mesh("logmachine", 13); g.userData.spin = new THREE.Group(); g.userData.spin.add(g.userData.trunk, g.userData.cap, g.userData.head); g.add(g.userData.spin); }
       g.traverse((m) => { if (m.isMesh) m.renderOrder += 0; }); return g;
     }
     const board = new THREE.Group(); scene.add(board); R.board = board; const pieces = new Map(); R.pieces = pieces;
@@ -141,7 +147,7 @@
       R.sim = sim; for (const it of sim.items) if (it.type !== S.FLEUR && it.type !== S.NUMBER) { const p = build(it, sim.L); pieces.set(it.id, p); board.add(p); }
     };
     // ---- cannon ----
-    const cannon = new THREE.Group(), barrel = new THREE.Group(); cannon.add(mesh("cannon_base", 32), barrel); barrel.add(mesh("cannon_barrel", 34)); cannon.scale.setScalar(98); barrel.children[0].position.z = 0; scene.add(cannon); R.cannon = cannon; R.barrel = barrel;
+    const cannon = new THREE.Group(), barrel = new THREE.Group(); cannon.add(topLit(mesh("cannon_base", 32)), barrel); barrel.add(mesh("cannon_barrel", 34)); cannon.scale.setScalar(98); barrel.children[0].position.z = 0; scene.add(cannon); R.cannon = cannon; R.barrel = barrel;
     // ---- balls ----
     const ballPool = [], trails = new Map(); R.ballAt = (i) => { while (ballPool.length <= i) { const g = new THREE.Group(), s = new THREE.Group(); s.add(mesh("ball", 30), mesh("ballband", 30)); g.add(s); g.userData.s = s; scene.add(g); ballPool.push(g); } return ballPool[i]; };
     // ---- booster actors ----
@@ -151,7 +157,7 @@
 
     const v = { rim: [], face: [], emb: [] }; for (const k in T.fleur) { const c = T.fleur[k]; v.rim[k] = hex(c[0]); v.face[k] = hex(c[1]); v.emb[k] = hex(c[2]); }
     R.color = (id) => v.rim[id] || v.rim[0]; R.face = (id) => v.face[id] || v.face[0]; R.hex = hex;
-    const BLK = [0.05, 0.02, 0.02], WHT = [1, 1, 1];
+    const BLK = [0.05, 0.02, 0.02], SHD = [0.20, 0.07, 0.03], WHT = [1, 1, 1];
     /** view: { sim, items:Map id->{pop,punch,glow,dx,dy,num,tilt,shake}, balls:[...], aim, sel, dim, cannon, t, shake } */
     R.draw = (V, dt) => {
       const sim = V.sim, L = sim && sim.L; shadow.begin(); under.begin(); dots.begin(); nums.begin(); fx.begin(); const sx = V.shake ? V.shake[0] : 0, sy = V.shake ? V.shake[1] : 0; cam.position.x = -sx; cam.position.y = sy + LIP;
@@ -166,7 +172,7 @@
         for (const it of list) {
           const s = V.items.get(it.id), pop = s.pop * (it.alive ? 1 : s.die); if (pop <= 0.01) continue; if (n >= CAP) break; const lit = dim <= 0 || inSel(it.r0, it.c0), cx = L.X(it.c0 + 0.5) + s.dx, cy = L.Y(it.r0 + 0.5) + s.dy, k = pop * s.punch;
           IA.iP.array.set([cx, -cy, k > 1.001 ? 6 : 0, it.type === S.FLEUR ? -1 : s.num], n * 4); IA.iS.array.set([cw * k, ch * k, s.glow, lit ? SH : D], n * 4); IA.iR.array.set(v.rim[it.color] || v.rim[0], n * 3); IA.iF.array.set(v.face[it.color] || v.face[0], n * 3); IA.iE.array.set(v.emb[it.color] || v.emb[0], n * 3); n++;
-          shadow.add(cx + 5, cy + 16, 0, cw * pop + 34, ch * pop + 36, 0, 16, BLK, 0.36);
+          shadow.add(cx + 5, cy + 16, 0, cw * pop + 34, ch * pop + 36, 0, 16, SHD, 0.42);
         }
         ig.instanceCount = n; blocks.visible = n > 0; for (const k in IA) { IA[k].clearUpdateRanges(); IA[k].addUpdateRange(0, n * IA[k].itemSize); IA[k].needsUpdate = true; }
         for (const [id, p] of pieces) {
@@ -176,18 +182,18 @@
           if (it.type === S.ROTATOR) u.arms.rotation.z = -it.ang * Math.PI / 180;
           if (it.type === S.CHEST) { const open = it.hp < it.max; if (open !== u.open.visible) { u.open.visible = open; u.closed.visible = !open; } if (open) u.orbs.forEach((o, i) => { o.visible = i >= 4 - it.hp; }); }
           if (it.type === S.VAULT && !(it.hp <= 0)) nums.add(x, y - 0.88 * k * K, 0, 1.6 * 62 * s.numS, 62 * s.numS, 0, 100 + it.hp, WHT, lit * pop);
-          if (it.type === S.LOG) { const len = s.len, sp = u.spin, a = it.vert ? (it.headLow ? -Math.PI / 2 : Math.PI / 2) : it.headLow ? 0 : Math.PI, full = Math.max(it.w, it.h); sp.rotation.z = a; const hx = -(it.vert ? it.y1 - it.y : it.x1 - it.x) / 2; u.head.position.x = hx + 0.5 + s.saw; u.trunk.scale.x = Math.max(0.01, len - 0.6); u.trunk.position.x = hx + 0.6 + (len - 0.6) / 2; u.cap.position.x = hx + len - 0.03; }
-          if (it.type !== S.ROTATOR && it.type !== S.CORNER) shadow.add(x + 5, y + 14, 0, (it.x1 - it.x) * cw * pop + 32, (it.y1 - it.y) * ch * pop + 32, 0, 16, BLK, 0.36); else if (it.type === S.ROTATOR) shadow.add(x + 5, y + 14, 0, cw * 0.95 * pop, ch * 0.95 * pop, 0, 16, BLK, 0.3); else shadow.add(x, y + 6, 0, cw * pop, ch * pop, 0, 16, BLK, 0.14);
+          if (it.type === S.LOG) { const len = s.len, sp = u.spin, a = it.vert ? (it.headLow ? -Math.PI / 2 : Math.PI / 2) : it.headLow ? 0 : Math.PI, full = Math.max(it.w, it.h); sp.rotation.z = a; const hx = -(it.vert ? it.y1 - it.y : it.x1 - it.x) / 2; u.head.position.x = hx + 0.5 + s.saw; u.trunk.scale.x = Math.max(0.01, len - 0.6); u.trunk.position.x = hx + 0.6 + (len - 0.6) / 2; u.cap.position.x = hx + len - 0.07; }
+          if (it.type !== S.ROTATOR && it.type !== S.CORNER) shadow.add(x + 5, y + 14, 0, (it.x1 - it.x) * cw * pop + 32, (it.y1 - it.y) * ch * pop + 32, 0, 16, SHD, 0.42); else if (it.type === S.ROTATOR) shadow.add(x + 5, y + 14, 0, cw * 0.95 * pop, ch * 0.95 * pop, 0, 16, SHD, 0.3); else shadow.add(x, y + 6, 0, cw * pop, ch * pop, 0, 16, SHD, 0.34);
         }
         if (V.aim && V.aim.dots) for (const d of V.aim.dots) { dots.add(d.x + 2, d.y + 4, 0, d.s + 4, d.s + 4, 0, 17, BLK, 0.16 * d.a); dots.add(d.x, d.y, 0, d.s, d.s, 0, 17, WHT, d.a); }
       }
       // cannon
-      const cn = V.cannon, z = 0.95 * 98 * K, br = cn.pop * (1 + cn.breathe); cannon.visible = cn.pop > 0.01; cannon.position.set(FL.pivotX, -FL.pivotY - z + 4 + LIP, 0); cannon.scale.setScalar(98 * br); cannon.children[0].position.y = 0.0; barrel.rotation.z = -cn.angle * Math.PI / 180; const kick = cn.recoil / 98; barrel.children[0].position.set(0, -kick, 0); barrel.scale.set(1 + cn.sx, 1 - cn.sy, 1 + cn.sx); shadow.add(FL.pivotX + 6, FL.pivotY + 34 - LIP, 0, 262 * cn.pop, 262 * cn.pop, 0, 16, BLK, 0.30); setU(cannon, "tint", SH);
+      const cn = V.cannon, z = 0.95 * 98 * K, br = cn.pop * (1 + cn.breathe); cannon.visible = cn.pop > 0.01; cannon.position.set(FL.pivotX, -FL.pivotY - z + 4 + LIP, 0); cannon.scale.setScalar(98 * br); cannon.children[0].position.y = 0.0; barrel.rotation.z = -cn.angle * Math.PI / 180; const kick = cn.recoil / 98; barrel.children[0].position.set(0, -kick, 0); barrel.scale.set(1 + cn.sx, 1 - cn.sy, 1 + cn.sx); shadow.add(FL.pivotX + 6, FL.pivotY + 34 - LIP, 0, 262 * cn.pop, 262 * cn.pop, 0, 16, SHD, 0.30); setU(cannon, "tint", SH);
       // balls + trails
       let i = 0; const seen = new Set();
       for (const b of V.balls) {
         const g = R.ballAt(i++); g.visible = true; g.position.set(b.x, -b.y, b.z === undefined ? 24 : b.z); const sz = b.r / 0.27 * b.s, st = b.st || 0; g.rotation.z = b.dir || 0; g.scale.set(sz * (1 + st), sz * (1 - st * 0.8), sz); g.userData.s.rotation.set(b.rx || 0, b.ry || 0, (b.rz || 0) - (b.dir || 0)); setU(g, "alpha", b.a === undefined ? 1 : b.a); setU(g, "tint", b.tint === undefined ? 1 : b.tint);
-        if (!b.noShadow) shadow.add(b.x + 7, b.y + 13, 0, b.r * 2.5 * b.s, b.r * 2.3 * b.s, 0, 0, BLK, 0.42);
+        if (!b.noShadow) shadow.add(b.x + 7, b.y + 13, 0, b.r * 2.5 * b.s, b.r * 2.3 * b.s, 0, 0, SHD, 0.42);
         if (b.id !== undefined) { seen.add(b.id); let h = trails.get(b.id); if (!h) trails.set(b.id, (h = [])); h.unshift([b.x, b.y]); if (h.length > TN * 2) h.length = TN * 2; h.r = b.r * b.s; h.fade = 1; }
       }
       for (; i < ballPool.length; i++) ballPool[i].visible = false;
