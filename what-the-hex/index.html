@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<title>What The Hex!</title>
+<link rel="stylesheet" href="kit/sonar-ui.css" />
+<link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+<div id="frame"><canvas id="city"></canvas><div id="bg" class="bg"></div><canvas id="board"></canvas><canvas id="fx0"></canvas><canvas id="fx"></canvas><div id="fade"></div></div>
+<script src="kit/sonar-core.js"></script>
+<script src="kit/sonar-ui.js"></script>
+<script src="kit/sonar-audio.js"></script>
+<script src="kit/vendor/three-kit.js"></script>
+<script src="vendor/spine-webgl.min.js"></script>
+<script src="data/levels.js"></script>
+<script src="data/groups.js"></script>
+<script src="data/models.js"></script>
+<script src="data/textures.js"></script>
+<script src="data/ui.js"></script>
+<script src="data/sprites.js"></script>
+<script src="data/city.js"></script>
+<script src="data/loc.js"></script>
+<script src="js/level.js"></script>
+<script src="js/decide.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/gfx.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/city.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/save.js"></script>
+<script src="js/app.js"></script>
+<script src="js/popups.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/home.js"></script>
+<script src="js/play.js"></script>
+<script src="js/main.js"></script>
+<script>
+(function () {
+  var qa = /[?&]sonarQA=1/.test(location.search);
+  if (!qa) { WTH.Main.start(false); return; }
+  // the test driver is only loaded when asked for
+  var s = document.createElement('script'); s.src = 'js/qa.js'; s.onload = function () { WTH.Main.start(true); }; document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

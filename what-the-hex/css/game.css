@@ -1,0 +1,23 @@
+@font-face{font-family:"BoldenVan Agave";src:url(../fonts/BoldenVanAgaveV1.otf)}
+html,body{margin:0;height:100%;background:#1c1f3a;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none;touch-action:none;font-family:"BoldenVan Agave",sans-serif}
+#frame{position:absolute;overflow:hidden;background:#69b9f5}
+#frame>canvas,#frame>.bg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ui{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.n{position:absolute;box-sizing:border-box}.n[hidden]{display:none!important}
+.pic{position:absolute;left:0;top:0;right:0;bottom:0;box-sizing:border-box;pointer-events:none}
+.tx{display:flex;pointer-events:none;line-height:1.12;font-family:"BoldenVan Agave",sans-serif}
+.tx>span{white-space:pre-line;flex:none;max-width:100%}
+.lay>.n{position:relative;flex:none;left:auto!important;bottom:auto!important}
+.hit{pointer-events:auto;cursor:pointer}
+.cv{position:absolute;inset:0;width:100%;height:100%}
+.ic{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.36em;background:url(../art/font_sprite_atlas.png) 0 0/5.2em 5.2em no-repeat;margin:0 .02em}
+.dim{position:absolute;inset:0;pointer-events:auto}
+.layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fade{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.view{overflow:hidden;pointer-events:auto}
+.big *{will-change:auto}
+#name{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;outline:0;padding:0;font:49px "BoldenVan Agave",sans-serif;user-select:text;-webkit-user-select:text;pointer-events:auto;box-sizing:border-box}
+.spin{animation:none}
+#bg{background-position:center;background-size:cover}
+#fx,#fx0{pointer-events:none}

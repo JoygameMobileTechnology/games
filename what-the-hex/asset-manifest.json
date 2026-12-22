@@ -1,0 +1,3727 @@
+{
+ "note": "Every shipped asset is the original game file, copied for internal study. sourceRip is the path inside the probe folder.",
+ "assets": [
+  {
+   "file": "art/Billboard.png",
+   "sourceRip": "assets/files/Billboard-d3b4046d.png",
+   "bytes": 16381
+  },
+  {
+   "file": "art/BoldenVanAgaveV1_SDF_Atlas.png",
+   "sourceRip": "assets/files/BoldenVanAgaveV1_SDF_Atlas-667d1a59.png",
+   "bytes": 1207610
+  },
+  {
+   "file": "art/Circle.png",
+   "sourceRip": "assets/files/Circle-13e788b6.png",
+   "bytes": 5185
+  },
+  {
+   "file": "art/Crate.png",
+   "sourceRip": "assets/files/Crate-c104945c.png",
+   "bytes": 18590
+  },
+  {
+   "file": "art/ad_break_icon.png",
+   "sourceRip": "assets/files/ad_break_icon-75402be7.png",
+   "bytes": 22878
+  },
+  {
+   "file": "art/adventurer_pack_bg.png",
+   "sourceRip": "assets/files/adventurer_pack_bg-3633e1d9.png",
+   "bytes": 44928
+  },
+  {
+   "file": "art/adventurer_pack_button.png",
+   "sourceRip": "assets/files/adventurer_pack_button-cd8db2be.png",
+   "bytes": 8731
+  },
+  {
+   "file": "art/adventurer_pack_inner_bg.png",
+   "sourceRip": "assets/files/adventurer_pack_inner_bg-7dddc300.png",
+   "bytes": 26407
+  },
+  {
+   "file": "art/are_you_sure_life.png",
+   "sourceRip": "assets/files/are_you_sure_life-29861616.png",
+   "bytes": 180583
+  },
+  {
+   "file": "art/areas_tab_completed_icon.png",
+   "sourceRip": "assets/files/areas_tab_completed_icon-b7066d23.png",
+   "bytes": 21687
+  },
+  {
+   "file": "art/areas_tab_inner_shadow.png",
+   "sourceRip": "assets/files/areas_tab_inner_shadow-b34ac2b0.png",
+   "bytes": 32811
+  },
+  {
+   "file": "art/areas_tab_lock_icon.png",
+   "sourceRip": "assets/files/areas_tab_lock_icon-99dc3131.png",
+   "bytes": 87524
+  },
+  {
+   "file": "art/areas_tab_ribbon_active.png",
+   "sourceRip": "assets/files/areas_tab_ribbon_active-331c51b3.png",
+   "bytes": 30018
+  },
+  {
+   "file": "art/areas_tab_ribbon_done.png",
+   "sourceRip": "assets/files/areas_tab_ribbon_done-a8dc9996.png",
+   "bytes": 27795
+  },
+  {
+   "file": "art/areas_tab_ribbon_locked.png",
+   "sourceRip": "assets/files/areas_tab_ribbon_locked-febb4ade.png",
+   "bytes": 28424
+  },
+  {
+   "file": "art/areas_tab_ribbon_soon.png",
+   "sourceRip": "assets/files/areas_tab_ribbon_soon-ae7a83d7.png",
+   "bytes": 27402
+  },
+  {
+   "file": "art/avatar_01.png",
+   "sourceRip": "assets/files/avatar_01-9cc0b7d6.png",
+   "bytes": 54578
+  },
+  {
+   "file": "art/avatar_02.png",
+   "sourceRip": "assets/files/avatar_02-69cf962e.png",
+   "bytes": 55959
+  },
+  {
+   "file": "art/avatar_03.png",
+   "sourceRip": "assets/files/avatar_03-62c8ea92.png",
+   "bytes": 56980
+  },
+  {
+   "file": "art/avatar_04.png",
+   "sourceRip": "assets/files/avatar_04-d8380f51.png",
+   "bytes": 56890
+  },
+  {
+   "file": "art/avatar_05.png",
+   "sourceRip": "assets/files/avatar_05-15cd8f76.png",
+   "bytes": 58294
+  },
+  {
+   "file": "art/avatar_06.png",
+   "sourceRip": "assets/files/avatar_06-fd726395.png",
+   "bytes": 62841
+  },
+  {
+   "file": "art/avatar_frame_player.png",
+   "sourceRip": "assets/files/avatar_frame_player-51c407f4.png",
+   "bytes": 24741
+  },
+  {
+   "file": "art/blue-frame.png",
+   "sourceRip": "assets/files/blue-frame-97c8cbee.png",
+   "bytes": 26766
+  },
+  {
+   "file": "art/booster_claim_magic_wand.png",
+   "sourceRip": "assets/files/booster_claim_magic_wand-a6b5758b.png",
+   "bytes": 113689
+  },
+  {
+   "file": "art/booster_claim_refresh.png",
+   "sourceRip": "assets/files/booster_claim_refresh-b20d98cf.png",
+   "bytes": 105084
+  },
+  {
+   "file": "art/boosters_amount_base.png",
+   "sourceRip": "assets/files/boosters_amount_base-aa327234.png",
+   "bytes": 14103
+  },
+  {
+   "file": "art/card_ancientgreece_0.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_0.png (from apk/base.apk)",
+   "bytes": 58876
+  },
+  {
+   "file": "art/card_ancientgreece_1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_1.png (from apk/base.apk)",
+   "bytes": 65678
+  },
+  {
+   "file": "art/card_ancientgreece_10.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_10.png (from apk/base.apk)",
+   "bytes": 48903
+  },
+  {
+   "file": "art/card_ancientgreece_11.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_11.png (from apk/base.apk)",
+   "bytes": 56154
+  },
+  {
+   "file": "art/card_ancientgreece_12.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_12.png (from apk/base.apk)",
+   "bytes": 55878
+  },
+  {
+   "file": "art/card_ancientgreece_13.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_13.png (from apk/base.apk)",
+   "bytes": 59672
+  },
+  {
+   "file": "art/card_ancientgreece_14.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_14.png (from apk/base.apk)",
+   "bytes": 67382
+  },
+  {
+   "file": "art/card_ancientgreece_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_2.png (from apk/base.apk)",
+   "bytes": 76362
+  },
+  {
+   "file": "art/card_ancientgreece_3.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_3.png (from apk/base.apk)",
+   "bytes": 40488
+  },
+  {
+   "file": "art/card_ancientgreece_4.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_4.png (from apk/base.apk)",
+   "bytes": 51836
+  },
+  {
+   "file": "art/card_ancientgreece_5.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_5.png (from apk/base.apk)",
+   "bytes": 60644
+  },
+  {
+   "file": "art/card_ancientgreece_6.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_6.png (from apk/base.apk)",
+   "bytes": 53658
+  },
+  {
+   "file": "art/card_ancientgreece_7.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_7.png (from apk/base.apk)",
+   "bytes": 65915
+  },
+  {
+   "file": "art/card_ancientgreece_8.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_8.png (from apk/base.apk)",
+   "bytes": 82058
+  },
+  {
+   "file": "art/card_ancientgreece_9.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancient_greek_building_icons_9.png (from apk/base.apk)",
+   "bytes": 36410
+  },
+  {
+   "file": "art/card_carribean_0.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_0.png (from apk/base.apk)",
+   "bytes": 66068
+  },
+  {
+   "file": "art/card_carribean_1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_1.png (from apk/base.apk)",
+   "bytes": 61821
+  },
+  {
+   "file": "art/card_carribean_10.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_10.png (from apk/base.apk)",
+   "bytes": 43219
+  },
+  {
+   "file": "art/card_carribean_11.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_11.png (from apk/base.apk)",
+   "bytes": 53561
+  },
+  {
+   "file": "art/card_carribean_12.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_12.png (from apk/base.apk)",
+   "bytes": 44057
+  },
+  {
+   "file": "art/card_carribean_13.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_13.png (from apk/base.apk)",
+   "bytes": 53008
+  },
+  {
+   "file": "art/card_carribean_14.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_14.png (from apk/base.apk)",
+   "bytes": 55176
+  },
+  {
+   "file": "art/card_carribean_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_2.png (from apk/base.apk)",
+   "bytes": 63982
+  },
+  {
+   "file": "art/card_carribean_3.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_3.png (from apk/base.apk)",
+   "bytes": 65621
+  },
+  {
+   "file": "art/card_carribean_4.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_4.png (from apk/base.apk)",
+   "bytes": 68665
+  },
+  {
+   "file": "art/card_carribean_5.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_5.png (from apk/base.apk)",
+   "bytes": 79048
+  },
+  {
+   "file": "art/card_carribean_6.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_6.png (from apk/base.apk)",
+   "bytes": 45229
+  },
+  {
+   "file": "art/card_carribean_7.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_7.png (from apk/base.apk)",
+   "bytes": 59702
+  },
+  {
+   "file": "art/card_carribean_8.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_8.png (from apk/base.apk)",
+   "bytes": 70287
+  },
+  {
+   "file": "art/card_carribean_9.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_building_icons_9.png (from apk/base.apk)",
+   "bytes": 36775
+  },
+  {
+   "file": "art/card_london_0.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_0.png (from apk/base.apk)",
+   "bytes": 53554
+  },
+  {
+   "file": "art/card_london_1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_1.png (from apk/base.apk)",
+   "bytes": 36884
+  },
+  {
+   "file": "art/card_london_10.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_10.png (from apk/base.apk)",
+   "bytes": 61389
+  },
+  {
+   "file": "art/card_london_11.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_11.png (from apk/base.apk)",
+   "bytes": 60187
+  },
+  {
+   "file": "art/card_london_12.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_12.png (from apk/base.apk)",
+   "bytes": 50565
+  },
+  {
+   "file": "art/card_london_13.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_13.png (from apk/base.apk)",
+   "bytes": 52361
+  },
+  {
+   "file": "art/card_london_14.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_14.png (from apk/base.apk)",
+   "bytes": 68976
+  },
+  {
+   "file": "art/card_london_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_2.png (from apk/base.apk)",
+   "bytes": 51648
+  },
+  {
+   "file": "art/card_london_3.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_3.png (from apk/base.apk)",
+   "bytes": 31074
+  },
+  {
+   "file": "art/card_london_4.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_4.png (from apk/base.apk)",
+   "bytes": 40411
+  },
+  {
+   "file": "art/card_london_5.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_5.png (from apk/base.apk)",
+   "bytes": 44276
+  },
+  {
+   "file": "art/card_london_6.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_6.png (from apk/base.apk)",
+   "bytes": 43053
+  },
+  {
+   "file": "art/card_london_7.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_7.png (from apk/base.apk)",
+   "bytes": 66586
+  },
+  {
+   "file": "art/card_london_8.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_8.png (from apk/base.apk)",
+   "bytes": 72708
+  },
+  {
+   "file": "art/card_london_9.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_building_icons_9.png (from apk/base.apk)",
+   "bytes": 54395
+  },
+  {
+   "file": "art/card_newyork_0.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_0.png (from apk/base.apk)",
+   "bytes": 43564
+  },
+  {
+   "file": "art/card_newyork_1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_1.png (from apk/base.apk)",
+   "bytes": 52026
+  },
+  {
+   "file": "art/card_newyork_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_2.png (from apk/base.apk)",
+   "bytes": 70394
+  },
+  {
+   "file": "art/card_newyork_3.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_3.png (from apk/base.apk)",
+   "bytes": 46134
+  },
+  {
+   "file": "art/card_newyork_4.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_4.png (from apk/base.apk)",
+   "bytes": 54482
+  },
+  {
+   "file": "art/card_newyork_5.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_5.png (from apk/base.apk)",
+   "bytes": 59625
+  },
+  {
+   "file": "art/card_newyork_6.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_6.png (from apk/base.apk)",
+   "bytes": 44468
+  },
+  {
+   "file": "art/card_newyork_7.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_7.png (from apk/base.apk)",
+   "bytes": 54935
+  },
+  {
+   "file": "art/card_newyork_8.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/new_york_building_icons_8.png (from apk/base.apk)",
+   "bytes": 61921
+  },
+  {
+   "file": "art/card_winter_0.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_0.png (from apk/base.apk)",
+   "bytes": 51411
+  },
+  {
+   "file": "art/card_winter_1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_1.png (from apk/base.apk)",
+   "bytes": 51576
+  },
+  {
+   "file": "art/card_winter_10.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_10.png (from apk/base.apk)",
+   "bytes": 58449
+  },
+  {
+   "file": "art/card_winter_11.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_11.png (from apk/base.apk)",
+   "bytes": 70122
+  },
+  {
+   "file": "art/card_winter_12.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_12.png (from apk/base.apk)",
+   "bytes": 40744
+  },
+  {
+   "file": "art/card_winter_13.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_13.png (from apk/base.apk)",
+   "bytes": 56105
+  },
+  {
+   "file": "art/card_winter_14.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_14.png (from apk/base.apk)",
+   "bytes": 63489
+  },
+  {
+   "file": "art/card_winter_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_2.png (from apk/base.apk)",
+   "bytes": 59364
+  },
+  {
+   "file": "art/card_winter_3.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_3.png (from apk/base.apk)",
+   "bytes": 52432
+  },
+  {
+   "file": "art/card_winter_4.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_4.png (from apk/base.apk)",
+   "bytes": 81704
+  },
+  {
+   "file": "art/card_winter_5.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_5.png (from apk/base.apk)",
+   "bytes": 70758
+  },
+  {
+   "file": "art/card_winter_6.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_6.png (from apk/base.apk)",
+   "bytes": 43375
+  },
+  {
+   "file": "art/card_winter_7.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_7.png (from apk/base.apk)",
+   "bytes": 53582
+  },
+  {
+   "file": "art/card_winter_8.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_8.png (from apk/base.apk)",
+   "bytes": 60320
+  },
+  {
+   "file": "art/card_winter_9.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/ice_age_meta_icons_9.png (from apk/base.apk)",
+   "bytes": 48851
+  },
+  {
+   "file": "art/cards_ancientgreece.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/building_icons.tex.png (from apk/base.apk)",
+   "bytes": 920908
+  },
+  {
+   "file": "art/cards_carribean.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/building_icons.tex.png (from apk/base.apk)",
+   "bytes": 909232
+  },
+  {
+   "file": "art/cards_london.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/building_icons.tex.png (from apk/base.apk)",
+   "bytes": 857071
+  },
+  {
+   "file": "art/cards_newyork.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/building_icons.tex.png (from apk/base.apk)",
+   "bytes": 496181
+  },
+  {
+   "file": "art/cards_winter.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/building_icons.tex.png (from apk/base.apk)",
+   "bytes": 882675
+  },
+  {
+   "file": "art/cell_dim.png",
+   "sourceRip": "assets/files/cell_dim-94a3466f.png",
+   "bytes": 4493
+  },
+  {
+   "file": "art/cell_dim_6424a8.png",
+   "sourceRip": "assets/files/cell_dim-6424a8dd.png",
+   "bytes": 3859
+  },
+  {
+   "file": "art/challenger_pack_bg.png",
+   "sourceRip": "assets/files/challenger_pack_bg-6ae1aedf.png",
+   "bytes": 46230
+  },
+  {
+   "file": "art/challenger_pack_button.png",
+   "sourceRip": "assets/files/challenger_pack_button-ed708df6.png",
+   "bytes": 9149
+  },
+  {
+   "file": "art/challenger_pack_inner_bg.png",
+   "sourceRip": "assets/files/challenger_pack_inner_bg-3f349d3d.png",
+   "bytes": 26194
+  },
+  {
+   "file": "art/champion_pack_bg.png",
+   "sourceRip": "assets/files/champion_pack_bg-8100364b.png",
+   "bytes": 45969
+  },
+  {
+   "file": "art/champion_pack_button.png",
+   "sourceRip": "assets/files/champion_pack_button-d08bd0f0.png",
+   "bytes": 9180
+  },
+  {
+   "file": "art/champion_pack_inner_bg.png",
+   "sourceRip": "assets/files/champion_pack_inner_bg-f25e04c5.png",
+   "bytes": 25564
+  },
+  {
+   "file": "art/currency_treasure_quest_event_currency.png",
+   "sourceRip": "assets/files/currency_treasure_quest_event_currency-0631eded.png",
+   "bytes": 24620
+  },
+  {
+   "file": "art/dynamic_pattern_loading_left.png",
+   "sourceRip": "assets/files/dynamic_pattern_loading_left-1ee3d64b.png",
+   "bytes": 6635
+  },
+  {
+   "file": "art/dynamic_pattern_loading_right.png",
+   "sourceRip": "assets/files/dynamic_pattern_loading_right-9c5ab8a8.png",
+   "bytes": 6612
+  },
+  {
+   "file": "art/dynamic_reward_booster_magic_wand.png",
+   "sourceRip": "assets/files/dynamic_reward_booster_magic_wand-5c63a8fd.png",
+   "bytes": 24785
+  },
+  {
+   "file": "art/dynamic_reward_booster_refresh.png",
+   "sourceRip": "assets/files/dynamic_reward_booster_refresh-fc854c26.png",
+   "bytes": 21902
+  },
+  {
+   "file": "art/dynamic_reward_coin.png",
+   "sourceRip": "assets/files/dynamic_reward_coin-1fc84a3a.png",
+   "bytes": 32128
+  },
+  {
+   "file": "art/dynamic_reward_hexa.png",
+   "sourceRip": "assets/files/dynamic_reward_hexa-e149eb82.png",
+   "bytes": 22532
+  },
+  {
+   "file": "art/dynamic_reward_main_menu_topbar_coin.png",
+   "sourceRip": "assets/files/dynamic_reward_main_menu_topbar_coin-57619643.png",
+   "bytes": 14762
+  },
+  {
+   "file": "art/dynamic_reward_main_menu_topbar_hexa.png",
+   "sourceRip": "assets/files/dynamic_reward_main_menu_topbar_hexa-cdc4807b.png",
+   "bytes": 10458
+  },
+  {
+   "file": "art/dynamic_reward_main_menu_topbar_life.png",
+   "sourceRip": "assets/files/dynamic_reward_main_menu_topbar_life-1c5ea9b3.png",
+   "bytes": 11794
+  },
+  {
+   "file": "art/dynamic_reward_unlimited_life.png",
+   "sourceRip": "assets/files/dynamic_reward_unlimited_life-11c89f29.png",
+   "bytes": 25576
+  },
+  {
+   "file": "art/end_game_progress_bar_base.png",
+   "sourceRip": "assets/files/end_game_progress_bar_base-262e641f.png",
+   "bytes": 13817
+  },
+  {
+   "file": "art/end_game_progress_bar_base_fill_overlay.png",
+   "sourceRip": "assets/files/end_game_progress_bar_base_fill_overlay-9af1cc7f.png",
+   "bytes": 4429
+  },
+  {
+   "file": "art/end_game_progress_bar_chest.png",
+   "sourceRip": "assets/files/end_game_progress_bar_chest-0216b0fd.png",
+   "bytes": 16287
+  },
+  {
+   "file": "art/end_game_progress_bar_currency.png",
+   "sourceRip": "assets/files/end_game_progress_bar_currency-3cef7e42.png",
+   "bytes": 14800
+  },
+  {
+   "file": "art/end_game_progress_bar_fill_bg.png",
+   "sourceRip": "assets/files/end_game_progress_bar_fill_bg-d992f7ee.png",
+   "bytes": 9059
+  },
+  {
+   "file": "art/end_game_progress_bar_fill_left.png",
+   "sourceRip": "assets/files/end_game_progress_bar_fill_left-57a7db35.png",
+   "bytes": 3908
+  },
+  {
+   "file": "art/end_game_progress_bar_fill_right.png",
+   "sourceRip": "assets/files/end_game_progress_bar_fill_right-ce7113cd.png",
+   "bytes": 3731
+  },
+  {
+   "file": "art/explorer_pack_bg.png",
+   "sourceRip": "assets/files/explorer_pack_bg-422e4ff9.png",
+   "bytes": 42984
+  },
+  {
+   "file": "art/explorer_pack_button.png",
+   "sourceRip": "assets/files/explorer_pack_button-91f36aa4.png",
+   "bytes": 7939
+  },
+  {
+   "file": "art/explorer_pack_inner_bg.png",
+   "sourceRip": "assets/files/explorer_pack_inner_bg-334b33c7.png",
+   "bytes": 21665
+  },
+  {
+   "file": "art/font_sprite_atlas.png",
+   "sourceRip": "assets/files/font_sprite_atlas-6fc61e57.png",
+   "bytes": 76677
+  },
+  {
+   "file": "art/foreground_loading.png",
+   "sourceRip": "assets/files/foreground_loading-b99e2e60.png",
+   "bytes": 214233
+  },
+  {
+   "file": "art/frame-generic-shadow.png",
+   "sourceRip": "assets/files/frame-generic-shadow-b5fc0e67.png",
+   "bytes": 40710
+  },
+  {
+   "file": "art/frame-leaderboard-shadow.png",
+   "sourceRip": "assets/files/frame-leaderboard-shadow-b5b6d93d.png",
+   "bytes": 38172
+  },
+  {
+   "file": "art/gameplay_intro_base.png",
+   "sourceRip": "assets/files/gameplay_intro_base-423f2575.png",
+   "bytes": 22342
+  },
+  {
+   "file": "art/gameplay_intro_base_bg.png",
+   "sourceRip": "assets/files/gameplay_intro_base_bg-ef19f0b3.png",
+   "bytes": 25011
+  },
+  {
+   "file": "art/gameplay_intro_header_base.png",
+   "sourceRip": "assets/files/gameplay_intro_header_base-1b7e3441.png",
+   "bytes": 13990
+  },
+  {
+   "file": "art/gameplay_intro_header_circle.png",
+   "sourceRip": "assets/files/gameplay_intro_header_circle-a2eada2e.png",
+   "bytes": 4458
+  },
+  {
+   "file": "art/generic_button_small_icon_rewarded.png",
+   "sourceRip": "assets/files/generic_button_small_icon_rewarded-0fae97b4.png",
+   "bytes": 9118
+  },
+  {
+   "file": "art/generic_circle_64px.png",
+   "sourceRip": "assets/files/generic_circle_64px-0a5b8436.png",
+   "bytes": 843
+  },
+  {
+   "file": "art/generic_close_base.png",
+   "sourceRip": "assets/files/generic_close_base-bad963e0.png",
+   "bytes": 14375
+  },
+  {
+   "file": "art/generic_close_button.png",
+   "sourceRip": "assets/files/generic_close_button-8d422f19.png",
+   "bytes": 19124
+  },
+  {
+   "file": "art/generic_currency_bar_base.png",
+   "sourceRip": "assets/files/generic_currency_bar_base-8e9ef99a.png",
+   "bytes": 13464
+  },
+  {
+   "file": "art/generic_currency_plus.png",
+   "sourceRip": "assets/files/generic_currency_plus-26929fdb.png",
+   "bytes": 10109
+  },
+  {
+   "file": "art/generic_full_screen_close_button.png",
+   "sourceRip": "assets/files/generic_full_screen_close_button-68bf0cdc.png",
+   "bytes": 21939
+  },
+  {
+   "file": "art/generic_popup_artwork_mask_overlay.png",
+   "sourceRip": "assets/files/generic_popup_artwork_mask_overlay-a6c47519.png",
+   "bytes": 21124
+  },
+  {
+   "file": "art/generic_popup_header_blue.png",
+   "sourceRip": "assets/files/generic_popup_header_blue-cae1e094.png",
+   "bytes": 39970
+  },
+  {
+   "file": "art/generic_stripes_half.png",
+   "sourceRip": "assets/files/generic_stripes_half-7cd7ee90.png",
+   "bytes": 33159
+  },
+  {
+   "file": "art/great_value_badge.png",
+   "sourceRip": "assets/files/great_value_badge-986dad7d.png",
+   "bytes": 26427
+  },
+  {
+   "file": "art/green-base-icon-bg.png",
+   "sourceRip": "assets/files/green-base-icon-bg-b2fc5078.png",
+   "bytes": 6537
+  },
+  {
+   "file": "art/green-frame.png",
+   "sourceRip": "assets/files/green-frame-98ceda39.png",
+   "bytes": 28121
+  },
+  {
+   "file": "art/hexagon_ambient_shadow.png",
+   "sourceRip": "assets/files/hexagon_ambient_shadow-4a18a52c.png",
+   "bytes": 25728
+  },
+  {
+   "file": "art/hexagon_contact_shadow.png",
+   "sourceRip": "assets/files/hexagon_contact_shadow-70b0d89f.png",
+   "bytes": 5786
+  },
+  {
+   "file": "art/hexagon_ground.png",
+   "sourceRip": "assets/files/hexagon_ground-c7f8c590.png",
+   "bytes": 79278
+  },
+  {
+   "file": "art/hexagon_main_color_gradient_01.png",
+   "sourceRip": "assets/files/hexagon_main_color_gradient_01-e5e85642.png",
+   "bytes": 33673
+  },
+  {
+   "file": "art/hexagon_side_mask.png",
+   "sourceRip": "assets/files/hexagon_side_mask-cfcdf010.png",
+   "bytes": 196
+  },
+  {
+   "file": "art/hexagon_side_mask_chips.png",
+   "sourceRip": "assets/files/hexagon_side_mask_chips-2703fb65.png",
+   "bytes": 985
+  },
+  {
+   "file": "art/infinity_symbol.png",
+   "sourceRip": "assets/files/infinity_symbol-6302d03e.png",
+   "bytes": 5387
+  },
+  {
+   "file": "art/info_CellLock.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/CellLockObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 139721
+  },
+  {
+   "file": "art/info_Chicken.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/ChickenObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 345771
+  },
+  {
+   "file": "art/info_ChipGenerator.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/ChipGeneratorObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 232852
+  },
+  {
+   "file": "art/info_Crate.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/CrateObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 192458
+  },
+  {
+   "file": "art/info_Curtain.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/CurtainObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 299410
+  },
+  {
+   "file": "art/info_Firework.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/FireworkObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 421200
+  },
+  {
+   "file": "art/info_Ice.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/IceObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 341316
+  },
+  {
+   "file": "art/info_StackGenerator.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/StackGeneratorObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 375055
+  },
+  {
+   "file": "art/info_WoodMachine.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/obstacle_info_sprites/WoodMachineObstacleTutorial.png (from apk/base.apk)",
+   "bytes": 388562
+  },
+  {
+   "file": "art/ingame_buy_coinlock_popup_artwork.png",
+   "sourceRip": "assets/files/ingame_buy_coinlock_popup_artwork-89edaf47.png",
+   "bytes": 90087
+  },
+  {
+   "file": "art/ingame_objective_allcolors.png",
+   "sourceRip": "assets/files/ingame_objective_allcolors-3dae5f24.png",
+   "bytes": 15282
+  },
+  {
+   "file": "art/ingame_objective_check_mark.png",
+   "sourceRip": "assets/files/ingame_objective_check_mark-a8307e19.png",
+   "bytes": 7323
+  },
+  {
+   "file": "art/ingame_objective_chicken.png",
+   "sourceRip": "assets/files/ingame_objective_chicken-ca278105.png",
+   "bytes": 16140
+  },
+  {
+   "file": "art/ingame_objective_crate.png",
+   "sourceRip": "assets/files/ingame_objective_crate-0ceff9a4.png",
+   "bytes": 19884
+  },
+  {
+   "file": "art/ingame_objective_cross.png",
+   "sourceRip": "assets/files/ingame_objective_cross-798475f3.png",
+   "bytes": 10202
+  },
+  {
+   "file": "art/ingame_objective_ice.png",
+   "sourceRip": "assets/files/ingame_objective_ice-d15c40d2.png",
+   "bytes": 16118
+  },
+  {
+   "file": "art/ingame_objective_wood_machine.png",
+   "sourceRip": "assets/files/ingame_objective_wood_machine-82e4a4bf.png",
+   "bytes": 15113
+  },
+  {
+   "file": "art/ladder_event_are_you_sure_artwork.png",
+   "sourceRip": "assets/files/ladder_event_are_you_sure_artwork-6b737c50.png",
+   "bytes": 313272
+  },
+  {
+   "file": "art/leaderboard_badge_first.png",
+   "sourceRip": "assets/files/leaderboard_badge_first-bf5a6a44.png",
+   "bytes": 6420
+  },
+  {
+   "file": "art/leaderboard_badge_second.png",
+   "sourceRip": "assets/files/leaderboard_badge_second-317f899e.png",
+   "bytes": 6573
+  },
+  {
+   "file": "art/leaderboard_badge_third.png",
+   "sourceRip": "assets/files/leaderboard_badge_third-cd42cdef.png",
+   "bytes": 6209
+  },
+  {
+   "file": "art/leaderboard_clock_base.png",
+   "sourceRip": "assets/files/leaderboard_clock_base-b2f594bb.png",
+   "bytes": 11400
+  },
+  {
+   "file": "art/leaderboard_crown_gold.png",
+   "sourceRip": "assets/files/leaderboard_crown_gold-9138f807.png",
+   "bytes": 14503
+  },
+  {
+   "file": "art/leaderboard_crown_player.png",
+   "sourceRip": "assets/files/leaderboard_crown_player-9e6c3114.png",
+   "bytes": 14835
+  },
+  {
+   "file": "art/leaderboard_crown_regular.png",
+   "sourceRip": "assets/files/leaderboard_crown_regular-998bb385.png",
+   "bytes": 14307
+  },
+  {
+   "file": "art/leaderboard_header.png",
+   "sourceRip": "assets/files/leaderboard_header-3a93d605.png",
+   "bytes": 89135
+  },
+  {
+   "file": "art/leaderboard_horizontal_line.png",
+   "sourceRip": "assets/files/leaderboard_horizontal_line-4edfb5f7.png",
+   "bytes": 966
+  },
+  {
+   "file": "art/leaderboard_player_view_base_player.png",
+   "sourceRip": "assets/files/leaderboard_player_view_base_player-0b32ba16.png",
+   "bytes": 20120
+  },
+  {
+   "file": "art/leaderboard_player_view_base_ranked.png",
+   "sourceRip": "assets/files/leaderboard_player_view_base_ranked-0473f87e.png",
+   "bytes": 18029
+  },
+  {
+   "file": "art/leaderboard_player_view_base_regular.png",
+   "sourceRip": "assets/files/leaderboard_player_view_base_regular-f3e7731d.png",
+   "bytes": 18386
+  },
+  {
+   "file": "art/leaderboard_player_view_base_shadow.png",
+   "sourceRip": "assets/files/leaderboard_player_view_base_shadow-4e8968c2.png",
+   "bytes": 9083
+  },
+  {
+   "file": "art/leaderboard_player_view_drawer_player.png",
+   "sourceRip": "assets/files/leaderboard_player_view_drawer_player-230a9179.png",
+   "bytes": 9248
+  },
+  {
+   "file": "art/leaderboard_player_view_drawer_ranked.png",
+   "sourceRip": "assets/files/leaderboard_player_view_drawer_ranked-a174ced5.png",
+   "bytes": 8583
+  },
+  {
+   "file": "art/leaderboard_player_view_drawer_regular.png",
+   "sourceRip": "assets/files/leaderboard_player_view_drawer_regular-0e7549e0.png",
+   "bytes": 8799
+  },
+  {
+   "file": "art/leaderboard_rank_badge_high.png",
+   "sourceRip": "assets/files/leaderboard_rank_badge_high-26abd7e1.png",
+   "bytes": 142499
+  },
+  {
+   "file": "art/leaderboard_reward_gold.png",
+   "sourceRip": "assets/files/leaderboard_reward_gold-20636192.png",
+   "bytes": 150509
+  },
+  {
+   "file": "art/leaderboard_rewards_base_lower.png",
+   "sourceRip": "assets/files/leaderboard_rewards_base_lower-f23ab015.png",
+   "bytes": 26485
+  },
+  {
+   "file": "art/leaderboard_rewards_base_upper.png",
+   "sourceRip": "assets/files/leaderboard_rewards_base_upper-3b2d63a5.png",
+   "bytes": 18550
+  },
+  {
+   "file": "art/leaderboard_rewards_drawer.png",
+   "sourceRip": "assets/files/leaderboard_rewards_drawer-df0d4220.png",
+   "bytes": 46888
+  },
+  {
+   "file": "art/leaderboard_scroll_button_arrow_bottom.png",
+   "sourceRip": "assets/files/leaderboard_scroll_button_arrow_bottom-7befe93e.png",
+   "bytes": 2486
+  },
+  {
+   "file": "art/leaderboard_scroll_button_arrow_top.png",
+   "sourceRip": "assets/files/leaderboard_scroll_button_arrow_top-7b3e7abb.png",
+   "bytes": 2681
+  },
+  {
+   "file": "art/leaderboard_scroll_button_base.png",
+   "sourceRip": "assets/files/leaderboard_scroll_button_base-203136d8.png",
+   "bytes": 7504
+  },
+  {
+   "file": "art/leaderboard_tab_active.png",
+   "sourceRip": "assets/files/leaderboard_tab_active-0b1782c2.png",
+   "bytes": 9138
+  },
+  {
+   "file": "art/leaderboard_tab_locked_icon.png",
+   "sourceRip": "assets/files/leaderboard_tab_locked_icon-4201d529.png",
+   "bytes": 7769
+  },
+  {
+   "file": "art/leaderboard_tab_non_active.png",
+   "sourceRip": "assets/files/leaderboard_tab_non_active-44d40cca.png",
+   "bytes": 9215
+  },
+  {
+   "file": "art/legends_pack_bg.png",
+   "sourceRip": "assets/files/legends_pack_bg-3a45bfb4.png",
+   "bytes": 49277
+  },
+  {
+   "file": "art/legends_pack_button.png",
+   "sourceRip": "assets/files/legends_pack_button-9a4b39bb.png",
+   "bytes": 8657
+  },
+  {
+   "file": "art/legends_pack_inner_bg.png",
+   "sourceRip": "assets/files/legends_pack_inner_bg-fe4293bb.png",
+   "bytes": 27687
+  },
+  {
+   "file": "art/level_complete_weekly_check_mark.png",
+   "sourceRip": "assets/files/level_complete_weekly_check_mark-c02bbbd7.png",
+   "bytes": 9581
+  },
+  {
+   "file": "art/level_complete_weekly_check_mark_shiny.png",
+   "sourceRip": "assets/files/level_complete_weekly_check_mark_shiny-8ade1328.png",
+   "bytes": 9690
+  },
+  {
+   "file": "art/level_complete_weekly_header.png",
+   "sourceRip": "assets/files/level_complete_weekly_header-a76fde03.png",
+   "bytes": 8054
+  },
+  {
+   "file": "art/level_fail_arrow.png",
+   "sourceRip": "assets/files/level_fail_arrow-b2825b9e.png",
+   "bytes": 26830
+  },
+  {
+   "file": "art/level_fail_arrow_shadow.png",
+   "sourceRip": "assets/files/level_fail_arrow_shadow-feb1fe89.png",
+   "bytes": 4063
+  },
+  {
+   "file": "art/level_fail_mark.png",
+   "sourceRip": "assets/files/level_fail_mark-bcb0b684.png",
+   "bytes": 43520
+  },
+  {
+   "file": "art/level_fail_mark_half.png",
+   "sourceRip": "assets/files/level_fail_mark_half-fc418e78.png",
+   "bytes": 18751
+  },
+  {
+   "file": "art/level_fail_play_on_amount.png",
+   "sourceRip": "assets/files/level_fail_play_on_amount-16faf608.png",
+   "bytes": 18179
+  },
+  {
+   "file": "art/level_fail_play_on_amount_rewarded.png",
+   "sourceRip": "assets/files/level_fail_play_on_amount_rewarded-eeac4441.png",
+   "bytes": 17526
+  },
+  {
+   "file": "art/levelbg_ancientgreece.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/in_game_background.png (from apk/base.apk)",
+   "bytes": 2814423
+  },
+  {
+   "file": "art/levelbg_carribean.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/in_game_background.png (from apk/base.apk)",
+   "bytes": 2605359
+  },
+  {
+   "file": "art/levelbg_london.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/in_game_background.png (from apk/base.apk)",
+   "bytes": 3614041
+  },
+  {
+   "file": "art/levelbg_newyork.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/in_game_background.png (from apk/base.apk)",
+   "bytes": 4585069
+  },
+  {
+   "file": "art/levelbg_winter.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/in_game_background.png (from apk/base.apk)",
+   "bytes": 2465466
+  },
+  {
+   "file": "art/magic_wand_use_star_01.png",
+   "sourceRip": "assets/files/magic_wand_use_star_01-d44beec8.png",
+   "bytes": 9203
+  },
+  {
+   "file": "art/magic_wand_use_star_02.png",
+   "sourceRip": "assets/files/magic_wand_use_star_02-589a61b0.png",
+   "bytes": 2911
+  },
+  {
+   "file": "art/magic_wand_use_wand.png",
+   "sourceRip": "assets/files/magic_wand_use_wand-6d40fec8.png",
+   "bytes": 27707
+  },
+  {
+   "file": "art/main_menu_nav_button_base.png",
+   "sourceRip": "assets/files/main_menu_nav_button_base-479b3da9.png",
+   "bytes": 16959
+  },
+  {
+   "file": "art/main_menu_nav_button_base_golden_new.png",
+   "sourceRip": "assets/files/main_menu_nav_button_base_golden_new-d7634738.png",
+   "bytes": 16487
+  },
+  {
+   "file": "art/main_menu_nav_button_bg.png",
+   "sourceRip": "assets/files/main_menu_nav_button_bg-69297200.png",
+   "bytes": 31832
+  },
+  {
+   "file": "art/main_menu_nav_icon_areas.png",
+   "sourceRip": "assets/files/main_menu_nav_icon_areas-38528a35.png",
+   "bytes": 23891
+  },
+  {
+   "file": "art/main_menu_nav_icon_leaderboard.png",
+   "sourceRip": "assets/files/main_menu_nav_icon_leaderboard-13491a5f.png",
+   "bytes": 22217
+  },
+  {
+   "file": "art/main_menu_nav_icon_meta.png",
+   "sourceRip": "assets/files/main_menu_nav_icon_meta-d2e946be.png",
+   "bytes": 26925
+  },
+  {
+   "file": "art/main_menu_nav_icon_shop.png",
+   "sourceRip": "assets/files/main_menu_nav_icon_shop-cc02e950.png",
+   "bytes": 19758
+  },
+  {
+   "file": "art/main_menu_new_area_ribbon.png",
+   "sourceRip": "assets/files/main_menu_new_area_ribbon-898cfbd3.png",
+   "bytes": 21496
+  },
+  {
+   "file": "art/main_menu_notif_base.png",
+   "sourceRip": "assets/files/main_menu_notif_base-387a2a4f.png",
+   "bytes": 5949
+  },
+  {
+   "file": "art/main_menu_play_button_base.png",
+   "sourceRip": "assets/files/main_menu_play_button_base-a6cd580f.png",
+   "bytes": 25334
+  },
+  {
+   "file": "art/main_menu_play_button_bg.png",
+   "sourceRip": "assets/files/main_menu_play_button_bg-22f778dd.png",
+   "bytes": 39658
+  },
+  {
+   "file": "art/main_menu_play_button_coin_icon.png",
+   "sourceRip": "assets/files/main_menu_play_button_coin_icon-58b1b9c8.png",
+   "bytes": 4010
+  },
+  {
+   "file": "art/main_menu_play_button_red_ribbon.png",
+   "sourceRip": "assets/files/main_menu_play_button_red_ribbon-d3b6c1b2.png",
+   "bytes": 2879
+  },
+  {
+   "file": "art/main_menu_play_button_streak_vault_hook.png",
+   "sourceRip": "assets/files/main_menu_play_button_streak_vault_hook-5a46306e.png",
+   "bytes": 2103
+  },
+  {
+   "file": "art/main_menu_play_button_streak_vault_key.png",
+   "sourceRip": "assets/files/main_menu_play_button_streak_vault_key-3f2aa1cc.png",
+   "bytes": 15502
+  },
+  {
+   "file": "art/main_menu_play_button_streak_vault_shadow.png",
+   "sourceRip": "assets/files/main_menu_play_button_streak_vault_shadow-a4142a6b.png",
+   "bytes": 5994
+  },
+  {
+   "file": "art/main_menu_play_button_yellow_gap.png",
+   "sourceRip": "assets/files/main_menu_play_button_yellow_gap-09de93b4.png",
+   "bytes": 6265
+  },
+  {
+   "file": "art/message_box_icon_google_active.png",
+   "sourceRip": "assets/files/message_box_icon_google_active-0a44d027.png",
+   "bytes": 40849
+  },
+  {
+   "file": "art/meta_building_place_holder_bottom_wall.png",
+   "sourceRip": "assets/files/meta_building_place_holder_bottom_wall-34d70b45.png",
+   "bytes": 10527
+  },
+  {
+   "file": "art/meta_building_place_holder_bottom_wall_shadow.png",
+   "sourceRip": "assets/files/meta_building_place_holder_bottom_wall_shadow-e001d35a.png",
+   "bytes": 2893
+  },
+  {
+   "file": "art/meta_building_place_holder_log.png",
+   "sourceRip": "assets/files/meta_building_place_holder_log-afdfbde3.png",
+   "bytes": 15731
+  },
+  {
+   "file": "art/meta_building_place_holder_middle.png",
+   "sourceRip": "assets/files/meta_building_place_holder_middle-4a8d78c6.png",
+   "bytes": 33075
+  },
+  {
+   "file": "art/meta_building_place_holder_top_wall.png",
+   "sourceRip": "assets/files/meta_building_place_holder_top_wall-71aeb6c8.png",
+   "bytes": 9240
+  },
+  {
+   "file": "art/meta_objective_bar_fill.png",
+   "sourceRip": "assets/files/meta_objective_bar_fill-b61153af.png",
+   "bytes": 4627
+  },
+  {
+   "file": "art/meta_objective_bar_fill_start.png",
+   "sourceRip": "assets/files/meta_objective_bar_fill_start-af221173.png",
+   "bytes": 4729
+  },
+  {
+   "file": "art/meta_progress_bar_pointer.png",
+   "sourceRip": "assets/files/meta_progress_bar_pointer-26a28701.png",
+   "bytes": 16137
+  },
+  {
+   "file": "art/no_ads_badge.png",
+   "sourceRip": "assets/files/no_ads_badge-dcae7d6c.png",
+   "bytes": 9968
+  },
+  {
+   "file": "art/no_ads_bg_lines.png",
+   "sourceRip": "assets/files/no_ads_bg_lines-0e9f282c.png",
+   "bytes": 9586
+  },
+  {
+   "file": "art/no_ads_icon.png",
+   "sourceRip": "assets/files/no_ads_icon-cc3bf1a4.png",
+   "bytes": 82908
+  },
+  {
+   "file": "art/no_ads_pack_bg.png",
+   "sourceRip": "assets/files/no_ads_pack_bg-62b9ea2c.png",
+   "bytes": 19680
+  },
+  {
+   "file": "art/no_ads_seperator.png",
+   "sourceRip": "assets/files/no_ads_seperator-4445eeaa.png",
+   "bytes": 263
+  },
+  {
+   "file": "art/obstacle_chicken_body.png",
+   "sourceRip": "assets/files/obstacle_chicken_body-593c667f.png",
+   "bytes": 22747
+  },
+  {
+   "file": "art/obstacle_chicken_body_shadow.png",
+   "sourceRip": "assets/files/obstacle_chicken_body_shadow-21b0cb9d.png",
+   "bytes": 16710
+  },
+  {
+   "file": "art/obstacle_chicken_chin.png",
+   "sourceRip": "assets/files/obstacle_chicken_chin-28d42b49.png",
+   "bytes": 2244
+  },
+  {
+   "file": "art/obstacle_chicken_chin_shadow.png",
+   "sourceRip": "assets/files/obstacle_chicken_chin_shadow-6e7dd479.png",
+   "bytes": 2953
+  },
+  {
+   "file": "art/obstacle_chicken_collect.png",
+   "sourceRip": "assets/files/obstacle_chicken_collect-ed1696ba.png",
+   "bytes": 11034
+  },
+  {
+   "file": "art/obstacle_chicken_eye_left.png",
+   "sourceRip": "assets/files/obstacle_chicken_eye_left-9f80651c.png",
+   "bytes": 8175
+  },
+  {
+   "file": "art/obstacle_chicken_eye_right.png",
+   "sourceRip": "assets/files/obstacle_chicken_eye_right-9702f706.png",
+   "bytes": 7015
+  },
+  {
+   "file": "art/obstacle_chicken_eyes_close_sequence_0.png",
+   "sourceRip": "assets/files/obstacle_chicken_eyes_close_sequence_0-9227654a.png",
+   "bytes": 10818
+  },
+  {
+   "file": "art/obstacle_chicken_eyes_close_sequence_1.png",
+   "sourceRip": "assets/files/obstacle_chicken_eyes_close_sequence_1-49a70a38.png",
+   "bytes": 12782
+  },
+  {
+   "file": "art/obstacle_chicken_eyes_close_sequence_2.png",
+   "sourceRip": "assets/files/obstacle_chicken_eyes_close_sequence_2-fabd940d.png",
+   "bytes": 13148
+  },
+  {
+   "file": "art/obstacle_chicken_eyes_close_sequence_3.png",
+   "sourceRip": "assets/files/obstacle_chicken_eyes_close_sequence_3-b2539979.png",
+   "bytes": 12967
+  },
+  {
+   "file": "art/obstacle_chicken_eyes_close_sequence_4.png",
+   "sourceRip": "assets/files/obstacle_chicken_eyes_close_sequence_4-fdfc6265.png",
+   "bytes": 11882
+  },
+  {
+   "file": "art/obstacle_chicken_head_arrow.png",
+   "sourceRip": "assets/files/obstacle_chicken_head_arrow-78fa5d58.png",
+   "bytes": 3578
+  },
+  {
+   "file": "art/obstacle_chicken_head_arrow_shadow.png",
+   "sourceRip": "assets/files/obstacle_chicken_head_arrow_shadow-aef07dad.png",
+   "bytes": 2377
+  },
+  {
+   "file": "art/obstacle_chicken_nest.png",
+   "sourceRip": "assets/files/obstacle_chicken_nest-91e5815e.png",
+   "bytes": 35240
+  },
+  {
+   "file": "art/obstacle_chicken_nest_shadow.png",
+   "sourceRip": "assets/files/obstacle_chicken_nest_shadow-a0756037.png",
+   "bytes": 21507
+  },
+  {
+   "file": "art/obstacle_chicken_nose.png",
+   "sourceRip": "assets/files/obstacle_chicken_nose-8b219530.png",
+   "bytes": 3153
+  },
+  {
+   "file": "art/obstacle_chicken_nose_shadow.png",
+   "sourceRip": "assets/files/obstacle_chicken_nose_shadow-f9a0fa99.png",
+   "bytes": 4031
+  },
+  {
+   "file": "art/obstacle_chicken_sleep_icon.png",
+   "sourceRip": "assets/files/obstacle_chicken_sleep_icon-8eb54da6.png",
+   "bytes": 4540
+  },
+  {
+   "file": "art/obstacle_chicken_wings_left.png",
+   "sourceRip": "assets/files/obstacle_chicken_wings_left-872dff4d.png",
+   "bytes": 4239
+  },
+  {
+   "file": "art/obstacle_chicken_wings_right.png",
+   "sourceRip": "assets/files/obstacle_chicken_wings_right-323de99f.png",
+   "bytes": 4180
+  },
+  {
+   "file": "art/obstacle_color_nuts_circle_shadow.png",
+   "sourceRip": "assets/files/obstacle_color_nuts_circle_shadow-80086633.png",
+   "bytes": 10456
+  },
+  {
+   "file": "art/obstacle_crate_collect_image.png",
+   "sourceRip": "assets/files/obstacle_crate_collect_image-47c87f07.png",
+   "bytes": 20048
+  },
+  {
+   "file": "art/obstacle_crate_piece_contact_shadow.png",
+   "sourceRip": "assets/files/obstacle_crate_piece_contact_shadow-52084fe1.png",
+   "bytes": 6999
+  },
+  {
+   "file": "art/obstacle_crate_piece_right_contact_shadow.png",
+   "sourceRip": "assets/files/obstacle_crate_piece_right_contact_shadow-5b88786a.png",
+   "bytes": 2428
+  },
+  {
+   "file": "art/obstacle_crate_screw.png",
+   "sourceRip": "assets/files/obstacle_crate_screw-d6a5dbab.png",
+   "bytes": 6201
+  },
+  {
+   "file": "art/obstacle_crate_top_shadow_1.png",
+   "sourceRip": "assets/files/obstacle_crate_top_shadow_1-1adbef30.png",
+   "bytes": 8333
+  },
+  {
+   "file": "art/obstacle_curtain_star_pattern.png",
+   "sourceRip": "assets/files/obstacle_curtain_star_pattern-390bfedc.png",
+   "bytes": 78769
+  },
+  {
+   "file": "art/obstacle_firework_ground.png",
+   "sourceRip": "assets/files/obstacle_firework_ground-012e2c89.png",
+   "bytes": 26395
+  },
+  {
+   "file": "art/obstacle_firework_middle.png",
+   "sourceRip": "assets/files/obstacle_firework_middle-f826d6b6.png",
+   "bytes": 13172
+  },
+  {
+   "file": "art/obstacle_generator_ambient_shadow.png",
+   "sourceRip": "assets/files/obstacle_generator_ambient_shadow-8d74956c.png",
+   "bytes": 8517
+  },
+  {
+   "file": "art/obstacle_generator_inside.png",
+   "sourceRip": "assets/files/obstacle_generator_inside-b31c797a.png",
+   "bytes": 216660
+  },
+  {
+   "file": "art/obstacle_gradient_shadow.png",
+   "sourceRip": "assets/files/obstacle_gradient_shadow-64acac31.png",
+   "bytes": 684
+  },
+  {
+   "file": "art/obstacle_ice_bottom_glow_1.png",
+   "sourceRip": "assets/files/obstacle_ice_bottom_glow_1-40f64f97.png",
+   "bytes": 19956
+  },
+  {
+   "file": "art/obstacle_ice_bottom_glow_2.png",
+   "sourceRip": "assets/files/obstacle_ice_bottom_glow_2-07c78ee3.png",
+   "bytes": 17824
+  },
+  {
+   "file": "art/obstacle_ice_collect_sprite.png",
+   "sourceRip": "assets/files/obstacle_ice_collect_sprite-b2ed8d0f.png",
+   "bytes": 14681
+  },
+  {
+   "file": "art/obstacle_ice_gradient.png",
+   "sourceRip": "assets/files/obstacle_ice_gradient-2fe734a1.png",
+   "bytes": 34444
+  },
+  {
+   "file": "art/obstacle_ice_stack_shadow_2.png",
+   "sourceRip": "assets/files/obstacle_ice_stack_shadow_2-2d2161f0.png",
+   "bytes": 6823
+  },
+  {
+   "file": "art/obstacle_ice_stack_shadow_3.png",
+   "sourceRip": "assets/files/obstacle_ice_stack_shadow_3-22d999bb.png",
+   "bytes": 13172
+  },
+  {
+   "file": "art/obstacle_ice_top_crack_1.png",
+   "sourceRip": "assets/files/obstacle_ice_top_crack_1-e407222f.png",
+   "bytes": 22569
+  },
+  {
+   "file": "art/obstacle_ice_top_crack_2.png",
+   "sourceRip": "assets/files/obstacle_ice_top_crack_2-19c8b18e.png",
+   "bytes": 19925
+  },
+  {
+   "file": "art/obstacle_ice_top_crack_3.png",
+   "sourceRip": "assets/files/obstacle_ice_top_crack_3-cf2b5be8.png",
+   "bytes": 13962
+  },
+  {
+   "file": "art/obstacle_ice_top_crack_shadow.png",
+   "sourceRip": "assets/files/obstacle_ice_top_crack_shadow-daafb8d4.png",
+   "bytes": 1456
+  },
+  {
+   "file": "art/obstacle_ice_top_crack_shadow_1.png",
+   "sourceRip": "assets/files/obstacle_ice_top_crack_shadow_1-719d6966.png",
+   "bytes": 21936
+  },
+  {
+   "file": "art/obstacle_ice_top_crack_shadow_2.png",
+   "sourceRip": "assets/files/obstacle_ice_top_crack_shadow_2-29a22f9e.png",
+   "bytes": 19513
+  },
+  {
+   "file": "art/obstacle_ice_top_crack_shadow_3.png",
+   "sourceRip": "assets/files/obstacle_ice_top_crack_shadow_3-2fbe9c95.png",
+   "bytes": 15128
+  },
+  {
+   "file": "art/obstacle_lock.png",
+   "sourceRip": "assets/files/obstacle_lock-cda76eb0.png",
+   "bytes": 29879
+  },
+  {
+   "file": "art/obstacle_lock_coin_icon.png",
+   "sourceRip": "assets/files/obstacle_lock_coin_icon-df88d169.png",
+   "bytes": 21621
+  },
+  {
+   "file": "art/obstacle_lock_coin_plus.png",
+   "sourceRip": "assets/files/obstacle_lock_coin_plus-77f84451.png",
+   "bytes": 6102
+  },
+  {
+   "file": "art/obstacle_lock_coin_plus_shadow.png",
+   "sourceRip": "assets/files/obstacle_lock_coin_plus_shadow-5d5d849a.png",
+   "bytes": 2605
+  },
+  {
+   "file": "art/obstacle_lock_grid.png",
+   "sourceRip": "assets/files/obstacle_lock_grid-362bd62e.png",
+   "bytes": 145
+  },
+  {
+   "file": "art/obstacle_lock_icon_bottom.png",
+   "sourceRip": "assets/files/obstacle_lock_icon_bottom-50d1579a.png",
+   "bytes": 6225
+  },
+  {
+   "file": "art/obstacle_lock_icon_bottom_overlay.png",
+   "sourceRip": "assets/files/obstacle_lock_icon_bottom_overlay-dca6eecc.png",
+   "bytes": 2397
+  },
+  {
+   "file": "art/obstacle_lock_icon_gold_bottom.png",
+   "sourceRip": "assets/files/obstacle_lock_icon_gold_bottom-3522c752.png",
+   "bytes": 6610
+  },
+  {
+   "file": "art/obstacle_lock_icon_gold_top.png",
+   "sourceRip": "assets/files/obstacle_lock_icon_gold_top-12f5fd17.png",
+   "bytes": 5204
+  },
+  {
+   "file": "art/obstacle_lock_icon_shadow.png",
+   "sourceRip": "assets/files/obstacle_lock_icon_shadow-055bd744.png",
+   "bytes": 5856
+  },
+  {
+   "file": "art/obstacle_lock_icon_top.png",
+   "sourceRip": "assets/files/obstacle_lock_icon_top-1504d39b.png",
+   "bytes": 4843
+  },
+  {
+   "file": "art/obstacle_lock_icon_top_overlay.png",
+   "sourceRip": "assets/files/obstacle_lock_icon_top_overlay-79d12bc1.png",
+   "bytes": 1549
+  },
+  {
+   "file": "art/obstacle_stack_generator_arrow_shadow.png",
+   "sourceRip": "assets/files/obstacle_stack_generator_arrow_shadow-e78e29e5.png",
+   "bytes": 2640
+  },
+  {
+   "file": "art/obstacle_stack_generator_base_shadow.png",
+   "sourceRip": "assets/files/obstacle_stack_generator_base_shadow-c0f07813.png",
+   "bytes": 8710
+  },
+  {
+   "file": "art/obstacle_stack_generator_stack_shadow.png",
+   "sourceRip": "assets/files/obstacle_stack_generator_stack_shadow-5974b9ee.png",
+   "bytes": 23913
+  },
+  {
+   "file": "art/obstacle_stack_generator_top.png",
+   "sourceRip": "assets/files/obstacle_stack_generator_top-8a20b1be.png",
+   "bytes": 9235
+  },
+  {
+   "file": "art/obstacle_stack_generator_top_shadow.png",
+   "sourceRip": "assets/files/obstacle_stack_generator_top_shadow-b96842dc.png",
+   "bytes": 6874
+  },
+  {
+   "file": "art/obstacle_train_square.png",
+   "sourceRip": "assets/files/obstacle_train_square-75e10d42.png",
+   "bytes": 108
+  },
+  {
+   "file": "art/obstacle_wood_machine_collect_icon.png",
+   "sourceRip": "assets/files/obstacle_wood_machine_collect_icon-17663aab.png",
+   "bytes": 12819
+  },
+  {
+   "file": "art/obstacle_wood_machine_leaf_01.png",
+   "sourceRip": "assets/files/obstacle_wood_machine_leaf_01-330d9f53.png",
+   "bytes": 6234
+  },
+  {
+   "file": "art/obstacle_wood_machine_wood_atlas.png",
+   "sourceRip": "assets/files/obstacle_wood_machine_wood_atlas-ef7ab554.png",
+   "bytes": 49283
+  },
+  {
+   "file": "art/opening_screen_artwork.png",
+   "sourceRip": "assets/files/opening_screen_artwork-f70e3a18.png",
+   "bytes": 3425111
+  },
+  {
+   "file": "art/pack_currency_icon.png",
+   "sourceRip": "assets/files/pack_currency_icon-6eb2e64c.png",
+   "bytes": 60214
+  },
+  {
+   "file": "art/pack_currency_icon_shadow.png",
+   "sourceRip": "assets/files/pack_currency_icon_shadow-6db26961.png",
+   "bytes": 24449
+  },
+  {
+   "file": "art/pack_inner_item_bg.png",
+   "sourceRip": "assets/files/pack_inner_item_bg-4e5a7b5d.png",
+   "bytes": 10743
+  },
+  {
+   "file": "art/pack_magic_wand_icon.png",
+   "sourceRip": "assets/files/pack_magic_wand_icon-493c4cc7.png",
+   "bytes": 27760
+  },
+  {
+   "file": "art/pack_refresh_icon.png",
+   "sourceRip": "assets/files/pack_refresh_icon-3bae5cb5.png",
+   "bytes": 22580
+  },
+  {
+   "file": "art/pack_separator.png",
+   "sourceRip": "assets/files/pack_separator-190be087.png",
+   "bytes": 260
+  },
+  {
+   "file": "art/pack_unlimited_life_icon.png",
+   "sourceRip": "assets/files/pack_unlimited_life_icon-626ac6aa.png",
+   "bytes": 21106
+  },
+  {
+   "file": "art/pen-icon.png",
+   "sourceRip": "assets/files/pen-icon-b3b44ec4.png",
+   "bytes": 2137
+  },
+  {
+   "file": "art/popular_badge.png",
+   "sourceRip": "assets/files/popular_badge-4a8a38b8.png",
+   "bytes": 24376
+  },
+  {
+   "file": "art/popup_generic_base_large_half.png",
+   "sourceRip": "assets/files/popup_generic_base_large_half-14615381.png",
+   "bytes": 21007
+  },
+  {
+   "file": "art/popup_generic_drawer_large_half.png",
+   "sourceRip": "assets/files/popup_generic_drawer_large_half-f6ff08c0.png",
+   "bytes": 17129
+  },
+  {
+   "file": "art/popup_generic_stripes_large_half.png",
+   "sourceRip": "assets/files/popup_generic_stripes_large_half-2d3f8ecd.png",
+   "bytes": 42348
+  },
+  {
+   "file": "art/preview_ancientgreece.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_previews/meta_1.png (from apk/base.apk)",
+   "bytes": 603716
+  },
+  {
+   "file": "art/preview_carribean.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_previews/meta_2.png (from apk/base.apk)",
+   "bytes": 619402
+  },
+  {
+   "file": "art/preview_default.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_previews/default.png (from apk/base.apk)",
+   "bytes": 752864
+  },
+  {
+   "file": "art/preview_london.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_previews/meta_4.png (from apk/base.apk)",
+   "bytes": 780758
+  },
+  {
+   "file": "art/preview_newyork.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_previews/meta_0.png (from apk/base.apk)",
+   "bytes": 565237
+  },
+  {
+   "file": "art/preview_winter.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_previews/meta_7.png (from apk/base.apk)",
+   "bytes": 732714
+  },
+  {
+   "file": "art/profile_input_area.png",
+   "sourceRip": "assets/files/profile_input_area-ba3214f5.png",
+   "bytes": 23179
+  },
+  {
+   "file": "art/profile_pen.png",
+   "sourceRip": "assets/files/profile_pen-78a38405.png",
+   "bytes": 16476
+  },
+  {
+   "file": "art/quit_button_base.png",
+   "sourceRip": "assets/files/quit_button_base-00ff74c0.png",
+   "bytes": 11988
+  },
+  {
+   "file": "art/quit_button_bg.png",
+   "sourceRip": "assets/files/quit_button_bg-3c5a1e14.png",
+   "bytes": 20453
+  },
+  {
+   "file": "art/quit_button_icon.png",
+   "sourceRip": "assets/files/quit_button_icon-74983412.png",
+   "bytes": 7334
+  },
+  {
+   "file": "art/refill_heart_empty.png",
+   "sourceRip": "assets/files/refill_heart_empty-ba777607.png",
+   "bytes": 21111
+  },
+  {
+   "file": "art/refill_heart_full.png",
+   "sourceRip": "assets/files/refill_heart_full-8d6bbdfa.png",
+   "bytes": 14179
+  },
+  {
+   "file": "art/reward_item_ribbon.png",
+   "sourceRip": "assets/files/reward_item_ribbon-e40db656.png",
+   "bytes": 10948
+  },
+  {
+   "file": "art/sea_maps.png",
+   "sourceRip": "assets/files/sea_maps-65e17856.png",
+   "bytes": 110293
+  },
+  {
+   "file": "art/sequence_loading.png",
+   "sourceRip": "assets/files/sequence_loading-24a698c9.png",
+   "bytes": 995714
+  },
+  {
+   "file": "art/sequence_loading_0.png",
+   "sourceRip": "assets/files/sequence_loading_0-a716ada1.png",
+   "bytes": 34655
+  },
+  {
+   "file": "art/settings_button_base_small.png",
+   "sourceRip": "assets/files/settings_button_base_small-c608382a.png",
+   "bytes": 9398
+  },
+  {
+   "file": "art/settings_button_blue_base.png",
+   "sourceRip": "assets/files/settings_button_blue_base-9106fe27.png",
+   "bytes": 13350
+  },
+  {
+   "file": "art/settings_button_blue_bg.png",
+   "sourceRip": "assets/files/settings_button_blue_bg-241fb1ec.png",
+   "bytes": 15638
+  },
+  {
+   "file": "art/settings_button_blue_deactive_base.png",
+   "sourceRip": "assets/files/settings_button_blue_deactive_base-e1d67ca3.png",
+   "bytes": 12039
+  },
+  {
+   "file": "art/settings_button_blue_deactive_bg.png",
+   "sourceRip": "assets/files/settings_button_blue_deactive_bg-4fa2d796.png",
+   "bytes": 11411
+  },
+  {
+   "file": "art/settings_button_icon_shadow.png",
+   "sourceRip": "assets/files/settings_button_icon_shadow-d9efbda3.png",
+   "bytes": 8219
+  },
+  {
+   "file": "art/settings_button_icon_shadow_inactive.png",
+   "sourceRip": "assets/files/settings_button_icon_shadow_inactive-a3e1baa3.png",
+   "bytes": 7773
+  },
+  {
+   "file": "art/settings_button_purple_base.png",
+   "sourceRip": "assets/files/settings_button_purple_base-5227b9ba.png",
+   "bytes": 15453
+  },
+  {
+   "file": "art/settings_button_purple_bg.png",
+   "sourceRip": "assets/files/settings_button_purple_bg-6ba8c49f.png",
+   "bytes": 12725
+  },
+  {
+   "file": "art/settings_icon_customer_support.png",
+   "sourceRip": "assets/files/settings_icon_customer_support-6055db62.png",
+   "bytes": 15702
+  },
+  {
+   "file": "art/settings_icon_delete_account.png",
+   "sourceRip": "assets/files/settings_icon_delete_account-345074be.png",
+   "bytes": 1211
+  },
+  {
+   "file": "art/settings_icon_privacy_policy.png",
+   "sourceRip": "assets/files/settings_icon_privacy_policy-0ee67533.png",
+   "bytes": 1954
+  },
+  {
+   "file": "art/settings_icon_restore_purchase.png",
+   "sourceRip": "assets/files/settings_icon_restore_purchase-4f63d4c2.png",
+   "bytes": 3294
+  },
+  {
+   "file": "art/settings_icon_save_your_progress.png",
+   "sourceRip": "assets/files/settings_icon_save_your_progress-ef4cc5c8.png",
+   "bytes": 18045
+  },
+  {
+   "file": "art/settings_icon_save_your_progress_deactive.png",
+   "sourceRip": "assets/files/settings_icon_save_your_progress_deactive-6bdd4fa4.png",
+   "bytes": 15683
+  },
+  {
+   "file": "art/settings_icon_terms_of_use.png",
+   "sourceRip": "assets/files/settings_icon_terms_of_use-f70fa4a7.png",
+   "bytes": 1179
+  },
+  {
+   "file": "art/shine_image.png",
+   "sourceRip": "assets/files/shine_image-64e5e12b.png",
+   "bytes": 53575
+  },
+  {
+   "file": "art/shop_best_value.png",
+   "sourceRip": "assets/files/shop_best_value-ff704d1b.png",
+   "bytes": 20882
+  },
+  {
+   "file": "art/shop_button_base.png",
+   "sourceRip": "assets/files/shop_button_base-9cd9eda2.png",
+   "bytes": 13588
+  },
+  {
+   "file": "art/shop_button_bg_brown.png",
+   "sourceRip": "assets/files/shop_button_bg_brown-2e8fe0ae.png",
+   "bytes": 8940
+  },
+  {
+   "file": "art/shop_button_bg_pink_red.png",
+   "sourceRip": "assets/files/shop_button_bg_pink_red-e47dbd7d.png",
+   "bytes": 9423
+  },
+  {
+   "file": "art/shop_currency_base.png",
+   "sourceRip": "assets/files/shop_currency_base-c5cb0ecb.png",
+   "bytes": 38218
+  },
+  {
+   "file": "art/shop_currency_bg_100.png",
+   "sourceRip": "assets/files/shop_currency_bg_100-9a53a9d8.png",
+   "bytes": 88302
+  },
+  {
+   "file": "art/shop_currency_bg_1000.png",
+   "sourceRip": "assets/files/shop_currency_bg_1000-70041173.png",
+   "bytes": 101682
+  },
+  {
+   "file": "art/shop_currency_bg_10000.png",
+   "sourceRip": "assets/files/shop_currency_bg_10000-e9e6c216.png",
+   "bytes": 122851
+  },
+  {
+   "file": "art/shop_currency_bg_2500.png",
+   "sourceRip": "assets/files/shop_currency_bg_2500-9bbfd8ee.png",
+   "bytes": 111787
+  },
+  {
+   "file": "art/shop_currency_bg_500.png",
+   "sourceRip": "assets/files/shop_currency_bg_500-0468d390.png",
+   "bytes": 91593
+  },
+  {
+   "file": "art/shop_currency_bg_5000.png",
+   "sourceRip": "assets/files/shop_currency_bg_5000-1bef5e8a.png",
+   "bytes": 109433
+  },
+  {
+   "file": "art/shop_currency_border.png",
+   "sourceRip": "assets/files/shop_currency_border-22200e3f.png",
+   "bytes": 22392
+  },
+  {
+   "file": "art/shop_icon_infinite.png",
+   "sourceRip": "assets/files/shop_icon_infinite-eeb24501.png",
+   "bytes": 4359
+  },
+  {
+   "file": "art/shop_more_offer_arrow_icon.png",
+   "sourceRip": "assets/files/shop_more_offer_arrow_icon-adb87de2.png",
+   "bytes": 3991
+  },
+  {
+   "file": "art/shop_more_offer_button_base.png",
+   "sourceRip": "assets/files/shop_more_offer_button_base-8014d380.png",
+   "bytes": 10583
+  },
+  {
+   "file": "art/shop_more_offer_button_bg.png",
+   "sourceRip": "assets/files/shop_more_offer_button_bg-ee8da11f.png",
+   "bytes": 29823
+  },
+  {
+   "file": "art/shop_separator.png",
+   "sourceRip": "assets/files/shop_separator-53181922.png",
+   "bytes": 4169
+  },
+  {
+   "file": "art/shop_special_bundle_base.png",
+   "sourceRip": "assets/files/shop_special_bundle_base-4e03920f.png",
+   "bytes": 45891
+  },
+  {
+   "file": "art/spawn_point_stack_ambient_shadow.png",
+   "sourceRip": "assets/files/spawn_point_stack_ambient_shadow-262084c1.png",
+   "bytes": 2624
+  },
+  {
+   "file": "art/stack_generation_ambient_shadow.png",
+   "sourceRip": "assets/files/stack_generation_ambient_shadow-e8b7df9b.png",
+   "bytes": 96795
+  },
+  {
+   "file": "art/stack_generation_empty_stack.png",
+   "sourceRip": "assets/files/stack_generation_empty_stack-5d0c6628.png",
+   "bytes": 24426
+  },
+  {
+   "file": "art/stack_preview_arrow_sprites.png",
+   "sourceRip": "assets/files/stack_preview_arrow_sprites-8763e359.png",
+   "bytes": 39701
+  },
+  {
+   "file": "art/stack_preview_arrow_sprites_0.png",
+   "sourceRip": "assets/files/stack_preview_arrow_sprites_0-0ca455b3.png",
+   "bytes": 4923
+  },
+  {
+   "file": "art/static_pattern_loading.png",
+   "sourceRip": "assets/files/static_pattern_loading-03852d3e.png",
+   "bytes": 4489
+  },
+  {
+   "file": "art/streak_vault_fail_artwork.png",
+   "sourceRip": "assets/files/streak_vault_fail_artwork-7eb3d644.png",
+   "bytes": 244734
+  },
+  {
+   "file": "art/trail_magic_wand.png",
+   "sourceRip": "assets/files/trail_magic_wand-14786bf5.png",
+   "bytes": 19389
+  },
+  {
+   "file": "art/treasure_quest_event_are_you_sure_artwork.png",
+   "sourceRip": "assets/files/treasure_quest_event_are_you_sure_artwork-5454abe6.png",
+   "bytes": 261268
+  },
+  {
+   "file": "art/tutorial_arrow_down.png",
+   "sourceRip": "assets/files/tutorial_arrow_down-bf070c56.png",
+   "bytes": 12004
+  },
+  {
+   "file": "art/tutorial_arrow_down_shadow.png",
+   "sourceRip": "assets/files/tutorial_arrow_down_shadow-a8d36c82.png",
+   "bytes": 15056
+  },
+  {
+   "file": "art/tutorial_hand_cursor.png",
+   "sourceRip": "assets/files/tutorial_hand_cursor-462f5c9d.png",
+   "bytes": 39300
+  },
+  {
+   "file": "art/tutorial_line_head_left.png",
+   "sourceRip": "assets/files/tutorial_line_head_left-656068d6.png",
+   "bytes": 5894
+  },
+  {
+   "file": "art/tutorial_line_head_right.png",
+   "sourceRip": "assets/files/tutorial_line_head_right-9e443b41.png",
+   "bytes": 5951
+  },
+  {
+   "file": "art/tutorial_line_piece.png",
+   "sourceRip": "assets/files/tutorial_line_piece-029bca69.png",
+   "bytes": 808
+  },
+  {
+   "file": "art/ui_area_complete_ribbon_left.png",
+   "sourceRip": "assets/files/ui_area_complete_ribbon_left-d9efa7cc.png",
+   "bytes": 28117
+  },
+  {
+   "file": "art/ui_area_complete_ribbon_middle.png",
+   "sourceRip": "assets/files/ui_area_complete_ribbon_middle-4b055965.png",
+   "bytes": 1751
+  },
+  {
+   "file": "art/ui_generic_currency_small.png",
+   "sourceRip": "assets/files/ui_generic_currency_small-65350906.png",
+   "bytes": 3940
+  },
+  {
+   "file": "art/ui_generic_gradient_bottom.png",
+   "sourceRip": "assets/files/ui_generic_gradient_bottom-f464114c.png",
+   "bytes": 576
+  },
+  {
+   "file": "art/ui_generic_notification_green.png",
+   "sourceRip": "assets/files/ui_generic_notification_green-16cc28a2.png",
+   "bytes": 7112
+  },
+  {
+   "file": "art/ui_generic_notification_red.png",
+   "sourceRip": "assets/files/ui_generic_notification_red-77fead1f.png",
+   "bytes": 7261
+  },
+  {
+   "file": "art/ui_ingame_booster_button_background.png",
+   "sourceRip": "assets/files/ui_ingame_booster_button_background-be5cc7b5.png",
+   "bytes": 35434
+  },
+  {
+   "file": "art/ui_ingame_booster_button_base.png",
+   "sourceRip": "assets/files/ui_ingame_booster_button_base-01045900.png",
+   "bytes": 18851
+  },
+  {
+   "file": "art/ui_ingame_booster_icon_lock.png",
+   "sourceRip": "assets/files/ui_ingame_booster_icon_lock-8e2f8fbd.png",
+   "bytes": 12531
+  },
+  {
+   "file": "art/ui_ingame_booster_icon_magic_wand.png",
+   "sourceRip": "assets/files/ui_ingame_booster_icon_magic_wand-969051d7.png",
+   "bytes": 19931
+  },
+  {
+   "file": "art/ui_ingame_booster_icon_refresh.png",
+   "sourceRip": "assets/files/ui_ingame_booster_icon_refresh-081c8184.png",
+   "bytes": 17558
+  },
+  {
+   "file": "art/ui_ingame_menu_button_background_active.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_background_active-87b83f7e.png",
+   "bytes": 11326
+  },
+  {
+   "file": "art/ui_ingame_menu_button_background_inactive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_background_inactive-b7929669.png",
+   "bytes": 19532
+  },
+  {
+   "file": "art/ui_ingame_menu_button_background_passive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_background_passive-a837778f.png",
+   "bytes": 11592
+  },
+  {
+   "file": "art/ui_ingame_menu_button_background_replay.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_background_replay-138cf807.png",
+   "bytes": 11646
+  },
+  {
+   "file": "art/ui_ingame_menu_button_base_active.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_base_active-92783cab.png",
+   "bytes": 8757
+  },
+  {
+   "file": "art/ui_ingame_menu_button_base_inactive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_base_inactive-1c4000aa.png",
+   "bytes": 8217
+  },
+  {
+   "file": "art/ui_ingame_menu_button_base_passive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_base_passive-5839d292.png",
+   "bytes": 8691
+  },
+  {
+   "file": "art/ui_ingame_menu_button_base_replay.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_base_replay-d9efa885.png",
+   "bytes": 7609
+  },
+  {
+   "file": "art/ui_ingame_menu_button_icon.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_icon-4c263604.png",
+   "bytes": 3967
+  },
+  {
+   "file": "art/ui_ingame_menu_button_icon_background.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_icon_background-9e764767.png",
+   "bytes": 3015
+  },
+  {
+   "file": "art/ui_ingame_menu_button_icon_background_inactive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_icon_background_inactive-353a350d.png",
+   "bytes": 2865
+  },
+  {
+   "file": "art/ui_ingame_menu_button_icon_inactive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_button_icon_inactive-1229f85f.png",
+   "bytes": 3483
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_haptic_active.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_haptic_active-57480012.png",
+   "bytes": 8440
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_haptic_passive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_haptic_passive-0654ea69.png",
+   "bytes": 8295
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_music_active.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_music_active-2b1e7b39.png",
+   "bytes": 8617
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_music_passive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_music_passive-89bf9b11.png",
+   "bytes": 8397
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_quit.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_quit-c9482baa.png",
+   "bytes": 8812
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_replay.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_replay-5a62d7ed.png",
+   "bytes": 12533
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_sound_active.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_sound_active-c6d23324.png",
+   "bytes": 8883
+  },
+  {
+   "file": "art/ui_ingame_menu_icon_sound_passive.png",
+   "sourceRip": "assets/files/ui_ingame_menu_icon_sound_passive-5834e838.png",
+   "bytes": 8744
+  },
+  {
+   "file": "art/ui_ingame_objective_bar_base.png",
+   "sourceRip": "assets/files/ui_ingame_objective_bar_base-e840ccd7.png",
+   "bytes": 42826
+  },
+  {
+   "file": "art/ui_ingame_objective_bar_fill.png",
+   "sourceRip": "assets/files/ui_ingame_objective_bar_fill-7de3de0f.png",
+   "bytes": 7110
+  },
+  {
+   "file": "art/ui_ingame_objective_bar_fill_base.png",
+   "sourceRip": "assets/files/ui_ingame_objective_bar_fill_base-181232ef.png",
+   "bytes": 10172
+  },
+  {
+   "file": "art/ui_ingame_objective_bar_fill_start.png",
+   "sourceRip": "assets/files/ui_ingame_objective_bar_fill_start-5aa6d80c.png",
+   "bytes": 3604
+  },
+  {
+   "file": "art/ui_ingame_settings_button_background.png",
+   "sourceRip": "assets/files/ui_ingame_settings_button_background-abe418f4.png",
+   "bytes": 19138
+  },
+  {
+   "file": "art/ui_ingame_settings_button_base.png",
+   "sourceRip": "assets/files/ui_ingame_settings_button_base-648017b8.png",
+   "bytes": 7601
+  },
+  {
+   "file": "art/ui_main_menu_settings_button_base.png",
+   "sourceRip": "assets/files/ui_main_menu_settings_button_base-f6438a54.png",
+   "bytes": 4561
+  },
+  {
+   "file": "art/ui_main_menu_settings_button_base_bg.png",
+   "sourceRip": "assets/files/ui_main_menu_settings_button_base_bg-114ba6f0.png",
+   "bytes": 5729
+  },
+  {
+   "file": "art/ui_main_menu_settings_button_icon.png",
+   "sourceRip": "assets/files/ui_main_menu_settings_button_icon-7fb94abf.png",
+   "bytes": 7716
+  },
+  {
+   "file": "art/ui_main_menu_top_bar_base.png",
+   "sourceRip": "assets/files/ui_main_menu_top_bar_base-6b37f43f.png",
+   "bytes": 34917
+  },
+  {
+   "file": "art/ui_main_menu_top_bar_bg.png",
+   "sourceRip": "assets/files/ui_main_menu_top_bar_bg-e298eb81.png",
+   "bytes": 7041
+  },
+  {
+   "file": "art/ui_meta_bar_base.png",
+   "sourceRip": "assets/files/ui_meta_bar_base-b43417d1.png",
+   "bytes": 14184
+  },
+  {
+   "file": "art/ui_meta_card_bg.png",
+   "sourceRip": "assets/files/ui_meta_card_bg-9ec6fe0e.png",
+   "bytes": 19301
+  },
+  {
+   "file": "art/ui_meta_card_bg_done.png",
+   "sourceRip": "assets/files/ui_meta_card_bg_done-dc881181.png",
+   "bytes": 18810
+  },
+  {
+   "file": "art/ui_meta_card_icon_done.png",
+   "sourceRip": "assets/files/ui_meta_card_icon_done-fd4145e7.png",
+   "bytes": 9313
+  },
+  {
+   "file": "art/ui_meta_card_progress_bg.png",
+   "sourceRip": "assets/files/ui_meta_card_progress_bg-3763ea13.png",
+   "bytes": 4397
+  },
+  {
+   "file": "art/ui_meta_card_progress_bg_full.png",
+   "sourceRip": "assets/files/ui_meta_card_progress_bg_full-3b54062c.png",
+   "bytes": 2304
+  },
+  {
+   "file": "art/ui_meta_card_progress_fill_left.png",
+   "sourceRip": "assets/files/ui_meta_card_progress_fill_left-30b9658c.png",
+   "bytes": 863
+  },
+  {
+   "file": "art/ui_meta_card_progress_fill_right.png",
+   "sourceRip": "assets/files/ui_meta_card_progress_fill_right-592312da.png",
+   "bytes": 931
+  },
+  {
+   "file": "art/ui_meta_objective_bar_base.png",
+   "sourceRip": "assets/files/ui_meta_objective_bar_base-6a3d0e2a.png",
+   "bytes": 16482
+  },
+  {
+   "file": "art/ui_meta_progress_icon_chest.png",
+   "sourceRip": "assets/files/ui_meta_progress_icon_chest-5147dfc2.png",
+   "bytes": 21494
+  },
+  {
+   "file": "art/ui_meta_progress_icon_hammer.png",
+   "sourceRip": "assets/files/ui_meta_progress_icon_hammer-ee9af13a.png",
+   "bytes": 20901
+  },
+  {
+   "file": "art/ui_next_area_tv_highlight.png",
+   "sourceRip": "assets/files/ui_next_area_tv_highlight-765a876c.png",
+   "bytes": 69245
+  },
+  {
+   "file": "art/ui_next_area_tv_shadow.png",
+   "sourceRip": "assets/files/ui_next_area_tv_shadow-25ed8f0e.png",
+   "bytes": 49120
+  },
+  {
+   "file": "art/ui_popup_generic_base_01.png",
+   "sourceRip": "assets/files/ui_popup_generic_base_01-75b163cd.png",
+   "bytes": 29424
+  },
+  {
+   "file": "art/ui_popup_generic_base_02.png",
+   "sourceRip": "assets/files/ui_popup_generic_base_02-05197d3d.png",
+   "bytes": 10005
+  },
+  {
+   "file": "art/ui_popup_generic_button_green_base.png",
+   "sourceRip": "assets/files/ui_popup_generic_button_green_base-b278187e.png",
+   "bytes": 21407
+  },
+  {
+   "file": "art/ui_popup_generic_button_green_bg.png",
+   "sourceRip": "assets/files/ui_popup_generic_button_green_bg-e05bee4a.png",
+   "bytes": 31387
+  },
+  {
+   "file": "art/ui_popup_generic_button_red_base.png",
+   "sourceRip": "assets/files/ui_popup_generic_button_red_base-eb37dbcc.png",
+   "bytes": 21152
+  },
+  {
+   "file": "art/ui_popup_generic_button_red_bg.png",
+   "sourceRip": "assets/files/ui_popup_generic_button_red_bg-195b3c6a.png",
+   "bytes": 28016
+  },
+  {
+   "file": "art/ui_popup_generic_button_yellow_base.png",
+   "sourceRip": "assets/files/ui_popup_generic_button_yellow_base-7dd2a2a5.png",
+   "bytes": 19539
+  },
+  {
+   "file": "art/ui_popup_generic_button_yellow_bg.png",
+   "sourceRip": "assets/files/ui_popup_generic_button_yellow_bg-e314003e.png",
+   "bytes": 34212
+  },
+  {
+   "file": "art/ui_popup_generic_drawer_01.png",
+   "sourceRip": "assets/files/ui_popup_generic_drawer_01-f6fc7e4a.png",
+   "bytes": 15159
+  },
+  {
+   "file": "art/ui_popup_new_area_tv_effect_1.png",
+   "sourceRip": "assets/files/ui_popup_new_area_tv_effect_1-c4db51b1.png",
+   "bytes": 334461
+  },
+  {
+   "file": "art/ui_popup_new_area_tv_mask_1.png",
+   "sourceRip": "assets/files/ui_popup_new_area_tv_mask_1-c9560547.png",
+   "bytes": 13259
+  },
+  {
+   "file": "art/ui_settings_icon_haptic.png",
+   "sourceRip": "assets/files/ui_settings_icon_haptic-fe0026c4.png",
+   "bytes": 10059
+  },
+  {
+   "file": "art/ui_settings_icon_music.png",
+   "sourceRip": "assets/files/ui_settings_icon_music-dd435748.png",
+   "bytes": 8625
+  },
+  {
+   "file": "art/ui_settings_icon_sound.png",
+   "sourceRip": "assets/files/ui_settings_icon_sound-66c74dfa.png",
+   "bytes": 9412
+  },
+  {
+   "file": "art/ui_settings_switch_off.png",
+   "sourceRip": "assets/files/ui_settings_switch_off-9a91bd5a.png",
+   "bytes": 24904
+  },
+  {
+   "file": "art/ui_settings_switch_on.png",
+   "sourceRip": "assets/files/ui_settings_switch_on-8e1a21df.png",
+   "bytes": 25498
+  },
+  {
+   "file": "art/ui_settings_window_base.png",
+   "sourceRip": "assets/files/ui_settings_window_base-c12b4e12.png",
+   "bytes": 29278
+  },
+  {
+   "file": "art/ui_settings_window_drawer.png",
+   "sourceRip": "assets/files/ui_settings_window_drawer-1980745a.png",
+   "bytes": 9426
+  },
+  {
+   "file": "art/vfx_building_upgrade_hammer_left.png",
+   "sourceRip": "assets/files/vfx_building_upgrade_hammer_left-251a7364.png",
+   "bytes": 28903
+  },
+  {
+   "file": "art/vfx_building_upgrade_hammer_right.png",
+   "sourceRip": "assets/files/vfx_building_upgrade_hammer_right-dad33004.png",
+   "bytes": 29975
+  },
+  {
+   "file": "art/vfx_chicken_feather.png",
+   "sourceRip": "assets/files/vfx_chicken_feather-8030cfbd.png",
+   "bytes": 10749
+  },
+  {
+   "file": "art/vfx_generator.png",
+   "sourceRip": "assets/files/vfx_generator-7e34ef14.png",
+   "bytes": 5368
+  },
+  {
+   "file": "art/vfx_glow_01.png",
+   "sourceRip": "assets/files/vfx_glow_01-467f43ce.png",
+   "bytes": 4770
+  },
+  {
+   "file": "art/vfx_glow_04.png",
+   "sourceRip": "assets/files/vfx_glow_04-2fe08db1.png",
+   "bytes": 762
+  },
+  {
+   "file": "art/vfx_hexagon_01.png",
+   "sourceRip": "assets/files/vfx_hexagon_01-10b2cafc.png",
+   "bytes": 4495
+  },
+  {
+   "file": "art/vfx_level_complete_0.png",
+   "sourceRip": "assets/files/vfx_level_complete_0-548b2689.png",
+   "bytes": 5229
+  },
+  {
+   "file": "art/vfx_level_complete_1.png",
+   "sourceRip": "assets/files/vfx_level_complete_1-0a80c0c9.png",
+   "bytes": 7735
+  },
+  {
+   "file": "art/vfx_level_complete_2.png",
+   "sourceRip": "assets/files/vfx_level_complete_2-b1157332.png",
+   "bytes": 4304
+  },
+  {
+   "file": "art/vfx_level_complete_3.png",
+   "sourceRip": "assets/files/vfx_level_complete_3-f864658a.png",
+   "bytes": 5433
+  },
+  {
+   "file": "art/vfx_light_ray.png",
+   "sourceRip": "assets/files/vfx_light_ray-fe0ec6cd.png",
+   "bytes": 3144
+  },
+  {
+   "file": "art/vfx_smoke_01.png",
+   "sourceRip": "assets/files/vfx_smoke_01-3a41472b.png",
+   "bytes": 6854
+  },
+  {
+   "file": "art/vfx_smooth_circle.png",
+   "sourceRip": "assets/files/vfx_smooth_circle-33898b2e.png",
+   "bytes": 6031
+  },
+  {
+   "file": "art/vfx_star_01.png",
+   "sourceRip": "assets/files/vfx_star_01-426c7f14.png",
+   "bytes": 2545
+  },
+  {
+   "file": "art/vfx_star_03.png",
+   "sourceRip": "assets/files/vfx_star_03-5aceda7f.png",
+   "bytes": 1359
+  },
+  {
+   "file": "art/wood_machine_wood_contact_shadow.png",
+   "sourceRip": "assets/files/wood_machine_wood_contact_shadow-82dcd0cb.png",
+   "bytes": 3707
+  },
+  {
+   "file": "art/wood_machine_wood_drop_shadow.png",
+   "sourceRip": "assets/files/wood_machine_wood_drop_shadow-08b83bc1.png",
+   "bytes": 919
+  },
+  {
+   "file": "audio/area_complete_screen.wav",
+   "sourceRip": "assets/files/area_complete_screen-41849f62.wav",
+   "bytes": 453644
+  },
+  {
+   "file": "audio/booster_magic_wand.wav",
+   "sourceRip": "assets/files/booster_magic_wand-37e32ae3.wav",
+   "bytes": 232844
+  },
+  {
+   "file": "audio/building_hammer_1.wav",
+   "sourceRip": "assets/files/building_hammer_1-c8cde519.wav",
+   "bytes": 263934
+  },
+  {
+   "file": "audio/building_hammer_2.wav",
+   "sourceRip": "assets/files/building_hammer_2-89dc06c4.wav",
+   "bytes": 264044
+  },
+  {
+   "file": "audio/coin_currency_collect.wav",
+   "sourceRip": "assets/files/coin_currency_collect-915d4390.wav",
+   "bytes": 187244
+  },
+  {
+   "file": "audio/crown_currency_collect.wav",
+   "sourceRip": "assets/files/crown_currency_collect-4aee9009.wav",
+   "bytes": 62444
+  },
+  {
+   "file": "audio/firework_explosion_1.wav",
+   "sourceRip": "assets/files/firework_explosion_1-f7aeb5f6.wav",
+   "bytes": 74690
+  },
+  {
+   "file": "audio/firework_loop.wav",
+   "sourceRip": "assets/files/firework_loop-79b4f568.wav",
+   "bytes": 106364
+  },
+  {
+   "file": "audio/firework_loop_end.wav",
+   "sourceRip": "assets/files/firework_loop_end-41b8a3a4.wav",
+   "bytes": 44048
+  },
+  {
+   "file": "audio/hexa_collect_loop.wav",
+   "sourceRip": "assets/files/hexa_collect_loop-2cb190ac.wav",
+   "bytes": 288076
+  },
+  {
+   "file": "audio/hexa_collect_progress_bar_hit_1.wav",
+   "sourceRip": "assets/files/hexa_collect_progress_bar_hit_1-57140546.wav",
+   "bytes": 77622
+  },
+  {
+   "file": "audio/hexa_collect_progress_bar_hit_2.wav",
+   "sourceRip": "assets/files/hexa_collect_progress_bar_hit_2-3524ee12.wav",
+   "bytes": 77558
+  },
+  {
+   "file": "audio/hexa_collect_progress_bar_hit_3.wav",
+   "sourceRip": "assets/files/hexa_collect_progress_bar_hit_3-eb81554b.wav",
+   "bytes": 84834
+  },
+  {
+   "file": "audio/hexa_collect_progress_bar_hit_4.wav",
+   "sourceRip": "assets/files/hexa_collect_progress_bar_hit_4-b836582c.wav",
+   "bytes": 84768
+  },
+  {
+   "file": "audio/hexa_collect_progress_bar_hit_5.wav",
+   "sourceRip": "assets/files/hexa_collect_progress_bar_hit_5-f6342f54.wav",
+   "bytes": 84080
+  },
+  {
+   "file": "audio/hexa_drop.wav",
+   "sourceRip": "assets/files/hexa_drop-6afba08d.wav",
+   "bytes": 19244
+  },
+  {
+   "file": "audio/hexa_flip.wav",
+   "sourceRip": "assets/files/hexa_flip-e101bc7a.wav",
+   "bytes": 47730
+  },
+  {
+   "file": "audio/hexa_generation.wav",
+   "sourceRip": "assets/files/hexa_generation-69975d26.wav",
+   "bytes": 38444
+  },
+  {
+   "file": "audio/hexa_move_end.wav",
+   "sourceRip": "assets/files/hexa_move_end-bc0087c2.wav",
+   "bytes": 14444
+  },
+  {
+   "file": "audio/hexa_move_loop.wav",
+   "sourceRip": "assets/files/hexa_move_loop-050440af.wav",
+   "bytes": 288076
+  },
+  {
+   "file": "audio/hexa_pickup.wav",
+   "sourceRip": "assets/files/hexa_pickup-521639a5.wav",
+   "bytes": 11534
+  },
+  {
+   "file": "audio/level_intro_popup_in.wav",
+   "sourceRip": "assets/files/level_intro_popup_in-32aee4ad.wav",
+   "bytes": 33174
+  },
+  {
+   "file": "audio/level_intro_popup_out.wav",
+   "sourceRip": "assets/files/level_intro_popup_out-958a903d.wav",
+   "bytes": 71146
+  },
+  {
+   "file": "audio/meta_currency_collect.wav",
+   "sourceRip": "assets/files/meta_currency_collect-8948605d.wav",
+   "bytes": 175244
+  },
+  {
+   "file": "audio/meta_substep_reward_collect.wav",
+   "sourceRip": "assets/files/meta_substep_reward_collect-8d2bcac1.wav",
+   "bytes": 96306
+  },
+  {
+   "file": "audio/meta_substep_reward_popup_show.wav",
+   "sourceRip": "assets/files/meta_substep_reward_popup_show-448eb499.wav",
+   "bytes": 231830
+  },
+  {
+   "file": "audio/music_gameplay_loop.m4a",
+   "sourceRip": "assets/files/music_gameplay_loop-148c9c75.m4a",
+   "bytes": 1370023
+  },
+  {
+   "file": "audio/music_menu_loop.m4a",
+   "sourceRip": "assets/files/music_menu_loop-53064c8f.m4a",
+   "bytes": 1024994
+  },
+  {
+   "file": "audio/new_area_creation_empty_space.wav",
+   "sourceRip": "assets/files/new_area_creation_empty_space-c906403d.wav",
+   "bytes": 68140
+  },
+  {
+   "file": "audio/new_obstacle_intro.wav",
+   "sourceRip": "assets/files/new_obstacle_intro-d11e51ca.wav",
+   "bytes": 216594
+  },
+  {
+   "file": "audio/obstacle_chicken_collect.wav",
+   "sourceRip": "assets/files/obstacle_chicken_collect-dd079cb8.wav",
+   "bytes": 88844
+  },
+  {
+   "file": "audio/obstacle_chicken_sleep.wav",
+   "sourceRip": "assets/files/obstacle_chicken_sleep-401fac41.wav",
+   "bytes": 60486
+  },
+  {
+   "file": "audio/obstacle_chip_generator_generation.wav",
+   "sourceRip": "assets/files/obstacle_chip_generator_generation-1fe47876.wav",
+   "bytes": 82766
+  },
+  {
+   "file": "audio/obstacle_coin_grid_opening.wav",
+   "sourceRip": "assets/files/obstacle_coin_grid_opening-05ba8c51.wav",
+   "bytes": 101392
+  },
+  {
+   "file": "audio/obstacle_crate_1.wav",
+   "sourceRip": "assets/files/obstacle_crate_1-6543d6e3.wav",
+   "bytes": 47244
+  },
+  {
+   "file": "audio/obstacle_crate_2.wav",
+   "sourceRip": "assets/files/obstacle_crate_2-cff960c6.wav",
+   "bytes": 38444
+  },
+  {
+   "file": "audio/obstacle_crate_3.wav",
+   "sourceRip": "assets/files/obstacle_crate_3-74b81559.wav",
+   "bytes": 52844
+  },
+  {
+   "file": "audio/obstacle_hex_generator_collect.wav",
+   "sourceRip": "assets/files/obstacle_hex_generator_collect-be729ed6.wav",
+   "bytes": 125858
+  },
+  {
+   "file": "audio/obstacle_hex_generator_generation.wav",
+   "sourceRip": "assets/files/obstacle_hex_generator_generation-fcb7caa1.wav",
+   "bytes": 59276
+  },
+  {
+   "file": "audio/obstacle_ice_hit.wav",
+   "sourceRip": "assets/files/obstacle_ice_hit-8b70d385.wav",
+   "bytes": 62696
+  },
+  {
+   "file": "audio/obstacle_locked_grid_opening.wav",
+   "sourceRip": "assets/files/obstacle_locked_grid_opening-4e32ad70.wav",
+   "bytes": 95778
+  },
+  {
+   "file": "audio/out_of_space_screen.wav",
+   "sourceRip": "assets/files/out_of_space_screen-0228efca.wav",
+   "bytes": 136844
+  },
+  {
+   "file": "audio/resume_lost_game.wav",
+   "sourceRip": "assets/files/resume_lost_game-ad9c5b1a.wav",
+   "bytes": 185942
+  },
+  {
+   "file": "audio/ui_click_instant_close.wav",
+   "sourceRip": "assets/files/ui_click_instant_close-855de800.wav",
+   "bytes": 16844
+  },
+  {
+   "file": "audio/ui_click_instant_open.wav",
+   "sourceRip": "assets/files/ui_click_instant_open-cb205b54.wav",
+   "bytes": 16844
+  },
+  {
+   "file": "audio/ui_click_slide_close.wav",
+   "sourceRip": "assets/files/ui_click_slide_close-105ebd18.wav",
+   "bytes": 31436
+  },
+  {
+   "file": "audio/ui_click_slide_open.wav",
+   "sourceRip": "assets/files/ui_click_slide_open-6be4c548.wav",
+   "bytes": 26444
+  },
+  {
+   "file": "audio/well_done_screen.wav",
+   "sourceRip": "assets/files/well_done_screen-4482ddac.wav",
+   "bytes": 347204
+  },
+  {
+   "file": "audio/well_done_screen_idle_loop.wav",
+   "sourceRip": "assets/files/well_done_screen_idle_loop-ebfe5d11.wav",
+   "bytes": 649394
+  },
+  {
+   "file": "fonts/BoldenVanAgaveV1.otf",
+   "sourceRip": "assets/files/BoldenVanAgaveV1-19402303.otf",
+   "bytes": 33344
+  },
+  {
+   "file": "models/BackPart_b8b0.obj",
+   "sourceRip": "assets/files/BackPart-b8b02600.obj",
+   "bytes": 43803
+  },
+  {
+   "file": "models/BottomCircle_66cb.obj",
+   "sourceRip": "assets/files/BottomCircle-66cbbecb.obj",
+   "bytes": 41727
+  },
+  {
+   "file": "models/Gate_9d80.obj",
+   "sourceRip": "assets/files/Gate-9d803810.obj",
+   "bytes": 49408
+  },
+  {
+   "file": "models/Main_5b5b.obj",
+   "sourceRip": "assets/files/Main-5b5b4561.obj",
+   "bytes": 20964
+  },
+  {
+   "file": "models/Quad_fbb1.obj",
+   "sourceRip": "assets/files/Quad-fbb17c82.obj",
+   "bytes": 230
+  },
+  {
+   "file": "models/SideWindowGearsLeft_27fc.obj",
+   "sourceRip": "assets/files/SideWindowGearsLeft-27fc3579.obj",
+   "bytes": 19721
+  },
+  {
+   "file": "models/SideWindowLeft_55b1.obj",
+   "sourceRip": "assets/files/SideWindowLeft-55b16034.obj",
+   "bytes": 46078
+  },
+  {
+   "file": "models/TopCylinder_3b07.obj",
+   "sourceRip": "assets/files/TopCylinder-3b07a213.obj",
+   "bytes": 50529
+  },
+  {
+   "file": "models/arrow_dc0c.obj",
+   "sourceRip": "assets/files/arrow-dc0cf1b1.obj",
+   "bytes": 11244
+  },
+  {
+   "file": "models/base_ad40.obj",
+   "sourceRip": "assets/files/base-ad40c47a.obj",
+   "bytes": 30379
+  },
+  {
+   "file": "models/bottom_a808.obj",
+   "sourceRip": "assets/files/bottom-a8087e92.obj",
+   "bytes": 30080
+  },
+  {
+   "file": "models/crate_base.obj",
+   "sourceRip": "assets/files/base-ad40c47a.obj",
+   "bytes": 30379
+  },
+  {
+   "file": "models/crate_piece_left.obj",
+   "sourceRip": "assets/files/piece_left-2d0c9d15.obj",
+   "bytes": 15256
+  },
+  {
+   "file": "models/crate_piece_right.obj",
+   "sourceRip": "assets/files/piece_right-1e910e4b.obj",
+   "bytes": 15207
+  },
+  {
+   "file": "models/crate_top.obj",
+   "sourceRip": "assets/files/top-3705aed4.obj",
+   "bytes": 38442
+  },
+  {
+   "file": "models/curtain_mesh.obj",
+   "sourceRip": "assets/files/curtain_mesh-bbd371ab.obj",
+   "bytes": 116949
+  },
+  {
+   "file": "models/curtain_mesh_bbd3.obj",
+   "sourceRip": "assets/files/curtain_mesh-bbd371ab.obj",
+   "bytes": 116949
+  },
+  {
+   "file": "models/hexgen_arrow.obj",
+   "sourceRip": "assets/files/arrow-dc0cf1b1.obj",
+   "bytes": 11244
+  },
+  {
+   "file": "models/hexgen_bottom.obj",
+   "sourceRip": "assets/files/bottom-a8087e92.obj",
+   "bytes": 30080
+  },
+  {
+   "file": "models/hexgen_main_part.obj",
+   "sourceRip": "assets/files/main_part-c603dbaa.obj",
+   "bytes": 68084
+  },
+  {
+   "file": "models/hexgen_top_part.obj",
+   "sourceRip": "assets/files/top_part-6a621d2b.obj",
+   "bytes": 32523
+  },
+  {
+   "file": "models/ice_1_bottom.obj",
+   "sourceRip": "assets/files/ice_1_bottom-d8201195.obj",
+   "bytes": 25248
+  },
+  {
+   "file": "models/ice_1_bottom_d820.obj",
+   "sourceRip": "assets/files/ice_1_bottom-d8201195.obj",
+   "bytes": 25248
+  },
+  {
+   "file": "models/ice_1_main_slice.obj",
+   "sourceRip": "assets/files/ice_1_main_slice-375595c3.obj",
+   "bytes": 4633
+  },
+  {
+   "file": "models/ice_1_main_slice_3755.obj",
+   "sourceRip": "assets/files/ice_1_main_slice-375595c3.obj",
+   "bytes": 4633
+  },
+  {
+   "file": "models/ice_1_top.obj",
+   "sourceRip": "assets/files/ice_1_top-e51fd1b7.obj",
+   "bytes": 24219
+  },
+  {
+   "file": "models/ice_1_top_e51f.obj",
+   "sourceRip": "assets/files/ice_1_top-e51fd1b7.obj",
+   "bytes": 24219
+  },
+  {
+   "file": "models/ice_1_top_overlay_gradient_46d5.obj",
+   "sourceRip": "assets/files/ice_1_top_overlay_gradient-46d5874b.obj",
+   "bytes": 4497
+  },
+  {
+   "file": "models/ice_2_bottom.obj",
+   "sourceRip": "assets/files/ice_2_bottom-13dea357.obj",
+   "bytes": 33320
+  },
+  {
+   "file": "models/ice_2_bottom_13de.obj",
+   "sourceRip": "assets/files/ice_2_bottom-13dea357.obj",
+   "bytes": 33320
+  },
+  {
+   "file": "models/ice_2_main_slice.obj",
+   "sourceRip": "assets/files/ice_2_main_slice-de3d1565.obj",
+   "bytes": 9164
+  },
+  {
+   "file": "models/ice_2_main_slice_de3d.obj",
+   "sourceRip": "assets/files/ice_2_main_slice-de3d1565.obj",
+   "bytes": 9164
+  },
+  {
+   "file": "models/ice_2_stack_shadow_side_441c.obj",
+   "sourceRip": "assets/files/ice_2_stack_shadow_side-441c4154.obj",
+   "bytes": 991
+  },
+  {
+   "file": "models/ice_2_stack_shadow_top_9b81.obj",
+   "sourceRip": "assets/files/ice_2_stack_shadow_top-9b81d7b3.obj",
+   "bytes": 4430
+  },
+  {
+   "file": "models/ice_2_top.obj",
+   "sourceRip": "assets/files/ice_2_top-90f699b9.obj",
+   "bytes": 29216
+  },
+  {
+   "file": "models/ice_2_top_90f6.obj",
+   "sourceRip": "assets/files/ice_2_top-90f699b9.obj",
+   "bytes": 29216
+  },
+  {
+   "file": "models/ice_2_top_overlay_gradient_213a.obj",
+   "sourceRip": "assets/files/ice_2_top_overlay_gradient-213a160c.obj",
+   "bytes": 6234
+  },
+  {
+   "file": "models/ice_3_bottom.obj",
+   "sourceRip": "assets/files/ice_3_bottom-5c8b7168.obj",
+   "bytes": 26372
+  },
+  {
+   "file": "models/ice_3_bottom_5c8b.obj",
+   "sourceRip": "assets/files/ice_3_bottom-5c8b7168.obj",
+   "bytes": 26372
+  },
+  {
+   "file": "models/ice_3_main_slice.obj",
+   "sourceRip": "assets/files/ice_3_main_slice-ad98928b.obj",
+   "bytes": 7788
+  },
+  {
+   "file": "models/ice_3_main_slice_ad98.obj",
+   "sourceRip": "assets/files/ice_3_main_slice-ad98928b.obj",
+   "bytes": 7788
+  },
+  {
+   "file": "models/ice_3_stack_shadow_side_7b82.obj",
+   "sourceRip": "assets/files/ice_3_stack_shadow_side-7b82c16b.obj",
+   "bytes": 990
+  },
+  {
+   "file": "models/ice_3_stack_shadow_top_3f36.obj",
+   "sourceRip": "assets/files/ice_3_stack_shadow_top-3f364e39.obj",
+   "bytes": 5777
+  },
+  {
+   "file": "models/ice_3_top.obj",
+   "sourceRip": "assets/files/ice_3_top-151f7ade.obj",
+   "bytes": 24394
+  },
+  {
+   "file": "models/ice_3_top_151f.obj",
+   "sourceRip": "assets/files/ice_3_top-151f7ade.obj",
+   "bytes": 24394
+  },
+  {
+   "file": "models/ice_3_top_overlay_gradient_04da.obj",
+   "sourceRip": "assets/files/ice_3_top_overlay_gradient-04dadaa3.obj",
+   "bytes": 6385
+  },
+  {
+   "file": "models/main_part_c603.obj",
+   "sourceRip": "assets/files/main_part-c603dbaa.obj",
+   "bytes": 68084
+  },
+  {
+   "file": "models/piece_left_2d0c.obj",
+   "sourceRip": "assets/files/piece_left-2d0c9d15.obj",
+   "bytes": 15256
+  },
+  {
+   "file": "models/piece_right_1e91.obj",
+   "sourceRip": "assets/files/piece_right-1e910e4b.obj",
+   "bytes": 15207
+  },
+  {
+   "file": "models/sm_crown.obj",
+   "sourceRip": "assets/files/sm_crown-ceb06acf.obj",
+   "bytes": 230911
+  },
+  {
+   "file": "models/sm_crown_bottom.obj",
+   "sourceRip": "assets/files/sm_crown_bottom-6d81156c.obj",
+   "bytes": 33536
+  },
+  {
+   "file": "models/sm_crown_bottom_6d81.obj",
+   "sourceRip": "assets/files/sm_crown_bottom-6d81156c.obj",
+   "bytes": 33536
+  },
+  {
+   "file": "models/sm_crown_bottom_inner.obj",
+   "sourceRip": "assets/files/sm_crown_bottom_inner-de898f70.obj",
+   "bytes": 18212
+  },
+  {
+   "file": "models/sm_crown_bottom_inner_de89.obj",
+   "sourceRip": "assets/files/sm_crown_bottom_inner-de898f70.obj",
+   "bytes": 18212
+  },
+  {
+   "file": "models/sm_crown_bottom_outer.obj",
+   "sourceRip": "assets/files/sm_crown_bottom_outer-8de7aee8.obj",
+   "bytes": 33421
+  },
+  {
+   "file": "models/sm_crown_bottom_outer_8de7.obj",
+   "sourceRip": "assets/files/sm_crown_bottom_outer-8de7aee8.obj",
+   "bytes": 33421
+  },
+  {
+   "file": "models/sm_crown_ceb0.obj",
+   "sourceRip": "assets/files/sm_crown-ceb06acf.obj",
+   "bytes": 230911
+  },
+  {
+   "file": "models/sm_ground.obj",
+   "sourceRip": "assets/files/sm_ground-9472371c.obj",
+   "bytes": 30629
+  },
+  {
+   "file": "models/sm_ground_9472.obj",
+   "sourceRip": "assets/files/sm_ground-9472371c.obj",
+   "bytes": 30629
+  },
+  {
+   "file": "models/sm_hexagon_chip_high.obj",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/gameplay_models/sm_hexagon_chip_high.obj (from apk/base.apk)",
+   "bytes": 37052
+  },
+  {
+   "file": "models/sm_magic_wand.obj",
+   "sourceRip": "assets/files/sm_magic_wand-6a377de9.obj",
+   "bytes": 116379
+  },
+  {
+   "file": "models/sm_magic_wand_6a37.obj",
+   "sourceRip": "assets/files/sm_magic_wand-6a377de9.obj",
+   "bytes": 116379
+  },
+  {
+   "file": "models/sm_obstacle_firework.obj",
+   "sourceRip": "assets/files/sm_obstacle_firework-f72b03df.obj",
+   "bytes": 64937
+  },
+  {
+   "file": "models/sm_obstacle_firework_f72b.obj",
+   "sourceRip": "assets/files/sm_obstacle_firework-f72b03df.obj",
+   "bytes": 64937
+  },
+  {
+   "file": "models/sm_obstacle_firework_ground.obj",
+   "sourceRip": "assets/files/sm_obstacle_firework_ground-a8110bbd.obj",
+   "bytes": 1845
+  },
+  {
+   "file": "models/sm_obstacle_generator.obj",
+   "sourceRip": "assets/files/sm_obstacle_generator-a46b415f.obj",
+   "bytes": 35237
+  },
+  {
+   "file": "models/sm_obstacle_generator_a46b.obj",
+   "sourceRip": "assets/files/sm_obstacle_generator-a46b415f.obj",
+   "bytes": 35237
+  },
+  {
+   "file": "models/sm_obstacle_generic_wall_ground.obj",
+   "sourceRip": "assets/files/sm_obstacle_generic_wall_ground-d09758a0.obj",
+   "bytes": 1907
+  },
+  {
+   "file": "models/sm_obstacle_generic_wall_ground_d097.obj",
+   "sourceRip": "assets/files/sm_obstacle_generic_wall_ground-d09758a0.obj",
+   "bytes": 1907
+  },
+  {
+   "file": "models/sm_obstacle_generic_wall_static.obj",
+   "sourceRip": "assets/files/sm_obstacle_generic_wall_static-2703a208.obj",
+   "bytes": 34558
+  },
+  {
+   "file": "models/sm_obstacle_generic_wall_static_2703.obj",
+   "sourceRip": "assets/files/sm_obstacle_generic_wall_static-2703a208.obj",
+   "bytes": 34558
+  },
+  {
+   "file": "models/sm_obstacle_lock_grid.obj",
+   "sourceRip": "assets/files/sm_obstacle_lock_grid-6e786f9e.obj",
+   "bytes": 30110
+  },
+  {
+   "file": "models/sm_obstacle_lock_grid_6e78.obj",
+   "sourceRip": "assets/files/sm_obstacle_lock_grid-6e786f9e.obj",
+   "bytes": 30110
+  },
+  {
+   "file": "models/sm_obstacle_lock_key.obj",
+   "sourceRip": "assets/files/sm_obstacle_lock_key-208df630.obj",
+   "bytes": 94809
+  },
+  {
+   "file": "models/sm_obstacle_lock_key_208d.obj",
+   "sourceRip": "assets/files/sm_obstacle_lock_key-208df630.obj",
+   "bytes": 94809
+  },
+  {
+   "file": "models/sm_stack_generation_grid.obj",
+   "sourceRip": "assets/files/sm_stack_generation_grid-de5f78ad.obj",
+   "bytes": 29450
+  },
+  {
+   "file": "models/sm_stack_generation_grid_de5f.obj",
+   "sourceRip": "assets/files/sm_stack_generation_grid-de5f78ad.obj",
+   "bytes": 29450
+  },
+  {
+   "file": "models/top_3705.obj",
+   "sourceRip": "assets/files/top-3705aed4.obj",
+   "bytes": 38442
+  },
+  {
+   "file": "models/top_part_6a62.obj",
+   "sourceRip": "assets/files/top_part-6a621d2b.obj",
+   "bytes": 32523
+  },
+  {
+   "file": "models/wood_BackPart.obj",
+   "sourceRip": "assets/files/BackPart-b8b02600.obj",
+   "bytes": 43803
+  },
+  {
+   "file": "models/wood_BottomCircle.obj",
+   "sourceRip": "assets/files/BottomCircle-66cbbecb.obj",
+   "bytes": 41727
+  },
+  {
+   "file": "models/wood_Gate.obj",
+   "sourceRip": "assets/files/Gate-9d803810.obj",
+   "bytes": 49408
+  },
+  {
+   "file": "models/wood_Main.obj",
+   "sourceRip": "assets/files/Main-5b5b4561.obj",
+   "bytes": 20964
+  },
+  {
+   "file": "models/wood_SideWindowGearsLeft.obj",
+   "sourceRip": "assets/files/SideWindowGearsLeft-27fc3579.obj",
+   "bytes": 19721
+  },
+  {
+   "file": "models/wood_SideWindowLeft.obj",
+   "sourceRip": "assets/files/SideWindowLeft-55b16034.obj",
+   "bytes": 46078
+  },
+  {
+   "file": "models/wood_TopCylinder.obj",
+   "sourceRip": "assets/files/TopCylinder-3b07a213.obj",
+   "bytes": 50529
+  },
+  {
+   "file": "models/wood_piece_a_1.obj",
+   "sourceRip": "assets/files/wood_piece_a_1-f84a8897.obj",
+   "bytes": 7947
+  },
+  {
+   "file": "models/wood_piece_a_1_f84a.obj",
+   "sourceRip": "assets/files/wood_piece_a_1-f84a8897.obj",
+   "bytes": 7947
+  },
+  {
+   "file": "models/wood_piece_a_2_dbb0.obj",
+   "sourceRip": "assets/files/wood_piece_a_2-dbb069ba.obj",
+   "bytes": 8255
+  },
+  {
+   "file": "models/wood_piece_b_1.obj",
+   "sourceRip": "assets/files/wood_piece_b_1-e982bd61.obj",
+   "bytes": 8262
+  },
+  {
+   "file": "models/wood_piece_b_1_e982.obj",
+   "sourceRip": "assets/files/wood_piece_b_1-e982bd61.obj",
+   "bytes": 8262
+  },
+  {
+   "file": "models/wood_piece_b_2_6ac9.obj",
+   "sourceRip": "assets/files/wood_piece_b_2-6ac95698.obj",
+   "bytes": 8249
+  },
+  {
+   "file": "models/wood_piece_c_1.obj",
+   "sourceRip": "assets/files/wood_piece_c_1-f43edfcc.obj",
+   "bytes": 8284
+  },
+  {
+   "file": "models/wood_piece_c_1_f43e.obj",
+   "sourceRip": "assets/files/wood_piece_c_1-f43edfcc.obj",
+   "bytes": 8284
+  },
+  {
+   "file": "models/wood_piece_c_2_0bf3.obj",
+   "sourceRip": "assets/files/wood_piece_c_2-0bf32068.obj",
+   "bytes": 8318
+  },
+  {
+   "file": "models/wood_piece_stick_1_b0dc.obj",
+   "sourceRip": "assets/files/wood_piece_stick_1-b0dc76c6.obj",
+   "bytes": 13994
+  },
+  {
+   "file": "models/wood_piece_top_1_1d83.obj",
+   "sourceRip": "assets/files/wood_piece_top_1-1d83504b.obj",
+   "bytes": 9066
+  },
+  {
+   "file": "models/wood_piece_top_2_5372.obj",
+   "sourceRip": "assets/files/wood_piece_top_2-53725f62.obj",
+   "bytes": 37971
+  },
+  {
+   "file": "spine/ancientgreece_fountain.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_fountain.atlas (from apk/base.apk)",
+   "bytes": 4505
+  },
+  {
+   "file": "spine/ancientgreece_fountain.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_fountain.tex.png (from apk/base.apk)",
+   "bytes": 462232
+  },
+  {
+   "file": "spine/ancientgreece_fountain.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_fountain.skel (from apk/base.apk)",
+   "bytes": 18664
+  },
+  {
+   "file": "spine/ancientgreece_market.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_market.atlas (from apk/base.apk)",
+   "bytes": 456
+  },
+  {
+   "file": "spine/ancientgreece_market.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_market.tex.png (from apk/base.apk)",
+   "bytes": 712318
+  },
+  {
+   "file": "spine/ancientgreece_market.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_market.skel (from apk/base.apk)",
+   "bytes": 564
+  },
+  {
+   "file": "spine/ancientgreece_statue.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_statue.atlas (from apk/base.apk)",
+   "bytes": 405
+  },
+  {
+   "file": "spine/ancientgreece_statue.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_statue.tex.png (from apk/base.apk)",
+   "bytes": 352937
+  },
+  {
+   "file": "spine/ancientgreece_statue.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_statue.skel (from apk/base.apk)",
+   "bytes": 562
+  },
+  {
+   "file": "spine/ancientgreece_theatre.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_theatre.atlas (from apk/base.apk)",
+   "bytes": 673
+  },
+  {
+   "file": "spine/ancientgreece_theatre.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_theatre.tex.png (from apk/base.apk)",
+   "bytes": 785218
+  },
+  {
+   "file": "spine/ancientgreece_theatre.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_theatre.skel (from apk/base.apk)",
+   "bytes": 13368
+  },
+  {
+   "file": "spine/ancientgreece_villa.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_villa.atlas (from apk/base.apk)",
+   "bytes": 426
+  },
+  {
+   "file": "spine/ancientgreece_villa.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_villa.tex.png (from apk/base.apk)",
+   "bytes": 854453
+  },
+  {
+   "file": "spine/ancientgreece_villa.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/ancientgreece_villa.skel (from apk/base.apk)",
+   "bytes": 575
+  },
+  {
+   "file": "spine/bg_ancientgreece.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/bg_ancientgreece.atlas (from apk/base.apk)",
+   "bytes": 460
+  },
+  {
+   "file": "spine/bg_ancientgreece.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/bg_ancientgreece.tex.png (from apk/base.apk)",
+   "bytes": 3039645
+  },
+  {
+   "file": "spine/bg_ancientgreece.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/bg_ancientgreece.skel (from apk/base.apk)",
+   "bytes": 1648
+  },
+  {
+   "file": "spine/bg_ancientgreece_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_1/bg_ancientgreece_2.tex.png (from apk/base.apk)",
+   "bytes": 301254
+  },
+  {
+   "file": "spine/bg_carribean.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/bg_carribean.atlas (from apk/base.apk)",
+   "bytes": 2059
+  },
+  {
+   "file": "spine/bg_carribean.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/bg_carribean.tex.png (from apk/base.apk)",
+   "bytes": 1914400
+  },
+  {
+   "file": "spine/bg_carribean.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/bg_carribean.skel (from apk/base.apk)",
+   "bytes": 14112
+  },
+  {
+   "file": "spine/bg_carribean_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/bg_carribean_2.tex.png (from apk/base.apk)",
+   "bytes": 776509
+  },
+  {
+   "file": "spine/bg_london.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/bg_london.atlas (from apk/base.apk)",
+   "bytes": 600
+  },
+  {
+   "file": "spine/bg_london.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/bg_london.tex.png (from apk/base.apk)",
+   "bytes": 1303750
+  },
+  {
+   "file": "spine/bg_london.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/bg_london.skel (from apk/base.apk)",
+   "bytes": 1840
+  },
+  {
+   "file": "spine/bg_london_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/bg_london_2.tex.png (from apk/base.apk)",
+   "bytes": 3581696
+  },
+  {
+   "file": "spine/bg_newyork.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/bg_newyork.skel (from apk/base.apk)",
+   "bytes": 17482
+  },
+  {
+   "file": "spine/bg_newyork1.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/bg_newyork1.atlas (from apk/base.apk)",
+   "bytes": 983
+  },
+  {
+   "file": "spine/bg_newyork1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/bg_newyork1.tex.png (from apk/base.apk)",
+   "bytes": 2408924
+  },
+  {
+   "file": "spine/bg_newyork1_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/bg_newyork1_2.tex.png (from apk/base.apk)",
+   "bytes": 1217133
+  },
+  {
+   "file": "spine/bg_winter.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/bg_winter.atlas (from apk/base.apk)",
+   "bytes": 787
+  },
+  {
+   "file": "spine/bg_winter.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/bg_winter.tex.png (from apk/base.apk)",
+   "bytes": 880074
+  },
+  {
+   "file": "spine/bg_winter.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/bg_winter.skel (from apk/base.apk)",
+   "bytes": 1700
+  },
+  {
+   "file": "spine/bg_winter_2.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/bg_winter_2.tex.png (from apk/base.apk)",
+   "bytes": 2014274
+  },
+  {
+   "file": "spine/carribean_bar.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_bar.atlas (from apk/base.apk)",
+   "bytes": 395
+  },
+  {
+   "file": "spine/carribean_bar.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_bar.tex.png (from apk/base.apk)",
+   "bytes": 470628
+  },
+  {
+   "file": "spine/carribean_bar.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_bar.skel (from apk/base.apk)",
+   "bytes": 583
+  },
+  {
+   "file": "spine/carribean_boat.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_boat.atlas (from apk/base.apk)",
+   "bytes": 888
+  },
+  {
+   "file": "spine/carribean_boat.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_boat.tex.png (from apk/base.apk)",
+   "bytes": 458192
+  },
+  {
+   "file": "spine/carribean_boat.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_boat.skel (from apk/base.apk)",
+   "bytes": 8497
+  },
+  {
+   "file": "spine/carribean_bungalow.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_bungalow.atlas (from apk/base.apk)",
+   "bytes": 657
+  },
+  {
+   "file": "spine/carribean_bungalow.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_bungalow.tex.png (from apk/base.apk)",
+   "bytes": 1053914
+  },
+  {
+   "file": "spine/carribean_bungalow.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_bungalow.skel (from apk/base.apk)",
+   "bytes": 9355
+  },
+  {
+   "file": "spine/carribean_lighthouse.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_lighthouse.atlas (from apk/base.apk)",
+   "bytes": 1477
+  },
+  {
+   "file": "spine/carribean_lighthouse.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_lighthouse.tex.png (from apk/base.apk)",
+   "bytes": 617621
+  },
+  {
+   "file": "spine/carribean_lighthouse.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_lighthouse.skel (from apk/base.apk)",
+   "bytes": 13228
+  },
+  {
+   "file": "spine/carribean_totem.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_totem.atlas (from apk/base.apk)",
+   "bytes": 382
+  },
+  {
+   "file": "spine/carribean_totem.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_totem.tex.png (from apk/base.apk)",
+   "bytes": 412024
+  },
+  {
+   "file": "spine/carribean_totem.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_2/carribean_totem.skel (from apk/base.apk)",
+   "bytes": 589
+  },
+  {
+   "file": "spine/london_bigben.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_bigben.atlas (from apk/base.apk)",
+   "bytes": 397
+  },
+  {
+   "file": "spine/london_bigben.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_bigben.tex.png (from apk/base.apk)",
+   "bytes": 436099
+  },
+  {
+   "file": "spine/london_bigben.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_bigben.skel (from apk/base.apk)",
+   "bytes": 571
+  },
+  {
+   "file": "spine/london_bridge.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_bridge.atlas (from apk/base.apk)",
+   "bytes": 409
+  },
+  {
+   "file": "spine/london_bridge.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_bridge.tex.png (from apk/base.apk)",
+   "bytes": 1383193
+  },
+  {
+   "file": "spine/london_bridge.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_bridge.skel (from apk/base.apk)",
+   "bytes": 579
+  },
+  {
+   "file": "spine/london_palace.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_palace.atlas (from apk/base.apk)",
+   "bytes": 1087
+  },
+  {
+   "file": "spine/london_palace.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_palace.tex.png (from apk/base.apk)",
+   "bytes": 600517
+  },
+  {
+   "file": "spine/london_palace.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_palace.skel (from apk/base.apk)",
+   "bytes": 14900
+  },
+  {
+   "file": "spine/london_teashop.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_teashop.atlas (from apk/base.apk)",
+   "bytes": 653
+  },
+  {
+   "file": "spine/london_teashop.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_teashop.tex.png (from apk/base.apk)",
+   "bytes": 566592
+  },
+  {
+   "file": "spine/london_teashop.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_teashop.skel (from apk/base.apk)",
+   "bytes": 9451
+  },
+  {
+   "file": "spine/london_telephone.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_telephone.skel (from apk/base.apk)",
+   "bytes": 597
+  },
+  {
+   "file": "spine/london_telephone0.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_telephone0.atlas (from apk/base.apk)",
+   "bytes": 416
+  },
+  {
+   "file": "spine/london_telephone0.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_4/london_telephone0.tex.png (from apk/base.apk)",
+   "bytes": 276000
+  },
+  {
+   "file": "spine/newyork_empirestate.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_empirestate.skel (from apk/base.apk)",
+   "bytes": 1246
+  },
+  {
+   "file": "spine/newyork_empirestate1.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_empirestate1.atlas (from apk/base.apk)",
+   "bytes": 829
+  },
+  {
+   "file": "spine/newyork_empirestate1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_empirestate1.tex.png (from apk/base.apk)",
+   "bytes": 633500
+  },
+  {
+   "file": "spine/newyork_stadium.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_stadium.skel (from apk/base.apk)",
+   "bytes": 16128
+  },
+  {
+   "file": "spine/newyork_stadium1.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_stadium1.atlas (from apk/base.apk)",
+   "bytes": 2666
+  },
+  {
+   "file": "spine/newyork_stadium1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_stadium1.tex.png (from apk/base.apk)",
+   "bytes": 1158249
+  },
+  {
+   "file": "spine/newyork_statue.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_statue.skel (from apk/base.apk)",
+   "bytes": 6275
+  },
+  {
+   "file": "spine/newyork_statue1.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_statue1.atlas (from apk/base.apk)",
+   "bytes": 1719
+  },
+  {
+   "file": "spine/newyork_statue1.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_0/newyork_statue1.tex.png (from apk/base.apk)",
+   "bytes": 1835146
+  },
+  {
+   "file": "spine/winter_house.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_house.atlas (from apk/base.apk)",
+   "bytes": 591
+  },
+  {
+   "file": "spine/winter_house.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_house.tex.png (from apk/base.apk)",
+   "bytes": 735896
+  },
+  {
+   "file": "spine/winter_house.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_house.skel (from apk/base.apk)",
+   "bytes": 58845
+  },
+  {
+   "file": "spine/winter_market.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_market.atlas (from apk/base.apk)",
+   "bytes": 1743
+  },
+  {
+   "file": "spine/winter_market.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_market.tex.png (from apk/base.apk)",
+   "bytes": 705465
+  },
+  {
+   "file": "spine/winter_market.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_market.skel (from apk/base.apk)",
+   "bytes": 11575
+  },
+  {
+   "file": "spine/winter_sculpture.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_sculpture.atlas (from apk/base.apk)",
+   "bytes": 958
+  },
+  {
+   "file": "spine/winter_sculpture.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_sculpture.tex.png (from apk/base.apk)",
+   "bytes": 347441
+  },
+  {
+   "file": "spine/winter_sculpture.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_sculpture.skel (from apk/base.apk)",
+   "bytes": 6809
+  },
+  {
+   "file": "spine/winter_sled.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_sled.atlas (from apk/base.apk)",
+   "bytes": 527
+  },
+  {
+   "file": "spine/winter_sled.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_sled.tex.png (from apk/base.apk)",
+   "bytes": 885612
+  },
+  {
+   "file": "spine/winter_sled.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_sled.skel (from apk/base.apk)",
+   "bytes": 12848
+  },
+  {
+   "file": "spine/winter_tree.atlas",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_tree.atlas (from apk/base.apk)",
+   "bytes": 2931
+  },
+  {
+   "file": "spine/winter_tree.png",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_tree.tex.png (from apk/base.apk)",
+   "bytes": 1086940
+  },
+  {
+   "file": "spine/winter_tree.skel",
+   "sourceRip": "recreate/chats/static-analyst/work/bundles/meta_7/winter_tree.skel (from apk/base.apk)",
+   "bytes": 12364
+  },
+  {
+   "file": "art/tick.png",
+   "sourceRip": "assets/files/tick-a1f50b48.png",
+   "bytes": 7563
+  }
+ ],
+ "derivedFiles": [
+  {
+   "file": "data/levels.js",
+   "from": "recreate/spec/data/levels-001-100",
+   "tier": "verified data"
+  },
+  {
+   "file": "data/loc.js",
+   "from": "recreate/chats/static-analyst/work/bundles/localizations/english, recreate/chats/static-analyst/work/bundles/localizations/turkish",
+   "tier": "verified data"
+  },
+  {
+   "file": "data/ui.js, data/sprites.js, data/textures.js, data/models.js, data/groups.js, data/city.js, data/area_*.js, data/audio.js",
+   "from": "original assets listed below, packed as classic scripts so file:// works (made by .work/pipe.py)",
+   "tier": "verified data"
+  },
+  {
+   "file": "vendor/spine-webgl.min.js",
+   "from": "Esoteric Software Spine web runtime",
+   "licence": "Spine Runtimes License: needs a Spine Editor licence before any public release"
+  },
+  {
+   "file": "kit/*",
+   "from": "Sonar Recreate Kit"
+  }
+ ],
+ "authored": [
+  "leaderboard rival names and scores, and the weekly board after level 8 (mock)",
+  "shop purchases (mock, no payment)",
+  "settings pill \"Full Power / Tam Güç\" and the level list",
+  "area-complete and new-area pictures stand in for skeletons that were not in the package"
+ ],
+ "buildNotes": {
+  "pass": 2,
+  "notBuilt": [
+   "Starter Pack (L9)",
+   "Daily Reward (L12)",
+   "Kitty Streak (L23)",
+   "Streak Vault / Magic Key (L27)",
+   "Treasure Quest (L37)",
+   "Mission Center (L45)"
+  ],
+  "notBuiltReason": "Live events: owner decision pending, left out on purpose.",
+  "deviations": [
+   "Settings has one extra pill, Full Power / Tam Guc, not in the original: the Studio contract asks for a reachable, separate full-power save.",
+   "Purchases and leaderboard are local mocks."
+  ],
+  "derivedFromCode": [
+   "Fail counter: raised on every Out of Space including Play On; quit and replay cost only a life; a win resets it.",
+   "Play On clears 4/6/8 stacks from 0/3/5 earlier fails.",
+   "First leaderboard visit opens the profile once; the profile arrow shows at level 8.",
+   "Obstacles, boosters and every level after 2: rules read from code and level data, not seen in recordings."
+  ],
+  "unknown": [
+   "Whether help odds refresh inside a running level after Play On; the build uses the raised fail value.",
+   "Live config named level_list_id 10; the bundled level_list_0 is used."
+  ],
+  "bench": {
+   "what": "one-step bot, levels 1-100 x 16 seeds, no earlier fails",
+   "before": "1033/1600",
+   "after": "1210/1600"
+  },
+  "checks": {
+   "afk": "not won",
+   "noFire": "100 levels, 0 overlaps",
+   "pause": "1 grant, kept after reload",
+   "sandbox": "all unlocked, campaign unchanged",
+   "campaign": "100/100 from a clean start",
+   "dense": "60 fps on the build machine",
+   "playOnBadge": "losses 1-7: 4,4,4,6,6,8,8"
+  }
+ }
+}
