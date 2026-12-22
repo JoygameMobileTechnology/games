@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no,viewport-fit=cover"
+    />
+    <title>Pof’un Mercan Koyu</title>
+    <style>
+      @font-face {
+        font-family: Round;
+        src: url(assets/tr.woff2);
+        font-weight: 200 1000;
+        unicode-range: U+0100-02BA;
+      }
+      @font-face {
+        font-family: Round;
+        src: url(assets/round.woff2);
+        font-weight: 200 1000;
+        unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20A0-20AB, U+2190-2193, U+2212;
+      }
+      @font-face {
+        font-family: Head;
+        src: url(assets/lilita-one-latin-ext-400-normal.woff2);
+        unicode-range: U+0100-02BA;
+      }
+      @font-face {
+        font-family: Head;
+        src: url(assets/lilita-one-latin-400-normal.woff2);
+        unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+20A0-20AB;
+      }
+      * {
+        margin: 0;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      body {
+        background: #062f42;
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        overflow: clip;
+        contain: paint;
+        pointer-events: none;
+      }
+      .backdrop::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: center/cover url(assets/lagoon.webp);
+        filter: blur(24px) brightness(0.48);
+      }
+      main {
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 0 70px #00203eab;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      input {
+        position: absolute;
+        background: none;
+        text-align: center;
+        left: 15%;
+        width: 70%;
+        height: 5%;
+        font: 1000 18px Round;
+        color: #482742;
+        border: none;
+        outline: 0;
+        user-select: text;
+        -webkit-user-select: text;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <main>
+      <canvas aria-label="Pof’un Mercan Koyu"></canvas
+      ><input maxlength="16" aria-label="Oyuncu adı" hidden autocomplete="off" />
+    </main>
+    <script src="data.js"></script>
+    <script src="clips.js"></script>
+    <script src="sound.js"></script>
+    <script src="solids.js"></script>
+    <script src="art.js"></script>
+    <script src="game.js"></script>
+    <script src="paint.js"></script>
+    <script src="start.js"></script>
+  </body>
+</html>
