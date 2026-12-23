@@ -89,8 +89,14 @@ const game={
  route(action,d=.32){
    this.exit={action,t:0,d};this.play('tab')
  },
- popup(id){
-   this.modal={id,t:0,caller:this.modal?.id};this.play('pop')
+ popup(id,item){
+   this.modal={id,item,t:0,caller:this.modal?.id};this.play('pop')
+ },
+ buy(){
+   const i=this.modal.item,{count,price}=economy.shop[i],s=this.state;
+   if(s.coins<price)return this.play('error');
+   s.coins-=price;s.stock[i]+=count;save.save();
+   this.close();this.play('piece')
  },
  close(){
    this.modal.closing=true;this.modal.t=.18;this.play('tap')
@@ -98,14 +104,16 @@ const game={
  isFree(i){return this.full||this.n===2&&this.state.free[i]>0},
  stock(i){return this.full?Infinity:this.state.stock[i]+(this.isFree(i)?1:0)},
  spend(i){if(!this.full)(this.isFree(i)?this.state.free:this.state.stock)[i]--},
- available(i){return i===3||this.n>1&&this.stock(i)>0&&
-  (i===0?this.a.history.length>0:i===1?!this.stall:this.b.lanes.length<8)},
+ // usable: the board allows it. available: it is also in stock.
+ usable(i){return i===3||this.n>1&&(i===0?this.a.history.length>0:i===1?!this.stall:this.b.lanes.length<8)},
+ available(i){return this.usable(i)&&(i===3||this.stock(i)>0)},
  tool(i){
-   if(!this.available(i)){
+   if(!this.usable(i)){
      this.play('error');
      if(this.stall){this.nudge=this.time;return}
-     return this.message(this.n===1?'Unlocks at Level 2':i===0&&!this.a.history.length?'Nothing to undo':i===2&&this.b.lanes.length>=8?'No more room':'None left. Reset is free!')
+     return this.message(this.n===1?'Unlocks at Level 2':i===0&&!this.a.history.length?'Nothing to undo':'No more room')
    }
+   if(!this.available(i))return this.popup('buy',i);
    if(i===3)return this.popup('reset');
    this.hint=null;const a=this.a,old=this.b;
    if(i===0){
@@ -133,6 +141,7 @@ const game={
    if(this.modal){
      if(hit(906,744,150))return 'close';
      if(this.modal.id==='settings')return hit(540,1010,760,170)?'mute':hit(540,1250,760,200)?'mode':'';
+     if(this.modal.id==='buy')return hit(540,1380,754,185)?'buy':'';
      if(this.modal.id==='reset')return hit(540,1290,754,185)?'restart':hit(540,1510,754,180)?'close':'';
      if(hit(540,1030,730,180))return 'close';
      if(hit(540,1280,730,180))return 'reset';
@@ -158,6 +167,7 @@ const game={
  click(id){
    if(id==='pause'||id==='reset'||id==='settings')return this.popup(id);
    if(id==='close')return this.close();
+   if(id==='buy')return this.buy();
    if(id==='home')return this.route(()=>this.home());
    if(id==='restart')return this.route(()=>this.start(this.n,true),.28);
    if(id==='mute'){sound.toggle();this.play('tap');return}

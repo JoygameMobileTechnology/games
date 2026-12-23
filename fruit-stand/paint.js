@@ -202,20 +202,21 @@ function tools(){
  const g=game;
  toolX.forEach((x,i)=>{
    const y=2035;
-   const face=[g.n===1,g.available(i),g.isFree(i),g.stock(i)].join();
+   const face=[g.n===1,g.usable(i),g.isFree(i),g.stock(i)].join();
    control('tool'+i,x,y,()=>stamp('tool'+i,face,x,y+10,320,260,()=>{
      if(i===3){
        shadow(()=>sprite('reset',x,y,164,157),6);
        box(x+72,y+68,142,62,31,'#ff7a32','#fff8ec',4);label('Reset',x+72,y+67,38,'#fff');return
      }
-     let lock=g.n===1,active=g.available(i);
+     let lock=g.n===1,active=g.usable(i);
      shadow(()=>box(x,y,170,177,52,lock?'#ebe9e3':'#fffbf4','#fffcf5',5),6,6,'#57442e30');
      if(lock){sprite('lock',x,y-20,74,80);label('Lv. 2',x,y+47,32,'#6c8299');return}
      layer(x,y,1,active?1:.43,()=>sprite(['undo','hint','extra'][i],x,y-6,i===2?137:117,i===2?102:118));
      const free=g.isFree(i);
-     const bx=x+(free?66:62);
-     box(bx,y+69,free?128:66,64,32,!active?'#9aafbf':free?'#26c44d':sky,'#fff',4);
-     label(free?'FREE':String(g.stock(i)),bx,y+68,free?34:41,'white')
+     const bx=x+(free?66:62),empty=!g.stock(i);
+     box(bx,y+69,free?128:66,64,32,!active?'#9aafbf':free||empty?'#26c44d':sky,'#fff',4);
+     if(empty){ctx.fillStyle='#fff';ctx.fillRect(bx-15,y+65,30,8);ctx.fillRect(bx-4,y+54,8,30)}
+     else label(free?'FREE':String(g.stock(i)),bx,y+68,free?34:41,'white')
    }))
  })
 }
@@ -426,22 +427,40 @@ function toggle(id,y,name,note,on){
    box(790,y,152,82,41,on?'#2cc152':'#c5ced6');shadow(()=>box(790+(on?35:-35),y,68,68,34,'#fff'),2,3,'#0003',0)
  }))
 }
+// Booster purchase. The button turns pale and says what is missing when coins fall short.
+function shop(i,tr){
+ const {count,price}=economy.shop[i],coins=game.state.coins,short=price-coins;
+ stamp('shop-item',i,540,1000,420,300,()=>{
+   shadow(()=>sprite(['undo','hint','extra'][i],540,1000,i===2?270:226,i===2?202:226),8,8,'#6d4a2838');
+   box(640,1086,122,84,42,'#26c44d','#fff',6);label('+'+count,640,1085,54,'white')
+ });
+ label([tr('Take back your last move.','Son hamleni geri al.'),tr('See a good next move.','İyi bir sonraki hamleyi gör.'),tr('Adds one empty ribbon.','Boş bir şerit ekler.')][i],540,1206,48,cocoa,760);
+ button('buy',540,1380,754,184,short>0?tr('Need '+short+' more',short+' altın eksik'):'',short>0?'blush':'blue',66);
+ if(short<=0)control('buy',540,1380,()=>{
+   label(tr('Buy','Al'),410,tr(1383,1375),79,'white');sprite('coin',550,1375,92);label(price,674,1375,79,'white')
+ });
+ const str=tr('You have ','Altının: ')+(game.stress?'9,999,999,999':coins);
+ label(str,574,1570,48,'#8c6a53',600);
+ sprite('coin',574-Math.min(600,shopWidth(str))/2-46,1570,62)
+}
+function shopWidth(str){ctx.save();ctx.font='800 48px Round';const w=ctx.measureText(str).width;ctx.restore();return w}
 function panel(){
  const g=game,m=g.modal,leave=g.exit?1-smooth(g.exit.t/g.exit.d):1,k=clamp(m.t/(m.closing?.18:.24))*leave,id=m.id;
  const tr=(en,t)=>g.stress?t:en,h=id==='settings'?860:1080,mid=640+h/2;
  layer(540,1160,1,k,()=>box(540,1200,1080,2400,0,'#efe3cdc2'));
  layer(540,mid,.83+.17*spring(k),k,()=>{
-   stamp('panel',id+g.stress,540,mid,960,h+100,()=>{
+   stamp('panel',id+m.item+g.stress,540,mid,960,h+100,()=>{
      shadow(()=>box(540,mid,880,h,90,'#f47c63'),14,24,'#7a4a3040');
      ctx.beginPath();ctx.roundRect(116,846,848,h-226,[10,10,76,76]);ctx.fillStyle='#fffdfa';ctx.fill();
-     shadow(()=>label({reset:tr('Level Reset','Bölümü sıfırla'),pause:tr('Paused','Duraklatıldı'),settings:tr('Settings','Ayarlar')}[id],490,746,84,'white',640),5,1,'#b14e34');
+     shadow(()=>label({reset:tr('Level Reset','Bölümü sıfırla'),pause:tr('Paused','Duraklatıldı'),settings:tr('Settings','Ayarlar'),buy:[tr('Undo','Geri Al'),tr('Hint','İpucu'),tr('Extra Ribbon','Ekstra Şerit')][m.item]}[id],490,746,84,'white',640),5,1,'#b14e34');
    });
    control('close',905,745,()=>sprite('close',905,745,126));
    if(id==='settings'){
      toggle('mute',1010,tr('Sound','Ses ve titreşim'),'',!sound.muted());
      toggle('mode',1250,tr('Free Play','Serbest oyun'),tr('All levels and tools open','Tüm bölümler ve araçlar açık'),g.full);
      label(tr('Your own progress is kept safe','Kendi ilerlemen güvende kalır'),540,1406,36,'#8c6a53',740)
-   }else if(id==='reset'){
+   }else if(id==='buy')shop(m.item,tr);
+   else if(id==='reset'){
      label(tr('Level progress: ','İlerleme: ')+g.b.shelf.length+'/'+g.order.target,540,935,54,ink);
      label(tr('Restarting will reset it.','Yeniden başlatınca silinir.'),540,1012,51,ink,780);
      label(tr('Restart anyway?','Yine de başlansın mı?'),540,1089,51,ink,780);

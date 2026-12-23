@@ -43,4 +43,5 @@ const orders=[
 // ASSUMPTION: spent boosters stay spent after a reset. The reference was only seen
 // resetting with full stock. Every board has a witness that needs no booster.
 // A gift arrives every five first clears and refills undo, hint and extra ribbon.
-const economy={coins:100,free:[1,1,1],stock:[3,3,1],gift:5,refill:[2,2,1],scene:25,confidence:'inferred',verifyQuestion:'After spending an undo and pressing Reset, does the booster count return to 3?'};
+// Coins buy more once a booster runs out. Order is undo, hint, extra ribbon.
+const economy={coins:100,free:[1,1,1],stock:[3,3,1],gift:5,refill:[2,2,1],shop:[{count:3,price:100},{count:3,price:150},{count:1,price:200}],scene:25,confidence:'inferred',verifyQuestion:'After spending an undo and pressing Reset, does the booster count return to 3?'};
