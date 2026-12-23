@@ -15,7 +15,14 @@ function remember(board,path){
 for(let o of orders)remember(Puzzle.start(o),o.solution);
 // Booster stock lives beside the coins, so neither a reset nor a new level refills it.
 function campaign(unlock=1,pieces=0){return {unlock,coins:0,level:1,attempts:{},page:'play',wins:0,pieces,reveal:false,stock:[...economy.stock],free:[...economy.free]}}
-const save=SonarCore.createSave('fruit-stand-v2',()=>campaign(),()=>campaign(4,economy.scene));
+const save=SonarCore.createSave('fruit-stand-v2',()=>campaign(),()=>campaign(orders.length,economy.scene));
+// Saves from the four-level version stop at level 4, so open what they have earned since.
+function catchUp(s){
+ if(save.mode==='sandbox')s.unlock=orders.length;
+ else while(s.unlock<orders.length&&s.__claimed?.['order'+s.unlock])s.unlock++
+}
+// Home shows the levels in pages of five.
+const perPage=5,pages=Math.ceil(orders.length/perPage),tileX=i=>200+170*i,arrowX=[62,1018];
 const praises=['Nice!','Juicy!','Amazing!','Fresh!','Superb!'],cheers=['Well Done!','Superb!','Fantastic!','Brilliant!'];
 const cartAt=.78,dropAt=1.62;
 const dropGap=n=>Math.min(.15,1.05/n);
@@ -35,19 +42,24 @@ const game={
  buzz(ms){if(!this.fast&&!sound.muted())navigator.vibrate?.(ms)},
  clear(){
    this.animation=this.modal=this.drag=this.hint=this.press=this.exit=this.toast=null;
-   this.time=this.age=this.demo=0;this.promptOut=-10;this.stallTime=-10;this.stall=false;this.pulse=-10;this.hintAt=-10;this.nudge=-10;
+   this.time=this.age=this.demo=0;this.promptOut=-10;this.stallTime=-10;this.stall=false;this.pulse=-10;this.hintAt=-10;this.nudge=-10;this.pageAt=-10;
  },
  restore(){
-   this.clear();
+   this.clear();catchUp(this.state);
    if(this.state.page==='home')this.home();
    else if(this.state.page==='results'&&this.a&&won(this.b)){this.ui='results';this.age=5}
    else this.start(this.n);
  },
  home(){
-   this.clear();this.ui=this.state.page='home';
+   this.clear();catchUp(this.state);this.ui=this.state.page='home';
    // After a win the button offers the next open order. Otherwise it resumes this one.
    this.choice=this.a&&won(this.b)?Math.min(this.n+1,this.state.unlock):this.n;
+   this.showChoice();
    this.reveal=this.state.reveal;save.save()
+ },
+ showChoice(){this.page=Math.floor((this.choice-1)/perPage);this.pageAt=-10},
+ turn(by){
+   this.page+=by;this.pageDir=by;this.pageAt=this.time;this.play('tab')
  },
  start(n,reset=false){
    this.clear();this.state.level=n;this.state.page='play';this.ui='deal';
@@ -63,11 +75,13 @@ const game={
    if(this.stall&&!prev)this.play('error')
  },
  victory(){
-   this.ui=this.state.page='results';this.age=0;this.a.credit=0;
+   this.ui=this.state.page='results';this.age=0;this.a.credit=0;this.a.gift=false;
    save.claimOnce('order'+this.n,state=>{
      this.a.credit=economy.coins;state.coins+=this.a.credit;state.wins++;
      if(state.pieces<economy.scene){state.pieces++;state.reveal=true}
-     state.unlock=Math.max(state.unlock,Math.min(this.n+1,4))
+     state.unlock=Math.max(state.unlock,Math.min(this.n+1,orders.length));
+     // Every full gift bar pays out boosters.
+     if(state.wins%economy.gift===0){this.a.gift=true;economy.refill.forEach((k,i)=>state.stock[i]+=k)}
    });
    save.save();this.play('win')
  },
@@ -128,7 +142,12 @@ const game={
    }
    if(this.ui==='results')return this.age<3.15?'':hit(540,1960,790,210)?'next':'';
    if(this.ui==='home'){
-     for(let i=0;i<4;i++)if(hit(240+200*i,1610,182,192))return 'pick'+(i+1);
+     for(let i=0;i<perPage;i++){
+       const n=this.page*perPage+i+1;
+       if(n<=orders.length&&hit(tileX(i),1610,162,192))return 'pick'+n
+     }
+     if(this.page>0&&hit(arrowX[0],1610,122,192))return 'page-';
+     if(this.page<pages-1&&hit(arrowX[1],1610,122,192))return 'page+';
      if(hit(540,1950,770,210))return 'start';
      return hit(gearX(),164,134)?'settings':''
    }
@@ -145,10 +164,11 @@ const game={
    if(id==='next')return this.route(()=>this.home(),.82);
    if(id==='start'){this.reveal=this.state.reveal=false;return this.route(()=>this.start(this.choice))}
    if(id==='mode'){
-     save.setMode(this.full?'campaign':'sandbox');this.choice=this.n;this.reveal=false;this.play('tab');return
+     save.setMode(this.full?'campaign':'sandbox');catchUp(this.state);this.choice=this.n;this.showChoice();this.reveal=false;this.play('tab');return
    }
+   if(id==='page-'||id==='page+')return this.turn(id==='page-'?-1:1);
    if(id.startsWith('pick')){
-     const n=Number(id.at(-1));
+     const n=Number(id.slice(4));
      if(n>this.state.unlock){this.play('error');this.message('Finish Level '+(n-1)+' first')}
      else {this.choice=n;this.play('tap')}
    }
@@ -221,7 +241,7 @@ const game={
      if(past(.4))this.play('pop');
      if(past(cartAt))this.play('whoosh');
      for(let i=0;i<n;i++)if(past(dropAt+i*gap+.34)){this.play('land');if(i===n-1)this.buzz(18)}
-     if(past(2.9))this.play('confirm')
+     if(past(2.9))this.play(this.a.gift?'piece':'confirm')
    }else if(this.ui==='home'){
      const past=t=>before<t&&this.age>=t;
      if(this.reveal){

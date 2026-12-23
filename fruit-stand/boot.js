@@ -81,15 +81,15 @@ function installChecks(){
          points.push({x,y})
        }))
      }
-     for(let n=1;n<=4;n++){init(n);check();for(let m of g.order.solution){drag(m);check()}}
-     return {levels:4,overlaps,first}
+     for(let n=1;n<=orders.length;n++){init(n);check();for(let m of g.order.solution){drag(m);check()}}
+     return {levels:orders.length,overlaps,first}
    }),
    campaign:()=>fast(()=>{
      init();const startedClean=!g.state.coins&&g.state.unlock===1;
-     for(let i=1;i<=4;i++){
+     for(let i=1;i<=orders.length;i++){
        finish();advance(3.6);
        if(g.ui!=='results')break;
-       if(i<4){tap(540,1960);advance(3);if(g.ui!=='home')break;tap(540,1950);advance(2.2)}
+       if(i<orders.length){tap(540,1960);advance(3);if(g.ui!=='home')break;tap(540,1950);advance(2.2)}
      }
      return {cleared:g.state.wins,startedClean}
    }),
@@ -104,8 +104,8 @@ function installChecks(){
      advance(1);tap(540,2150);tap(150,165);
      if(save.mode!=='campaign'||g.modal||sound.muted()!==muted)throw new Error('Retired home control still responds');
      const freePlay=()=>{tap(gearX(),164);tap(540,1250);tap(905,745)};
-     freePlay();let allUnlocked=save.mode==='sandbox'&&g.state.unlock===4&&g.state.pieces===economy.scene;
-     tap(840,1610);tap(540,1950);advance(2.2);tap(toolX[2],2035);
+     freePlay();let allUnlocked=save.mode==='sandbox'&&g.state.unlock===orders.length&&g.state.pieces===economy.scene;
+     tap(tileX(3),1610);tap(540,1950);advance(2.2);tap(toolX[2],2035);
      allUnlocked&&=g.b.lanes.some(l=>l.id>100)&&g.stock(1)===Infinity;
      tap(98,164);tap(540,1530);advance(1);freePlay();
      return {allUnlocked,campaignUnchanged:before===save.snapshot()&&save.mode==='campaign'}

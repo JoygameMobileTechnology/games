@@ -148,7 +148,11 @@ const railY=760;
 function pail(p,x,bottom,w){ctx.drawImage(art['pot'+p],x-w/2,bottom-w*.8,w,w*.8)}
 // Pail heaped with leaves and fruit. x is the middle, bottom the base, w the pail width.
 function filled(p,x,bottom,w){const k=w/238;ctx.drawImage(art['full'+p],x-160*k,bottom-394*k,320*k,400*k)}
-function slots(n){const pitch=n===10?95:n===8?108:113;return {pitch,w:pitch*n+(n===8?34:n===10?51:60)}}
+// Shelf spacing by order size. Ten or more pails also get the progress bar.
+function slots(n){
+ const pitch=n>10?1000/n-3:n===10?95:n===9?104:n===8?108:113;
+ return {pitch,w:pitch*n+(n<8?60:n===8?34:n===9?40:51),pail:n>10?56:n===10?64:70,empty:n>10?56:64}
+}
 function slot(i,n){return 540+(i-(n-1)/2)*slots(n).pitch}
 function track(x,y,w,h,t){
  box(x,y,w,h,h/2,'#c98d3f','#fff4dc',6);
@@ -161,7 +165,7 @@ function tab(x,top,bottom,w,fill,flare=26){
 }
 // Two bitmaps, because the highlight pulse is drawn between the panel and its contents.
 function progress(b){
- const n=game.order.target,{w}=slots(n),k=b.shelf.length;
+ const n=game.order.target,{w,pail}=slots(n),k=b.shelf.length;
  const pulse=Math.sin(clamp((game.time-game.pulse)/.35)*Math.PI);
  stamp('shelf-panel',n,540,440,1080,360,()=>shelfPanel(n,w));
  if(pulse>0){
@@ -169,29 +173,29 @@ function progress(b){
    ctx.strokeStyle='rgba(255,199,40,'+pulse+')';ctx.lineWidth=7;ctx.stroke()
  }
  stamp('shelf-items',n+b.shelf,540,440,1080,360,()=>shelfItems(b.shelf,n,w));
- if(k)filled(b.shelf[k-1],slot(k-1,n),520,(n===10?64:70)*(1+.16*pulse))
+ if(k)filled(b.shelf[k-1],slot(k-1,n),520,pail*(1+.16*pulse))
 }
 function shelfPanel(n,w){
  const edge='#fbe4c2';
  shadow(()=>{
-   tab(540,n===10?326:317,394,n===10?470:176,edge);
+   tab(540,n>=10?326:317,394,n>=10?470:176,edge);
    ctx.beginPath();ctx.roundRect(540-w/2,388,w,136,[30,30,6,6]);ctx.fillStyle=edge;ctx.fill()
  },4,5,'#7a512422');
  ctx.beginPath();ctx.roundRect(540-w/2+9,397,w-18,124,[23,23,0,0]);ctx.fillStyle='#efe9d4';ctx.fill()
 }
 function shelfItems(shelf,n,w){
- const k=shelf.length;
- if(n===10){
+ const k=shelf.length,{pail,empty}=slots(n);
+ if(n>=10){
    label('Harvest',540,300,39,cocoa);track(540,360,404,33,k/n);
    shadow(()=>{ctx.beginPath();ctx.roundRect(449,532,182,58,[0,0,20,20]);ctx.fillStyle='#fbe4c2';ctx.fill()},3,4,'#7a512426')
  }
- label(k+'/'+n,540,n===10?564:356,n===10?41:46,cocoa);
+ label(k+'/'+n,540,n>=10?564:356,n>=10?41:46,cocoa);
  // Thin wooden lip, slightly wider than the panel.
  shadow(()=>box(540,529,w+26,20,7,'#dca866'),5,5,'#67320030');box(540,525,w+26,13,6,'#ffe2b4');
  for(let i=0;i<n;i++){
    const x=slot(i,n);
-   if(i<k-1)filled(shelf[i],x,520,n===10?64:70);
-   else if(i>=k)shadow(()=>ctx.drawImage(art.empty,x-32,468,64,52),2,3,'#6b52302e')
+   if(i<k-1)filled(shelf[i],x,520,pail);
+   else if(i>=k)shadow(()=>ctx.drawImage(art.empty,x-empty/2,520-empty*.8125,empty,empty*.8125),2,3,'#6b52302e')
  }
 }
 function tools(){
@@ -313,7 +317,7 @@ function harvest(a,g,x){
  }
  if(t>1.14){
    const n=game.order.target,u=smooth((t-1.7)/.68),grow=spring((t-1.14)/.35),px=mix(x,slot(a.old.shelf.length,n),u);
-   let base=mix(railY-60*grow,520,u)-110*Math.sin(u*Math.PI),w=mix(g.pail*(1+.32*grow),n===10?64:70,u);
+   let base=mix(railY-60*grow,520,u)-110*Math.sin(u*Math.PI),w=mix(g.pail*(1+.32*grow),slots(n).pail,u);
    layer(px,base,1,clamp((t-1.14)/.14),()=>shadow(()=>filled(p,px,base,w),6,8,'#4d32182e'),.08*Math.sin(6*u));
    if(t<2)glints(px,base-150,235,clamp((t-1.22)/.78),24)
  }
@@ -507,24 +511,35 @@ function pictureFrame(shown){
  ctx.restore();
  shadow(()=>{ctx.beginPath();ctx.roundRect(427,1448,226,72,[8,8,26,26]);ctx.fillStyle='#1c8468';ctx.fill()},4,5,'#2a4c1f38',0);
 }
+function levelTile(n,selected,locked,done){
+ shadow(()=>box(0,0,144,144,44,'#fff'),5,6,'#2a4c1f38',0);
+ box(0,0,126,126,36,selected?'#1f97ff':locked?'#e6ebee':'#fff1d9');
+ if(locked)return sprite('lock',0,0,64,69);
+ label(n,0,-2,n>9?68:80,selected?'white':cocoa);
+ if(done)sprite('tick',54,47,54,44)
+}
+function arrow(id,x,alpha,angle){control(id,x,1610,()=>layer(x,1610,1,alpha,()=>sprite('back',x,1610,96),angle))}
 function home(){
  const g=game,t=g.age,u=ease(t/.42),e=g.exit?smooth(g.exit.t/g.exit.d):0;
  layer(540,1200,1.05-.05*u,ease(t/.34)*(1-e),()=>ctx.drawImage(art.market,0,0,1080,2400));
  layer(540,1050,1,1-e,()=>{
    layer(540,365,spring((t-.05)/.42),clamp(t/.14),()=>sprite('logo',540,362,480,300));
    layer(540,1038,.9+.1*spring((t-.1)/.4),clamp((t-.08)/.16),()=>pictureBoard(g.state.pieces-(g.reveal&&t<1.5?1:0),g.reveal?g.state.pieces-1:-1,t));
-   for(let i=1;i<=4;i++){
-     let x=40+i*200,selected=g.choice===i,locked=i>g.state.unlock;
-     layer(x,1610,spring((t-.18-i*.04)/.36),clamp((t-.18-i*.04)/.1),()=>control('pick'+i,x,1610,()=>stamp('pick'+i,[selected,locked,!!g.state.__claimed?.['order'+i]].join(),x,1610,190,190,()=>{
-       shadow(()=>box(x,1610,144,144,44,'#fff'),5,6,'#2a4c1f38',0);
-       box(x,1610,126,126,36,selected?'#1f97ff':locked?'#e6ebee':'#fff1d9');
-       if(locked)sprite('lock',x,1610,64,69);
-       else{
-         label(i,x,1608,80,selected?'white':cocoa);
-         if(g.state.__claimed?.['order'+i])sprite('tick',x+54,1657,54,44)
-       }
-     })))
-   }
+   const turn=clamp((g.time-g.pageAt)/.22);
+   layer(540,1610,1,turn,()=>{
+     const dx=turn<1?g.pageDir*110*(1-ease(turn)):0;
+     for(let i=0;i<perPage;i++){
+       const n=g.page*perPage+i+1,x=tileX(i)+dx,selected=g.choice===n,locked=n>g.state.unlock,done=!!g.state.__claimed?.['order'+n];
+       if(n>orders.length)break;
+       layer(x,1610,spring((t-.18-i*.04)/.36),clamp((t-.18-i*.04)/.1),()=>control('pick'+n,x,1610,()=>{
+         const c=bake('pick'+i,[n,selected,locked,done].join(),0,0,190,190,()=>levelTile(n,selected,locked,done));
+         ctx.drawImage(c,x-95,1515)
+       }))
+     }
+   });
+   const show=clamp((t-.4)/.2);
+   if(g.page>0)arrow('page-',arrowX[0],show,0);
+   if(g.page<pages-1)arrow('page+',arrowX[1],show,Math.PI);
    let a=g.state.attempts[g.choice];
    const prefix=a&&!won(a.board)&&a.turn?'Resume ':g.state.__claimed?.['order'+g.choice]?'Replay ':'';
    layer(540,1950,spring((t-.3)/.4),clamp((t-.3)/.14),()=>button('start',540,1950,782,206,g.stress?'Bölüme devam et':prefix+'Level '+g.choice,'blue',prefix?78:90))
@@ -533,7 +548,7 @@ function home(){
 // Cart sprite geometry, in its 1000 x 860 source pixels.
 const cartArt={s:.86,left:540-465*.86,top:702,shelves:[[206,466],[392,532],[590,560]],wheels:[190,739],wheelY:696};
 function berths(n){
- const rows={4:[1,2,1],5:[2,1,2],8:[2,3,3],10:[3,4,3]}[n],w=n===4?146:n===5?134:n===8?112:102,list=[];
+ const rows={4:[1,2,1],5:[2,1,2],6:[2,2,2],7:[2,3,2],8:[2,3,3],9:[3,3,3],10:[3,4,3],12:[4,4,4]}[n],w={4:146,5:134,6:130,7:120,8:112,9:106,10:102,12:92}[n],list=[];
  rows.forEach((k,r)=>{for(let i=0;i<k;i++){const [y,room]=cartArt.shelves[r];list.push({x:540+(i-(k-1)/2)*Math.min(room*.86/k,w*1.62),y:cartArt.top+y*cartArt.s+5,w})}});
  return list
 }
@@ -592,25 +607,30 @@ function results(){
  }
  confetti(t);
  layer(540,460,z(.36),clamp((t-.36)/.1)*out(0,.22),()=>{
-   const title=g.stress?'Harika iş çıkardın!':cheers[g.n-1];
+   const title=g.stress?'Harika iş çıkardın!':cheers[(g.n-1)%cheers.length];
    stamp('title',title,540,450,1080,340,()=>archTitle(title,430,164))
  });
- const steps=g.state.wins%economy.gift,left2=economy.gift-steps;
+ const gifted=g.a.credit&&g.a.gift,steps=gifted?economy.gift:g.state.wins%economy.gift,left2=economy.gift-steps,cell=750/economy.gift;
+ const all=g.state.wins>=orders.length;
  layer(540,1700,z(2.7),clamp((t-2.7)/.12)*out(0,.18),()=>{
    if(g.a.credit){stamp('credit','',540,1606,330,130,()=>shadow(()=>box(540,1606,290,96,48,'#fffdf6'),4,5,'#6d4a2830',0));sprite('coin',468,1606,74);label('+'+g.a.credit,582,1605,60,cocoa,160)}
    stamp('gift-track','',500,1716,800,100,()=>shadow(()=>box(500,1716,760,64,20,'#f3dcb4','#fffaf0',5),3,4,'#6d4a2826',0));
    for(let i=0;i<economy.gift;i++){
      const lit=i<steps,just=lit&&i===steps-1?Math.sin(clamp((t-2.95)/.4)*Math.PI):0;
-     layer(150+i*50,1716,1+.4*just,1,()=>box(150+i*50,1716,40,42,10,lit&&(i<steps-1||t>2.95)?'#ffb51f':'#fff8ea',lit?'#f09a12':'#e8cfa4',2))
+     layer(125+cell*(i+.5),1716,1+(cell>80?.12:.4)*just,1,()=>box(125+cell*(i+.5),1716,cell-10,42,10,lit&&(i<steps-1||t>2.95)?'#ffb51f':'#fff8ea',lit?'#f09a12':'#e8cfa4',2))
    }
-   stamp('gift','',930,1696,170,180,()=>shadow(()=>sprite('gift',930,1696,130,138),5,6,'#6d4a2838'));
-   label(g.stress?'Hediye için '+left2+' bölüm daha':'Complete '+left2+' more levels',540,1794,42,cocoa,800)
+   const open=gifted?Math.sin(clamp((t-3.05)/.5)*Math.PI):0;
+   layer(930,1696,1+.28*open,1,()=>stamp('gift','',930,1696,170,180,()=>shadow(()=>sprite('gift',930,1696,130,138),5,6,'#6d4a2838')),.12*open);
+   const [undo,hint,extra]=economy.refill;
+   label(gifted?(g.stress?`Hediye: ${undo} geri al, ${hint} ipucu, ${extra} şerit`:`Gift: +${undo} undo, +${hint} hints, +${extra} ribbon`)
+     :all?(g.stress?'Bütün bölümler tamam!':'All '+orders.length+' levels complete!')
+     :g.stress?'Hediye için '+left2+' bölüm daha':'Complete '+left2+' more level'+(left2>1?'s':''),540,1794,42,cocoa,800)
  });
  if(g.a.credit)for(let i=0;i<8;i++){
    const k=clamp((t-2.95-i*.045)/.55);
    if(k>0&&k<1)sprite('coin',mix(468,872,k)+170*Math.sin(k*Math.PI),mix(1606,165,k),74)
  }
- layer(540,1960,z(3),clamp((t-3)/.12)*out(0,.2),()=>button('next',540,1960,782,206,g.stress?'Sonraki bölüm':'Next','blue',90))
+ layer(540,1960,z(3),clamp((t-3)/.12)*out(0,.2),()=>button('next',540,1960,782,206,g.stress?'Sonraki bölüm':g.n<orders.length?'Next':'Home','blue',90))
 }
 // True once the current screen has stopped moving. Each limit is the end of the longest
 // tween that board(), home() or results() runs off the same timer.
@@ -618,7 +638,7 @@ function resting(){
  const g=game,since=t=>g.time-t;
  if(g.exit||g.toast||g.drag||g.animation)return false;
  if(g.modal)return !g.modal.closing&&g.modal.t>.3;
- if(g.ui==='home')return g.age>1&&!g.reveal;
+ if(g.ui==='home')return g.age>1&&!g.reveal&&since(g.pageAt)>.3;
  if(g.ui==='results')return g.age>5.3;
  return g.ui==='play'&&!g.guide&&!g.hint&&g.age>1&&g.demo>.3&&
    since(g.pulse)>.4&&since(g.promptOut)>.5&&since(g.stallTime)>.3&&since(g.nudge)>.4
