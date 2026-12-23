@@ -1,0 +1,47 @@
+{
+ "sfx-ui": {
+  "1-tap": 0.05,
+  "2-toggle": 1.05,
+  "3-open": 2.05,
+  "4-close": 3.05,
+  "5-locked": 4.05,
+  "6-confirm": 5.05
+ },
+ "sfx-results": {
+  "1-win": 0.05,
+  "2-success": 1.65,
+  "3-defeat": 3.25,
+  "4-coin": 4.85,
+  "5-coin": 6.45,
+  "6-chest": 8.05
+ },
+ "sfx-boosters": {
+  "1-radar": 0.05,
+  "2-rotor": 1.05,
+  "3-missile": 2.954,
+  "4-boom": 3.954,
+  "5-drone": 4.954,
+  "6-boom": 6.554
+ },
+ "sfx-combat": {
+  "1-fire": 0.05,
+  "2-hit-enemy": 1.05,
+  "3-hit-wood": 2.05,
+  "4-crash-wood": 3.05,
+  "5-bump-wood": 4.05,
+  "6-hit-wood": 5.05,
+  "7-hit-stone": 6.05,
+  "8-crash-stone": 7.05,
+  "9-bump-stone": 8.05,
+  "10-hit-stone": 9.05,
+  "11-hit-steel": 10.05,
+  "12-hit-glass": 11.05,
+  "13-crash-glass": 12.05,
+  "14-hit-glass": 13.05,
+  "15-crash-glass": 14.05,
+  "16-creak": 15.05,
+  "17-death": 16.05,
+  "18-reject": 17.05,
+  "19-call": 18.05
+ }
+}

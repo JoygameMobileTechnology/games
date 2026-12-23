@@ -1,0 +1,2372 @@
+{
+"pCylinder1-a5843f04": {
+"file": "meshes/pCylinder1-a5843f04.obj",
+"sourceRip": "assets/files/pCylinder1-a5843f04.obj",
+"verts": 143,
+"tris": 80
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_1-69c74fd8": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_1-69c74fd8.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_1-69c74fd8.obj",
+"verts": 62,
+"tris": 48
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_2-d991a2cb": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_2-d991a2cb.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_2-d991a2cb.obj",
+"verts": 83,
+"tris": 74
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_3-41d48da0": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_3-41d48da0.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_3-41d48da0.obj",
+"verts": 105,
+"tris": 94
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_4-a431ca7b": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_4-a431ca7b.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_4-a431ca7b.obj",
+"verts": 90,
+"tris": 72
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_5-e82f6d9b": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_5-e82f6d9b.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_5-e82f6d9b.obj",
+"verts": 84,
+"tris": 76
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_6-d0b542ce": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_6-d0b542ce.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_6-d0b542ce.obj",
+"verts": 124,
+"tris": 120
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_7-dabd9b27": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_7-dabd9b27.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_7-dabd9b27.obj",
+"verts": 80,
+"tris": 72
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_8-3a905580": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_8-3a905580.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_8-3a905580.obj",
+"verts": 67,
+"tris": 58
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_9-cbdb9754": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_9-cbdb9754.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_9-cbdb9754.obj",
+"verts": 80,
+"tris": 72
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_10-09f0d643": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_10-09f0d643.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_10-09f0d643.obj",
+"verts": 64,
+"tris": 56
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_11-cdf71df6": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_11-cdf71df6.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_11-cdf71df6.obj",
+"verts": 100,
+"tris": 92
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_12-73f536a3": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_12-73f536a3.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_12-73f536a3.obj",
+"verts": 23,
+"tris": 18
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_13-7a54f52c": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_13-7a54f52c.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_13-7a54f52c.obj",
+"verts": 136,
+"tris": 124
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_14-6aa250e1": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_14-6aa250e1.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_14-6aa250e1.obj",
+"verts": 176,
+"tris": 156
+},
+"Sample_SM_model_yuan_3ee208bc39ea_sh_15-24da1129": {
+"file": "meshes/Sample_SM_model_yuan_3ee208bc39ea_sh_15-24da1129.obj",
+"sourceRip": "assets/files/Sample_SM_model_yuan_3ee208bc39ea_sh_15-24da1129.obj",
+"verts": 78,
+"tris": 64
+},
+"SM_model_yuan-96dd1dec": {
+"file": "meshes/SM_model_yuan-96dd1dec.obj",
+"sourceRip": "assets/files/SM_model_yuan-96dd1dec.obj",
+"verts": 186,
+"tris": 240
+},
+"model_zhuzhi2_3_sh_1-43e6f12d": {
+"file": "meshes/model_zhuzhi2_3_sh_1-43e6f12d.obj",
+"sourceRip": "assets/files/model_zhuzhi2_3_sh_1-43e6f12d.obj",
+"verts": 89,
+"tris": 82
+},
+"model_zhuzhi2_3_sh_2-32f50481": {
+"file": "meshes/model_zhuzhi2_3_sh_2-32f50481.obj",
+"sourceRip": "assets/files/model_zhuzhi2_3_sh_2-32f50481.obj",
+"verts": 71,
+"tris": 64
+},
+"model_zhuzhi2_3_sh_3-ce597ee7": {
+"file": "meshes/model_zhuzhi2_3_sh_3-ce597ee7.obj",
+"sourceRip": "assets/files/model_zhuzhi2_3_sh_3-ce597ee7.obj",
+"verts": 88,
+"tris": 78
+},
+"SM_model_zhuzhi2-08d28233": {
+"file": "meshes/SM_model_zhuzhi2-08d28233.obj",
+"sourceRip": "assets/files/SM_model_zhuzhi2-08d28233.obj",
+"verts": 84,
+"tris": 80
+},
+"model_zhuzhi3_3_sh_1-0703d0fc": {
+"file": "meshes/model_zhuzhi3_3_sh_1-0703d0fc.obj",
+"sourceRip": "assets/files/model_zhuzhi3_3_sh_1-0703d0fc.obj",
+"verts": 70,
+"tris": 62
+},
+"model_zhuzhi3_3_sh_2-34b97e40": {
+"file": "meshes/model_zhuzhi3_3_sh_2-34b97e40.obj",
+"sourceRip": "assets/files/model_zhuzhi3_3_sh_2-34b97e40.obj",
+"verts": 77,
+"tris": 70
+},
+"model_zhuzhi3_3_sh_3-b7de1651": {
+"file": "meshes/model_zhuzhi3_3_sh_3-b7de1651.obj",
+"sourceRip": "assets/files/model_zhuzhi3_3_sh_3-b7de1651.obj",
+"verts": 95,
+"tris": 84
+},
+"SM_model_zhuzhi3-d314bf56": {
+"file": "meshes/SM_model_zhuzhi3-d314bf56.obj",
+"sourceRip": "assets/files/SM_model_zhuzhi3-d314bf56.obj",
+"verts": 84,
+"tris": 80
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_1-90b103ba": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_1-90b103ba.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_1-90b103ba.glb",
+"verts": 58,
+"tris": 46
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_2-784556b7": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_2-784556b7.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_2-784556b7.glb",
+"verts": 40,
+"tris": 24
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_3-01a0b227": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_3-01a0b227.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_3-01a0b227.glb",
+"verts": 54,
+"tris": 36
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_4-61a2af47": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_4-61a2af47.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_4-61a2af47.glb",
+"verts": 72,
+"tris": 54
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_5-02dac849": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_5-02dac849.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_5-02dac849.glb",
+"verts": 66,
+"tris": 48
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_6-604b95c3": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_6-604b95c3.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_6-604b95c3.glb",
+"verts": 68,
+"tris": 46
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_7-e56d9a26": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_7-e56d9a26.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_7-e56d9a26.glb",
+"verts": 40,
+"tris": 24
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_8-9c3bc1cd": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_8-9c3bc1cd.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_8-9c3bc1cd.glb",
+"verts": 66,
+"tris": 48
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_9-7734672d": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_9-7734672d.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_9-7734672d.glb",
+"verts": 38,
+"tris": 28
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_10-a39c9cd6": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_10-a39c9cd6.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_10-a39c9cd6.glb",
+"verts": 72,
+"tris": 50
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_11-c0a39919": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_11-c0a39919.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_11-c0a39919.glb",
+"verts": 44,
+"tris": 32
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_12-b3ead84b": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_12-b3ead84b.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_12-b3ead84b.glb",
+"verts": 50,
+"tris": 36
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_13-2fbcdbaa": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_13-2fbcdbaa.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_13-2fbcdbaa.glb",
+"verts": 44,
+"tris": 28
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_14-e92691d1": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_14-e92691d1.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_14-e92691d1.glb",
+"verts": 28,
+"tris": 16
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_15-dc43b408": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_15-dc43b408.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_15-dc43b408.glb",
+"verts": 46,
+"tris": 28
+},
+"SM_model_cube2x2x03-90b6a86a": {
+"file": "meshes/SM_model_cube2x2x03-90b6a86a.glb",
+"sourceRip": "assets/files/SM_model_cube2x2x03-90b6a86a.glb",
+"verts": 62,
+"tris": 44
+},
+"Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_1-54bbabbf": {
+"file": "meshes/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_1-54bbabbf.glb",
+"sourceRip": "assets/files/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_1-54bbabbf.glb",
+"verts": 64,
+"tris": 52
+},
+"Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_2-2ca164c4": {
+"file": "meshes/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_2-2ca164c4.glb",
+"sourceRip": "assets/files/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_2-2ca164c4.glb",
+"verts": 72,
+"tris": 60
+},
+"Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_3-1f18eab8": {
+"file": "meshes/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_3-1f18eab8.glb",
+"sourceRip": "assets/files/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_3-1f18eab8.glb",
+"verts": 72,
+"tris": 60
+},
+"Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_4-d8995944": {
+"file": "meshes/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_4-d8995944.glb",
+"sourceRip": "assets/files/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_4-d8995944.glb",
+"verts": 68,
+"tris": 52
+},
+"Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_5-8d14dd23": {
+"file": "meshes/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_5-8d14dd23.glb",
+"sourceRip": "assets/files/Sample_SM_model_zhuzi03x03x2_63b7cacf0c81_sh_5-8d14dd23.glb",
+"verts": 72,
+"tris": 60
+},
+"SM_model_zhuzi03x03x2-8d53e06c": {
+"file": "meshes/SM_model_zhuzi03x03x2-8d53e06c.glb",
+"sourceRip": "assets/files/SM_model_zhuzi03x03x2-8d53e06c.glb",
+"verts": 60,
+"tris": 44
+},
+"SM_model_bolikuang-2d41980e": {
+"file": "meshes/SM_model_bolikuang-2d41980e.glb",
+"sourceRip": "assets/files/SM_model_bolikuang-2d41980e.glb",
+"verts": 24,
+"tris": 12
+},
+"SM_model_zhuan06x03x03-ab293c07": {
+"file": "meshes/SM_model_zhuan06x03x03-ab293c07.glb",
+"sourceRip": "assets/files/SM_model_zhuan06x03x03-ab293c07.glb",
+"verts": 24,
+"tris": 12
+},
+"model_boli1_3_sh_1-f288e5fd": {
+"file": "meshes/model_boli1_3_sh_1-f288e5fd.obj",
+"sourceRip": "assets/files/model_boli1_3_sh_1-f288e5fd.obj",
+"verts": 38,
+"tris": 24
+},
+"model_boli1_3_sh_2-7d90fe89": {
+"file": "meshes/model_boli1_3_sh_2-7d90fe89.obj",
+"sourceRip": "assets/files/model_boli1_3_sh_2-7d90fe89.obj",
+"verts": 30,
+"tris": 18
+},
+"model_boli1_3_sh_3-505a361a": {
+"file": "meshes/model_boli1_3_sh_3-505a361a.obj",
+"sourceRip": "assets/files/model_boli1_3_sh_3-505a361a.obj",
+"verts": 30,
+"tris": 18
+},
+"SM_model_boli1-830d00a3": {
+"file": "meshes/SM_model_boli1-830d00a3.obj",
+"sourceRip": "assets/files/SM_model_boli1-830d00a3.obj",
+"verts": 24,
+"tris": 12
+},
+"model_yuan5_8_sh_1-c5f080c9": {
+"file": "meshes/model_yuan5_8_sh_1-c5f080c9.obj",
+"sourceRip": "assets/files/model_yuan5_8_sh_1-c5f080c9.obj",
+"verts": 85,
+"tris": 84
+},
+"model_yuan5_8_sh_2-dadcf650": {
+"file": "meshes/model_yuan5_8_sh_2-dadcf650.obj",
+"sourceRip": "assets/files/model_yuan5_8_sh_2-dadcf650.obj",
+"verts": 86,
+"tris": 76
+},
+"model_yuan5_8_sh_3-0c270b4f": {
+"file": "meshes/model_yuan5_8_sh_3-0c270b4f.obj",
+"sourceRip": "assets/files/model_yuan5_8_sh_3-0c270b4f.obj",
+"verts": 86,
+"tris": 84
+},
+"model_yuan5_8_sh_4-a46576c7": {
+"file": "meshes/model_yuan5_8_sh_4-a46576c7.obj",
+"sourceRip": "assets/files/model_yuan5_8_sh_4-a46576c7.obj",
+"verts": 101,
+"tris": 92
+},
+"model_yuan5_8_sh_5-c1a921c9": {
+"file": "meshes/model_yuan5_8_sh_5-c1a921c9.obj",
+"sourceRip": "assets/files/model_yuan5_8_sh_5-c1a921c9.obj",
+"verts": 86,
+"tris": 76
+},
+"SM_model_yuan5-7fecf991": {
+"file": "meshes/SM_model_yuan5-7fecf991.obj",
+"sourceRip": "assets/files/SM_model_yuan5-7fecf991.obj",
+"verts": 140,
+"tris": 156
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_1-f7606dca": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_1-f7606dca.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_1-f7606dca.glb",
+"verts": 52,
+"tris": 42
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_2-d7b8a4f1": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_2-d7b8a4f1.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_2-d7b8a4f1.glb",
+"verts": 60,
+"tris": 42
+},
+"Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_3-90eefb02": {
+"file": "meshes/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_3-90eefb02.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube2x2x03_aad43bf1d4c5_sh_3-90eefb02.glb",
+"verts": 76,
+"tris": 56
+},
+"model_yuanzhui2x2_40_sh_1-bf30ea8f": {
+"file": "meshes/model_yuanzhui2x2_40_sh_1-bf30ea8f.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_1-bf30ea8f.obj",
+"verts": 59,
+"tris": 48
+},
+"model_yuanzhui2x2_40_sh_2-bc831732": {
+"file": "meshes/model_yuanzhui2x2_40_sh_2-bc831732.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_2-bc831732.obj",
+"verts": 87,
+"tris": 68
+},
+"model_yuanzhui2x2_40_sh_3-bda59755": {
+"file": "meshes/model_yuanzhui2x2_40_sh_3-bda59755.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_3-bda59755.obj",
+"verts": 50,
+"tris": 36
+},
+"model_yuanzhui2x2_40_sh_4-683ae1fd": {
+"file": "meshes/model_yuanzhui2x2_40_sh_4-683ae1fd.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_4-683ae1fd.obj",
+"verts": 98,
+"tris": 80
+},
+"model_yuanzhui2x2_40_sh_5-e5a80a78": {
+"file": "meshes/model_yuanzhui2x2_40_sh_5-e5a80a78.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_5-e5a80a78.obj",
+"verts": 68,
+"tris": 48
+},
+"model_yuanzhui2x2_40_sh_6-08c58e5f": {
+"file": "meshes/model_yuanzhui2x2_40_sh_6-08c58e5f.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_6-08c58e5f.obj",
+"verts": 48,
+"tris": 42
+},
+"model_yuanzhui2x2_40_sh_7-aa7b7392": {
+"file": "meshes/model_yuanzhui2x2_40_sh_7-aa7b7392.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_7-aa7b7392.obj",
+"verts": 42,
+"tris": 28
+},
+"model_yuanzhui2x2_40_sh_8-9a8ffbab": {
+"file": "meshes/model_yuanzhui2x2_40_sh_8-9a8ffbab.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_8-9a8ffbab.obj",
+"verts": 84,
+"tris": 56
+},
+"model_yuanzhui2x2_40_sh_9-cd76779c": {
+"file": "meshes/model_yuanzhui2x2_40_sh_9-cd76779c.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_9-cd76779c.obj",
+"verts": 80,
+"tris": 68
+},
+"model_yuanzhui2x2_40_sh_10-48009493": {
+"file": "meshes/model_yuanzhui2x2_40_sh_10-48009493.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_10-48009493.obj",
+"verts": 53,
+"tris": 44
+},
+"model_yuanzhui2x2_40_sh_11-7f203d12": {
+"file": "meshes/model_yuanzhui2x2_40_sh_11-7f203d12.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_11-7f203d12.obj",
+"verts": 62,
+"tris": 44
+},
+"model_yuanzhui2x2_40_sh_12-da5c1d17": {
+"file": "meshes/model_yuanzhui2x2_40_sh_12-da5c1d17.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_12-da5c1d17.obj",
+"verts": 54,
+"tris": 36
+},
+"model_yuanzhui2x2_40_sh_13-79734632": {
+"file": "meshes/model_yuanzhui2x2_40_sh_13-79734632.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_13-79734632.obj",
+"verts": 71,
+"tris": 56
+},
+"model_yuanzhui2x2_40_sh_14-8e4c8f29": {
+"file": "meshes/model_yuanzhui2x2_40_sh_14-8e4c8f29.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_14-8e4c8f29.obj",
+"verts": 26,
+"tris": 16
+},
+"model_yuanzhui2x2_40_sh_15-17a88cac": {
+"file": "meshes/model_yuanzhui2x2_40_sh_15-17a88cac.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_15-17a88cac.obj",
+"verts": 88,
+"tris": 56
+},
+"model_yuanzhui2x2_40_sh_16-f9e16b5c": {
+"file": "meshes/model_yuanzhui2x2_40_sh_16-f9e16b5c.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_16-f9e16b5c.obj",
+"verts": 32,
+"tris": 20
+},
+"model_yuanzhui2x2_40_sh_17-59ade1a9": {
+"file": "meshes/model_yuanzhui2x2_40_sh_17-59ade1a9.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_17-59ade1a9.obj",
+"verts": 99,
+"tris": 72
+},
+"model_yuanzhui2x2_40_sh_18-4c6a3b6b": {
+"file": "meshes/model_yuanzhui2x2_40_sh_18-4c6a3b6b.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_18-4c6a3b6b.obj",
+"verts": 50,
+"tris": 32
+},
+"model_yuanzhui2x2_40_sh_19-497e94ce": {
+"file": "meshes/model_yuanzhui2x2_40_sh_19-497e94ce.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_19-497e94ce.obj",
+"verts": 52,
+"tris": 32
+},
+"model_yuanzhui2x2_40_sh_20-30575923": {
+"file": "meshes/model_yuanzhui2x2_40_sh_20-30575923.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_20-30575923.obj",
+"verts": 32,
+"tris": 20
+},
+"model_yuanzhui2x2_40_sh_21-c02709b7": {
+"file": "meshes/model_yuanzhui2x2_40_sh_21-c02709b7.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_21-c02709b7.obj",
+"verts": 94,
+"tris": 72
+},
+"model_yuanzhui2x2_40_sh_22-b5844d11": {
+"file": "meshes/model_yuanzhui2x2_40_sh_22-b5844d11.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_22-b5844d11.obj",
+"verts": 50,
+"tris": 32
+},
+"model_yuanzhui2x2_40_sh_23-59613836": {
+"file": "meshes/model_yuanzhui2x2_40_sh_23-59613836.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_23-59613836.obj",
+"verts": 38,
+"tris": 24
+},
+"model_yuanzhui2x2_40_sh_24-10e1b54f": {
+"file": "meshes/model_yuanzhui2x2_40_sh_24-10e1b54f.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_24-10e1b54f.obj",
+"verts": 32,
+"tris": 20
+},
+"model_yuanzhui2x2_40_sh_25-eb93f8a5": {
+"file": "meshes/model_yuanzhui2x2_40_sh_25-eb93f8a5.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_25-eb93f8a5.obj",
+"verts": 75,
+"tris": 60
+},
+"model_yuanzhui2x2_40_sh_26-0ea697d4": {
+"file": "meshes/model_yuanzhui2x2_40_sh_26-0ea697d4.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_26-0ea697d4.obj",
+"verts": 83,
+"tris": 66
+},
+"model_yuanzhui2x2_40_sh_27-69ad4ec3": {
+"file": "meshes/model_yuanzhui2x2_40_sh_27-69ad4ec3.obj",
+"sourceRip": "assets/files/model_yuanzhui2x2_40_sh_27-69ad4ec3.obj",
+"verts": 72,
+"tris": 44
+},
+"SM_model_yuanzhui2x2-703854e5": {
+"file": "meshes/SM_model_yuanzhui2x2-703854e5.obj",
+"sourceRip": "assets/files/SM_model_yuanzhui2x2-703854e5.obj",
+"verts": 63,
+"tris": 80
+},
+"model_yuan_55_sh_1-83e4a8eb": {
+"file": "meshes/model_yuan_55_sh_1-83e4a8eb.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_1-83e4a8eb.obj",
+"verts": 88,
+"tris": 72
+},
+"model_yuan_55_sh_2-cfc6245a": {
+"file": "meshes/model_yuan_55_sh_2-cfc6245a.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_2-cfc6245a.obj",
+"verts": 20,
+"tris": 12
+},
+"model_yuan_55_sh_3-1aafa533": {
+"file": "meshes/model_yuan_55_sh_3-1aafa533.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_3-1aafa533.obj",
+"verts": 59,
+"tris": 54
+},
+"model_yuan_55_sh_4-5b4bc343": {
+"file": "meshes/model_yuan_55_sh_4-5b4bc343.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_4-5b4bc343.obj",
+"verts": 82,
+"tris": 68
+},
+"model_yuan_55_sh_5-90a714f9": {
+"file": "meshes/model_yuan_55_sh_5-90a714f9.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_5-90a714f9.obj",
+"verts": 60,
+"tris": 44
+},
+"model_yuan_55_sh_6-7cbba27b": {
+"file": "meshes/model_yuan_55_sh_6-7cbba27b.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_6-7cbba27b.obj",
+"verts": 92,
+"tris": 72
+},
+"model_yuan_55_sh_7-208f73d8": {
+"file": "meshes/model_yuan_55_sh_7-208f73d8.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_7-208f73d8.obj",
+"verts": 64,
+"tris": 48
+},
+"model_yuan_55_sh_8-e64768d5": {
+"file": "meshes/model_yuan_55_sh_8-e64768d5.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_8-e64768d5.obj",
+"verts": 74,
+"tris": 56
+},
+"model_yuan_55_sh_9-fbee26be": {
+"file": "meshes/model_yuan_55_sh_9-fbee26be.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_9-fbee26be.obj",
+"verts": 64,
+"tris": 44
+},
+"model_yuan_55_sh_10-176b8c54": {
+"file": "meshes/model_yuan_55_sh_10-176b8c54.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_10-176b8c54.obj",
+"verts": 102,
+"tris": 80
+},
+"model_yuan_55_sh_11-1888e06c": {
+"file": "meshes/model_yuan_55_sh_11-1888e06c.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_11-1888e06c.obj",
+"verts": 75,
+"tris": 62
+},
+"model_yuan_55_sh_12-08d7624d": {
+"file": "meshes/model_yuan_55_sh_12-08d7624d.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_12-08d7624d.obj",
+"verts": 77,
+"tris": 58
+},
+"model_yuan_55_sh_13-4742a54a": {
+"file": "meshes/model_yuan_55_sh_13-4742a54a.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_13-4742a54a.obj",
+"verts": 78,
+"tris": 60
+},
+"model_yuan_55_sh_14-43c28337": {
+"file": "meshes/model_yuan_55_sh_14-43c28337.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_14-43c28337.obj",
+"verts": 31,
+"tris": 22
+},
+"model_yuan_55_sh_15-cf762737": {
+"file": "meshes/model_yuan_55_sh_15-cf762737.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_15-cf762737.obj",
+"verts": 98,
+"tris": 84
+},
+"model_yuan_55_sh_16-6e419fcc": {
+"file": "meshes/model_yuan_55_sh_16-6e419fcc.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_16-6e419fcc.obj",
+"verts": 110,
+"tris": 92
+},
+"model_yuan_55_sh_17-b5d6401d": {
+"file": "meshes/model_yuan_55_sh_17-b5d6401d.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_17-b5d6401d.obj",
+"verts": 128,
+"tris": 112
+},
+"model_yuan_55_sh_18-736e4fc5": {
+"file": "meshes/model_yuan_55_sh_18-736e4fc5.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_18-736e4fc5.obj",
+"verts": 102,
+"tris": 84
+},
+"model_yuan_55_sh_19-c2c58ddb": {
+"file": "meshes/model_yuan_55_sh_19-c2c58ddb.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_19-c2c58ddb.obj",
+"verts": 97,
+"tris": 82
+},
+"model_yuan_55_sh_20-2fa07584": {
+"file": "meshes/model_yuan_55_sh_20-2fa07584.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_20-2fa07584.obj",
+"verts": 109,
+"tris": 90
+},
+"model_yuan_55_sh_21-880e37f8": {
+"file": "meshes/model_yuan_55_sh_21-880e37f8.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_21-880e37f8.obj",
+"verts": 104,
+"tris": 76
+},
+"model_yuan_55_sh_22-b8a90947": {
+"file": "meshes/model_yuan_55_sh_22-b8a90947.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_22-b8a90947.obj",
+"verts": 48,
+"tris": 32
+},
+"model_yuan_55_sh_23-a5054f42": {
+"file": "meshes/model_yuan_55_sh_23-a5054f42.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_23-a5054f42.obj",
+"verts": 66,
+"tris": 48
+},
+"model_yuan_55_sh_24-8bbbb3e3": {
+"file": "meshes/model_yuan_55_sh_24-8bbbb3e3.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_24-8bbbb3e3.obj",
+"verts": 56,
+"tris": 40
+},
+"model_yuan_55_sh_25-d49d9e28": {
+"file": "meshes/model_yuan_55_sh_25-d49d9e28.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_25-d49d9e28.obj",
+"verts": 60,
+"tris": 44
+},
+"model_yuan_55_sh_26-bddbc034": {
+"file": "meshes/model_yuan_55_sh_26-bddbc034.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_26-bddbc034.obj",
+"verts": 61,
+"tris": 46
+},
+"model_yuan_55_sh_27-438fd17d": {
+"file": "meshes/model_yuan_55_sh_27-438fd17d.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_27-438fd17d.obj",
+"verts": 72,
+"tris": 52
+},
+"model_yuan_55_sh_28-47755a45": {
+"file": "meshes/model_yuan_55_sh_28-47755a45.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_28-47755a45.obj",
+"verts": 54,
+"tris": 36
+},
+"model_yuan_55_sh_29-8be29ce4": {
+"file": "meshes/model_yuan_55_sh_29-8be29ce4.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_29-8be29ce4.obj",
+"verts": 68,
+"tris": 52
+},
+"model_yuan_55_sh_30-4ec88d85": {
+"file": "meshes/model_yuan_55_sh_30-4ec88d85.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_30-4ec88d85.obj",
+"verts": 100,
+"tris": 88
+},
+"model_yuan_55_sh_31-d4703e2a": {
+"file": "meshes/model_yuan_55_sh_31-d4703e2a.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_31-d4703e2a.obj",
+"verts": 10,
+"tris": 4
+},
+"model_yuan_55_sh_32-9da24580": {
+"file": "meshes/model_yuan_55_sh_32-9da24580.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_32-9da24580.obj",
+"verts": 98,
+"tris": 80
+},
+"model_yuan_55_sh_33-691cae2e": {
+"file": "meshes/model_yuan_55_sh_33-691cae2e.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_33-691cae2e.obj",
+"verts": 74,
+"tris": 56
+},
+"model_yuan_55_sh_34-26e03b35": {
+"file": "meshes/model_yuan_55_sh_34-26e03b35.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_34-26e03b35.obj",
+"verts": 72,
+"tris": 56
+},
+"model_yuan_55_sh_35-4960936c": {
+"file": "meshes/model_yuan_55_sh_35-4960936c.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_35-4960936c.obj",
+"verts": 87,
+"tris": 66
+},
+"model_yuan_55_sh_36-e14a64fc": {
+"file": "meshes/model_yuan_55_sh_36-e14a64fc.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_36-e14a64fc.obj",
+"verts": 86,
+"tris": 68
+},
+"model_yuan_55_sh_37-2b5a9667": {
+"file": "meshes/model_yuan_55_sh_37-2b5a9667.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_37-2b5a9667.obj",
+"verts": 59,
+"tris": 46
+},
+"model_yuan_55_sh_38-d9476d81": {
+"file": "meshes/model_yuan_55_sh_38-d9476d81.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_38-d9476d81.obj",
+"verts": 52,
+"tris": 44
+},
+"model_yuan_55_sh_39-afd79b05": {
+"file": "meshes/model_yuan_55_sh_39-afd79b05.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_39-afd79b05.obj",
+"verts": 86,
+"tris": 68
+},
+"model_yuan_55_sh_40-67ab29b9": {
+"file": "meshes/model_yuan_55_sh_40-67ab29b9.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_40-67ab29b9.obj",
+"verts": 50,
+"tris": 40
+},
+"model_yuan_55_sh_41-f17ee6bb": {
+"file": "meshes/model_yuan_55_sh_41-f17ee6bb.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_41-f17ee6bb.obj",
+"verts": 32,
+"tris": 20
+},
+"model_yuan_55_sh_42-416bdd83": {
+"file": "meshes/model_yuan_55_sh_42-416bdd83.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_42-416bdd83.obj",
+"verts": 87,
+"tris": 74
+},
+"model_yuan_55_sh_43-c7f0ffb8": {
+"file": "meshes/model_yuan_55_sh_43-c7f0ffb8.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_43-c7f0ffb8.obj",
+"verts": 50,
+"tris": 40
+},
+"model_yuan_55_sh_44-404fe1cb": {
+"file": "meshes/model_yuan_55_sh_44-404fe1cb.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_44-404fe1cb.obj",
+"verts": 85,
+"tris": 74
+},
+"model_yuan_55_sh_45-b0a9c519": {
+"file": "meshes/model_yuan_55_sh_45-b0a9c519.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_45-b0a9c519.obj",
+"verts": 78,
+"tris": 56
+},
+"model_yuan_55_sh_46-6c04cba8": {
+"file": "meshes/model_yuan_55_sh_46-6c04cba8.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_46-6c04cba8.obj",
+"verts": 74,
+"tris": 64
+},
+"model_yuan_55_sh_47-e6babec6": {
+"file": "meshes/model_yuan_55_sh_47-e6babec6.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_47-e6babec6.obj",
+"verts": 37,
+"tris": 25
+},
+"model_yuan_55_sh_48-6c289109": {
+"file": "meshes/model_yuan_55_sh_48-6c289109.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_48-6c289109.obj",
+"verts": 92,
+"tris": 76
+},
+"model_yuan_55_sh_49-5d755a6f": {
+"file": "meshes/model_yuan_55_sh_49-5d755a6f.obj",
+"sourceRip": "assets/files/model_yuan_55_sh_49-5d755a6f.obj",
+"verts": 69,
+"tris": 58
+},
+"model_yuan4_15_sh_1-19b0626e": {
+"file": "meshes/model_yuan4_15_sh_1-19b0626e.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_1-19b0626e.obj",
+"verts": 100,
+"tris": 92
+},
+"model_yuan4_15_sh_2-a0b9e484": {
+"file": "meshes/model_yuan4_15_sh_2-a0b9e484.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_2-a0b9e484.obj",
+"verts": 100,
+"tris": 92
+},
+"model_yuan4_15_sh_3-4f3b5ca9": {
+"file": "meshes/model_yuan4_15_sh_3-4f3b5ca9.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_3-4f3b5ca9.obj",
+"verts": 114,
+"tris": 108
+},
+"model_yuan4_15_sh_4-daaa516e": {
+"file": "meshes/model_yuan4_15_sh_4-daaa516e.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_4-daaa516e.obj",
+"verts": 58,
+"tris": 52
+},
+"model_yuan4_15_sh_5-2975ebf1": {
+"file": "meshes/model_yuan4_15_sh_5-2975ebf1.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_5-2975ebf1.obj",
+"verts": 86,
+"tris": 76
+},
+"model_yuan4_15_sh_6-2c4790b5": {
+"file": "meshes/model_yuan4_15_sh_6-2c4790b5.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_6-2c4790b5.obj",
+"verts": 100,
+"tris": 92
+},
+"model_yuan4_15_sh_7-d62a0dd2": {
+"file": "meshes/model_yuan4_15_sh_7-d62a0dd2.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_7-d62a0dd2.obj",
+"verts": 86,
+"tris": 76
+},
+"model_yuan4_15_sh_8-dabe994a": {
+"file": "meshes/model_yuan4_15_sh_8-dabe994a.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_8-dabe994a.obj",
+"verts": 86,
+"tris": 76
+},
+"model_yuan4_15_sh_9-4905f101": {
+"file": "meshes/model_yuan4_15_sh_9-4905f101.obj",
+"sourceRip": "assets/files/model_yuan4_15_sh_9-4905f101.obj",
+"verts": 86,
+"tris": 84
+},
+"SM_model_yuan4-7b004aa0": {
+"file": "meshes/SM_model_yuan4-7b004aa0.obj",
+"sourceRip": "assets/files/SM_model_yuan4-7b004aa0.obj",
+"verts": 240,
+"tris": 268
+},
+"model_zhuzi_a_3_sh_1-d07759e9": {
+"file": "meshes/model_zhuzi_a_3_sh_1-d07759e9.obj",
+"sourceRip": "assets/files/model_zhuzi_a_3_sh_1-d07759e9.obj",
+"verts": 32,
+"tris": 20
+},
+"model_zhuzi_a_3_sh_2-cb4878fa": {
+"file": "meshes/model_zhuzi_a_3_sh_2-cb4878fa.obj",
+"sourceRip": "assets/files/model_zhuzi_a_3_sh_2-cb4878fa.obj",
+"verts": 40,
+"tris": 28
+},
+"model_zhuzi_a_3_sh_3-31914d0c": {
+"file": "meshes/model_zhuzi_a_3_sh_3-31914d0c.obj",
+"sourceRip": "assets/files/model_zhuzi_a_3_sh_3-31914d0c.obj",
+"verts": 32,
+"tris": 20
+},
+"SM_model_zhuzi-3b56d6a5": {
+"file": "meshes/SM_model_zhuzi-3b56d6a5.obj",
+"sourceRip": "assets/files/SM_model_zhuzi-3b56d6a5.obj",
+"verts": 24,
+"tris": 12
+},
+"model_cube_8_sh_1-dc6d8454": {
+"file": "meshes/model_cube_8_sh_1-dc6d8454.obj",
+"sourceRip": "assets/files/model_cube_8_sh_1-dc6d8454.obj",
+"verts": 30,
+"tris": 18
+},
+"model_cube_8_sh_2-615a82aa": {
+"file": "meshes/model_cube_8_sh_2-615a82aa.obj",
+"sourceRip": "assets/files/model_cube_8_sh_2-615a82aa.obj",
+"verts": 30,
+"tris": 18
+},
+"model_cube_8_sh_3-fc38398d": {
+"file": "meshes/model_cube_8_sh_3-fc38398d.obj",
+"sourceRip": "assets/files/model_cube_8_sh_3-fc38398d.obj",
+"verts": 46,
+"tris": 30
+},
+"model_cube_8_sh_4-f5afc446": {
+"file": "meshes/model_cube_8_sh_4-f5afc446.obj",
+"sourceRip": "assets/files/model_cube_8_sh_4-f5afc446.obj",
+"verts": 38,
+"tris": 24
+},
+"model_cube_8_sh_5-42ef7c73": {
+"file": "meshes/model_cube_8_sh_5-42ef7c73.obj",
+"sourceRip": "assets/files/model_cube_8_sh_5-42ef7c73.obj",
+"verts": 38,
+"tris": 24
+},
+"model_cube_8_sh_6-8b9192ee": {
+"file": "meshes/model_cube_8_sh_6-8b9192ee.obj",
+"sourceRip": "assets/files/model_cube_8_sh_6-8b9192ee.obj",
+"verts": 44,
+"tris": 28
+},
+"model_cube_8_sh_7-9b1e8cf1": {
+"file": "meshes/model_cube_8_sh_7-9b1e8cf1.obj",
+"sourceRip": "assets/files/model_cube_8_sh_7-9b1e8cf1.obj",
+"verts": 28,
+"tris": 16
+},
+"model_cube_8_sh_8-465a712e": {
+"file": "meshes/model_cube_8_sh_8-465a712e.obj",
+"sourceRip": "assets/files/model_cube_8_sh_8-465a712e.obj",
+"verts": 36,
+"tris": 22
+},
+"SM_model_cube-8e40affc": {
+"file": "meshes/SM_model_cube-8e40affc.obj",
+"sourceRip": "assets/files/SM_model_cube-8e40affc.obj",
+"verts": 24,
+"tris": 12
+},
+"model_cube_3_sh_1-d5619e1a": {
+"file": "meshes/model_cube_3_sh_1-d5619e1a.obj",
+"sourceRip": "assets/files/model_cube_3_sh_1-d5619e1a.obj",
+"verts": 30,
+"tris": 18
+},
+"model_cube_3_sh_2-e8368562": {
+"file": "meshes/model_cube_3_sh_2-e8368562.obj",
+"sourceRip": "assets/files/model_cube_3_sh_2-e8368562.obj",
+"verts": 38,
+"tris": 24
+},
+"model_cube_3_sh_3-837904e9": {
+"file": "meshes/model_cube_3_sh_3-837904e9.obj",
+"sourceRip": "assets/files/model_cube_3_sh_3-837904e9.obj",
+"verts": 34,
+"tris": 22
+},
+"SM_model_8bian-821f457b": {
+"file": "meshes/SM_model_8bian-821f457b.obj",
+"sourceRip": "assets/files/SM_model_8bian-821f457b.obj",
+"verts": 97,
+"tris": 108
+},
+"model_8bian_15_sh_1-0fe978b0": {
+"file": "meshes/model_8bian_15_sh_1-0fe978b0.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_1-0fe978b0.obj",
+"verts": 56,
+"tris": 48
+},
+"model_8bian_15_sh_2-856f6eae": {
+"file": "meshes/model_8bian_15_sh_2-856f6eae.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_2-856f6eae.obj",
+"verts": 76,
+"tris": 60
+},
+"model_8bian_15_sh_3-11ee8a41": {
+"file": "meshes/model_8bian_15_sh_3-11ee8a41.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_3-11ee8a41.obj",
+"verts": 64,
+"tris": 52
+},
+"model_8bian_15_sh_4-dfdd5769": {
+"file": "meshes/model_8bian_15_sh_4-dfdd5769.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_4-dfdd5769.obj",
+"verts": 86,
+"tris": 68
+},
+"model_8bian_15_sh_5-4967d796": {
+"file": "meshes/model_8bian_15_sh_5-4967d796.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_5-4967d796.obj",
+"verts": 81,
+"tris": 72
+},
+"model_8bian_15_sh_6-c7a16267": {
+"file": "meshes/model_8bian_15_sh_6-c7a16267.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_6-c7a16267.obj",
+"verts": 83,
+"tris": 68
+},
+"model_8bian_15_sh_7-b3a297fd": {
+"file": "meshes/model_8bian_15_sh_7-b3a297fd.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_7-b3a297fd.obj",
+"verts": 83,
+"tris": 68
+},
+"model_8bian_15_sh_8-3cf7b4fb": {
+"file": "meshes/model_8bian_15_sh_8-3cf7b4fb.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_8-3cf7b4fb.obj",
+"verts": 80,
+"tris": 64
+},
+"model_8bian_15_sh_9-a6746c8a": {
+"file": "meshes/model_8bian_15_sh_9-a6746c8a.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_9-a6746c8a.obj",
+"verts": 32,
+"tris": 20
+},
+"model_8bian_15_sh_10-c34508bc": {
+"file": "meshes/model_8bian_15_sh_10-c34508bc.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_10-c34508bc.obj",
+"verts": 68,
+"tris": 56
+},
+"model_8bian_15_sh_11-85db703e": {
+"file": "meshes/model_8bian_15_sh_11-85db703e.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_11-85db703e.obj",
+"verts": 44,
+"tris": 28
+},
+"model_8bian_15_sh_12-4a80737a": {
+"file": "meshes/model_8bian_15_sh_12-4a80737a.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_12-4a80737a.obj",
+"verts": 66,
+"tris": 56
+},
+"model_8bian_15_sh_13-081250d3": {
+"file": "meshes/model_8bian_15_sh_13-081250d3.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_13-081250d3.obj",
+"verts": 74,
+"tris": 60
+},
+"model_8bian_15_sh_14-04175149": {
+"file": "meshes/model_8bian_15_sh_14-04175149.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_14-04175149.obj",
+"verts": 58,
+"tris": 40
+},
+"model_8bian_15_sh_15-c2e6d982": {
+"file": "meshes/model_8bian_15_sh_15-c2e6d982.obj",
+"sourceRip": "assets/files/model_8bian_15_sh_15-c2e6d982.obj",
+"verts": 40,
+"tris": 24
+},
+"SM_model_8bian3-44689316": {
+"file": "meshes/SM_model_8bian3-44689316.obj",
+"sourceRip": "assets/files/SM_model_8bian3-44689316.obj",
+"verts": 56,
+"tris": 56
+},
+"model_8bian3_8_sh_1-55365ab0": {
+"file": "meshes/model_8bian3_8_sh_1-55365ab0.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_1-55365ab0.obj",
+"verts": 56,
+"tris": 48
+},
+"model_8bian3_8_sh_2-ec49cf6a": {
+"file": "meshes/model_8bian3_8_sh_2-ec49cf6a.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_2-ec49cf6a.obj",
+"verts": 80,
+"tris": 60
+},
+"model_8bian3_8_sh_3-b0eea51a": {
+"file": "meshes/model_8bian3_8_sh_3-b0eea51a.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_3-b0eea51a.obj",
+"verts": 64,
+"tris": 56
+},
+"model_8bian3_8_sh_4-12a65a72": {
+"file": "meshes/model_8bian3_8_sh_4-12a65a72.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_4-12a65a72.obj",
+"verts": 66,
+"tris": 52
+},
+"model_8bian3_8_sh_5-5ead6915": {
+"file": "meshes/model_8bian3_8_sh_5-5ead6915.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_5-5ead6915.obj",
+"verts": 60,
+"tris": 44
+},
+"model_8bian3_8_sh_6-4a5cce38": {
+"file": "meshes/model_8bian3_8_sh_6-4a5cce38.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_6-4a5cce38.obj",
+"verts": 55,
+"tris": 40
+},
+"model_8bian3_8_sh_7-91aebda4": {
+"file": "meshes/model_8bian3_8_sh_7-91aebda4.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_7-91aebda4.obj",
+"verts": 56,
+"tris": 40
+},
+"model_8bian3_8_sh_8-a8b6d3f3": {
+"file": "meshes/model_8bian3_8_sh_8-a8b6d3f3.obj",
+"sourceRip": "assets/files/model_8bian3_8_sh_8-a8b6d3f3.obj",
+"verts": 49,
+"tris": 36
+},
+"SM_model_cube4x1x1-3806d583": {
+"file": "meshes/SM_model_cube4x1x1-3806d583.glb",
+"sourceRip": "assets/files/SM_model_cube4x1x1-3806d583.glb",
+"verts": 64,
+"tris": 44
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-1a01d02f": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-1a01d02f.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-1a01d02f.glb",
+"verts": 69,
+"tris": 52
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-654fdc83": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-654fdc83.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-654fdc83.glb",
+"verts": 69,
+"tris": 52
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-ebd92e74": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-ebd92e74.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-ebd92e74.glb",
+"verts": 74,
+"tris": 60
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-bdfcf60e": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-bdfcf60e.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-bdfcf60e.glb",
+"verts": 75,
+"tris": 56
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-717dbc96": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-717dbc96.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-717dbc96.glb",
+"verts": 71,
+"tris": 53
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-90876681": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-90876681.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-90876681.glb",
+"verts": 52,
+"tris": 40
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_4-fd4e0fef": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_4-fd4e0fef.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_4-fd4e0fef.glb",
+"verts": 74,
+"tris": 53
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_5-9eece08a": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_5-9eece08a.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_5-9eece08a.glb",
+"verts": 68,
+"tris": 52
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_6-b62aff2a": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_6-b62aff2a.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_6-b62aff2a.glb",
+"verts": 86,
+"tris": 68
+},
+"SM_model_cube1x1x1_2-b20b125e": {
+"file": "meshes/SM_model_cube1x1x1_2-b20b125e.glb",
+"sourceRip": "assets/files/SM_model_cube1x1x1_2-b20b125e.glb",
+"verts": 78,
+"tris": 44
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_1-85b99e92": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_1-85b99e92.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_1-85b99e92.glb",
+"verts": 80,
+"tris": 52
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_2-e6645432": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_2-e6645432.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_2-e6645432.glb",
+"verts": 50,
+"tris": 32
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_3-76418813": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_3-76418813.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_3-76418813.glb",
+"verts": 80,
+"tris": 52
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_4-03911c27": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_4-03911c27.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_4-03911c27.glb",
+"verts": 70,
+"tris": 46
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_5-8376c300": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_5-8376c300.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_5-8376c300.glb",
+"verts": 66,
+"tris": 42
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_6-fb10ddfd": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_6-fb10ddfd.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_6-fb10ddfd.glb",
+"verts": 60,
+"tris": 40
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_7-d5d97c5e": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_7-d5d97c5e.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_7-d5d97c5e.glb",
+"verts": 56,
+"tris": 36
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_8-663d2272": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_8-663d2272.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_8-663d2272.glb",
+"verts": 50,
+"tris": 32
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_9-cc5a4146": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_9-cc5a4146.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_9-cc5a4146.glb",
+"verts": 40,
+"tris": 24
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_10-f20f4e45": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_10-f20f4e45.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_10-f20f4e45.glb",
+"verts": 72,
+"tris": 48
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_11-4ee259b5": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_11-4ee259b5.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_11-4ee259b5.glb",
+"verts": 58,
+"tris": 38
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_12-0342308a": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_12-0342308a.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_12-0342308a.glb",
+"verts": 68,
+"tris": 44
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_13-ee1c589f": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_13-ee1c589f.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_13-ee1c589f.glb",
+"verts": 74,
+"tris": 50
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_14-64b6f3d4": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_14-64b6f3d4.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_14-64b6f3d4.glb",
+"verts": 58,
+"tris": 36
+},
+"Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_15-7ca289c6": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_15-7ca289c6.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_d1b90c1d622b_sh_15-7ca289c6.glb",
+"verts": 56,
+"tris": 36
+},
+"SM_model_kuang2x2x03-dbc97262": {
+"file": "meshes/SM_model_kuang2x2x03-dbc97262.glb",
+"sourceRip": "assets/files/SM_model_kuang2x2x03-dbc97262.glb",
+"verts": 144,
+"tris": 128
+},
+"Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_1-df935fba": {
+"file": "meshes/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_1-df935fba.glb",
+"sourceRip": "assets/files/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_1-df935fba.glb",
+"verts": 109,
+"tris": 92
+},
+"Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_2-d10c68ba": {
+"file": "meshes/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_2-d10c68ba.glb",
+"sourceRip": "assets/files/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_2-d10c68ba.glb",
+"verts": 111,
+"tris": 92
+},
+"Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_3-a59ad22e": {
+"file": "meshes/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_3-a59ad22e.glb",
+"sourceRip": "assets/files/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_3-a59ad22e.glb",
+"verts": 111,
+"tris": 92
+},
+"Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_4-db2745e2": {
+"file": "meshes/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_4-db2745e2.glb",
+"sourceRip": "assets/files/Sample_SM_model_kuang2x2x03_ef61c3d49696_sh_4-db2745e2.glb",
+"verts": 109,
+"tris": 92
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_1-1d124481": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_1-1d124481.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_1-1d124481.glb",
+"verts": 58,
+"tris": 46
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_2-a148f324": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_2-a148f324.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_2-a148f324.glb",
+"verts": 48,
+"tris": 36
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_3-899337b2": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_3-899337b2.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_3-899337b2.glb",
+"verts": 66,
+"tris": 48
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_4-df3ad6a9": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_4-df3ad6a9.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_4-df3ad6a9.glb",
+"verts": 80,
+"tris": 52
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_5-092572c0": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_5-092572c0.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_5-092572c0.glb",
+"verts": 48,
+"tris": 32
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_6-516a83f5": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_6-516a83f5.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_6-516a83f5.glb",
+"verts": 58,
+"tris": 46
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_7-a35502b3": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_7-a35502b3.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_7-a35502b3.glb",
+"verts": 62,
+"tris": 42
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_8-2b7373ea": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_8-2b7373ea.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_8-2b7373ea.glb",
+"verts": 78,
+"tris": 56
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_9-0768ffcc": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_9-0768ffcc.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_9-0768ffcc.glb",
+"verts": 60,
+"tris": 42
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_10-5d349a3e": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_10-5d349a3e.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_10-5d349a3e.glb",
+"verts": 62,
+"tris": 44
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_11-bfaa253d": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_11-bfaa253d.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_11-bfaa253d.glb",
+"verts": 62,
+"tris": 40
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_12-4a66a8ac": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_12-4a66a8ac.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_12-4a66a8ac.glb",
+"verts": 64,
+"tris": 44
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_13-393d6d6f": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_13-393d6d6f.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_13-393d6d6f.glb",
+"verts": 72,
+"tris": 52
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_14-a9a2aff3": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_14-a9a2aff3.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_14-a9a2aff3.glb",
+"verts": 98,
+"tris": 68
+},
+"Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_15-65a81055": {
+"file": "meshes/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_15-65a81055.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_91bcd3a7a56a_sh_15-65a81055.glb",
+"verts": 82,
+"tris": 52
+},
+"SM_model_cube4x4x03-bc5be549": {
+"file": "meshes/SM_model_cube4x4x03-bc5be549.glb",
+"sourceRip": "assets/files/SM_model_cube4x4x03-bc5be549.glb",
+"verts": 124,
+"tris": 80
+},
+"SM_model_zhuan06x03x03_2-f7b9110e": {
+"file": "meshes/SM_model_zhuan06x03x03_2-f7b9110e.glb",
+"sourceRip": "assets/files/SM_model_zhuan06x03x03_2-f7b9110e.glb",
+"verts": 38,
+"tris": 44
+},
+"Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_1-269cd265": {
+"file": "meshes/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_1-269cd265.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_1-269cd265.glb",
+"verts": 70,
+"tris": 56
+},
+"Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_2-a0868a37": {
+"file": "meshes/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_2-a0868a37.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_2-a0868a37.glb",
+"verts": 88,
+"tris": 64
+},
+"Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_3-7f3de485": {
+"file": "meshes/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_3-7f3de485.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_3-7f3de485.glb",
+"verts": 60,
+"tris": 42
+},
+"Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_4-ac8bc9f4": {
+"file": "meshes/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_4-ac8bc9f4.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_4-ac8bc9f4.glb",
+"verts": 102,
+"tris": 74
+},
+"Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_5-1aaf39ca": {
+"file": "meshes/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_5-1aaf39ca.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_5-1aaf39ca.glb",
+"verts": 100,
+"tris": 66
+},
+"Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_6-91b0dbd6": {
+"file": "meshes/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_6-91b0dbd6.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x4x03_1d716afe2ae2_sh_6-91b0dbd6.glb",
+"verts": 78,
+"tris": 58
+},
+"SM_model_cube2x1-0c2eb2cc": {
+"file": "meshes/SM_model_cube2x1-0c2eb2cc.obj",
+"sourceRip": "assets/files/SM_model_cube2x1-0c2eb2cc.obj",
+"verts": 24,
+"tris": 12
+},
+"Sample_SM_model_cube2x1_388072eadf31_sh_1-a6a0a744": {
+"file": "meshes/Sample_SM_model_cube2x1_388072eadf31_sh_1-a6a0a744.obj",
+"sourceRip": "assets/files/Sample_SM_model_cube2x1_388072eadf31_sh_1-a6a0a744.obj",
+"verts": 30,
+"tris": 18
+},
+"Sample_SM_model_cube2x1_388072eadf31_sh_2-b325750e": {
+"file": "meshes/Sample_SM_model_cube2x1_388072eadf31_sh_2-b325750e.obj",
+"sourceRip": "assets/files/Sample_SM_model_cube2x1_388072eadf31_sh_2-b325750e.obj",
+"verts": 38,
+"tris": 24
+},
+"Sample_SM_model_cube2x1_388072eadf31_sh_3-d2912793": {
+"file": "meshes/Sample_SM_model_cube2x1_388072eadf31_sh_3-d2912793.obj",
+"sourceRip": "assets/files/Sample_SM_model_cube2x1_388072eadf31_sh_3-d2912793.obj",
+"verts": 40,
+"tris": 26
+},
+"Sample_SM_model_cube2x1_388072eadf31_sh_4-96a80f5f": {
+"file": "meshes/Sample_SM_model_cube2x1_388072eadf31_sh_4-96a80f5f.obj",
+"sourceRip": "assets/files/Sample_SM_model_cube2x1_388072eadf31_sh_4-96a80f5f.obj",
+"verts": 32,
+"tris": 20
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-d3df1060": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-d3df1060.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_1-d3df1060.glb",
+"verts": 54,
+"tris": 36
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-ed458514": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-ed458514.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_2-ed458514.glb",
+"verts": 49,
+"tris": 34
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-a74e4670": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-a74e4670.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_3-a74e4670.glb",
+"verts": 64,
+"tris": 48
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_4-614cf576": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_4-614cf576.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_4-614cf576.glb",
+"verts": 49,
+"tris": 34
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_5-4872756c": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_5-4872756c.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_5-4872756c.glb",
+"verts": 22,
+"tris": 12
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_6-024a9bf9": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_6-024a9bf9.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_6-024a9bf9.glb",
+"verts": 71,
+"tris": 50
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_7-afd43a2e": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_7-afd43a2e.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_7-afd43a2e.glb",
+"verts": 71,
+"tris": 52
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_8-431a7a29": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_8-431a7a29.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_8-431a7a29.glb",
+"verts": 66,
+"tris": 46
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_9-6f266de6": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_9-6f266de6.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_9-6f266de6.glb",
+"verts": 78,
+"tris": 56
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_10-28bffbb5": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_10-28bffbb5.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_10-28bffbb5.glb",
+"verts": 46,
+"tris": 32
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_11-e03ed3de": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_11-e03ed3de.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_11-e03ed3de.glb",
+"verts": 66,
+"tris": 48
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_12-b99c8b8b": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_12-b99c8b8b.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_12-b99c8b8b.glb",
+"verts": 86,
+"tris": 64
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_13-2d2e3bcf": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_13-2d2e3bcf.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_13-2d2e3bcf.glb",
+"verts": 60,
+"tris": 44
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_14-104d43b1": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_14-104d43b1.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_14-104d43b1.glb",
+"verts": 66,
+"tris": 48
+},
+"Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_15-49f74955": {
+"file": "meshes/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_15-49f74955.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube4x1x1_bb5c07c6fc16_sh_15-49f74955.glb",
+"verts": 52,
+"tris": 36
+},
+"model_cube2x1_6_sh_1-9e295b0f": {
+"file": "meshes/model_cube2x1_6_sh_1-9e295b0f.obj",
+"sourceRip": "assets/files/model_cube2x1_6_sh_1-9e295b0f.obj",
+"verts": 52,
+"tris": 44
+},
+"model_cube2x1_6_sh_2-fdf7c423": {
+"file": "meshes/model_cube2x1_6_sh_2-fdf7c423.obj",
+"sourceRip": "assets/files/model_cube2x1_6_sh_2-fdf7c423.obj",
+"verts": 60,
+"tris": 56
+},
+"model_cube2x1_6_sh_3-173b7268": {
+"file": "meshes/model_cube2x1_6_sh_3-173b7268.obj",
+"sourceRip": "assets/files/model_cube2x1_6_sh_3-173b7268.obj",
+"verts": 46,
+"tris": 36
+},
+"model_cube2x1_6_sh_4-0a45c190": {
+"file": "meshes/model_cube2x1_6_sh_4-0a45c190.obj",
+"sourceRip": "assets/files/model_cube2x1_6_sh_4-0a45c190.obj",
+"verts": 50,
+"tris": 40
+},
+"model_cube2x1_6_sh_5-f136a514": {
+"file": "meshes/model_cube2x1_6_sh_5-f136a514.obj",
+"sourceRip": "assets/files/model_cube2x1_6_sh_5-f136a514.obj",
+"verts": 56,
+"tris": 44
+},
+"model_cube2x1_6_sh_6-97c1423f": {
+"file": "meshes/model_cube2x1_6_sh_6-97c1423f.obj",
+"sourceRip": "assets/files/model_cube2x1_6_sh_6-97c1423f.obj",
+"verts": 62,
+"tris": 52
+},
+"SM_model_cube2x1_2-b03f786d": {
+"file": "meshes/SM_model_cube2x1_2-b03f786d.obj",
+"sourceRip": "assets/files/SM_model_cube2x1_2-b03f786d.obj",
+"verts": 40,
+"tris": 44
+},
+"model_yuan2_8_sh_1-64338eb1": {
+"file": "meshes/model_yuan2_8_sh_1-64338eb1.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_1-64338eb1.obj",
+"verts": 76,
+"tris": 64
+},
+"model_yuan2_8_sh_2-6a4686ee": {
+"file": "meshes/model_yuan2_8_sh_2-6a4686ee.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_2-6a4686ee.obj",
+"verts": 64,
+"tris": 56
+},
+"model_yuan2_8_sh_3-54012214": {
+"file": "meshes/model_yuan2_8_sh_3-54012214.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_3-54012214.obj",
+"verts": 79,
+"tris": 74
+},
+"model_yuan2_8_sh_4-16201381": {
+"file": "meshes/model_yuan2_8_sh_4-16201381.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_4-16201381.obj",
+"verts": 89,
+"tris": 82
+},
+"model_yuan2_8_sh_5-a456f341": {
+"file": "meshes/model_yuan2_8_sh_5-a456f341.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_5-a456f341.obj",
+"verts": 118,
+"tris": 104
+},
+"model_yuan2_8_sh_6-60dc374c": {
+"file": "meshes/model_yuan2_8_sh_6-60dc374c.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_6-60dc374c.obj",
+"verts": 78,
+"tris": 68
+},
+"model_yuan2_8_sh_7-ec026d6b": {
+"file": "meshes/model_yuan2_8_sh_7-ec026d6b.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_7-ec026d6b.obj",
+"verts": 98,
+"tris": 84
+},
+"model_yuan2_8_sh_8-927c6e60": {
+"file": "meshes/model_yuan2_8_sh_8-927c6e60.obj",
+"sourceRip": "assets/files/model_yuan2_8_sh_8-927c6e60.obj",
+"verts": 72,
+"tris": 64
+},
+"SM_model_yuan2-ca93fc4a": {
+"file": "meshes/SM_model_yuan2-ca93fc4a.obj",
+"sourceRip": "assets/files/SM_model_yuan2-ca93fc4a.obj",
+"verts": 122,
+"tris": 140
+},
+"lou_louti_7_sh_1-a7996cb0": {
+"file": "meshes/lou_louti_7_sh_1-a7996cb0.obj",
+"sourceRip": "assets/files/lou_louti_7_sh_1-a7996cb0.obj",
+"verts": 146,
+"tris": 106
+},
+"lou_louti_7_sh_2-b99af013": {
+"file": "meshes/lou_louti_7_sh_2-b99af013.obj",
+"sourceRip": "assets/files/lou_louti_7_sh_2-b99af013.obj",
+"verts": 188,
+"tris": 138
+},
+"lou_louti_7_sh_3-a87d7ce0": {
+"file": "meshes/lou_louti_7_sh_3-a87d7ce0.obj",
+"sourceRip": "assets/files/lou_louti_7_sh_3-a87d7ce0.obj",
+"verts": 166,
+"tris": 120
+},
+"lou_louti_7_sh_4-bf4d9222": {
+"file": "meshes/lou_louti_7_sh_4-bf4d9222.obj",
+"sourceRip": "assets/files/lou_louti_7_sh_4-bf4d9222.obj",
+"verts": 164,
+"tris": 120
+},
+"SM_lou_louti-a1c8fce9": {
+"file": "meshes/SM_lou_louti-a1c8fce9.obj",
+"sourceRip": "assets/files/SM_lou_louti-a1c8fce9.obj",
+"verts": 208,
+"tris": 136
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_1-2a8f7b92": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_1-2a8f7b92.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_1-2a8f7b92.obj",
+"verts": 68,
+"tris": 56
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_2-32f8efe2": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_2-32f8efe2.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_2-32f8efe2.obj",
+"verts": 68,
+"tris": 56
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_3-30652061": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_3-30652061.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_3-30652061.obj",
+"verts": 54,
+"tris": 44
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_4-089a2e91": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_4-089a2e91.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_4-089a2e91.obj",
+"verts": 54,
+"tris": 40
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_5-54a5ce8a": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_5-54a5ce8a.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_5-54a5ce8a.obj",
+"verts": 50,
+"tris": 32
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_6-efea6ad3": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_6-efea6ad3.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_6-efea6ad3.obj",
+"verts": 62,
+"tris": 44
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_7-1d645ea3": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_7-1d645ea3.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_7-1d645ea3.obj",
+"verts": 68,
+"tris": 54
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_8-63b3719b": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_8-63b3719b.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_8-63b3719b.obj",
+"verts": 58,
+"tris": 50
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_9-48cca552": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_9-48cca552.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_9-48cca552.obj",
+"verts": 64,
+"tris": 52
+},
+"Sample_SM_model_8bian2_d7747b5a9a9e_sh_10-809aa152": {
+"file": "meshes/Sample_SM_model_8bian2_d7747b5a9a9e_sh_10-809aa152.obj",
+"sourceRip": "assets/files/Sample_SM_model_8bian2_d7747b5a9a9e_sh_10-809aa152.obj",
+"verts": 78,
+"tris": 60
+},
+"SM_model_8bian2-d4788a89": {
+"file": "meshes/SM_model_8bian2-d4788a89.obj",
+"sourceRip": "assets/files/SM_model_8bian2-d4788a89.obj",
+"verts": 64,
+"tris": 68
+},
+"model_zhuzhi2_4_sh_1-169e817e": {
+"file": "meshes/model_zhuzhi2_4_sh_1-169e817e.obj",
+"sourceRip": "assets/files/model_zhuzhi2_4_sh_1-169e817e.obj",
+"verts": 123,
+"tris": 118
+},
+"model_zhuzhi2_4_sh_2-0efca9b0": {
+"file": "meshes/model_zhuzhi2_4_sh_2-0efca9b0.obj",
+"sourceRip": "assets/files/model_zhuzhi2_4_sh_2-0efca9b0.obj",
+"verts": 162,
+"tris": 156
+},
+"model_zhuzhi2_4_sh_3-7633266e": {
+"file": "meshes/model_zhuzhi2_4_sh_3-7633266e.obj",
+"sourceRip": "assets/files/model_zhuzhi2_4_sh_3-7633266e.obj",
+"verts": 123,
+"tris": 118
+},
+"model_zhuzhi2_4_sh_4-7bc082df": {
+"file": "meshes/model_zhuzhi2_4_sh_4-7bc082df.obj",
+"sourceRip": "assets/files/model_zhuzhi2_4_sh_4-7bc082df.obj",
+"verts": 162,
+"tris": 156
+},
+"SM_model_zhuzhi2_2-66124663": {
+"file": "meshes/SM_model_zhuzhi2_2-66124663.obj",
+"sourceRip": "assets/files/SM_model_zhuzhi2_2-66124663.obj",
+"verts": 84,
+"tris": 80
+},
+"GangLan-1a81341a": {
+"file": "meshes/GangLan-1a81341a.obj",
+"sourceRip": "assets/files/GangLan-1a81341a.obj",
+"verts": 69,
+"tris": 46
+},
+"cube2x2x03_45_sh_1-830eef77": {
+"file": "meshes/cube2x2x03_45_sh_1-830eef77.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_1-830eef77.glb",
+"verts": 66,
+"tris": 46
+},
+"cube2x2x03_45_sh_2-01f1494a": {
+"file": "meshes/cube2x2x03_45_sh_2-01f1494a.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_2-01f1494a.glb",
+"verts": 36,
+"tris": 20
+},
+"cube2x2x03_45_sh_3-d800e129": {
+"file": "meshes/cube2x2x03_45_sh_3-d800e129.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_3-d800e129.glb",
+"verts": 66,
+"tris": 48
+},
+"cube2x2x03_45_sh_4-56b3c2b2": {
+"file": "meshes/cube2x2x03_45_sh_4-56b3c2b2.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_4-56b3c2b2.glb",
+"verts": 52,
+"tris": 32
+},
+"cube2x2x03_45_sh_5-9817420d": {
+"file": "meshes/cube2x2x03_45_sh_5-9817420d.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_5-9817420d.glb",
+"verts": 52,
+"tris": 32
+},
+"cube2x2x03_45_sh_6-b3408fc7": {
+"file": "meshes/cube2x2x03_45_sh_6-b3408fc7.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_6-b3408fc7.glb",
+"verts": 60,
+"tris": 36
+},
+"cube2x2x03_45_sh_7-92b475ad": {
+"file": "meshes/cube2x2x03_45_sh_7-92b475ad.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_7-92b475ad.glb",
+"verts": 64,
+"tris": 50
+},
+"cube2x2x03_45_sh_8-bd31c7c0": {
+"file": "meshes/cube2x2x03_45_sh_8-bd31c7c0.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_8-bd31c7c0.glb",
+"verts": 54,
+"tris": 36
+},
+"cube2x2x03_45_sh_9-a7f4ed7c": {
+"file": "meshes/cube2x2x03_45_sh_9-a7f4ed7c.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_9-a7f4ed7c.glb",
+"verts": 40,
+"tris": 24
+},
+"cube2x2x03_45_sh_10-ca140ac0": {
+"file": "meshes/cube2x2x03_45_sh_10-ca140ac0.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_10-ca140ac0.glb",
+"verts": 68,
+"tris": 48
+},
+"cube2x2x03_45_sh_11-d1982b99": {
+"file": "meshes/cube2x2x03_45_sh_11-d1982b99.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_11-d1982b99.glb",
+"verts": 46,
+"tris": 28
+},
+"cube2x2x03_45_sh_12-04e0052a": {
+"file": "meshes/cube2x2x03_45_sh_12-04e0052a.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_12-04e0052a.glb",
+"verts": 72,
+"tris": 48
+},
+"cube2x2x03_45_sh_13-1003c6fd": {
+"file": "meshes/cube2x2x03_45_sh_13-1003c6fd.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_13-1003c6fd.glb",
+"verts": 56,
+"tris": 40
+},
+"cube2x2x03_45_sh_14-b0a08ba2": {
+"file": "meshes/cube2x2x03_45_sh_14-b0a08ba2.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_14-b0a08ba2.glb",
+"verts": 66,
+"tris": 44
+},
+"cube2x2x03_45_sh_15-9994c544": {
+"file": "meshes/cube2x2x03_45_sh_15-9994c544.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_15-9994c544.glb",
+"verts": 30,
+"tris": 16
+},
+"cube2x2x03_45_sh_16-9765e816": {
+"file": "meshes/cube2x2x03_45_sh_16-9765e816.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_16-9765e816.glb",
+"verts": 40,
+"tris": 24
+},
+"cube2x2x03_45_sh_17-00868d8a": {
+"file": "meshes/cube2x2x03_45_sh_17-00868d8a.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_17-00868d8a.glb",
+"verts": 60,
+"tris": 40
+},
+"cube2x2x03_45_sh_18-1eb86995": {
+"file": "meshes/cube2x2x03_45_sh_18-1eb86995.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_18-1eb86995.glb",
+"verts": 58,
+"tris": 36
+},
+"cube2x2x03_45_sh_19-88c57cce": {
+"file": "meshes/cube2x2x03_45_sh_19-88c57cce.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_19-88c57cce.glb",
+"verts": 54,
+"tris": 32
+},
+"cube2x2x03_45_sh_20-bdab60ac": {
+"file": "meshes/cube2x2x03_45_sh_20-bdab60ac.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_20-bdab60ac.glb",
+"verts": 50,
+"tris": 36
+},
+"cube2x2x03_45_sh_21-345e57d8": {
+"file": "meshes/cube2x2x03_45_sh_21-345e57d8.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_21-345e57d8.glb",
+"verts": 54,
+"tris": 42
+},
+"cube2x2x03_45_sh_22-d262adc2": {
+"file": "meshes/cube2x2x03_45_sh_22-d262adc2.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_22-d262adc2.glb",
+"verts": 62,
+"tris": 40
+},
+"cube2x2x03_45_sh_23-82bde3ca": {
+"file": "meshes/cube2x2x03_45_sh_23-82bde3ca.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_23-82bde3ca.glb",
+"verts": 46,
+"tris": 28
+},
+"cube2x2x03_45_sh_24-1b8e2b4c": {
+"file": "meshes/cube2x2x03_45_sh_24-1b8e2b4c.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_24-1b8e2b4c.glb",
+"verts": 42,
+"tris": 24
+},
+"cube2x2x03_45_sh_25-9b2f7fb1": {
+"file": "meshes/cube2x2x03_45_sh_25-9b2f7fb1.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_25-9b2f7fb1.glb",
+"verts": 46,
+"tris": 28
+},
+"cube2x2x03_45_sh_26-8f9dbfb9": {
+"file": "meshes/cube2x2x03_45_sh_26-8f9dbfb9.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_26-8f9dbfb9.glb",
+"verts": 56,
+"tris": 40
+},
+"cube2x2x03_45_sh_27-ecc71620": {
+"file": "meshes/cube2x2x03_45_sh_27-ecc71620.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_27-ecc71620.glb",
+"verts": 40,
+"tris": 24
+},
+"cube2x2x03_45_sh_28-0d09c0f4": {
+"file": "meshes/cube2x2x03_45_sh_28-0d09c0f4.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_28-0d09c0f4.glb",
+"verts": 34,
+"tris": 20
+},
+"cube2x2x03_45_sh_29-e7967ed0": {
+"file": "meshes/cube2x2x03_45_sh_29-e7967ed0.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_29-e7967ed0.glb",
+"verts": 64,
+"tris": 40
+},
+"cube2x2x03_45_sh_30-d0de0e94": {
+"file": "meshes/cube2x2x03_45_sh_30-d0de0e94.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_30-d0de0e94.glb",
+"verts": 62,
+"tris": 40
+},
+"cube2x2x03_45_sh_31-880b8712": {
+"file": "meshes/cube2x2x03_45_sh_31-880b8712.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_31-880b8712.glb",
+"verts": 40,
+"tris": 24
+},
+"cube2x2x03_45_sh_32-2e9e0068": {
+"file": "meshes/cube2x2x03_45_sh_32-2e9e0068.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_32-2e9e0068.glb",
+"verts": 74,
+"tris": 56
+},
+"cube2x2x03_45_sh_33-3b274278": {
+"file": "meshes/cube2x2x03_45_sh_33-3b274278.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_33-3b274278.glb",
+"verts": 44,
+"tris": 28
+},
+"cube2x2x03_45_sh_34-4dccdfe3": {
+"file": "meshes/cube2x2x03_45_sh_34-4dccdfe3.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_34-4dccdfe3.glb",
+"verts": 56,
+"tris": 36
+},
+"cube2x2x03_45_sh_35-fb861e7d": {
+"file": "meshes/cube2x2x03_45_sh_35-fb861e7d.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_35-fb861e7d.glb",
+"verts": 66,
+"tris": 44
+},
+"cube2x2x03_45_sh_36-e820c783": {
+"file": "meshes/cube2x2x03_45_sh_36-e820c783.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_36-e820c783.glb",
+"verts": 64,
+"tris": 44
+},
+"cube2x2x03_45_sh_37-fd3fd94a": {
+"file": "meshes/cube2x2x03_45_sh_37-fd3fd94a.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_37-fd3fd94a.glb",
+"verts": 70,
+"tris": 48
+},
+"cube2x2x03_45_sh_38-7bf30e6a": {
+"file": "meshes/cube2x2x03_45_sh_38-7bf30e6a.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_38-7bf30e6a.glb",
+"verts": 48,
+"tris": 28
+},
+"cube2x2x03_45_sh_39-8aa573fc": {
+"file": "meshes/cube2x2x03_45_sh_39-8aa573fc.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_39-8aa573fc.glb",
+"verts": 66,
+"tris": 44
+},
+"cube2x2x03_45_sh_40-728ba3e7": {
+"file": "meshes/cube2x2x03_45_sh_40-728ba3e7.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_40-728ba3e7.glb",
+"verts": 42,
+"tris": 24
+},
+"cube2x2x03_45_sh_41-2243098e": {
+"file": "meshes/cube2x2x03_45_sh_41-2243098e.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_41-2243098e.glb",
+"verts": 66,
+"tris": 44
+},
+"cube2x2x03_45_sh_42-d28b469c": {
+"file": "meshes/cube2x2x03_45_sh_42-d28b469c.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_42-d28b469c.glb",
+"verts": 48,
+"tris": 28
+},
+"cube2x2x03_45_sh_43-c92093df": {
+"file": "meshes/cube2x2x03_45_sh_43-c92093df.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_43-c92093df.glb",
+"verts": 36,
+"tris": 20
+},
+"cube2x2x03_45_sh_44-744ba097": {
+"file": "meshes/cube2x2x03_45_sh_44-744ba097.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_44-744ba097.glb",
+"verts": 61,
+"tris": 39
+},
+"cube2x2x03_45_sh_45-5ff53024": {
+"file": "meshes/cube2x2x03_45_sh_45-5ff53024.glb",
+"sourceRip": "assets/files/cube2x2x03_45_sh_45-5ff53024.glb",
+"verts": 74,
+"tris": 48
+},
+"Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_1-fdf56720": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_1-fdf56720.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_1-fdf56720.glb",
+"verts": 50,
+"tris": 32
+},
+"Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_2-033b4a13": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_2-033b4a13.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_2-033b4a13.glb",
+"verts": 70,
+"tris": 48
+},
+"Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_3-4fc46164": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_3-4fc46164.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_3-4fc46164.glb",
+"verts": 60,
+"tris": 40
+},
+"Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_4-81979db3": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_4-81979db3.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_4-81979db3.glb",
+"verts": 90,
+"tris": 60
+},
+"Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_5-f71a43f2": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_5-f71a43f2.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_5-f71a43f2.glb",
+"verts": 54,
+"tris": 34
+},
+"Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_6-e3bc12a2": {
+"file": "meshes/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_6-e3bc12a2.glb",
+"sourceRip": "assets/files/Sample_SM_model_cube1x1x1_2_ab8d87016e38_sh_6-e3bc12a2.glb",
+"verts": 76,
+"tris": 50
+},
+"model_kuang_7_sh_1-7b4452c1": {
+"file": "meshes/model_kuang_7_sh_1-7b4452c1.obj",
+"sourceRip": "assets/files/model_kuang_7_sh_1-7b4452c1.obj",
+"verts": 52,
+"tris": 36
+},
+"model_kuang_7_sh_2-63e41b09": {
+"file": "meshes/model_kuang_7_sh_2-63e41b09.obj",
+"sourceRip": "assets/files/model_kuang_7_sh_2-63e41b09.obj",
+"verts": 52,
+"tris": 36
+},
+"model_kuang_7_sh_3-12d6066d": {
+"file": "meshes/model_kuang_7_sh_3-12d6066d.obj",
+"sourceRip": "assets/files/model_kuang_7_sh_3-12d6066d.obj",
+"verts": 64,
+"tris": 44
+},
+"model_kuang_7_sh_4-4fb4fb54": {
+"file": "meshes/model_kuang_7_sh_4-4fb4fb54.obj",
+"sourceRip": "assets/files/model_kuang_7_sh_4-4fb4fb54.obj",
+"verts": 40,
+"tris": 28
+},
+"model_kuang_7_sh_5-85370505": {
+"file": "meshes/model_kuang_7_sh_5-85370505.obj",
+"sourceRip": "assets/files/model_kuang_7_sh_5-85370505.obj",
+"verts": 52,
+"tris": 36
+},
+"model_kuang_7_sh_6-c5dba958": {
+"file": "meshes/model_kuang_7_sh_6-c5dba958.obj",
+"sourceRip": "assets/files/model_kuang_7_sh_6-c5dba958.obj",
+"verts": 40,
+"tris": 24
+},
+"model_kuang_7_sh_7-3ea6d3f5": {
+"file": "meshes/model_kuang_7_sh_7-3ea6d3f5.obj",
+"sourceRip": "assets/files/model_kuang_7_sh_7-3ea6d3f5.obj",
+"verts": 58,
+"tris": 40
+},
+"model_cube2x1_2_17_sh_1-0d095540": {
+"file": "meshes/model_cube2x1_2_17_sh_1-0d095540.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_1-0d095540.obj",
+"verts": 48,
+"tris": 42
+},
+"model_cube2x1_2_17_sh_2-b54c54b4": {
+"file": "meshes/model_cube2x1_2_17_sh_2-b54c54b4.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_2-b54c54b4.obj",
+"verts": 42,
+"tris": 32
+},
+"model_cube2x1_2_17_sh_3-4dbecf54": {
+"file": "meshes/model_cube2x1_2_17_sh_3-4dbecf54.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_3-4dbecf54.obj",
+"verts": 54,
+"tris": 46
+},
+"model_cube2x1_2_17_sh_4-09a00606": {
+"file": "meshes/model_cube2x1_2_17_sh_4-09a00606.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_4-09a00606.obj",
+"verts": 48,
+"tris": 32
+},
+"model_cube2x1_2_17_sh_5-29f14985": {
+"file": "meshes/model_cube2x1_2_17_sh_5-29f14985.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_5-29f14985.obj",
+"verts": 52,
+"tris": 40
+},
+"model_cube2x1_2_17_sh_6-7fae2007": {
+"file": "meshes/model_cube2x1_2_17_sh_6-7fae2007.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_6-7fae2007.obj",
+"verts": 50,
+"tris": 36
+},
+"model_cube2x1_2_17_sh_7-4b2b6a98": {
+"file": "meshes/model_cube2x1_2_17_sh_7-4b2b6a98.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_7-4b2b6a98.obj",
+"verts": 60,
+"tris": 44
+},
+"model_cube2x1_2_17_sh_8-45c8e6a6": {
+"file": "meshes/model_cube2x1_2_17_sh_8-45c8e6a6.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_8-45c8e6a6.obj",
+"verts": 54,
+"tris": 46
+},
+"model_cube2x1_2_17_sh_9-2e534c8b": {
+"file": "meshes/model_cube2x1_2_17_sh_9-2e534c8b.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_9-2e534c8b.obj",
+"verts": 76,
+"tris": 56
+},
+"model_cube2x1_2_17_sh_10-6c5dc974": {
+"file": "meshes/model_cube2x1_2_17_sh_10-6c5dc974.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_10-6c5dc974.obj",
+"verts": 70,
+"tris": 52
+},
+"model_cube2x1_2_17_sh_11-eaaf65ef": {
+"file": "meshes/model_cube2x1_2_17_sh_11-eaaf65ef.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_11-eaaf65ef.obj",
+"verts": 38,
+"tris": 24
+},
+"model_cube2x1_2_17_sh_12-e70c9c68": {
+"file": "meshes/model_cube2x1_2_17_sh_12-e70c9c68.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_12-e70c9c68.obj",
+"verts": 60,
+"tris": 44
+},
+"model_cube2x1_2_17_sh_13-a8c0fab8": {
+"file": "meshes/model_cube2x1_2_17_sh_13-a8c0fab8.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_13-a8c0fab8.obj",
+"verts": 54,
+"tris": 40
+},
+"model_cube2x1_2_17_sh_14-9cb3d83a": {
+"file": "meshes/model_cube2x1_2_17_sh_14-9cb3d83a.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_14-9cb3d83a.obj",
+"verts": 60,
+"tris": 50
+},
+"model_cube2x1_2_17_sh_15-14c1857f": {
+"file": "meshes/model_cube2x1_2_17_sh_15-14c1857f.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_15-14c1857f.obj",
+"verts": 46,
+"tris": 28
+},
+"model_cube2x1_2_17_sh_16-194a7089": {
+"file": "meshes/model_cube2x1_2_17_sh_16-194a7089.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_16-194a7089.obj",
+"verts": 48,
+"tris": 32
+},
+"model_cube2x1_2_17_sh_17-994957f9": {
+"file": "meshes/model_cube2x1_2_17_sh_17-994957f9.obj",
+"sourceRip": "assets/files/model_cube2x1_2_17_sh_17-994957f9.obj",
+"verts": 28,
+"tris": 16
+},
+"model_cube2x1_16_sh_1-c60978fc": {
+"file": "meshes/model_cube2x1_16_sh_1-c60978fc.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_1-c60978fc.obj",
+"verts": 30,
+"tris": 18
+},
+"model_cube2x1_16_sh_2-118351e9": {
+"file": "meshes/model_cube2x1_16_sh_2-118351e9.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_2-118351e9.obj",
+"verts": 50,
+"tris": 32
+},
+"model_cube2x1_16_sh_3-89a6acc7": {
+"file": "meshes/model_cube2x1_16_sh_3-89a6acc7.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_3-89a6acc7.obj",
+"verts": 40,
+"tris": 24
+},
+"model_cube2x1_16_sh_4-b85a63e0": {
+"file": "meshes/model_cube2x1_16_sh_4-b85a63e0.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_4-b85a63e0.obj",
+"verts": 34,
+"tris": 20
+},
+"model_cube2x1_16_sh_5-d8cd30ed": {
+"file": "meshes/model_cube2x1_16_sh_5-d8cd30ed.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_5-d8cd30ed.obj",
+"verts": 50,
+"tris": 32
+},
+"model_cube2x1_16_sh_6-ec09cd75": {
+"file": "meshes/model_cube2x1_16_sh_6-ec09cd75.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_6-ec09cd75.obj",
+"verts": 56,
+"tris": 36
+},
+"model_cube2x1_16_sh_7-7c2e09bf": {
+"file": "meshes/model_cube2x1_16_sh_7-7c2e09bf.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_7-7c2e09bf.obj",
+"verts": 34,
+"tris": 20
+},
+"model_cube2x1_16_sh_8-d4344a80": {
+"file": "meshes/model_cube2x1_16_sh_8-d4344a80.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_8-d4344a80.obj",
+"verts": 30,
+"tris": 18
+},
+"model_cube2x1_16_sh_9-f5d5b751": {
+"file": "meshes/model_cube2x1_16_sh_9-f5d5b751.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_9-f5d5b751.obj",
+"verts": 40,
+"tris": 24
+},
+"model_cube2x1_16_sh_10-1d6f2d9c": {
+"file": "meshes/model_cube2x1_16_sh_10-1d6f2d9c.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_10-1d6f2d9c.obj",
+"verts": 28,
+"tris": 16
+},
+"model_cube2x1_16_sh_11-21cf044b": {
+"file": "meshes/model_cube2x1_16_sh_11-21cf044b.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_11-21cf044b.obj",
+"verts": 62,
+"tris": 40
+},
+"model_cube2x1_16_sh_12-7eecd6d9": {
+"file": "meshes/model_cube2x1_16_sh_12-7eecd6d9.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_12-7eecd6d9.obj",
+"verts": 28,
+"tris": 16
+},
+"model_cube2x1_16_sh_13-e0444f53": {
+"file": "meshes/model_cube2x1_16_sh_13-e0444f53.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_13-e0444f53.obj",
+"verts": 40,
+"tris": 24
+},
+"model_cube2x1_16_sh_14-8050303c": {
+"file": "meshes/model_cube2x1_16_sh_14-8050303c.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_14-8050303c.obj",
+"verts": 34,
+"tris": 20
+},
+"model_cube2x1_16_sh_15-c3ec83ee": {
+"file": "meshes/model_cube2x1_16_sh_15-c3ec83ee.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_15-c3ec83ee.obj",
+"verts": 42,
+"tris": 26
+},
+"model_cube2x1_16_sh_16-4b14408b": {
+"file": "meshes/model_cube2x1_16_sh_16-4b14408b.obj",
+"sourceRip": "assets/files/model_cube2x1_16_sh_16-4b14408b.obj",
+"verts": 30,
+"tris": 18
+},
+"SM_model_kuang-183067f3": {
+"file": "meshes/SM_model_kuang-183067f3.obj",
+"sourceRip": "assets/files/SM_model_kuang-183067f3.obj",
+"verts": 48,
+"tris": 32
+},
+"SM_model_zhuan-1c5f92e6": {
+"file": "meshes/SM_model_zhuan-1c5f92e6.obj",
+"sourceRip": "assets/files/SM_model_zhuan-1c5f92e6.obj",
+"verts": 36,
+"tris": 16
+}
+}
