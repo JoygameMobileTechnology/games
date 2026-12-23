@@ -1,0 +1,788 @@
+{
+ "note": "Real files copied from the probe rip (no symlinks). sourceRip is relative to the probe root.",
+ "assets": [
+  {
+   "id": "font_montserrat_black",
+   "file": "fonts/Montserrat-Black.ttf",
+   "sourceRip": "assets/files/Montserrat-Black-3448a579.ttf"
+  },
+  {
+   "id": "icon_coins",
+   "file": "ui/IconCurrencyCoins.png",
+   "sourceRip": "assets/files/IconCurrencyCoins-ca7fc793.png"
+  },
+  {
+   "id": "icon_gems",
+   "file": "ui/IconCurrencyGems.png",
+   "sourceRip": "assets/files/IconCurrencyGems-9357f7d2.png"
+  },
+  {
+   "id": "icon_wildcards",
+   "file": "ui/IconCurrencyWildCards.png",
+   "sourceRip": "assets/files/IconCurrencyWildCards-cfb45555.png"
+  },
+  {
+   "id": "icon_plus",
+   "file": "ui/IconCurrencyPlus.png",
+   "sourceRip": "assets/files/IconCurrencyPlus-8dafd8c4.png"
+  },
+  {
+   "id": "icon_settings",
+   "file": "ui/IconSettings.png",
+   "sourceRip": "assets/files/IconSettings-06510858.png"
+  },
+  {
+   "id": "nav_shop",
+   "file": "ui/IconShop.png",
+   "sourceRip": "assets/files/IconShop-6e337ee1.png"
+  },
+  {
+   "id": "nav_lock",
+   "file": "ui/IconLock.png",
+   "sourceRip": "assets/files/IconLock-5d368369.png"
+  },
+  {
+   "id": "icon_lock",
+   "file": "ui/IconLock_small.png",
+   "sourceRip": "assets/files/IconLock-5d368369.png"
+  },
+  {
+   "id": "nav_battle",
+   "file": "ui/IconBattle.png",
+   "sourceRip": "assets/files/IconBattle-8b57ba11.png"
+  },
+  {
+   "id": "nav_tank",
+   "file": "ui/IconTank.png",
+   "sourceRip": "assets/files/IconTank-a6ffb0c2.png"
+  },
+  {
+   "id": "nav_ammo",
+   "file": "ui/IconAmmo.png",
+   "sourceRip": "assets/files/IconAmmo-a578f153.png"
+  },
+  {
+   "id": "level_frame",
+   "file": "ui/PlayerLevelFrame.png",
+   "sourceRip": "assets/files/PlayerLevelFrame-ac98bd25.png"
+  },
+  {
+   "id": "level_frame_big",
+   "file": "ui/PlayerLevelFrameBig.png",
+   "sourceRip": "assets/files/PlayerLevelFrameBig-e977eeab.png"
+  },
+  {
+   "id": "level_icon",
+   "file": "ui/PlayerLevelIcon.png",
+   "sourceRip": "assets/files/PlayerLevelIcon-dd371735.png"
+  },
+  {
+   "id": "icon_power",
+   "file": "ui/IconPower.png",
+   "sourceRip": "assets/files/IconPower-21def401.png"
+  },
+  {
+   "id": "icon_armor",
+   "file": "ui/IconArmor.png",
+   "sourceRip": "assets/files/IconArmor-43f12a2a.png"
+  },
+  {
+   "id": "icon_damage",
+   "file": "ui/IconDamage.png",
+   "sourceRip": "assets/files/IconDamage-93774ec3.png"
+  },
+  {
+   "id": "icon_fuel",
+   "file": "ui/IconFuel.png",
+   "sourceRip": "assets/files/IconFuel-6bca000f.png"
+  },
+  {
+   "id": "ammo_ap",
+   "file": "cards/Shell_Single.png",
+   "sourceRip": "assets/files/Shell_Single-7c202655.png"
+  },
+  {
+   "id": "ammo_multi",
+   "file": "cards/Shell_Multi.png",
+   "sourceRip": "assets/files/Shell_Multi-003ef89f.png"
+  },
+  {
+   "id": "ammo_holy",
+   "file": "cards/Shell_HolyBomb.png",
+   "sourceRip": "assets/files/Shell_HolyBomb-93497058.png"
+  },
+  {
+   "id": "ammo_chicken",
+   "file": "cards/Shell_PeaceDove.png",
+   "sourceRip": "assets/files/Shell_PeaceDove-61a1aa55.png"
+  },
+  {
+   "id": "ammo_banana",
+   "file": "cards/Shell_BananaBomb.png",
+   "sourceRip": "assets/files/Shell_BananaBomb-9e47a748.png"
+  },
+  {
+   "id": "ammo_napalm",
+   "file": "cards/Shell_Incendiary.png",
+   "sourceRip": "assets/files/Shell_Incendiary-4f099d97.png"
+  },
+  {
+   "id": "ammo_guided",
+   "file": "cards/Shell_GuidedDrone.png",
+   "sourceRip": "assets/files/Shell_GuidedDrone-a035cd8c.png"
+  },
+  {
+   "id": "ammo_mines",
+   "file": "cards/Mine.png",
+   "sourceRip": "assets/files/Mine-24b0a28a.png"
+  },
+  {
+   "id": "ammo_vampire",
+   "file": "cards/Shell_Vampire.png",
+   "sourceRip": "assets/files/Shell_Vampire-9433bf71.png"
+  },
+  {
+   "id": "card_bt7",
+   "file": "cards/BT7.png",
+   "sourceRip": "assets/files/BT7-25a5a3d9.png"
+  },
+  {
+   "id": "card_panzer",
+   "file": "cards/Panzer.png",
+   "sourceRip": "assets/files/Panzer-947af8c6.png"
+  },
+  {
+   "id": "card_sherman",
+   "file": "cards/Sherman.png",
+   "sourceRip": "assets/files/Sherman-6a525b6d.png"
+  },
+  {
+   "id": "card_matilda",
+   "file": "cards/Matilda.png",
+   "sourceRip": "assets/files/Matilda-eac06cd0.png"
+  },
+  {
+   "id": "card_panzer4",
+   "file": "cards/PanzerIV.png",
+   "sourceRip": "assets/files/PanzerIV-888abe81.png"
+  },
+  {
+   "id": "card_t34",
+   "file": "cards/T34.png",
+   "sourceRip": "assets/files/T34-8288fa07.png"
+  },
+  {
+   "id": "chest_bronze_icon",
+   "file": "ui/row_01_bronze_160.png",
+   "sourceRip": "assets/files/row_01_bronze_160-e046a8ce.png"
+  },
+  {
+   "id": "chest_silver_icon",
+   "file": "ui/row_01_silver_160.png",
+   "sourceRip": "assets/files/row_01_silver_160-99ab2c01.png"
+  },
+  {
+   "id": "chest_bronze_model",
+   "file": "models/ChestBronze.glb",
+   "sourceRip": "assets/files/ChestBronze-e2d832c2.glb"
+  },
+  {
+   "id": "chest_silver_model",
+   "file": "models/ChestSilver.glb",
+   "sourceRip": "assets/files/ChestSilver-ea383688.glb"
+  },
+  {
+   "id": "tutorial_hand",
+   "file": "ui/TutorialHand.png",
+   "sourceRip": "assets/files/TutorialHand-6d793cfe.png"
+  },
+  {
+   "id": "move_arrow",
+   "file": "ui/MoveButton_Arrow.png",
+   "sourceRip": "assets/files/MoveButton_Arrow-f613d398.png"
+  },
+  {
+   "id": "target_indicator",
+   "file": "ui/TargetIndicator.png",
+   "sourceRip": "assets/files/TargetIndicator-a0d23829.png"
+  },
+  {
+   "id": "aim_pointer",
+   "file": "ui/AimPointer.png",
+   "sourceRip": "assets/files/AimPointer-ccd2de30.png"
+  },
+  {
+   "id": "ruler_v",
+   "file": "ui/RullerSimplified.png",
+   "sourceRip": "assets/files/RullerSimplified-0e9aab9e.png"
+  },
+  {
+   "id": "ruler_h",
+   "file": "ui/RullerSimplifiedH.png",
+   "sourceRip": "assets/files/RullerSimplifiedH-16666487.png"
+  },
+  {
+   "id": "fuel_bar",
+   "file": "ui/FuelBar.png",
+   "sourceRip": "assets/files/FuelBar-9ee8e7f1.png"
+  },
+  {
+   "id": "hp_bar_bottom",
+   "file": "ui/HpBarBottom.png",
+   "sourceRip": "assets/files/HpBarBottom-105dab4c.png"
+  },
+  {
+   "id": "icon_noads",
+   "file": "ui/IconNoAds.png",
+   "sourceRip": "assets/files/IconNoAds-9437ee33.png"
+  },
+  {
+   "id": "icon_adfree_pass",
+   "file": "ui/IconAdFreePass.png",
+   "sourceRip": "assets/files/IconAdFreePass-da879b95.png"
+  },
+  {
+   "id": "icon_ads",
+   "file": "ui/IconAds.png",
+   "sourceRip": "assets/files/IconAds-92197eb4.png"
+  },
+  {
+   "id": "shop_gem_pack",
+   "file": "ui/GemPack01SmallPile.png",
+   "sourceRip": "assets/files/GemPack01SmallPile-91ce39c0.png"
+  },
+  {
+   "id": "shop_coin_pack",
+   "file": "ui/CoinPack01Small.png",
+   "sourceRip": "assets/files/CoinPack01Small-c57dba35.png"
+  },
+  {
+   "id": "shop_wildcard_pack",
+   "file": "ui/WildCardPack01.png",
+   "sourceRip": "assets/files/WildCardPack01-c384579d.png"
+  },
+  {
+   "id": "shop_deal_badge",
+   "file": "ui/ShopDealBadge.png",
+   "sourceRip": "assets/files/ShopDealBadge-b0a0bcd0.png"
+  },
+  {
+   "id": "icon_music",
+   "file": "ui/IconMusic.png",
+   "sourceRip": "assets/files/IconMusic-f9eaf11c.png"
+  },
+  {
+   "id": "icon_sound",
+   "file": "ui/IconSound.png",
+   "sourceRip": "assets/files/IconSound-a24d9a73.png"
+  },
+  {
+   "id": "icon_vibration",
+   "file": "ui/IconVibration.png",
+   "sourceRip": "assets/files/IconVibration-af5c149e.png"
+  },
+  {
+   "id": "icon_language",
+   "file": "ui/IconLanguage.png",
+   "sourceRip": "assets/files/IconLanguage-0ef7f4dd.png"
+  },
+  {
+   "id": "icon_back",
+   "file": "ui/IconBackArrow.png",
+   "sourceRip": "assets/files/IconBackArrow-2ead3ef3.png"
+  },
+  {
+   "id": "icon_close",
+   "file": "ui/IconClose.png",
+   "sourceRip": "assets/files/IconClose-5b21cae3.png"
+  },
+  {
+   "id": "icon_check",
+   "file": "ui/IconCheck.png",
+   "sourceRip": "assets/files/IconCheck-3d79a9cb.png"
+  },
+  {
+   "id": "toast_tracks",
+   "file": "ui/Toast_TracksHit2.png",
+   "sourceRip": "assets/files/Toast_TracksHit2-329c07da.png"
+  },
+  {
+   "id": "toast_turret",
+   "file": "ui/Toast_TurretHit2.png",
+   "sourceRip": "assets/files/Toast_TurretHit2-535a5384.png"
+  },
+  {
+   "id": "toast_hull",
+   "file": "ui/Toast_HullHit2.png",
+   "sourceRip": "assets/files/Toast_HullHit2-71e656b3.png"
+  },
+  {
+   "id": "avatar_duck",
+   "file": "ui/avatars/Avatars_20.png",
+   "sourceRip": "assets/files/Avatars_20-5ad7b6cb.png"
+  },
+  {
+   "id": "avatar_alt0",
+   "file": "ui/avatars/Avatars_0.png",
+   "sourceRip": "assets/files/Avatars_0-f86d781f.png"
+  },
+  {
+   "id": "avatar_alt1",
+   "file": "ui/avatars/Avatars_1.png",
+   "sourceRip": "assets/files/Avatars_1-495c2e69.png"
+  },
+  {
+   "id": "env_rock_l",
+   "file": "models/ModulRock_RockL.obj",
+   "sourceRip": "assets/files/ModulRock_RockL_Mesh-3b48f38f.obj"
+  },
+  {
+   "id": "tex_rock_l",
+   "file": "textures/ModulRock_RockL.png",
+   "sourceRip": "assets/files/ModulRock_RockL_Texture-c1ef9f4d.png"
+  },
+  {
+   "id": "env_rock_side",
+   "file": "models/ModulRock_SideM_A.obj",
+   "sourceRip": "assets/files/ModulRock_SideM_A_Mesh-580d7c40.obj"
+  },
+  {
+   "id": "tex_rock_side",
+   "file": "textures/ModulRock_SideM_A.png",
+   "sourceRip": "assets/files/ModulRock_SideM_A_Texture-040e97fa.png"
+  },
+  {
+   "id": "env_palm_trunk",
+   "file": "models/PalmTrunk.obj",
+   "sourceRip": "assets/files/PalmTrunk_Mesh-e8d769c2.obj"
+  },
+  {
+   "id": "tex_palm_trunk",
+   "file": "textures/PalmTrunk.png",
+   "sourceRip": "assets/files/PalmTrunk_Texture-53721dc8.png"
+  },
+  {
+   "id": "env_palm_leaf",
+   "file": "models/PalmLeaf.obj",
+   "sourceRip": "assets/files/PalmLeaf_Mesh-c0820f8d.obj"
+  },
+  {
+   "id": "tex_palm_leaf",
+   "file": "textures/PalmLeaf.png",
+   "sourceRip": "assets/files/PalmLeaf_Texture-faae0274.png"
+  },
+  {
+   "id": "env_water",
+   "file": "models/WaterPlane.obj",
+   "sourceRip": "assets/files/WaterPlane-c2245ee2.obj"
+  },
+  {
+   "id": "env_container_green",
+   "file": "models/Factory_Container_Green.obj",
+   "sourceRip": "assets/files/Factory_Container_Green_Mesh-859ebaa6.obj"
+  },
+  {
+   "id": "env_container_red",
+   "file": "models/Factory_Container_Red.obj",
+   "sourceRip": "assets/files/Factory_Container_Red_Mesh-33b8a351.obj"
+  },
+  {
+   "id": "tex_platform",
+   "file": "textures/Platform.png",
+   "sourceRip": "assets/files/Platform_Texture-e75c61b1.png"
+  },
+  {
+   "id": "tex_ground",
+   "file": "textures/Model_0_Texture.png",
+   "sourceRip": "assets/files/Model_0_Texture-aaf5fea2.png"
+  },
+  {
+   "id": "tex_grass",
+   "file": "textures/Grass.png",
+   "sourceRip": "assets/files/Grass-983cecc8.png"
+  },
+  {
+   "id": "sfx_cannon",
+   "file": "audio/Cannon04.wav",
+   "sourceRip": "assets/files/Cannon04-bf3f29a0.wav"
+  },
+  {
+   "id": "sfx_explosion",
+   "file": "audio/ExplosionWithDebris05.wav",
+   "sourceRip": "assets/files/ExplosionWithDebris05-1e1356cc.wav"
+  },
+  {
+   "id": "sfx_water_impact",
+   "file": "audio/WaterImpact_01.wav",
+   "sourceRip": "assets/files/WaterImpact_01-d61e4f96.wav"
+  },
+  {
+   "id": "sfx_click",
+   "file": "audio/UI_button_click.wav",
+   "sourceRip": "assets/files/UI_button_click-8a4e4df7.wav"
+  },
+  {
+   "id": "sfx_tab",
+   "file": "audio/TabClick.wav",
+   "sourceRip": "assets/files/TabClick-603487d6.wav"
+  },
+  {
+   "id": "sfx_victory",
+   "file": "audio/VictoryOvation.wav",
+   "sourceRip": "assets/files/VictoryOvation-a2282bc3.wav"
+  },
+  {
+   "id": "sfx_defeat",
+   "file": "audio/Defeat5.wav",
+   "sourceRip": "assets/files/Defeat5-9c88c235.wav"
+  },
+  {
+   "id": "sfx_levelup",
+   "file": "audio/LevelUp.wav",
+   "sourceRip": "assets/files/LevelUp-dd822b91.wav"
+  },
+  {
+   "id": "sfx_upgrade",
+   "file": "audio/Upgrade.wav",
+   "sourceRip": "assets/files/Upgrade-98f024c2.wav"
+  },
+  {
+   "id": "sfx_ammo_upgrade",
+   "file": "audio/AmmoUpgrade.wav",
+   "sourceRip": "assets/files/AmmoUpgrade-2da09510.wav"
+  },
+  {
+   "id": "sfx_purchase",
+   "file": "audio/TankPurchase.wav",
+   "sourceRip": "assets/files/TankPurchase-2ed53afb.wav"
+  },
+  {
+   "id": "sfx_popup",
+   "file": "audio/PopUp.wav",
+   "sourceRip": "assets/files/PopUp-2088d3db.wav"
+  },
+  {
+   "id": "sfx_player_turn",
+   "file": "audio/PlayerTurn.wav",
+   "sourceRip": "assets/files/PlayerTurn-a6dffff9.wav"
+  },
+  {
+   "id": "sfx_aim",
+   "file": "audio/Aim.wav",
+   "sourceRip": "assets/files/Aim-d3ea7ec4.wav"
+  },
+  {
+   "id": "sfx_tank_loop",
+   "file": "audio/Tank04_loop.wav",
+   "sourceRip": "assets/files/Tank04_loop-6caa6113.wav"
+  },
+  {
+   "id": "sfx_sea",
+   "file": "audio/SeaAmbient.wav",
+   "sourceRip": "assets/files/SeaAmbient-355fc459.wav"
+  },
+  {
+   "id": "sfx_win_jingle",
+   "file": "audio/WinJungle_2.wav",
+   "sourceRip": "assets/files/WinJungle_2-75586c08.wav"
+  },
+  {
+   "id": "sfx_firework",
+   "file": "audio/SmallFirework02.wav",
+   "sourceRip": "assets/files/SmallFirework02-a09177a0.wav"
+  },
+  {
+   "id": "tex_container_green",
+   "file": "textures/Factory_Container_Green.png",
+   "sourceRip": "assets/files/Factory_Container_Green_Texture-57558324.png"
+  },
+  {
+   "id": "tex_container_red",
+   "file": "textures/Factory_Container_Red.png",
+   "sourceRip": "assets/files/Factory_Container_Red_Texture-488fd738.png"
+  },
+  {
+   "id": "toast_armor_pen",
+   "file": "ui/Toast_ArmorPenetration2.png",
+   "sourceRip": "assets/files/Toast_ArmorPenetration2-3e8ae968.png"
+  },
+  {
+   "id": "toast_critical",
+   "file": "ui/Toast_CriticalHit.png",
+   "sourceRip": "assets/files/Toast_CriticalHit_test-7ccaf065.png"
+  },
+  {
+   "id": "move_button_fill",
+   "file": "ui/MoveButton2.png",
+   "sourceRip": "assets/files/MoveButton2-56bc8f03.png"
+  },
+  {
+   "id": "chest_rays",
+   "file": "ui/ChestRaysWide.png",
+   "sourceRip": "assets/files/ChestRaysWide-5c40df1b.png"
+  },
+  {
+   "id": "chest_rays_fine",
+   "file": "ui/ChestRaysFine.png",
+   "sourceRip": "assets/files/ChestRaysFine-bacf9a89.png"
+  },
+  {
+   "id": "tank_rank_frame",
+   "file": "ui/TankRankFrame.png",
+   "sourceRip": "assets/files/TankRankFrame-0840d254.png"
+  },
+  {
+   "id": "loading_spinner",
+   "file": "ui/loading.png",
+   "sourceRip": "assets/files/loading_2x-0deb46d9.png"
+  },
+  {
+   "id": "icon_timer",
+   "file": "ui/IconTimerHand.png",
+   "sourceRip": "assets/files/IconTimerHand-3d74b951.png"
+  },
+  {
+   "id": "sfx_tank_destroy",
+   "file": "audio/ExplosionWithDebris05.wav",
+   "sourceRip": "assets/files/ExplosionWithDebris05-1e1356cc.wav"
+  },
+  {
+   "id": "avatar_2",
+   "file": "ui/avatars/Avatars_2.png",
+   "sourceRip": "assets/files/Avatars_2-73e16723.png"
+  },
+  {
+   "id": "avatar_3",
+   "file": "ui/avatars/Avatars_3.png",
+   "sourceRip": "assets/files/Avatars_3-eab80039.png"
+  },
+  {
+   "id": "avatar_4",
+   "file": "ui/avatars/Avatars_4.png",
+   "sourceRip": "assets/files/Avatars_4-7f5e759b.png"
+  },
+  {
+   "id": "avatar_5",
+   "file": "ui/avatars/Avatars_5.png",
+   "sourceRip": "assets/files/Avatars_5-c2728a1c.png"
+  },
+  {
+   "id": "avatar_6",
+   "file": "ui/avatars/Avatars_6.png",
+   "sourceRip": "assets/files/Avatars_6-cfd79283.png"
+  },
+  {
+   "id": "avatar_7",
+   "file": "ui/avatars/Avatars_7.png",
+   "sourceRip": "assets/files/Avatars_7-37441156.png"
+  },
+  {
+   "id": "avatar_8",
+   "file": "ui/avatars/Avatars_8.png",
+   "sourceRip": "assets/files/Avatars_8-d90279de.png"
+  },
+  {
+   "id": "avatar_9",
+   "file": "ui/avatars/Avatars_9.png",
+   "sourceRip": "assets/files/Avatars_9-b857d4d6.png"
+  },
+  {
+   "id": "avatar_10",
+   "file": "ui/avatars/Avatars_10.png",
+   "sourceRip": "assets/files/Avatars_10-0e65e745.png"
+  },
+  {
+   "id": "avatar_11",
+   "file": "ui/avatars/Avatars_11.png",
+   "sourceRip": "assets/files/Avatars_11-523f1ca5.png"
+  },
+  {
+   "id": "avatar_12",
+   "file": "ui/avatars/Avatars_12.png",
+   "sourceRip": "assets/files/Avatars_12-db2ced7c.png"
+  },
+  {
+   "id": "avatar_13",
+   "file": "ui/avatars/Avatars_13.png",
+   "sourceRip": "assets/files/Avatars_13-2c9a7dfb.png"
+  },
+  {
+   "id": "avatar_14",
+   "file": "ui/avatars/Avatars_14.png",
+   "sourceRip": "assets/files/Avatars_14-3c2f5d76.png"
+  },
+  {
+   "id": "avatar_15",
+   "file": "ui/avatars/Avatars_15.png",
+   "sourceRip": "assets/files/Avatars_15-ca658e65.png"
+  },
+  {
+   "id": "avatar_16",
+   "file": "ui/avatars/Avatars_16.png",
+   "sourceRip": "assets/files/Avatars_16-de9c6652.png"
+  },
+  {
+   "id": "avatar_17",
+   "file": "ui/avatars/Avatars_17.png",
+   "sourceRip": "assets/files/Avatars_17-ef33f0c7.png"
+  },
+  {
+   "id": "avatar_18",
+   "file": "ui/avatars/Avatars_18.png",
+   "sourceRip": "assets/files/Avatars_18-6dccbbfc.png"
+  },
+  {
+   "id": "avatar_19",
+   "file": "ui/avatars/Avatars_19.png",
+   "sourceRip": "assets/files/Avatars_19-b1060a1b.png"
+  },
+  {
+   "id": "avatar_21",
+   "file": "ui/avatars/Avatars_21.png",
+   "sourceRip": "assets/files/Avatars_21-df8832f2.png"
+  },
+  {
+   "id": "avatar_22",
+   "file": "ui/avatars/Avatars_22.png",
+   "sourceRip": "assets/files/Avatars_22-8b2f7dcf.png"
+  },
+  {
+   "id": "avatar_23",
+   "file": "ui/avatars/Avatars_23.png",
+   "sourceRip": "assets/files/Avatars_23-2d929794.png"
+  },
+  {
+   "id": "avatar_24",
+   "file": "ui/avatars/Avatars_24.png",
+   "sourceRip": "assets/files/Avatars_24-dcb38a0d.png"
+  },
+  {
+   "id": "avatar_25",
+   "file": "ui/avatars/Avatars_25.png",
+   "sourceRip": "assets/files/Avatars_25-db0d3de9.png"
+  },
+  {
+   "id": "avatar_26",
+   "file": "ui/avatars/Avatars_26.png",
+   "sourceRip": "assets/files/Avatars_26-bffac179.png"
+  },
+  {
+   "id": "avatar_27",
+   "file": "ui/avatars/Avatars_27.png",
+   "sourceRip": "assets/files/Avatars_27-7dec4110.png"
+  },
+  {
+   "id": "avatar_28",
+   "file": "ui/avatars/Avatars_28.png",
+   "sourceRip": "assets/files/Avatars_28-06614129.png"
+  },
+  {
+   "id": "avatar_29",
+   "file": "ui/avatars/Avatars_29.png",
+   "sourceRip": "assets/files/Avatars_29-946d524e.png"
+  },
+  {
+   "id": "tank_player_voxel",
+   "file": "models/tank_bt7_voxel.json",
+   "sourceRip": null,
+   "authored": "exported from js/voxel.js runtime models"
+  },
+  {
+   "id": "tank_enemy_voxel",
+   "file": "models/tank_panzer_voxel.json",
+   "sourceRip": null,
+   "authored": "exported from js/voxel.js runtime models"
+  },
+  {
+   "id": "target_tutorial_voxel",
+   "file": "models/target_tutorial_voxel.json",
+   "sourceRip": null,
+   "authored": "exported from js/voxel.js runtime models"
+  },
+  {
+   "id": "sfx_ui_toast",
+   "file": "audio/UI_Toast.wav",
+   "sourceRip": "assets/files/UI_Toast-da79c461.wav"
+  },
+  {
+   "id": "sfx_metalhit01",
+   "file": "audio/MetalHit01.wav",
+   "sourceRip": "assets/files/MetalHit01-913cfb08.wav"
+  },
+  {
+   "id": "sfx_explosionwithdebris03",
+   "file": "audio/ExplosionWithDebris03.wav",
+   "sourceRip": "assets/files/ExplosionWithDebris03-b9c54633.wav"
+  },
+  {
+   "id": "sfx_explosionwithdebris07",
+   "file": "audio/ExplosionWithDebris07.wav",
+   "sourceRip": "assets/files/ExplosionWithDebris07-525b16d9.wav"
+  },
+  {
+   "id": "sfx_groundimpact",
+   "file": "audio/GroundImpact.wav",
+   "sourceRip": "assets/files/GroundImpact-41cfe732.wav"
+  },
+  {
+   "id": "sfx_shopbell",
+   "file": "audio/ShopBell.wav",
+   "sourceRip": "assets/files/ShopBell-173994f4.wav"
+  },
+  {
+   "id": "sfx_tanklevelup2",
+   "file": "audio/TankLevelUp2.wav",
+   "sourceRip": "assets/files/TankLevelUp2-476bfb9d.wav"
+  },
+  {
+   "id": "sfx_equipwidgetopen",
+   "file": "audio/EquipWidgetOpen.wav",
+   "sourceRip": "assets/files/EquipWidgetOpen-7f16a821.wav"
+  },
+  {
+   "id": "sfx_invalidaction",
+   "file": "audio/InvalidAction.wav",
+   "sourceRip": "assets/files/InvalidAction-05bf940d.wav"
+  },
+  {
+   "id": "sfx_ui_ammoselect",
+   "file": "audio/UI_AmmoSelect.wav",
+   "sourceRip": "assets/files/UI_AmmoSelect-5cc4786d.wav"
+  },
+  {
+   "id": "sfx_minebeep",
+   "file": "audio/MineBeep.wav",
+   "sourceRip": "assets/files/MineBeep-660d36ae.wav"
+  },
+  {
+   "id": "sfx_uiwinsalute",
+   "file": "audio/UIWinSalute.wav",
+   "sourceRip": "assets/files/UIWinSalute-78cc3a83.wav"
+  },
+  {
+   "id": "ui_toast_chainreaction2",
+   "file": "ui/Toast_ChainReaction2.png",
+   "sourceRip": "assets/files/Toast_ChainReaction2-fd2b92a1.png"
+  },
+  {
+   "id": "ui_toast_destroyer2",
+   "file": "ui/Toast_Destroyer2.png",
+   "sourceRip": "assets/files/Toast_Destroyer2-8b766bdb.png"
+  },
+  {
+   "id": "ui_toast_barreldamage2",
+   "file": "ui/Toast_BarrelDamage2.png",
+   "sourceRip": "assets/files/Toast_BarrelDamage2-49b46324.png"
+  },
+  {
+   "id": "ui_toast_miner2",
+   "file": "ui/Toast_Miner2.png",
+   "sourceRip": "assets/files/Toast_Miner2-52038d24.png"
+  },
+  {
+   "id": "ui_toast_highaccuracy2",
+   "file": "ui/Toast_HighAccuracy2.png",
+   "sourceRip": "assets/files/Toast_HighAccuracy2-16f1add3.png"
+  }
+ ]
+}
