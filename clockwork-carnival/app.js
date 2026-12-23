@@ -100,7 +100,7 @@ function route(v, push = true, dir = 0) {
     if (M.state === 'pick') renderPhase()
     paint(M, 0, 0)
   } else if (v === 'loading')
-    page.innerHTML = `<div class="curtain">${big('Clockwork<br>Carnival')}${bar(1, 1, 'Winding up…')}</div>`
+    page.innerHTML = `<div class="curtain">${big('Clockwork<br>Carnival')}${bar(1, 1, tr('Winding up…', 'Yaylar kuruluyor…'))}</div>`
   else if (v === 'home') page.innerHTML = home()
   else if (shopTab) page.innerHTML = shop(v)
   else if (['collection', 'spells'].includes(v)) page.innerHTML = collection(v === 'spells')
@@ -999,6 +999,9 @@ async function boot() {
     return
   }
   route('loading', false)
+  const curtain = $('.curtain')
+  const windMs = newGame ? 6500 : 1450
+  curtain.style.setProperty('--wind-time', windMs + 'ms')
   await Promise.all([
     document.fonts.ready,
     atlas.decode(),
@@ -1006,8 +1009,8 @@ async function boot() {
     performers.ready,
     classicCast.ready,
     Promise.race([
-      delay(newGame ? 6500 : 1450),
-      new Promise((resolve) => $('.curtain').addEventListener('pointerdown', resolve, { once: true })),
+      delay(windMs),
+      new Promise((resolve) => curtain.addEventListener('pointerdown', resolve, { once: true })),
     ]),
   ])
   if (view !== 'loading' || frozen) return

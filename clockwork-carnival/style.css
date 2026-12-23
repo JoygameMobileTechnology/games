@@ -2133,6 +2133,55 @@ article.bronzeTin {
 .curtain .bar span {
   animation-duration: 5.7s;
 }
+.popEdition {
+  --pop-poster: url(art/pop-splash.webp);
+}
+.popEdition:has(.curtain)::before {
+  background: var(--pop-poster) center / 100% 100% no-repeat;
+  filter: blur(46px) brightness(.5) saturate(1.25);
+}
+.popEdition .curtain {
+  background: linear-gradient(#238dff, #86dcff 50%, #ffb344);
+  animation: none;
+}
+/* The poster includes the title. Keep the heading behind it as a fallback. */
+.popEdition .curtain::after {
+  content: '';
+  position: absolute;
+  inset: -2%;
+  background: var(--pop-poster) center 42% / cover no-repeat;
+}
+.popEdition .curtain .bar {
+  z-index: 1;
+  bottom: 8%;
+  width: 68%;
+  height: 20px;
+  overflow: visible;
+  background: #352557;
+  border: 3px solid #281432;
+  box-shadow: inset 0 3px #21163d, 0 0 0 2px #fff6d9, 0 4px 0 2px #9e4b2859;
+}
+.popEdition .curtain .bar span {
+  background:
+    linear-gradient(115deg, transparent 30%, #fff3 30% 70%, transparent 70%) 0 0 / 24px 100%,
+    linear-gradient(#84faff, #23c7ff 45%, #248aff 50%, #2262ed);
+  box-shadow: inset 0 2px #d6ffff, inset 0 -2px #3437bb;
+  animation: load calc(var(--wind-time, 6500ms) * .9) linear, windStripes .6s linear infinite;
+}
+@keyframes windStripes {
+  to { background-position: 24px 0, 0 0 }
+}
+.popEdition .curtain .bar b {
+  inset: auto 0 calc(100% + 10px);
+  font-size: 18px;
+  color: #fffdf2;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #281432;
+  text-shadow: 0 2px #281432;
+}
+@media (prefers-reduced-motion: reduce) {
+  .popEdition .curtain h1, .popEdition .curtain .bar span { animation: none }
+}
 @keyframes push {
   from {
     transform: scale(1.14);
