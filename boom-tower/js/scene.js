@@ -195,8 +195,41 @@
       this.lensBg = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, transparent: true, vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}", fragmentShader: "uniform vec3 uC;void main(){vec2 p=gl_FragCoord.xy-uC.xy;float d=length(p);if(d>uC.z)discard;vec2 g=abs(fract(p/(uC.z*.111))-.5);float l=smoothstep(.485,.5,max(g.x,g.y));gl_FragColor=vec4(mix(vec3(.06,.075,.085),vec3(.16,.22,.22),l),.90);}" })); this.lensBg.frustumCulled = false; this.lensScene = new T.Scene(); this.lensScene.add(this.lensBg);
     }
     _lensDraw() { const L = this.lens, d = this.dpr; if (!L.on || L.r < 2) return; this.lensU.uC.value.set(L.x * d, (this.h - L.y) * d, (L.r - 3) * d); const r = this.r, sm = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; r.setScissorTest(true); r.setScissor(L.x - L.r, this.h - L.y - L.r, L.r * 2, L.r * 2); r.render(this.lensScene, this.cam); r.clearDepth();
-      const hide = []; for (const c of this.scene.children) if (c !== this.level && c.visible) { hide.push(c); c.visible = false; } const en = []; for (const a of this.actors) { en.push([a.blob, a.blob.visible]); a.blob.visible = false; en.push([a.root, a.root.visible]); a.root.visible = false; } for (const b of this.batches) if (b.userData.glass) { en.push([b, true]); b.visible = false; }
-      this.scene.overrideMaterial = this.lensB; for (const o of this.ropeM) o.m.visible = false; r.render(this.scene, this.cam); r.clearDepth(); for (const [o, v] of en) o.visible = v; for (const a of this.actors) a.blob.visible = false, a.root.visible = a.root.visible && !a.e.dead; for (const b of this.batches) b.visible = false; this.scene.overrideMaterial = this.lensE; r.render(this.scene, this.cam); this.scene.overrideMaterial = null; for (const b of this.batches) b.visible = true; for (const o of this.ropeM) o.m.visible = true; for (const [o, v] of en) o.visible = v; for (const c of hide) c.visible = true; r.setScissorTest(false); r.shadowMap.autoUpdate = sm; }
+      // The building shader requires BatchedMesh attributes. Ordinary props
+      // must neither enter that pass nor glow like enemies in the second one.
+      const hidden = new Set(), buildings = [];
+      try {
+        for (const child of this.scene.children) {
+          if (child !== this.level && child.visible) {
+            hidden.add(child);
+            child.visible = false;
+          }
+        }
+        for (const child of this.level.children) {
+          if (!child.visible) continue;
+          if (child.isBatchedMesh && !child.userData.glass) buildings.push(child);
+          else {
+            hidden.add(child);
+            child.visible = false;
+          }
+        }
+        this.scene.overrideMaterial = this.lensB;
+        r.render(this.scene, this.cam);
+        r.clearDepth();
+        for (const building of buildings) building.visible = false;
+        for (const actor of this.actors) {
+          if (!actor.e.dead && hidden.has(actor.root)) actor.root.visible = true;
+        }
+        this.scene.overrideMaterial = this.lensE;
+        r.render(this.scene, this.cam);
+      } finally {
+        this.scene.overrideMaterial = null;
+        for (const child of hidden) child.visible = true;
+        for (const building of buildings) building.visible = true;
+        r.setScissorTest(false);
+        r.shadowMap.autoUpdate = sm;
+      }
+    }
     // boss close-up: inside the round window the boss is drawn over a ghosted building
     _introDraw() { const v = this.view; if (!v.win || v.k < 0.98) return; const a = this.actors.find((x) => x.e.boss); if (!a) return; const L = v.win, d = this.dpr, r = this.r, sm = r.shadowMap.autoUpdate, vis = a.root.visible; if (!this.winScene) { const m = this.lensBg.clone(); m.material = this.lensBg.material.clone(); m.material.uniforms = { uC: { value: new T.Vector3() } }; m.material.fragmentShader = m.material.fragmentShader.replace("mix(vec3(.06,.075,.085),vec3(.16,.22,.22),l),.90", "mix(vec3(.085,.095,.11),vec3(.32,.35,.37),l*.5),.66"); this.winScene = new T.Scene(); this.winScene.add(m); this.winU = m.material.uniforms.uC.value; }
       this.winU.set(L.x * d, (this.h - L.y) * d, L.r * d); r.shadowMap.autoUpdate = false; r.render(this.winScene, this.cam); r.clearDepth(); const hide = []; for (const c of this.scene.children) if (c !== this.level && c.visible && !c.isLight) { hide.push(c); c.visible = false; } for (const c of this.level.children) if (c !== a.root && c.visible) { hide.push(c); c.visible = false; } a.root.visible = vis; r.setScissorTest(true); r.setScissor(L.x - L.r, this.h - L.y - L.r, L.r * 2, L.r * 2); r.render(this.scene, this.cam); r.setScissorTest(false); for (const c of hide) c.visible = true; r.shadowMap.autoUpdate = sm; }
