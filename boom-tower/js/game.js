@@ -28,8 +28,25 @@
   const next = () => (full() ? st().cur || 1 : Math.min(R.levels, st().done + 1));
 
   // ---------- level ----------
-  // level records come one file each (data/lv/L{n}.js); levels 1-20 and the next ones are fetched ahead
-  function lvLoad(n) { return new Promise((ok, no) => { if (LV()[n - 1]) return ok(LV()[n - 1]); const w = g.BD_LV.wait; (w[n] = w[n] || []).push(ok); if (!document.querySelector(`script[data-lv="${n}"]`)) { const sc = document.createElement("script"); sc.src = "data/lv/L" + n + ".js"; sc.dataset.lv = n; sc.onerror = () => { sc.remove(); no(new Error("level " + n)); }; document.head.appendChild(sc); } }); }
+  // level records come one file each (data/lv/L{n}.js); prefetch the following two once play starts
+  const loadingLevels = new Map();
+  function lvLoad(n) {
+    if (LV()[n - 1]) return Promise.resolve(LV()[n - 1]);
+    if (loadingLevels.has(n)) return loadingLevels.get(n);
+    // A tap can join a home-screen prefetch. Both callers must see failures.
+    const request = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "data/lv/L" + n + ".js";
+      script.onload = () => LV()[n - 1] ? resolve(LV()[n - 1]) : script.onerror();
+      script.onerror = () => {
+        script.remove();
+        reject(new Error("level " + n));
+      };
+      document.head.appendChild(script);
+    }).finally(() => loadingLevels.delete(n));
+    loadingLevels.set(n, request);
+    return request;
+  }
   G.lvLoad = lvLoad; const ahead = (n) => { for (const k of [n + 1, n + 2]) if (k <= R.levels) lvLoad(k).catch(() => 0); };
   function startLevel(n, o) {
     if (!LV()[n - 1]) { ui.veil(true); lvLoad(n).then(() => { ui.veil(false); startLevel(n, o); }, () => { ui.veil(false); ui.toast("soon"); }); return; } ahead(n);
@@ -198,10 +215,36 @@
   function resize() { const s = $("#stage"); W = s.clientWidth; H = s.clientHeight; ui.resize(W, H); sc.resize(W, H); fx.resize(W, H, Math.min(2, g.devicePixelRatio || 1)); if (G.mode === "home") homeDraw(); if (G.lensT && sc.lens.on) lensAt(sc.lens.x, sc.lens.y); }
   G.resize = resize;
   async function boot() {
-    ui = G.ui = new g.BDUI.UI($("#stage"), act); X.lang = opts.state.lang; W = $("#stage").clientWidth; H = $("#stage").clientHeight; ui.resize(W, H); const wait = (ms) => new Promise((r) => setTimeout(r, ms)); ui.progress(0.05); await Promise.race([document.fonts.load("20px Baloo"), wait(1500)]); ui.progress(0.2); await wait(30); await S.init(g.BDJoltInit); ui.progress(0.45); await wait(30); sc = G.scene = new g.BDScene.Scene($("#gl")); ui.progress(0.55); await wait(16); await sc.load(); ui.progress(0.8); await wait(16); fx = G.fx = new g.BDConfetti($("#fx")); fx.onBoom = () => A.fw(); applyOpts(); resize();
-    if (opts.state.full && !G.qa) save.setMode("sandbox"); await Promise.race([Promise.all(Array.from({ length: 20 }, (_, i) => lvLoad(i + 1)).concat([lvLoad(Math.min(R.levels, st().done + 1)), lvLoad(st().cur || 1)])), wait(8000)]); ui.progress(0.85); const im = ["element-icons2", "icons", "tab-icons", "booster-icons", "reward-icons", "chest", "map-pins", "map-islands", "hand", "kill-callout", "reticle", "portrait-ninja", "boss-portraits", "element-icons", "shop-packs"]; await Promise.race([Promise.all(im.map((n) => { const i = new Image(); i.src = "ui/" + n + ".webp"; return i.decode().catch(() => 0); })), wait(4000)]); ui.progress(1);
+    ui = G.ui = new g.BDUI.UI($("#stage"), act); X.lang = opts.state.lang; W = $("#stage").clientWidth; H = $("#stage").clientHeight; ui.resize(W, H); const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    ui.progress(0.05);
+    if (opts.state.full && !G.qa) save.setMode("sandbox");
+    const first = st().done === 0 && !full();
+    const level = lvLoad(next()).catch(() => null);
+    const font = document.fonts.load("20px Baloo").catch(() => []);
+    const icons = ["icons", "element-icons2", ...(first
+      ? ["booster-icons", "hand", "reticle"]
+      : ["tab-icons", "map-pins", "map-islands", "chest"])];
+    const artwork = Promise.all(icons.map((name) => {
+      const image = new Image();
+      image.src = "ui/" + name + ".webp";
+      return image.decode().catch(() => 0);
+    }));
+    const physics = S.init(g.BDJoltInit);
+    sc = G.scene = new g.BDScene.Scene($("#gl"));
+    ui.progress(0.4);
+    await Promise.all([
+      physics, sc.load(),
+      Promise.race([font, wait(1500)]),
+      Promise.race([artwork, wait(4000)]),
+      // Home can open while its next level is still downloading.
+      first ? Promise.race([level, wait(8000)]) : undefined,
+    ]);
+    ui.progress(0.9);
+    fx = G.fx = new g.BDConfetti($("#fx")); fx.onBoom = () => A.fw(); applyOpts(); resize();
     clock = G.clock = C.createClock({ dt: S.DT, maxFrameDt: 0.06, onStep: step, onRender: render }); bindInput($("#gl")); g.addEventListener("resize", resize); g.addEventListener("pointerdown", () => A.wake(), { capture: true }); document.addEventListener("visibilitychange", () => { if (document.hidden && G.mode === "play" && !G.qa && !ui.pop && !G.hold && G.run && G.run.state === "play" && !G.tut) act("gear"); });
-    if (st().done === 0 && !full()) startLevel(1); else home(); sc.frame(0.001, 1); clock.start(); await wait(220); ui.loading(false); G.ready = true;
+    if (first && LV()[0]) startLevel(1); else home();
+    sc.frame(0.001, 1); clock.start(); ui.progress(1);
+    await new Promise(requestAnimationFrame); ui.loading(false); G.ready = true;
   }
   G.boot = boot; G.home = home; G.fresh = fresh; G.res = res; G.seen = seen; G.mid = mid; G.dp = dp; G.introTap = introTap; G.size = () => ({ W, H }); G.setStress = (o) => { G.stress = o; }; G.bossHud = (k) => ui.boss(bossK(), k); G.lensOpen = lensOpen; g.BDGame = G;
 })(window);

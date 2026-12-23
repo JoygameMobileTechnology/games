@@ -21,18 +21,51 @@ function resize() {
 }
 resize();
 window.onresize = resize;
-const ready = Promise.all(
-  DATA.files.map(
-    (f, i) =>
-      new Promise((yes, no) => {
-        if (!f.endsWith(".png")) return yes();
-        const im = (images[i] = new Image());
-        im.onload = yes;
-        im.onerror = () => no(f);
-        im.src = i === 3 ? "data:image/png;base64," + DATA.sdf : f;
-      }),
-  ),
-);
+const blank = document.createElement("canvas");
+blank.width = blank.height = 1;
+const pendingImages = new Map();
+async function loadImage(src) {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  return image;
+}
+function original(i) {
+  if (!pendingImages.has(i)) {
+    const task = loadImage(DATA.files[i])
+      .then((image) => (images[i] = image))
+      .catch(() => {
+        console.warn("Missing sprite", DATA.files[i]);
+        images[i] = blank;
+        setTimeout(() => delete images[i], 5000);
+      })
+      .finally(() => pendingImages.delete(i));
+    pendingImages.set(i, task);
+  }
+  return pendingImages.get(i);
+}
+async function loadSheet(name) {
+  const frames = sheets[name];
+  try {
+    const sheet = await loadImage(name + ".webp");
+    for (const [i, x, y, w, h] of frames) {
+      images[i] = layer(w, h, (ctx) => ctx.drawImage(sheet, x, y, w, h, 0, 0, w, h));
+    }
+  } catch (error) {
+    console.warn("Using original sprites for", name, error);
+    await Promise.all(frames.map(([i]) => original(i)));
+  }
+}
+const boardReady = Promise.all([
+  loadSheet("board"),
+  loadImage("data:image/png;base64," + DATA.sdf).then((font) => (images[3] = font)),
+]);
+function loadTown() {
+  return Promise.all([
+    loadSheet("town"),
+    loadImage("poster.webp").then((poster) => (images[29] = poster)).catch(() => original(29)),
+  ]);
+}
 function curve(v, t) {
   let k = v.m_Curve,
     i = k.findIndex((x) => x.time > t);
@@ -115,7 +148,14 @@ function glow(x, y, w, h, col) {
     h,
   );
 }
-const img = (i) => (typeof i === "number" ? images[i] : typeof i === "string" ? images[names.indexOf(i)] : i);
+function img(i) {
+  if (typeof i === "string") i = names.indexOf(i);
+  if (typeof i !== "number") return i;
+  if (images[i]) return images[i];
+  // The next animation frame picks up the decoded sprite.
+  if (DATA.files[i]) original(i);
+  return blank;
+}
 function draw(i, x, y, w, h) {
   let im = img(i);
   c.drawImage(im, x, y, w, h ?? (w * im.height) / im.width);

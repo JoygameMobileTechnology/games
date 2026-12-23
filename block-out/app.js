@@ -517,14 +517,22 @@ async function show(id, test = false) {
   ticks(id === "congrats" ? 1.2 : id === "freeze" ? 2.5 : id === "storeOverlay" ? 0.78 : 0.43);
   fast = false;
   render();
+  await Promise.all(pendingImages.values());
+  render();
   await new Promise(requestAnimationFrame);
   await new Promise(requestAnimationFrame);
 }
-ready.then(() => {
+Promise.all([boardReady, returning && loadTown()]).then(() => {
   if (returning) town();
   else launch(1);
   bind();
   render();
+  requestAnimationFrame(async () => {
+    if (!returning) await loadTown();
+    // Warm whole animation sequences before a booster needs individual frames.
+    await loadSheet("rocket");
+    await loadSheet("ufo");
+  });
   requestAnimationFrame(frame);
   if (qaMode)
     window.sonarQA = {

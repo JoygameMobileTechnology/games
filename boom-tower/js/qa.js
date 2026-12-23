@@ -26,26 +26,33 @@
     };
     await run(240, over); G.hook = null; void T0; return G.run.state === "won";
   }
+  // Fast-forward tests switch levels synchronously, ahead of normal prefetch.
+  const loadTestLevels = () => Promise.all(Array.from({ length: 20 }, (_, i) => G.lvLoad(i + 1)));
   const impl = {
-    async afk() { clean(); fast(true); G.noTut = false; G.startLevel(1); const t = G.time; await run(90, over); const won = G.run.state === "won", ms = Math.round((G.time - t) * 1000); fast(false); return { won, elapsedMs: ms }; },
+    async afk() { await G.lvLoad(1); clean(); fast(true); G.noTut = false; G.startLevel(1); const t = G.time; await run(90, over); const won = G.run.state === "won", ms = Math.round((G.time - t) * 1000); fast(false); return { won, elapsedMs: ms }; },
     async noFire() {
+      await loadTestLevels();
       clean(); fast(true); G.noTut = true; let overlaps = 0, first = "", levels = 0; const L = 20; // the slice checked for overlaps: the first-session levels
       for (let n = 1; n <= L; n++) { G.startLevel(n, { noDamage: true }); G.hold = false; G.intro = null; G.tasks = []; G.afterEl = null; const seen = new Set(); let k = 0; await run(8, () => { if (k++ % 10) return false; const E = G.sim.enemies; for (let i = 0; i < E.length; i++) for (let j = i + 1; j < E.length; j++) { const a = E[i], b = E[j], w = (a.half.x + b.half.x) * 0.9; if (Math.abs(a.p.x - b.p.x) < w && Math.abs(a.p.z - b.p.z) < w && a.p.y < b.p.y + b.height * 0.9 && b.p.y < a.p.y + a.height * 0.9) { const q = i + "/" + j; if (!seen.has(q)) { seen.add(q); overlaps++; if (!first) first = `L${n} t=${G.sim.t.toFixed(1)} enemies ${q}`; } } } return false; }); if (G.sim.aliveCount() === G.sim.total) levels++; else if (!first) first = `L${n} lost an enemy without a shot`; }
       G.noTut = false; G.home(); await run(0.4, () => false); fast(false); return { levels, overlaps, first };
     },
     async campaign() {
+      await loadTestLevels();
       clean(); fast(true); G.noTut = false; const s = G.save.state, startedClean = s.done === 0 && s.coins === G.R.startCoins && s.lives === 5 && !Object.keys(s.__claimed || {}).length; let cleared = 0; const log = []; G.startLevel(1);
       for (let n = 1; n <= 20; n++) { let ok = false; for (let c = 0; c < 6 && !ok; c++) { ok = await level(c); log.push(`L${n}:${ok ? "win" : G.sim.kills + "/" + G.sim.total} ${G.run.fired} shells`); if (!ok) G.startLevel(n); } if (!ok || G.save.state.done !== n) break; cleared = n; await run(3, () => G.run && G.run.res); click("collect"); await run(3, () => (n <= 15 ? G.run && G.run.n === n + 1 : G.mode === "home")); if (n > 15 && n < 20) { click("play"); await run(2, () => G.mode === "play"); } }
       fast(false); return { cleared, startedClean, coins: G.save.state.coins, log };
     },
     async pause() {
+      await G.lvLoad(1);
       clean(); fast(true); G.startLevel(1); const c0 = G.save.state.coins; await level(0); await run(0.4, () => false); click("gear"); const paused = G.ui.pop === "pause"; await run(3, () => false); const held = !G.run.res; click("close"); await run(3, () => G.run.res); const mid = G.save.reload().coins; click("collect"); click("collect"); await run(3, () => G.run && G.run.n === 2); const s = G.save.reload(); const grants = (s.coins - c0) / G.R.win, rewardPersisted = mid - c0 === G.R.win && s.done === 1; G.home(); await run(0.5, () => false); fast(false); return { grants, rewardPersisted, paused, held };
     },
     async sandbox() {
+      await loadTestLevels();
       G.save.setMode("campaign"); const a = G.save.snapshot("campaign"); if (G.mode !== "home") { G.home(); await idle(500); } click("gear"); await idle(300); click("full"); await idle(200); const s = G.save.state, allUnlocked = G.save.mode === "sandbox" && s.done === G.R.levels && ["radar", "heli", "drone"].every((k) => s.boost[k] >= 1); click("close"); await idle(250); click("pin:14"); await idle(700); const lv = G.run && G.run.n === 14; click("boost:radar"); await idle(500); const lens = G.scene.lens.on, r0 = s.boost.radar; press(G.size().W * 0.5, G.size().H * 0.42); await idle(600); click("gear"); await idle(300); click("home"); await idle(300); if (!click("give")) void 0; await idle(700); click("gear"); await idle(300); click("full"); await idle(200); click("close"); await idle(200); const back = G.save.mode === "campaign"; return { allUnlocked: allUnlocked && lv && lens && r0 > 0, campaignUnchanged: back && G.save.snapshot("campaign") === a };
     },
-    async dense() { clean(); fast(false); G.noTut = true; let mem = {}, at = 0, id = null; const go = () => { G.save.state.seen = { glass: 1, rope: 1 }; G.save.state.tut = { 1: 1, 2: 1, 3: 1, 6: 1, 8: 1 }; G.startLevel(13); mem = {}; id = G.run.id; }; go(); G.hook = () => { if (!G.run || G.run.id !== id) { G.tasks = []; go(); return; } if (over()) { if (!at || G.time > at + 3) at = G.time; else if (G.time > at + 1.3) { at = 0; G.ui.closePop(); go(); } return; } if (G.time < at) return; at = G.time + 0.45; const b = g.BDBot.next(G.sim, mem, 0); if (b) { const t = S.viewTan(b.p); pressTan(t.tx, t.ty); } }; },
+    async dense() { await G.lvLoad(13); clean(); fast(false); G.noTut = true; let mem = {}, at = 0, id = null; const go = () => { G.save.state.seen = { glass: 1, rope: 1 }; G.save.state.tut = { 1: 1, 2: 1, 3: 1, 6: 1, 8: 1 }; G.startLevel(13); mem = {}; id = G.run.id; }; go(); G.hook = () => { if (!G.run || G.run.id !== id) { G.tasks = []; go(); return; } if (over()) { if (!at || G.time > at + 3) at = G.time; else if (G.time > at + 1.3) { at = 0; G.ui.closePop(); go(); } return; } if (G.time < at) return; at = G.time + 0.45; const b = g.BDBot.next(G.sim, mem, 0); if (b) { const t = S.viewTan(b.p); pressTan(t.tx, t.ty); } }; },
     async show(id, stress) {
+      await loadTestLevels();
       const ui = G.ui, long = !!stress; G.hook = null; G.tasks = []; clean(); fast(false); g.BDAudio.silent = true; G.opts.state.lang = long ? "tr" : "en"; g.BDText.lang = G.opts.state.lang; if (long) { G.stress = { coins: 9999999999 }; } const s = G.save.state; s.done = 9; s.seen = { glass: 1, rope: 1 }; s.lives = long ? 4 : 5; s.lifeAt = long ? Date.now() + 583000 : 0; G.save.save(); ui.loading(false);
       const lv = (n, tut) => { G.noTut = !tut; if (tut) s.tut = {}; else s.tut = { 1: 1, 2: 1, 3: 1, 6: 1, 8: 1 }; G.startLevel(n); }; const skip = () => { G.tasks = []; G.intro = null; G.hold = false; ui.hard(false); ui.intro(null); G.scene.setView({ fov: 47.9, k: 0, look: null, dist: 0, win: null }); G.bossHud(true); };
       const open = async (a, done) => { for (let i = 0; i < 60 && !done(); i++) { click(a); if (!done()) await idle(100); } }, pop = (k) => () => ui.pop === k; // a busy machine may still be in the entry move: press again until it opens
