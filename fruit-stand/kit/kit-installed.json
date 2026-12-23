@@ -1,0 +1,33 @@
+{
+ "updatedAt": "2026-12-21T19:39:26.299Z",
+ "modules": [
+  {
+   "id": "sonar-core",
+   "version": "1.0.0",
+   "files": [
+    "sonar-core.js"
+   ],
+   "global": "window.SonarCore",
+   "source": "builtin"
+  },
+  {
+   "id": "sonar-ui",
+   "version": "1.0.0",
+   "files": [
+    "sonar-ui.css",
+    "sonar-ui.js"
+   ],
+   "global": "window.SonarUI",
+   "source": "builtin"
+  },
+  {
+   "id": "sonar-audio",
+   "version": "1.0.0",
+   "files": [
+    "sonar-audio.js"
+   ],
+   "global": "window.SonarAudio",
+   "source": "builtin"
+  }
+ ]
+}

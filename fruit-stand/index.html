@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#e8e3d9">
+<title>Fruit Stand</title>
+<script src="kit/sonar-core.js"></script>
+<link rel="stylesheet" href="kit/sonar-ui.css">
+<script src="kit/sonar-ui.js"></script>
+<script src="kit/sonar-audio.js"></script>
+<style>
+@font-face{font-family:Round;src:url(fonts/round.ttf) format('truetype');font-weight:400 800;font-display:block}
+:root{--sk-bg:#e8e3d9;--sk-font:Round,sans-serif}
+main{position:fixed;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;container-type:size}
+canvas{width:min(100cqw,48.64cqh);height:auto;flex:none;touch-action:none;outline:none}
+@media(min-aspect-ratio:1/1){canvas{width:45cqh}}
+</style>
+</head>
+<body>
+<main><canvas id="stage" width="1080" height="2400" aria-label="Fruit Stand. Drag a fruit and everything below it onto a matching fruit or empty ribbon. Fill each colored pail."></canvas></main>
+<script src="puzzle.js"></script><script src="orders.js"></script>
+<script src="audio.js"></script><script src="game.js"></script>
+<script src="paint.js"></script><script src="boot.js"></script>
+</body></html>
