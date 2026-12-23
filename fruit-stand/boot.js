@@ -1,4 +1,26 @@
-const clock=SonarCore.createClock({onStep(dt){game.step(dt)},onRender:paint});
+// Fixed 1/60 s steps. Rounding up from a quarter step absorbs timestamp jitter, so a 60 Hz
+// display gets exactly one step per frame instead of alternating between none and two.
+// Frames without a step, and frames of a screen at rest, keep the last picture.
+const clock=(()=>{
+ const step=1/60;
+ let last=0,debt=0,paused=false,settled=false;
+ function tick(ts){
+   requestAnimationFrame(tick);
+   if(window.sonarQA)sonarQA.frames++;
+   if(paused)return;
+   debt+=last?Math.min((ts-last)/1000,.05):0;last=ts;
+   const steps=Math.max(0,Math.floor(debt/step+.75));
+   debt-=steps*step;
+   for(let i=0;i<steps;i++)game.step(step);
+   if(!steps||settled&&resting())return;
+   settled=resting();paint()
+ }
+ return {
+   start(){requestAnimationFrame(tick)},
+   setPaused(v){paused=v;last=0;settled=false},
+   wake(){settled=false}
+ }
+})();
 function input(){
  let pointer;
  const position=e=>{
@@ -7,6 +29,7 @@ function input(){
  };
  stage.onpointerdown=e=>{
    if(pointer!=null||e.button!==0)return;
+   clock.wake();
    pointer=e.pointerId;stage.setPointerCapture(pointer);game.down(...position(e))
  };
  stage.onpointermove=e=>{
@@ -15,18 +38,19 @@ function input(){
  };
  stage.onpointercancel=stage.onlostpointercapture=stage.onpointerup=e=>{
    if(pointer!==e.pointerId)return;
-   pointer=null;game.up(...position(e),e.type!=='pointerup')
+   clock.wake();pointer=null;game.up(...position(e),e.type!=='pointerup')
  };
  document.addEventListener('visibilitychange',()=>{
    if(document.hidden){game.up(0,0,true);pointer=null}
    clock.setPaused(document.hidden)
- })
+ });
+ stage.addEventListener('contextrestored',()=>{baked.clear();clock.wake()})
 }
 function installChecks(){
  const g=game, advance=s=>{for(let i=0;i<Math.ceil(s*60);i++)g.step(1/60)};
  const fast=fn=>{
    g.fast=true;g.stress=false;
-   try{return fn()}finally{g.fast=false;paint()}
+   try{return fn()}finally{g.fast=false;clock.wake();paint()}
  };
  function init(n=1){
    save.setMode('campaign');save.reset();g.start(n);advance(2.1)
