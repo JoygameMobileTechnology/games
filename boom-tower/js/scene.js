@@ -2,6 +2,7 @@
 (function (g) {
   "use strict";
   const T = g.THREE, M = g.BDModels, S = g.BDSim, PI = Math.PI, deg = PI / 180;
+  const XRAY_WEAPON_LAYER = 1;
   const CAM = { pos: [0, 13.43, -45.1], pitch: 3.47, fov: 47.9 };
   const BG = { T_BG_shamo: "bg-desert", T_BG_chengshi: "bg-city-site", T_BG_chengshi1: "bg-city-plaza", T_BG_chengshi2: "bg-city-clear", T_BGchengshi2: "bg-city-clear", T_BG_chengshi3: "bg-city-dusk", T_BG_BingChuan: "bg-glacier", T_BG_XuanYa: "bg-cliff", T_BG_xuanya: "bg-cliff", T_BG_HangMu: "bg-carrier" };
   const MATS = { // material index in level data -> textures (assets/materials.json)
@@ -54,7 +55,7 @@
       const cg = document.createElement("canvas"); cg.width = cg.height = 64; const x = cg.getContext("2d"), q = x.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, "rgba(10,14,24,.62)"); q.addColorStop(0.55, "rgba(10,14,24,.28)"); q.addColorStop(1, "rgba(10,14,24,0)"); x.fillStyle = q; x.fillRect(0, 0, 64, 64); this.blobTex = new T.CanvasTexture(cg);
     }
     // ---------- cannon ----------
-    _cannon() { const c = this.cannon = M.cannon(); c.root.position.set(0, 9.6 - DROP, -37.3); c.root.scale.setScalar(1.6); this.scene.add(c.root); this.aimY = 0; this.aimP = -2; this.tgtY = 0; this.tgtP = -2; this.recoil = -1; this.reject = -1; c.root.traverse((o) => { if (o.isMesh) o.castShadow = false; }); this._pose(0); }
+    _cannon() { const c = this.cannon = M.cannon(); c.root.position.set(0, 9.6 - DROP, -37.3); c.root.scale.setScalar(1.6); this.scene.add(c.root); this.aimY = 0; this.aimP = -2; this.tgtY = 0; this.tgtP = -2; this.recoil = -1; this.reject = -1; c.root.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.layers.enable(XRAY_WEAPON_LAYER); } }); this._pose(0); }
     aimAt(yaw, pitch, now) { this.tgtY = yaw; this.tgtP = pitch; if (now) { this.aimY = yaw; this.aimP = pitch; } }
     _pose(dt) {
       const c = this.cannon, k = 1 - Math.pow(0.0000001, dt * 1.4 + 1e-9); this.aimY = lerp(this.aimY, this.tgtY, dt ? k : 1); this.aimP = lerp(this.aimP, this.tgtP, dt ? k : 1); c.yaw.rotation.y = this.aimY * deg; c.barrel.rotation.x = -this.aimP * deg;
@@ -144,7 +145,7 @@
     _apply(a) { const p = a.pose, b = a.body; b.position.y = p[0]; a.hip.rotation.set(p[1], p[3], p[2]); a.head.rotation.set(p[4], p[5], p[6]); a.armL.rotation.set(p[7], 0, p[8]); a.armR.rotation.set(p[9], 0, p[10]); a.legL.rotation.x = p[11]; a.legR.rotation.x = p[12]; }
     // ---------- shells ----------
     _shells(dt, al) {
-      const seen = new Set(); for (const b of this.sim.shells) { seen.add(b); let o = this.shellMap.get(b); if (!o) { o = { m: M.shell(S.SHELL_R), last: 0, r: rnd(4, 12), a: 0 }; o.m.traverse((x) => { x.castShadow = true; }); this.dyn.add(o.m); this.shellMap.set(b, o); } const x = lerp(b.pp.x, b.p.x, al), y = lerp(b.pp.y, b.p.y, al), z = lerp(b.pp.z, b.p.z, al); o.m.position.set(x, y, z); o.a += dt * (b.hit ? Math.hypot(b.v.x, b.v.z) * 2 : o.r); if (b.hit) o.m.quaternion.set(b.q.x, b.q.y, b.q.z, b.q.w); else o.m.rotation.set(o.a, 0.4, 0.3); const k = b.hit ? clamp((2.5 - (this.sim.t - b.hitAt)) / 0.5, 0.001, 1) : 1; o.m.scale.setScalar(S.SHELL_R * k);
+      const seen = new Set(); for (const b of this.sim.shells) { seen.add(b); let o = this.shellMap.get(b); if (!o) { o = { m: M.shell(S.SHELL_R), last: 0, r: rnd(4, 12), a: 0 }; o.m.traverse((x) => { x.castShadow = true; x.layers.enable(XRAY_WEAPON_LAYER); }); this.dyn.add(o.m); this.shellMap.set(b, o); } const x = lerp(b.pp.x, b.p.x, al), y = lerp(b.pp.y, b.p.y, al), z = lerp(b.pp.z, b.p.z, al); o.m.position.set(x, y, z); o.a += dt * (b.hit ? Math.hypot(b.v.x, b.v.z) * 2 : o.r); if (b.hit) o.m.quaternion.set(b.q.x, b.q.y, b.q.z, b.q.w); else o.m.rotation.set(o.a, 0.4, 0.3); const k = b.hit ? clamp((2.5 - (this.sim.t - b.hitAt)) / 0.5, 0.001, 1) : 1; o.m.scale.setScalar(S.SHELL_R * k);
         if (!b.hit) { o.last -= dt; if (o.last <= 0) { o.last = 0.028; this.spawn(Math.random() < 0.5 ? 0 : 1, { x, y, z }, { life: 0.34, s0: 0.42, s1: 0.75, a: 0.6, vy: 0.4 }); } } }
       for (const [b, o] of this.shellMap) if (!seen.has(b)) { this.dyn.remove(o.m); this.shellMap.delete(b); }
     }
@@ -192,12 +193,22 @@
       const clip = "uniform vec3 uC;varying vec3 vN;varying vec3 vV;void main(){float d=distance(gl_FragCoord.xy,uC.xy);if(d>uC.z)discard;";
       this.lensB = new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, vertexShader: vs(1), fragmentShader: clip + "vec3 fx=fwidth(vN);float e=smoothstep(.08,.5,fx.x+fx.y+fx.z);float z=fwidth(vV.z);e=max(e,smoothstep(.35,1.6,z));vec3 c=mix(vec3(.035,.062,.05),vec3(.10,.66,.30),e*.72);gl_FragColor=vec4(c,1.);}" });
       this.lensE = new T.ShaderMaterial({ uniforms: u, vertexShader: vs(0), fragmentShader: clip + "vec3 c=mix(vec3(.10,.86,.42),vec3(.62,1.,.74),clamp(vN.y*.5+.5,0.,1.));gl_FragColor=vec4(c,1.);}" });
+      this.lensWeapon = new T.ShaderMaterial({
+        uniforms: u, vertexShader: "varying vec3 vN; varying vec3 vV; void main(){vN=normalMatrix*normal; vV=(modelViewMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*vec4(vV,1.);}",
+        fragmentShader: clip + `
+          vec3 n = normalize(vN);
+          float shade = 0.5 + 0.5 * dot(n, normalize(vec3(-0.4, 0.8, 0.45)));
+          vec3 gold = mix(vec3(0.62, 0.20, 0.025), vec3(1.0, 0.89, 0.31), shade);
+          float rim = pow(1.0 - abs(dot(n, normalize(vV))), 2.0);
+          gl_FragColor = vec4(mix(gold, vec3(1.0, 0.98, 0.76), rim), 1.0);
+        }`
+      });
       this.lensBg = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, transparent: true, vertexShader: "void main(){gl_Position=vec4(position.xy,0.,1.);}", fragmentShader: "uniform vec3 uC;void main(){vec2 p=gl_FragCoord.xy-uC.xy;float d=length(p);if(d>uC.z)discard;vec2 g=abs(fract(p/(uC.z*.111))-.5);float l=smoothstep(.485,.5,max(g.x,g.y));gl_FragColor=vec4(mix(vec3(.06,.075,.085),vec3(.16,.22,.22),l),.90);}" })); this.lensBg.frustumCulled = false; this.lensScene = new T.Scene(); this.lensScene.add(this.lensBg);
     }
     _lensDraw() { const L = this.lens, d = this.dpr; if (!L.on || L.r < 2) return; this.lensU.uC.value.set(L.x * d, (this.h - L.y) * d, (L.r - 3) * d); const r = this.r, sm = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; r.setScissorTest(true); r.setScissor(L.x - L.r, this.h - L.y - L.r, L.r * 2, L.r * 2); r.render(this.lensScene, this.cam); r.clearDepth();
       // The building shader requires BatchedMesh attributes. Ordinary props
       // must neither enter that pass nor glow like enemies in the second one.
-      const hidden = new Set(), buildings = [];
+      const hidden = new Set(), buildings = [], cameraMask = this.cam.layers.mask;
       try {
         for (const child of this.scene.children) {
           if (child !== this.level && child.visible) {
@@ -222,7 +233,16 @@
         }
         this.scene.overrideMaterial = this.lensE;
         r.render(this.scene, this.cam);
+
+        // Draw only the cannon and shells over the scan, leaving other effects out.
+        if (hidden.has(this.cannon.root)) this.cannon.root.visible = true;
+        if (hidden.has(this.dyn)) this.dyn.visible = true;
+        this.cam.layers.set(XRAY_WEAPON_LAYER);
+        this.scene.overrideMaterial = this.lensWeapon;
+        r.clearDepth();
+        r.render(this.scene, this.cam);
       } finally {
+        this.cam.layers.mask = cameraMask;
         this.scene.overrideMaterial = null;
         for (const child of hidden) child.visible = true;
         for (const building of buildings) building.visible = true;
